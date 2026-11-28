@@ -46,7 +46,9 @@ module Ceradoc
             new(vectors, manifest)
           end
 
-          def read(path) = File.binread(join(path))
+          # binread survives any wire bytes; the tag is normalized so sealed
+          # (multibyte) content compares equal to freshly serialized UTF-8
+          def read(path) = File.binread(join(path)).force_encoding('UTF-8')
 
           def join(path) = File.join(DIR, path)
 

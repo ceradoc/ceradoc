@@ -38,7 +38,7 @@ module Ceradoc
         end
 
         def self.write(entries, file)
-          File.write(file, + "#{header}#{YAML.dump(entries.sort.to_h)}")
+          File.write(file, "#{header}#{YAML.dump(entries.sort.to_h)}")
           entries.size
         end
 

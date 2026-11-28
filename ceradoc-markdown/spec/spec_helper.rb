@@ -16,10 +16,12 @@ require 'ceradoc/markdown/parser/ast_processor'
 # boundaries) — the bound-vs-legacy differential parses each fixture
 # twice, so it must skip under live pollution. Lifts with the engine fix.
 def ceradoc_markdown_parse_pollution?
-  @ceradoc_md_pollution ||= begin
+  @ceradoc_markdown_parse_pollution ||= begin
     fixture = File.join(__dir__, 'fixtures/kramdown/block/04_header/with_header_links.text')
     src = File.exist?(fixture) ? File.read(fixture) : "## H {#h} -1- here\n"
-    Ceradoc::Markdown.parse(src).to_json != Ceradoc::Markdown.parse(src).to_json
+    first = Ceradoc::Markdown.parse(src).to_json
+    second = Ceradoc::Markdown.parse(src).to_json
+    first != second
   end
 end
 
