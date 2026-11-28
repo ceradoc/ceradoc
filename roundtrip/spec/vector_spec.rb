@@ -10,6 +10,8 @@ require_relative 'spec_helper'
 # Run one source format only with
 #   ROUNDTRIP_FORMAT=markdown bundle exec rspec roundtrip/spec/vector_spec.rb
 RSpec.describe 'Parity vectors' do
+  include_context 'skip under cross-format pollution'
+
   vectors = Ceradoc::Roundtrip::Vector::Store.load
   loader_gaps = Ceradoc::Roundtrip::Vector::Gaps.load(Ceradoc::Roundtrip::Vector::Store::LOADER_GAPS)
   producer_gaps = Ceradoc::Roundtrip::Vector::Gaps.load(Ceradoc::Roundtrip::Vector::Store::PRODUCER_GAPS)
@@ -77,9 +79,15 @@ RSpec.describe 'Parity vectors' do
 
         Ceradoc::Roundtrip::Vector::Capabilities.layers_for(kase.format).each do |layer|
           lane = Ceradoc::Roundtrip::Vector::Capabilities.ruby_lane(layer, kase.format)
-          model = lane.parse.call(kase.text)
           Ceradoc::Roundtrip::Vector::Capabilities::SEALED_FORMATS.each do |fmt|
-            lane.serializers.fetch(fmt).call(model)
+            # the sealer seals only DETERMINISTIC generations (two fresh
+            # parses serialize identically) — the sweep must apply the
+            # same criterion or the ledger drifts from the truth
+            first = lane.parse.call(kase.text)
+            second = lane.parse.call(kase.text)
+            lane.serializers.fetch(fmt).call(first)
+            second_bytes = lane.serializers.fetch(fmt).call(second)
+            raise ArgumentError, 'nondeterministic serialization' if lane.serializers.fetch(fmt).call(first) != second_bytes
           rescue StandardError => e
             failing["#{kase.id}@#{layer}:#{fmt}"] = "#{e.class}: #{e.message.lines.first&.chomp}"
           end

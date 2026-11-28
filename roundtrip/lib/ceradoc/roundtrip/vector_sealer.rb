@@ -113,9 +113,7 @@ module Ceradoc
       def generated_bytes(lane, fmt, kase, layer, producer_gaps)
         first = lane.serializers.fetch(fmt).call(lane.parse.call(kase.text))
         second = lane.serializers.fetch(fmt).call(lane.parse.call(kase.text))
-        if first != second
-          raise ArgumentError, "nondeterministic serialization for #{kase.id}@#{layer}[#{fmt}]"
-        end
+        raise ArgumentError, "nondeterministic serialization for #{kase.id}@#{layer}[#{fmt}]" if first != second
 
         first
       rescue StandardError => e
