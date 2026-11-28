@@ -30,6 +30,11 @@ module Ceradoc
         private
 
         def walk_model_tree(namespace, visited)
+          # Base must fully load before the walk: NamedValue < Base, and
+          # the walk reaching NamedValue first leaves base.rb resolving
+          # the NamedValue autoload mid-cycle (NameError) — the same
+          # order fix as Bindings.named_values.
+          Base # force-load before the walk (NamedValue < Base cycle)
           namespace.constants.each do |name|
             k = namespace.const_get(name)
             next if visited.include?(k)
@@ -57,7 +62,10 @@ module Ceradoc
             options
           end
           klass.key_value do
-            map type_key, to: :type, render_default: true
+            # Only classes that own a `type` attribute map the
+            # discriminator explicitly; for the rest, heterogeneous
+            # collections' polymorphic config writes/reads it.
+            map type_key, to: :type, render_default: true if attrs.key?(:type)
             rules.each do |name, options|
               map name.to_s, to: name, **options
             end
