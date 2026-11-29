@@ -30,20 +30,22 @@ RSpec.describe 'Markdown bound-vs-legacy differential (BindingInflater vs the fr
   # non-empty), while the bindings carry typed pairs; the attributes
   # collection is therefore compared on neither side — the behavioral
   # gate for IAL data is the roundtrip suite (#376).
+  # Compared as framework-generated data (to_hash through the
+  # Markdown::Serialization mappings), not munged YAML: the mappings
+  # change the YAML shape, so line-based stripping is not stable. The
+  # `attributes` key is dropped recursively on both sides for the same
+  # reason as before — the behavioral gate for IAL data is #376.
   def comparable(doc)
-    yaml = doc.to_yaml.gsub(/#<Ceradoc::Markdown::(?:Generated::)?(\w+):0x\h+>/, '#<\\1>')
-    dropping = 0
-    yaml.lines.filter_map do |line|
-      if line.match?(/^\s*(?:-\s)?attributes:\s*(\[\]\n)?\z/)
-        dropping = line.end_with?("[]\n") ? 0 : 1
-        next nil
-      elsif dropping.positive?
-        next nil if line.match?(/^\s*- name:/) || line.match?(/^\s+value:/)
-
-        dropping = 0
+    normalize = ->(str) { str.gsub(/#<Ceradoc::Markdown::(?:Generated::)?(\w+):0x\h+>/, '#<\1>') }
+    strip = lambda do |value|
+      case value
+      when Hash then value.except('attributes').transform_values { |v| strip.call(v) }
+      when Array then value.map { |v| strip.call(v) }
+      when String then normalize.call(value)
+      else value
       end
-      line
-    end.join
+    end
+    strip.call(doc.to_hash)
   end
 
   def contains_rule?(node, key)
