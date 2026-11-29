@@ -10,8 +10,11 @@ module Ceradoc
           handles_type ::Ceradoc::Markdown::Footnote
 
           def call(element, _ctx)
+            # Continuation lines need the 4-space indent to re-parse as
+            # part of the definition rather than as separate blocks.
             content = element.content.to_s
-            "[^#{element.id}]: #{content}"
+            indented = content.lines.map.with_index { |line, i| i.zero? ? line : "    #{line}" }.join
+            "[^#{element.id}]: #{indented}"
           end
         end
       end

@@ -514,7 +514,7 @@ module Ceradoc
             # flat_map because each CoreModel DefinitionItem may emit
             # multiple Markdown DefinitionTerms (multi-term `<dt>`).
             items = Array(dl.items).flat_map do |item|
-              definitions = [build_definition_item(item)]
+              definitions = build_definition_items(item)
               # `+`-continuation blocks attached to the dd become
               # additional definitions in Markdown (each renders as
               # `: line` in the Flat serializer). One DefinitionItem
@@ -557,18 +557,23 @@ module Ceradoc
             primary.to_s.empty? ? [] : [primary.to_s]
           end
 
-          def build_definition_item(item)
+          # One Markdown DefinitionItem per CoreModel definition text —
+          # kramdown renders each as its own `: line` under the term.
+          # Definition inline children attach to the first definition.
+          def build_definition_items(item)
             children = Array(item.definition_children)
-            if children.empty?
-              content = item.definitions&.first&.to_s
-              return Ceradoc::Markdown::DefinitionItem.new(content: content)
+            inline = children.map { |c| transform_inline_content(c) }
+            texts = Array(item.definitions).map(&:to_s)
+            if texts.empty?
+              return children.empty? ? [] : [Ceradoc::Markdown::DefinitionItem.new(inline_content: inline)]
             end
 
-            inline = children.map { |c| transform_inline_content(c) }
-            Ceradoc::Markdown::DefinitionItem.new(
-              content: item.definitions&.first&.to_s,
-              inline_content: inline
-            )
+            texts.each_with_index.map do |text, idx|
+              Ceradoc::Markdown::DefinitionItem.new(
+                content: text,
+                inline_content: idx.zero? ? inline : []
+              )
+            end
           end
 
           # Build a DefinitionItem from a single attached block (e.g.
