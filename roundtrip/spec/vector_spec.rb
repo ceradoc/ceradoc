@@ -31,7 +31,7 @@ RSpec.describe 'Parity vectors' do
     it 'seals at least one vector for every layer and format' do
       sealed = selected.map { |v| [v.layer, v.format] }.uniq
       expected = Ceradoc::Roundtrip::Vector::Capabilities::LAYERS.flat_map do |layer, formats|
-        formats.keys.map { |format| [layer, format] }
+        formats.keys.select { |format| wanted.nil? || format == wanted }.map { |format| [layer, format] }
       end
       expect(sealed).to include(*expected)
     end
