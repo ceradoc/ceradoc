@@ -14,7 +14,7 @@ module Ceradoc
     # no hand-rolled to_h/to_json anywhere). Adding a model = defining
     # it — the walker picks it up.
     module Serialization
-      TYPE_TO_CLASS = {}
+      TYPE_TO_CLASS = {} # rubocop:disable Style/MutableConstant -- populated by the walker, frozen after
       POLYMORPHIC = { attribute: 'type', class_map: TYPE_TO_CLASS }.freeze
       TYPE_WIRE_KEY = 'type'
 
@@ -34,7 +34,7 @@ module Ceradoc
           # the walk reaching NamedValue first leaves base.rb resolving
           # the NamedValue autoload mid-cycle (NameError) — the same
           # order fix as Bindings.named_values.
-          Base # force-load before the walk (NamedValue < Base cycle)
+          Base.name # force-load before the walk (NamedValue < Base cycle)
           namespace.constants.each do |name|
             k = namespace.const_get(name)
             next if visited.include?(k)
