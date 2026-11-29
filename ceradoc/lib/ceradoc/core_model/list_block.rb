@@ -55,7 +55,7 @@ module Ceradoc
 
       # @!attribute items
       #   @return [Array<ListItem>] collection of list items
-      attribute :items, 'Ceradoc::CoreModel::ListItem', collection: true
+      attribute :items, CoreModel::ListItem, collection: true
 
       # -- Fluent construction helpers (paired with Base.build) --
 

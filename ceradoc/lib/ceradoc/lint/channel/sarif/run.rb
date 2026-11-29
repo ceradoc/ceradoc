@@ -10,8 +10,8 @@ module Ceradoc
         # model — the JSON mapping, loading and equality are generated
         # from this declaration; no hand-rolled to_h, ever.
         class Run < Lutaml::Model::Serializable
-          attribute :tool, 'Ceradoc::Lint::Channel::Sarif::Tool'
-          attribute :results, 'Ceradoc::Lint::Channel::Sarif::Result',
+          attribute :tool, Tool
+          attribute :results, Result,
                     collection: true, default: -> { [] }
 
           json do

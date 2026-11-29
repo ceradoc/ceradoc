@@ -12,7 +12,7 @@ module Ceradoc
         class PhysicalLocation < Lutaml::Model::Serializable
           attribute :artifact_location,
                     'Ceradoc::Lint::Channel::Sarif::ArtifactLocation'
-          attribute :region, 'Ceradoc::Lint::Channel::Sarif::Region'
+          attribute :region, Region
 
           json do
             map :artifactLocation, to: :artifact_location

@@ -13,8 +13,8 @@ module Ceradoc
         class Result < Lutaml::Model::Serializable
           attribute :rule_id, :string
           attribute :level, :string
-          attribute :message, 'Ceradoc::Lint::Channel::Sarif::Message'
-          attribute :locations, 'Ceradoc::Lint::Channel::Sarif::Location',
+          attribute :message, Message
+          attribute :locations, Location,
                     collection: true
 
           json do
