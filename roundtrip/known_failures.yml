@@ -128,5 +128,3 @@ markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/backlink_inlin
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/definitions.text: 'triaged:
   engine-blocked (grammar-gap: same empty-definition fold as backlink_inline — parse
   result depends on preceding serialized context)'
-markdown:edge/emphasis-markers: 'triaged: shape-gap (model-shape: content structure
-  differs after re-parse)'
