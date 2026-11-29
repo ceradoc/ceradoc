@@ -5,25 +5,12 @@ asciidoc:ceradoc-plugin-kotoshu/spec/fixtures/sample.adoc: 'triaged: engine-bloc
   (grammar-gap: `.Title` list-title rule missing — the dot line unparses and closes
   the section, and the dot is dropped pre-CoreModel so serialization cannot reproduce
   the split; the header attribute-entry glue itself is fixed)'
-asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2018-08-24-metanorma-wins-stevie-awards.adoc: 'triaged:
-  shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
-  re-parse)'
 asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2018-12-05-intro-to-metanorma.adoc: 'triaged:
   shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
   re-parse)'
 asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2019-10-08-metanorma-with-latex-support-alpha.adoc: 'triaged:
   shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
   re-parse)'
-asciidoc:docs/_guides/custom-inline.adoc: 'triaged: flip-blocking (constraint-roundtrip:
-  constrained/unconstrained flips on re-parse)'
-asciidoc:docs/_pages/model.adoc: 'triaged: flip-blocking (constraint-roundtrip: constrained/unconstrained
-  flips on re-parse)'
-asciidoc:docs/_pages/parsing.adoc: 'triaged: shape-gap (text-partition: adjacent TextContent
-  split/join boundaries differ after re-parse)'
-asciidoc:docs/_pages/serialization.adoc: 'triaged: flip-blocking (constraint-roundtrip:
-  constrained/unconstrained flips on re-parse)'
-asciidoc:docs/_references/api-reference.adoc: 'triaged: shape-gap (text-partition:
-  adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:docs/_references/asciidoc-syntax.adoc: 'triaged: shape-gap (text-partition:
   adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:docs/_references/cli-commands.adoc: 'triaged: flip-blocking (constraint-roundtrip:
@@ -39,10 +26,6 @@ asciidoc:docs/_references/markdown-syntax.adoc: 'triaged: shape-gap (text-partit
 asciidoc:docs/_references/model-classes.adoc: 'triaged: engine-blocked (bold-guard:
   bold_constrained `!("\n" "\n")` guard flips constrained bold at a paragraph end
   followed by a blank line)'
-asciidoc:docs/_references/output-formats.adoc: 'triaged: engine-blocked (bold-guard:
-  plain-text `*Parameters:*` parses plain only because of the bold_constrained
-  blank-line guard, and the delimiter escape then re-partitions on re-parse; the
-  original pipe-table text merge is fixed by the canonical soft-break fold)'
 asciidoc:docs/_references/ruby-methods.adoc: 'triaged: shape-gap (model-shape: title
   structure differs after re-parse)'
 asciidoc:docs/_tutorials/html-conversion.adoc: 'triaged: shape-gap (text-partition:
@@ -58,12 +41,12 @@ asciidoc:roundtrip/corpus/iso/rice2023/sections-en/04-specifications.adoc: 'tria
   re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/aa-annex-a.adoc: 'triaged: engine-blocked
   (grammar-gap: a block attribute list before a heading unparses — `[` is dropped
-  and `%inline-header]` becomes a paragraph whose section placement flips; the
-  soft-wrap `lines` partition itself is fixed by canonical lines)'
+  and `%inline-header]` becomes a paragraph whose section placement flips; the soft-wrap
+  `lines` partition itself is fixed by canonical lines)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ab-annex-b.adoc: 'triaged: engine-blocked
   (grammar-gap: a block attribute list before a heading unparses — `[` is dropped
-  and `%inline-header]` becomes a paragraph whose section placement flips; the
-  soft-wrap `lines` partition itself is fixed by canonical lines)'
+  and `%inline-header]` becomes a paragraph whose section placement flips; the soft-wrap
+  `lines` partition itself is fixed by canonical lines)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ac-annex-c.adoc: 'triaged: shape-gap
   (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ad-annex-d.adoc: 'triaged: shape-gap
@@ -99,81 +82,51 @@ asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/b0-bibliography.adoc: 'triage
   shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
   re-parse)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/04_header/setext_header.text: 'triaged:
-  shape-gap (model-shape: content structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/07_horizontal_rule/normal.text: 'triaged:
-  flip-blocking (serializer-crash: CoreModel::ElementAttribute not serializable in
-  markdown (IAL leaking into content position))'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/07_horizontal_rule/sepspaces.text: 'triaged:
-  shape-gap (model-shape: children structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/07_horizontal_rule/septabs.text: 'triaged:
-  shape-gap (model-shape: children structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/lazy.text: 'triaged:
-  shape-gap (model-shape: items structure differs after re-parse)'
+  engine-blocked (quote-fold: lazy blockquote continuation lines fold into a top-level
+  paragraph whose content keeps the >-stripped text with newlines; the quote provenance
+  is lost at parse, so serialization cannot reconstruct the "> " prefixes)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/mixed.text: 'triaged:
-  shape-gap (model-shape: children structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/simple_ul.text: 'triaged:
-  shape-gap (model-shape: items structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/09_html/html_to_native/entity.text: 'triaged:
-  shape-gap (model-shape: content structure differs after re-parse)'
+  engine-blocked (grammar-gap: `*\t` tab-marker list items don''t split — the whole
+  run parses as one paragraph text)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/comment.text: 'triaged:
-  flip-blocking (serializer-inline: inline markup reparses as a different element
-  class)'
+  engine-blocked (grammar-gap: the comment rule only matches when the content carries
+  an inline `{:/}` close and spills an empty trailing paragraph, so no clean `{::comment}…{:/comment}`
+  block form reparses to a lone CommentBlock)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/ignored.text: 'triaged:
-  shape-gap (model-shape: content structure differs after re-parse)'
+  engine-blocked (grammar-gap: `{::comment … /}` self-closing and option forms unparsed
+  — they land as paragraph content)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/nomarkdown.text: 'triaged:
-  flip-blocking (serializer-inline: inline markup reparses as a different element
-  class)'
+  engine-blocked (grammar-gap: option/attribute forms of `{::nomarkdown}` unparsed;
+  the plain form parses but option-bearing positions do not)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/options.text: 'triaged:
-  flip-blocking (serializer-inline: inline markup reparses as a different element
-  class)'
+  engine-blocked (grammar-gap: extension option lines reparse as section/paragraph
+  structure instead of extension blocks)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/options2.text: 'triaged:
-  shape-gap (model-shape: content structure differs after re-parse)'
+  engine-blocked (grammar-gap: extension option lines reparse as paragraph content)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/options3.text: 'triaged:
-  flip-blocking (serializer-crash: CoreModel::ElementAttribute not serializable in
-  markdown (IAL leaking into content position))'
+  engine-blocked (grammar-gap: extension option lines reparse as source blocks)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/auto_ids.text: 'triaged:
-  shape-gap (model-shape: items structure differs after re-parse)'
+  engine-blocked (grammar-gap: term-level IAL `{:#prefix-}` is leaked into the term
+  text at parse; the serialized IAL line then reparses as a new definition item)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/item_ial.text: 'triaged:
-  shape-gap (model-shape: definitions structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/multiple_terms.text: 'triaged:
-  shape-gap (model-shape: definitions structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/separated_by_eob.text: 'triaged:
-  shape-gap (model-shape: definitions structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/simple.text: 'triaged:
-  shape-gap (model-shape: definitions structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/with_blocks.text: 'triaged:
-  shape-gap (model-shape: definitions structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/14_table/escaping.text: 'triaged:
-  shape-gap (model-shape: content structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/14_table/simple.text: 'triaged:
-  flip-blocking (serializer-crash: CoreModel::ElementAttribute not serializable in
-  markdown (IAL leaking into content position))'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/encoding.text: 'triaged: flip-blocking
-  (serializer-crash: CoreModel::ElementAttribute not serializable in markdown (IAL
-  leaking into content position))'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/man/example.text: 'triaged: flip-blocking
-  (serializer-crash: CoreModel::ElementAttribute not serializable in markdown (IAL
-  leaking into content position))'
+  engine-blocked (grammar-gap: term-level IAL `{:.class}` is leaked into the term
+  text at parse; the serialized IAL line then reparses as a new definition item)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/02_emphasis/nesting.text: 'triaged:
-  shape-gap (model-shape: content structure differs after re-parse)'
+  engine-blocked (serializer-padding: nested strong+em re-emission produces `***x
+  ***`-style ambiguous delimiters at word boundaries; CommonMark left/right-flanking
+  padding rules needed in the em/strong serializers)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/02_emphasis/normal.text: 'triaged:
-  shape-gap (model-shape: content structure differs after re-parse)'
+  engine-blocked (serializer-padding: same nested-delimiter collision — `**compli*cated
+  ***` reparses with shifted emphasis boundaries)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/03_codespan/normal.text: 'triaged:
-  shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
-  re-parse)'
+  engine-blocked (grammar-gap: a fenced-code line inside a list item is folded into
+  the item text at parse; the re-emitted fence reparses as a sibling source block)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/backlink_inline.text: 'triaged:
-  shape-gap (model-shape: children structure differs after re-parse)'
+  engine-blocked (grammar-gap: an empty footnote definition folds the following indented
+  block into a paragraph at parse; the identical serialized text reparses as definition
+  + block — parse is context-dependent across the document)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/definitions.text: 'triaged:
-  shape-gap (model-shape: content structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/markers.text: 'triaged:
-  flip-blocking (serializer-crash: CoreModel::ElementAttribute not serializable in
-  markdown (IAL leaking into content position))'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/span/05_html/normal.text: 'triaged:
-  shape-gap (model-shape: content structure differs after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/span/abbreviations/abbrev.text: 'triaged:
-  flip-blocking (serializer-crash: CoreModel::ElementAttribute not serializable in
-  markdown (IAL leaking into content position))'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/span/text_substitutions/typography.text: 'triaged:
-  shape-gap (model-shape: content structure differs after re-parse)'
+  engine-blocked (grammar-gap: same empty-definition fold as backlink_inline — parse
+  result depends on preceding serialized context)'
 markdown:edge/emphasis-markers: 'triaged: shape-gap (model-shape: content structure
   differs after re-parse)'

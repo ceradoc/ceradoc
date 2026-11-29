@@ -200,18 +200,25 @@ module Ceradoc
           # trailing space survive the parse while the text drops it.
           def aligned_inline_children(item)
             desired = item.text.to_s
-            children = Array(item.children)
-            plain = lambda do |child|
-              child.respond_to?(:content) ? child.content.to_s : child.respond_to?(:text) ? child.text.to_s : ''
+            core_children = Array(item.children).map { |child| transform(child) }
+            excess = core_children.sum { |child| plain_length(child) } - desired.length
+            trim_trailing_whitespace(core_children, excess) if excess.positive?
+            core_children
+          end
+
+          def plain_length(child)
+            case child
+            when String then child.length
+            when Ceradoc::CoreModel::TextContent then child.text.to_s.length
+            else child.flat_text.to_s.length
             end
-            excess = children.sum { |child| plain.call(child).length } - desired.length
-            if excess.positive?
-              last = children.reverse.find { |child| child.respond_to?(:content) }
-              if last && last.content.to_s.end_with?(' ' * excess)
-                last.content = last.content.to_s[0...-excess]
-              end
-            end
-            children.map { |child| transform(child) }
+          end
+
+          def trim_trailing_whitespace(core_children, excess)
+            last = core_children.reverse.find { |child| child.is_a?(Ceradoc::CoreModel::TextContent) }
+            return unless last&.text.to_s.end_with?(' ' * excess)
+
+            last.text = last.text.to_s[0...-excess]
           end
 
           def transform_table(table)

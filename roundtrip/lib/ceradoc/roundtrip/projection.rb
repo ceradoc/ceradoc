@@ -68,11 +68,11 @@ module Ceradoc
         end
       end
 
-      def mergeable?(a, b)
-        a.is_a?(Hash) && b.is_a?(Hash) &&
-          a['@type'] == TEXTUAL_TYPE && b['@type'] == TEXTUAL_TYPE &&
-          (a.keys - ['text']) == (b.keys - ['text']) &&
-          (a.keys - ['text']).all? { |key| a[key] == b[key] }
+      def mergeable?(left, right)
+        left.is_a?(Hash) && right.is_a?(Hash) &&
+          left['@type'] == TEXTUAL_TYPE && right['@type'] == TEXTUAL_TYPE &&
+          (left.keys - ['text']) == (right.keys - ['text']) &&
+          (left.keys - ['text']).all? { |key| left[key] == right[key] }
       end
 
       def hash_difference(left, right, path)
