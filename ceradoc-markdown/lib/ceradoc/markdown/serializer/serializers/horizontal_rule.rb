@@ -9,8 +9,11 @@ module Ceradoc
         class HorizontalRule < ElementSerializer
           handles_type ::Ceradoc::Markdown::HorizontalRule
 
-          def call(element, _ctx)
-            element.style || '---'
+          def call(_element, _ctx)
+            # Always '* * *': unlike '---' it is never read as frontmatter
+            # or a setext underline on re-parse, so serialize(parse(T)) is
+            # a fixed point even for a leading rule.
+            '* * *'
           end
         end
       end
