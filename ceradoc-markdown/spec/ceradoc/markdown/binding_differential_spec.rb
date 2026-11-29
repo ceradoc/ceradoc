@@ -226,7 +226,7 @@ end
 RSpec.describe 'Markdown bindings embedded in the artifact (M4)' do
   it 'ships the sidecar table inside the compiled artifact' do
     table = Ceradoc::Markdown::Parser::Grammar.model_bindings
-    expect(table['version']).to eq('1.1')
+    expect(table['version']).to eq('1.2')
     expect(table['rules'].size).to eq(24)
     expect(table['rules'].fetch('thematic_break')).to include('keys' => ['hr'], 'model' => 'HorizontalRule')
   end

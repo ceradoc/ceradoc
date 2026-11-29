@@ -3,7 +3,7 @@
 # the artifact under `model_bindings`; Ceradoc::BindingInflater.from_table
 # reads it from there and the hand-written DECLARATIONS are retired.
 #
-# Schema 1.1: `keys` is the raw-tree node's exact capture-key set, `model`
+# Schema 1.2: `keys` is the raw-tree node's exact capture-key set, `model`
 # the name resolved through Bindings::MODELS (null = hook-only rule),
 # `raw` assigns the captures as captured (every rule here reads its raw
 # subtree through a hook, so `raw` is the identity map over `keys`),
@@ -14,27 +14,22 @@
 # inflater carries the rule: the block inflater builds from `block`
 # rules plus the untagged shared ones, the inline inflater from `inline`
 # rules plus the shared ones.
-version: '1.1'
+version: '1.2'
 hooks:
   heading: Hooks#heading
   code_block: Hooks#code_block
   block_quote: Hooks#block_quote
   paragraph: Hooks#paragraph
-  line: Hooks#line
   list: Hooks#list
   definition_list: Hooks#definition_list
   table: Hooks#table
   footnote: Hooks#footnote
-  abbreviation: Hooks#abbreviation
-  footnote_reference: Hooks#footnote_reference
   extension: Hooks#extension
   math: Hooks#math
-  text: Hooks#text
   ald_definition: Hooks#ald_definition
   ial_reference: Hooks#ial_reference
   strong: Hooks#strong
   emphasis: Hooks#emphasis
-  code: Hooks#code
   link: Hooks#link
   image: Hooks#image
 rules:
@@ -94,7 +89,12 @@ rules:
     model: Paragraph
     raw:
       ln: ln
-    via: line
+    via:
+      verb: promote
+      attrs:
+        text:
+          key: ln
+          as: string
     group: block
   unordered_list:
     keys: [ul]
@@ -144,14 +144,28 @@ rules:
     raw:
       abbr_term: abbr_term
       abbr_def: abbr_def
-    via: abbreviation
+    via:
+      verb: promote
+      attrs:
+        term:
+          key: abbr_term
+          as: string
+        definition:
+          key: abbr_def
+          as: string
+          strip: true
     group: block
   footnote_reference:
     keys: [fn_ref]
     model: FootnoteReference
     raw:
       fn_ref: fn_ref
-    via: footnote_reference
+    via:
+      verb: promote
+      attrs:
+        id:
+          key: fn_ref
+          as: string
     group: block
   # `{extension: {...}}` wraps the same captures the bare form has.
   extension:
@@ -220,7 +234,12 @@ rules:
     model: Code
     raw:
       code: code
-    via: code
+    via:
+      verb: promote
+      attrs:
+        text:
+          key: code
+          as: string
     group: inline
   link:
     keys: [link]
@@ -241,4 +260,9 @@ rules:
     model: Text
     raw:
       text: text
-    via: text
+    via:
+      verb: promote
+      attrs:
+        content:
+          key: text
+          as: string
