@@ -103,11 +103,6 @@ module Ceradoc
           { text: Captures.extract_text_from_p(p), children: inline_models(p), **ial(attrs) }
         end
 
-        # A bare line that no other rule claimed is a paragraph.
-        def line(attrs)
-          { text: attrs[:ln].to_s }
-        end
-
         def list(attrs)
           ordered = attrs.key?(:ol)
           list_attributes(attrs[ordered ? :ol : :ul], ordered: ordered)
@@ -171,14 +166,6 @@ module Ceradoc
           { id: attrs[:fn_id].to_s, content: content.strip }
         end
 
-        def abbreviation(attrs)
-          { term: attrs[:abbr_term].to_s, definition: attrs[:abbr_def].to_s.strip }
-        end
-
-        def footnote_reference(attrs)
-          { id: attrs[:fn_ref].to_s }
-        end
-
         # `{extension: {ext_*}}` wraps the same captures the bare form has.
         def extension(attrs)
           node = attrs[:extension] || attrs
@@ -201,10 +188,6 @@ module Ceradoc
           { text: Captures.flatten_inline_text(attrs[:emph]) }
         end
 
-        def code(attrs)
-          { text: attrs[:code].to_s }
-        end
-
         def link(attrs)
           node = attrs[:link]
           if node.is_a?(Hash)
@@ -221,10 +204,6 @@ module Ceradoc
           else
             { content: node.to_s }
           end
-        end
-
-        def text(attrs)
-          { content: attrs[:text].to_s }
         end
 
         # Inline models for a paragraph's raw lines, each parsed by the
@@ -260,21 +239,16 @@ module Ceradoc
         'code_block' => Hooks.method(:code_block),
         'block_quote' => Hooks.method(:block_quote),
         'paragraph' => Hooks.method(:paragraph),
-        'line' => Hooks.method(:line),
         'list' => Hooks.method(:list),
         'definition_list' => Hooks.method(:definition_list),
         'table' => Hooks.method(:table),
         'footnote' => Hooks.method(:footnote),
-        'abbreviation' => Hooks.method(:abbreviation),
-        'footnote_reference' => Hooks.method(:footnote_reference),
         'extension' => Hooks.method(:extension),
         'math' => Hooks.method(:math),
-        'text' => Hooks.method(:text),
         'ald_definition' => Hooks.method(:ald_definition),
         'ial_reference' => Hooks.method(:ial_reference),
         'strong' => Hooks.method(:strong),
         'emphasis' => Hooks.method(:emphasis),
-        'code' => Hooks.method(:code),
         'link' => Hooks.method(:link),
         'image' => Hooks.method(:image)
       }.freeze
