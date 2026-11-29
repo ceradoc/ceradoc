@@ -7,8 +7,19 @@ module Ceradoc
     #
     # Positional bookkeeping (`source_line`) is not part of document
     # meaning and is dropped; everything else participates.
+    #
+    # Partition boundaries between adjacent text nodes carry no meaning
+    # either: serialize+re-parse legitimately re-splits a run of text
+    # (soft breaks, entity boundaries), so adjacent TextContent siblings
+    # are merged by concatenation before comparison.
     module Projection
       IGNORED_ATTRIBUTES = %i[source_line].freeze
+      TEXTUAL_TYPE = 'TextContent'
+      # Inline containers keep the raw source run in `content` alongside
+      # the structured `children`; the raw echo never survives canonical
+      # re-emission (marker style, entity forms), so when children are
+      # present they are authoritative and the echo is not compared.
+      ECHO_UNDER_CHILDREN = %w[ParagraphBlock].freeze
 
       module_function
 
@@ -17,7 +28,7 @@ module Ceradoc
       def of(node, ignored: IGNORED_ATTRIBUTES)
         case node
         when Lutaml::Model::Serializable then model(node, ignored)
-        when Array then node.map { |child| of(child, ignored: ignored) }
+        when Array then merge_partitions(node.map { |child| of(child, ignored: ignored) })
         else node
         end
       end
@@ -38,10 +49,30 @@ module Ceradoc
 
       def model(node, ignored)
         attrs = node.class.attributes.keys - ignored
-        attrs.each_with_object({ '@type' => node.class.name.split('::').last }) do |name, hash|
+        hash = attrs.each_with_object({ '@type' => node.class.name.split('::').last }) do |name, acc|
           value = of(node.public_send(name), ignored: ignored)
-          hash[name.to_s] = value unless value.nil? || value == []
+          acc[name.to_s] = value unless value.nil? || value == []
         end
+        hash.delete('content') if ECHO_UNDER_CHILDREN.include?(hash['@type']) && hash.key?('children')
+        hash
+      end
+
+      def merge_partitions(list)
+        list.each_with_object([]) do |entry, merged|
+          last = merged.last
+          if mergeable?(last, entry)
+            merged[-1] = last.merge('text' => last['text'] + entry['text'])
+          else
+            merged << entry
+          end
+        end
+      end
+
+      def mergeable?(a, b)
+        a.is_a?(Hash) && b.is_a?(Hash) &&
+          a['@type'] == TEXTUAL_TYPE && b['@type'] == TEXTUAL_TYPE &&
+          (a.keys - ['text']) == (b.keys - ['text']) &&
+          (a.keys - ['text']).all? { |key| a[key] == b[key] }
       end
 
       def hash_difference(left, right, path)
