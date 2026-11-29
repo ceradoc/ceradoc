@@ -111,10 +111,6 @@ markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/auto_i
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/item_ial.text: 'triaged:
   engine-blocked (grammar-gap: term-level IAL `{:.class}` is leaked into the term
   text at parse; the serialized IAL line then reparses as a new definition item)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/span/02_emphasis/nesting.text: 'triaged:
-  engine-blocked (serializer-padding: nested strong+em re-emission produces `***x
-  ***`-style ambiguous delimiters at word boundaries; CommonMark left/right-flanking
-  padding rules needed in the em/strong serializers)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/02_emphasis/normal.text: 'triaged:
   engine-blocked (serializer-padding: same nested-delimiter collision — `**compli*cated
   ***` reparses with shifted emphasis boundaries)'

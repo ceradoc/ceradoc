@@ -19,7 +19,7 @@ module Ceradoc
       # the structured `children`; the raw echo never survives canonical
       # re-emission (marker style, entity forms), so when children are
       # present they are authoritative and the echo is not compared.
-      ECHO_UNDER_CHILDREN = %w[ParagraphBlock].freeze
+      ECHO_UNDER_CHILDREN = %w[ParagraphBlock ListItem].freeze
 
       module_function
 
