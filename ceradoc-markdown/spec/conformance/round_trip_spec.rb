@@ -108,7 +108,7 @@ RSpec.describe 'Markdown serialization round-trip', :aggregate_failures do
 
     it 'round-trips a horizontal rule' do
       _c1, c2, text2 = roundtrip("a\n\n---\n\nb\n")
-      expect(text2).to include("\n---\n")
+      expect(text2).to include("\n* * *\n")
       expect(flatten_text(c2)).to include('a')
       expect(flatten_text(c2)).to include('b')
     end
@@ -279,7 +279,7 @@ RSpec.describe 'Markdown serialization round-trip', :aggregate_failures do
 
     it 'round-trips a horizontal rule (asterisk form)' do
       _c1, c2, text2 = roundtrip("a\n\n***\n\nb\n")
-      expect(text2).to match(/^-{3,}$|^\*{3,}$|^_{3,}$/)
+      expect(text2).to include("\n* * *\n")
       expect(c2.children.map(&:flat_text).join).to include('a')
       expect(c2.children.map(&:flat_text).join).to include('b')
     end
