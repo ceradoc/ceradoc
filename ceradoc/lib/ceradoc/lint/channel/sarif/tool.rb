@@ -10,7 +10,7 @@ module Ceradoc
         # JSON mapping, loading and equality are generated from this
         # declaration; no hand-rolled to_h, ever.
         class Tool < Lutaml::Model::Serializable
-          attribute :driver, 'Ceradoc::Lint::Channel::Sarif::Driver'
+          attribute :driver, Driver
 
           json do
             map :driver, to: :driver

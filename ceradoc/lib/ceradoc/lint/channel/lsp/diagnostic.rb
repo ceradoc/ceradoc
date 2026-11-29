@@ -11,7 +11,7 @@ module Ceradoc
         # mapping, loading and equality are generated from this
         # declaration; no hand-rolled to_h, ever.
         class Diagnostic < Lutaml::Model::Serializable
-          attribute :range, 'Ceradoc::Lint::Channel::Lsp::PositionRange'
+          attribute :range, PositionRange
           attribute :severity, :integer
           attribute :code, :string
           attribute :source, :string

@@ -35,7 +35,7 @@ module Ceradoc
                 default: -> { Ceradoc::CoreModel::IncludeOptions.new }
       attribute :raw_options, :string, default: -> { '' }
       attribute :line_break, :string, default: -> { "\n" }
-      attribute :edges, 'Ceradoc::Reference::Edge', collection: true
+      attribute :edges, Reference::Edge, collection: true
 
       def self.semantic_type
         :include

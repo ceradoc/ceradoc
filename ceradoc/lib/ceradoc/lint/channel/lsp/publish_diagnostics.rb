@@ -11,7 +11,7 @@ module Ceradoc
         # unwrapped-array mapping, loading and equality are generated
         # from this declaration; no hand-rolled to_h, ever.
         class PublishDiagnostics < Lutaml::Model::Collection
-          instances :items, 'Ceradoc::Lint::Channel::Lsp::FileDiagnostics'
+          instances :items, FileDiagnostics
 
           json do
             map :items, to: :items, render_empty: :as_empty

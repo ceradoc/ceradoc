@@ -12,7 +12,7 @@ module Ceradoc
         # hand-rolled to_h, ever.
         class Driver < Lutaml::Model::Serializable
           attribute :name, :string
-          attribute :rules, 'Ceradoc::Lint::Channel::Sarif::Rule',
+          attribute :rules, Rule,
                     collection: true, default: -> { [] }
 
           json do

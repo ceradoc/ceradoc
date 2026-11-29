@@ -12,7 +12,7 @@ module Ceradoc
         # no hand-rolled to_h, ever.
         class FileDiagnostics < Lutaml::Model::Serializable
           attribute :uri, :string
-          attribute :diagnostics, 'Ceradoc::Lint::Channel::Lsp::Diagnostic',
+          attribute :diagnostics, Diagnostic,
                     collection: true, default: -> { [] }
 
           json do

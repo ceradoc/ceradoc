@@ -15,7 +15,7 @@ module Ceradoc
 
           attribute :version, :string, default: -> { VERSION }
           attribute :schema, :string, default: -> { SCHEMA_URI }
-          attribute :runs, 'Ceradoc::Lint::Channel::Sarif::Run',
+          attribute :runs, Run,
                     collection: true, default: -> { [] }
 
           json do

@@ -17,7 +17,7 @@ module Ceradoc
 
     class PolicyLayer < Lutaml::Model::Serializable
       attribute :name, :string
-      attribute :entries, 'Ceradoc::Lint::PolicyEntry', collection: true
+      attribute :entries, PolicyEntry, collection: true
     end
 
     module Policy
