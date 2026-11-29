@@ -64,7 +64,7 @@ module Ceradoc
       # @!attribute edges
       #   @return [Array<Ceradoc::Reference::Edge>] the declared
       #     image-reference Edge (maintained from +src+ / +alt+)
-      attribute :edges, 'Ceradoc::Reference::Edge', collection: true
+      attribute :edges, Reference::Edge, collection: true
 
       # The image-reference Edge: alt text is the label and is carried
       # in the options as well. File-like sources are paths; URLs stay

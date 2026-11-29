@@ -35,7 +35,7 @@ module Ceradoc
       attribute :severity, :string
       attribute :message_ref, :string
       attribute :message, :string
-      attribute :params, 'Ceradoc::Lint::MessageParam', collection: true
+      attribute :params, MessageParam, collection: true
       attribute :policy, :string
       attribute :channel, :string
 

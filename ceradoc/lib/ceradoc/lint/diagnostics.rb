@@ -9,8 +9,8 @@ module Ceradoc
     # mapping, loading and equality are generated from this
     # declaration; no hand-rolled to_h, ever.
     class Diagnostics < Lutaml::Model::Serializable
-      attribute :diagnostics, 'Ceradoc::Lint::Diagnostic', collection: true,
-                                                           default: -> { [] }
+      attribute :diagnostics, Diagnostic, collection: true,
+                                          default: -> { [] }
 
       # The collection is always on the wire — an empty run emits
       # {"diagnostics": []}, never a bare {} — so every document,

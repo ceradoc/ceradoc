@@ -116,7 +116,7 @@ module Ceradoc
 
     class LinkElement < InlineElement
       prepend Ceradoc::CoreModel::EdgeCarrier
-      attribute :edges, 'Ceradoc::Reference::Edge', collection: true
+      attribute :edges, Reference::Edge, collection: true
 
       def self.format_type
         'link'
@@ -158,7 +158,7 @@ module Ceradoc
 
     class CrossReferenceElement < InlineElement
       prepend Ceradoc::CoreModel::EdgeCarrier
-      attribute :edges, 'Ceradoc::Reference::Edge', collection: true
+      attribute :edges, Reference::Edge, collection: true
 
       def self.format_type
         'xref'
@@ -196,7 +196,7 @@ module Ceradoc
 
     class FootnoteElement < InlineElement
       prepend Ceradoc::CoreModel::EdgeCarrier
-      attribute :edges, 'Ceradoc::Reference::Edge', collection: true
+      attribute :edges, Reference::Edge, collection: true
 
       def self.format_type
         'footnote'

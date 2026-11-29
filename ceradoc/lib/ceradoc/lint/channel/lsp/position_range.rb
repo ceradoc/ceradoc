@@ -11,8 +11,8 @@ module Ceradoc
         # lutaml model — the JSON mapping, loading and equality are
         # generated from this declaration; no hand-rolled to_h, ever.
         class PositionRange < Lutaml::Model::Serializable
-          attribute :start, 'Ceradoc::Lint::Channel::Lsp::Position'
-          attribute :end, 'Ceradoc::Lint::Channel::Lsp::Position'
+          attribute :start, Position
+          attribute :end, Position
 
           json do
             map :start, to: :start
