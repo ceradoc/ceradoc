@@ -183,7 +183,7 @@ module Ceradoc
                 content: extract_text(item.text),
                 marker: list.ordered ? '1.' : '*',
                 nested_list: nested,
-                children: inline_children(item)
+                children: aligned_inline_children(item)
               )
             end
 
@@ -194,9 +194,24 @@ module Ceradoc
           end
 
           # Carry inline models (bold, italic, code) parsed from the item
-          # text through to the CoreModel item as styled children.
-          def inline_children(item)
-            Array(item.children).map { |child| transform(child) }
+          # text through to the CoreModel item as styled children. The
+          # item text is trimmed, so the children are aligned to it —
+          # two disagreeing copies of the same run would otherwise let a
+          # trailing space survive the parse while the text drops it.
+          def aligned_inline_children(item)
+            desired = item.text.to_s
+            children = Array(item.children)
+            plain = lambda do |child|
+              child.respond_to?(:content) ? child.content.to_s : child.respond_to?(:text) ? child.text.to_s : ''
+            end
+            excess = children.sum { |child| plain.call(child).length } - desired.length
+            if excess.positive?
+              last = children.reverse.find { |child| child.respond_to?(:content) }
+              if last && last.content.to_s.end_with?(' ' * excess)
+                last.content = last.content.to_s[0...-excess]
+              end
+            end
+            children.map { |child| transform(child) }
           end
 
           def transform_table(table)
