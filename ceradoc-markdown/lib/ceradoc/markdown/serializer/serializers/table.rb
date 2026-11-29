@@ -14,17 +14,22 @@ module Ceradoc
             return '' if cols.zero?
 
             headers = element.headers.empty? ? Array.new(cols, '') : element.headers
-            header_row = "| #{headers.join(' | ')} |"
+            header_row = "| #{headers.map { |c| escape_cell(c) }.join(' | ')} |"
             separator = "| #{headers.map { '---' }.join(' | ')} |"
             rows = element.rows.map do |row|
               cells = row_cells(row).fill('', row_cells(row).size...cols)
-              "| #{cells.join(' | ')} |"
+              "| #{cells.map { |c| escape_cell(c) }.join(' | ')} |"
             end
 
             [header_row, separator, *rows].join("\n")
           end
 
           private
+
+          # A raw pipe inside a cell would end the cell on re-parse.
+          def escape_cell(cell)
+            cell.to_s.gsub('|', '\\|')
+          end
 
           # Rows are stored as either Array<String> (cells) or pipe-joined String
           def row_cells(row)
