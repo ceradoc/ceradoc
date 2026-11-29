@@ -55,6 +55,10 @@ module Ceradoc
     autoload :ElementAttribute, "#{__dir__}/core_model/element_attribute"
     autoload :Metadata, "#{__dir__}/core_model/metadata"
     autoload :MetadataEntry, "#{__dir__}/core_model/metadata"
+
+    # Load-order side effect: reopens Base for subclass-typed attributes
+    # (see core_model/base_attributes.rb).
+    require_relative 'core_model/base_attributes'
     autoload :FrontmatterBlock, "#{__dir__}/core_model/frontmatter"
     autoload :Footnote, "#{__dir__}/core_model/footnote"
     autoload :FootnoteReference, "#{__dir__}/core_model/footnote"

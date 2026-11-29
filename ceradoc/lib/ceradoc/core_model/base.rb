@@ -43,17 +43,6 @@ module Ceradoc
       #   @return [String, nil] title of the element
       attribute :title, :string
 
-      # @!attribute element_attributes
-      #   @return [Array<ElementAttribute>] collection of element attributes
-      # Lazy string type names: ElementAttribute/MetadataEntry inherit
-      # Base, so eager constants deadlock the autoload cycle when either
-      # is referenced first (see list_block.rb for the same pattern).
-      attribute :element_attributes, ElementAttribute, collection: true
-
-      # @!attribute metadata_entries
-      #   @return [Array<MetadataEntry>] additional metadata entries
-      attribute :metadata_entries, MetadataEntry, collection: true
-
       # 1-indexed source line where this element begins, when known.
       # Populated by format transformers (e.g., AsciiDoc's SourceLineExtractor)
       # so consumers can map AST nodes back to the source text. nil for
