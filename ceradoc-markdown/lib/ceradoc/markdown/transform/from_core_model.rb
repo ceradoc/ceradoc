@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative 'correspondence'
+
 require 'cgi'
 
 module Ceradoc
@@ -16,58 +18,45 @@ module Ceradoc
           # @param model [Ceradoc::CoreModel::Base] CoreModel to transform
           # @return [Ceradoc::Markdown::Base] Markdown model equivalent
           def transform(model)
-            result = case model
-                     when Ceradoc::CoreModel::StructuralElement
-                       transform_structural_element(model)
-                     when Ceradoc::CoreModel::AnnotationBlock
-                       # Must be checked before Block since AnnotationBlock < Block
-                       transform_annotation_block(model)
-                     when Ceradoc::CoreModel::CommentBlock
-                       # Must be checked before Block since CommentBlock < Block
-                       Ceradoc::Markdown::Comment.new(text: model.content.to_s)
-                     when Ceradoc::CoreModel::Block
-                       transform_block(model)
-                     when Ceradoc::CoreModel::ListBlock
-                       transform_list(model)
-                     when Ceradoc::CoreModel::DefinitionList
-                       transform_definition_list(model)
-                     when Ceradoc::CoreModel::Table
-                       transform_table(model)
-                     when Ceradoc::CoreModel::Image
-                       transform_image(model)
-                     when Ceradoc::CoreModel::InlineElement
-                       transform_inline(model)
-                     when Ceradoc::CoreModel::Footnote
-                       transform_footnote(model)
-                     when Ceradoc::CoreModel::FootnoteReference
-                       transform_footnote_reference(model)
-                     when Ceradoc::CoreModel::Abbreviation
-                       transform_abbreviation(model)
-                     when Ceradoc::CoreModel::Toc
-                       Ceradoc::Markdown::Extension.toc
-                     when Ceradoc::CoreModel::Term
-                       Ceradoc::Markdown::Strong.new(text: model.text.to_s)
-                     when Ceradoc::CoreModel::Bibliography
-                       transform_bibliography(model)
-                     when Ceradoc::CoreModel::BibliographyEntry
-                       transform_bibliography_entry(model)
-                     when Ceradoc::CoreModel::TocEntry
-                       Ceradoc::Markdown::Text.new(content: model.title.to_s)
-                     when Ceradoc::CoreModel::CommentLine
-                       Ceradoc::Markdown::Comment.new(text: model.text.to_s)
-                     when Ceradoc::CoreModel::Include
-                       transform_include(model)
-                     when Ceradoc::CoreModel::TextContent
-                       model.text.to_s
-                     when Array
-                       model.flat_map { |item| flatten_result(transform(item)) }
-                     else
-                       model
-                     end
+            hook, args = Correspondence.from_core(model.class)
+            result =
+              if hook
+                send(hook, model, *args)
+              elsif model.is_a?(Array)
+                model.flat_map { |item| flatten_result(transform(item)) }
+              else
+                model
+              end
             append_ial(model, result)
           end
 
           private
+
+          # The former case arms that were single constructions: the
+          # table names these hooks, the hooks own the shape.
+          def transform_comment_block(block)
+            Ceradoc::Markdown::Comment.new(text: block.content.to_s)
+          end
+
+          def transform_comment_line(line)
+            Ceradoc::Markdown::Comment.new(text: line.text.to_s)
+          end
+
+          def transform_toc(_toc)
+            Ceradoc::Markdown::Extension.toc
+          end
+
+          def transform_term(term)
+            Ceradoc::Markdown::Strong.new(text: term.text.to_s)
+          end
+
+          def transform_toc_entry(entry)
+            Ceradoc::Markdown::Text.new(content: entry.title.to_s)
+          end
+
+          def transform_text_content(content)
+            content.text.to_s
+          end
 
           # Re-emit a CoreModel node's element_attributes as a trailing
           # IAL block (kramdown attaches standalone `{: ...}` lines to
