@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'ceradoc'
+require_relative 'correspondence'
 
 module Ceradoc
   module Markdown
@@ -18,64 +19,31 @@ module Ceradoc
           # @return [Ceradoc::CoreModel::Base] CoreModel equivalent
           def transform(model)
             case model
-            when Ceradoc::Markdown::Document
-              transform_document(model)
-            when Ceradoc::Markdown::Heading
-              transform_heading(model)
-            when Ceradoc::Markdown::Paragraph
-              transform_paragraph(model)
-            when Ceradoc::Markdown::CodeBlock
-              transform_code_block(model)
-            when Ceradoc::Markdown::Blockquote
-              transform_blockquote(model)
-            when Ceradoc::Markdown::List
-              transform_list(model)
-            when Ceradoc::Markdown::DefinitionList
-              transform_definition_list(model)
-            when Ceradoc::Markdown::Table
-              transform_table(model)
-            when Ceradoc::Markdown::Image
-              transform_image(model)
-            when Ceradoc::Markdown::Link
-              transform_link(model)
-            when Ceradoc::Markdown::Text
-              Ceradoc::CoreModel::TextContent.new(text: model.content)
-            when Ceradoc::Markdown::Emphasis
-              transform_inline(model, 'italic')
-            when Ceradoc::Markdown::Strong
-              transform_inline(model, 'bold')
-            when Ceradoc::Markdown::Code
-              transform_inline(model, 'monospace')
-            when Ceradoc::Markdown::Highlight
-              transform_inline(model, 'highlight')
-            when Ceradoc::Markdown::Strikethrough
-              transform_inline(model, 'strikethrough')
-            when Ceradoc::Markdown::Footnote
-              transform_footnote(model)
-            when Ceradoc::Markdown::FootnoteReference
-              transform_footnote_reference(model)
-            when Ceradoc::Markdown::Abbreviation
-              transform_abbreviation(model)
-            when Ceradoc::Markdown::HorizontalRule
-              transform_horizontal_rule(model)
-            when Ceradoc::Markdown::Math
-              transform_math(model)
-            when Ceradoc::Markdown::Extension
-              transform_extension(model)
-            when Ceradoc::Markdown::AttributeList
-              # Standalone IALs are folded by transform_document; any
-              # that reach here have no preceding block to attach to.
-              nil
-            when Ceradoc::Markdown::Comment
-              Ceradoc::CoreModel::CommentBlock.new(content: model.text.to_s)
             when Array
               model.map { |item| transform(item) }
             else
+              hook, args = Correspondence.to_core(model.class)
+              return send(hook, model, *args) if hook
+
               model
             end
           end
 
           private
+
+          def transform_text_content(model)
+            Ceradoc::CoreModel::TextContent.new(text: model.content)
+          end
+
+          def transform_comment_block(model)
+            Ceradoc::CoreModel::CommentBlock.new(content: model.text.to_s)
+          end
+
+          # Standalone IALs are folded by transform_document; any that
+          # reach here have no preceding block to attach to.
+          def transform_orphan_ial(_model)
+            nil
+          end
 
           def transform_document(doc)
             children = []
