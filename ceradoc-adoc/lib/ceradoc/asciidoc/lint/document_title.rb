@@ -9,10 +9,20 @@ module Ceradoc
         rule_id 'ADOC002'
         applies_to :asciidoc
 
+        # Title content is a TextElement (or a raw string on legacy
+        # paths); the flag checks the spelled text either way.
+        def title_text(title)
+          case content = title.content
+          when String then content
+          when Array then content.map { |part| part.is_a?(String) ? part : part.content.to_s }.join
+          else content.to_s
+          end
+        end
+
         def check(document, path)
           title = document.header&.title
           text = case title
-                 when Ceradoc::AsciiDoc::Model::Title then title.content
+                 when Ceradoc::AsciiDoc::Model::Title then title_text(title)
                  when String then title
                  end
           return [] if text && !text.strip.empty?

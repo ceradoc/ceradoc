@@ -28,13 +28,25 @@ module Ceradoc
         # `{title:, author:, revision:}` capture up: a Title that carries
         # an id lends it to a header without one.
         def header_id(attributes)
-          title = attributes.fetch(:title)
+          title = coerce_title(attributes.fetch(:title))
           id = attributes[:id]
           id = title.id if title.is_a?(Model::Title) && title.id && !id
           id = id.to_s unless id.nil?
           id = nil if id&.empty?
 
-          attributes.merge(id: id)
+          attributes.merge(title: title, id: id)
+        end
+
+        # The document header's title is a flat captured string — the
+        # section-title rule (level/line_break/text keys) does not apply
+        # at header level, so the capture stays raw and lutaml's data
+        # lanes reject the model. Coerce it to the Title the header
+        # declares: the string as content, at header level (level_int 0).
+        def coerce_title(raw)
+          return raw if raw.is_a?(Model::Title) || raw.nil?
+
+          content = raw.is_a?(Model::TextElement) ? raw : Model::TextElement.new(content: raw.to_s)
+          Model::Title.new(content: content, level_int: 0)
         end
 
         # Paragraph: raw `lines` become TextElements (same-line joins and
@@ -57,7 +69,7 @@ module Ceradoc
           lines = raw[:lines]
           content = lines ? Transformer.lines_to_text_elements(lines) : raw[:text].to_s
 
-          { content:, id: raw[:id], marker: raw[:marker], attached: raw[:attached],
+          { content:, id: raw[:id], marker: raw[:marker]&.to_s, attached: raw[:attached],
             nested: nest_list_items(raw[:nested]), line_break: raw[:line_break] }
         end
 

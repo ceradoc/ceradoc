@@ -17,6 +17,10 @@ module LegacyHeaderRules
     transformer_class.class_eval do
       rule(header: subtree(:header)) do
         title = header[:title]
+        unless title.is_a?(Ceradoc::AsciiDoc::Model::Title) || title.nil?
+          content = title.is_a?(Ceradoc::AsciiDoc::Model::TextElement) ? title : Ceradoc::AsciiDoc::Model::TextElement.new(content: title.to_s)
+          title = Ceradoc::AsciiDoc::Model::Title.new(content: content, level_int: 0)
+        end
         author = header[:author]
         revision = header[:revision]
 
