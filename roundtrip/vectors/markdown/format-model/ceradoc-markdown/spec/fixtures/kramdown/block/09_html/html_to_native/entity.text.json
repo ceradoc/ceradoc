@@ -1,0 +1,1 @@
+{"attributes":[],"blocks":[{"attributes":[],"text":"<p>This is *raw* HTML text containing &lt; entities!</p>","children":[{"attributes":[],"content":"<p>This is "},{"attributes":[],"text":"raw"},{"attributes":[],"content":"[\"<\"]"}]}]}
