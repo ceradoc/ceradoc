@@ -1,0 +1,145 @@
+---
+attributes: []
+blocks:
+- attributes: []
+  ordered: false
+  items:
+  - attributes: []
+    text: This is a simple list item
+    children:
+    - attributes: []
+      content: This is a simple list item
+  - attributes: []
+    text: Followed by another
+    children:
+    - attributes: []
+      content: Followed by another
+- attributes: []
+  ordered: false
+  items:
+  - attributes: []
+    text: Followed by
+    children:
+    - attributes: []
+      content: Followed by
+- attributes: []
+  code: a para list item
+- attributes: []
+  ordered: false
+  items:
+  - attributes: []
+    text: and a normal one
+    children:
+    - attributes: []
+      content: and a normal one
+  - attributes: []
+    text: and
+    children:
+    - attributes: []
+      content: and
+- attributes: []
+  code: a para
+- attributes: []
+  text: para
+  children:
+  - attributes: []
+    content: para
+- attributes: []
+  ordered: false
+  items:
+  - attributes: []
+    text: |-
+      multi line
+        list item
+    children:
+    - attributes: []
+      content: multi line
+    - attributes: []
+      content: "\n"
+    - attributes: []
+      content: "  list item"
+- attributes: []
+  text: para
+  children:
+  - attributes: []
+    content: para
+- attributes: []
+  ordered: false
+  items:
+  - attributes: []
+    text: |-
+      list item line1
+         one line
+         two lines
+    children:
+    - attributes: []
+      content: list item line1
+    - attributes: []
+      content: "\n"
+    - attributes: []
+      content: "   one line"
+    - attributes: []
+      content: "\n"
+    - attributes: []
+      content: "   two lines"
+  - attributes: []
+    text: |-
+      list item line2
+         one line
+         two lines
+    children:
+    - attributes: []
+      content: list item line2
+    - attributes: []
+      content: "\n"
+    - attributes: []
+      content: "   one line"
+    - attributes: []
+      content: "\n"
+    - attributes: []
+      content: "   two lines"
+- attributes: []
+  text: para
+  children:
+  - attributes: []
+    content: para
+- attributes: []
+  ordered: false
+  items:
+  - attributes: []
+    text: |-
+      list item line3
+      one line
+      two lines
+    children:
+    - attributes: []
+      content: list item line3
+    - attributes: []
+      content: "\n"
+    - attributes: []
+      content: one line
+    - attributes: []
+      content: "\n"
+    - attributes: []
+      content: two lines
+  - attributes: []
+    text: |-
+      list item line4
+      one line
+       two lines
+    children:
+    - attributes: []
+      content: list item line4
+    - attributes: []
+      content: "\n"
+    - attributes: []
+      content: one line
+    - attributes: []
+      content: "\n"
+    - attributes: []
+      content: " two lines"
+- attributes: []
+  text: para
+  children:
+  - attributes: []
+    content: para

@@ -1,0 +1,65 @@
+---
+attributes: []
+blocks:
+- attributes: []
+  text: This is some *ref.[^fn]
+  children:
+  - attributes: []
+    content: 'This is some '
+  - attributes: []
+    content: "*"
+  - attributes: []
+    content: ref.[^fn]
+- id: fn
+  attributes: []
+  content: Some foot note text
+- classes:
+  - class
+  attributes: []
+- attributes: []
+  content: a blockquote [^3]
+- attributes: []
+  ordered: false
+  items:
+  - attributes: []
+    text: and a list item [^1]
+    children:
+    - attributes: []
+      content: and a list item [^1]
+- attributes: []
+  level: 1
+  text: And a header[^now]
+- id: '1'
+  attributes: []
+  content: some *text*
+- id: '3'
+  attributes: []
+  content: |-
+    other text
+    with more lines
+- attributes: []
+  code: "> and a quote"
+- attributes: []
+  text: A marker without a definition [^without].
+  children:
+  - attributes: []
+    content: A marker without a definition [^without].
+- attributes: []
+  text: A marker [^empty] used twice[^fn] and thrice[^fn].
+  children:
+  - attributes: []
+    content: A marker [^empty] used twice[^fn] and thrice[^fn].
+- attributes: []
+  text: "[^now]:"
+  children:
+  - attributes: []
+    content: "[^now]:"
+- attributes: []
+  code: |-
+    	code block
+        continued here
+- attributes: []
+  text: "[^empty]:"
+  children:
+  - attributes: []
+    content: "[^empty]:"
