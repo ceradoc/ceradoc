@@ -39,18 +39,18 @@ module Ceradoc
           # `+` line follows the dd.
           attribute :attached,
                     Ceradoc::AsciiDoc::Model::Attached,
+                    collection: true,
+                    initialize_empty: true,
                     polymorphic: [
                       Ceradoc::AsciiDoc::Model::Admonition,
                       Ceradoc::AsciiDoc::Model::Paragraph,
                       Ceradoc::AsciiDoc::Model::Block::Core
-                    ],
-                    collection: true,
-                    initialize_empty: true
+                    ]
           attribute :nested,
                     Ceradoc::AsciiDoc::Model::Base,
-                    polymorphic: [Ceradoc::AsciiDoc::Model::List::Definition],
                     collection: true,
-                    initialize_empty: true
+                    initialize_empty: true,
+                    polymorphic: [Ceradoc::AsciiDoc::Model::List::Definition]
 
           def to_adoc(delimiter: '')
             Ceradoc::AsciiDoc::Serializer.serialize(self, delimiter: delimiter)

@@ -39,7 +39,8 @@ module Ceradoc
         # Content can be any AsciiDoc elements (paragraphs, lists, etc.)
         attribute :content,
                   Ceradoc::AsciiDoc::Model::Base,
-                  polymorphic: [
+                  collection: true,
+polymorphic: [
                     Ceradoc::AsciiDoc::Model::TextElement,
                     Ceradoc::AsciiDoc::Model::Paragraph,
                     Ceradoc::AsciiDoc::Model::Admonition,

@@ -30,6 +30,7 @@ module Ceradoc
       class Admonition < Attached
         attribute :content,
                   Lutaml::Model::Serializable,
+                  collection: true,
                   polymorphic: [
                     Lutaml::Model::Type::String,
                     Ceradoc::AsciiDoc::Model::TextElement
