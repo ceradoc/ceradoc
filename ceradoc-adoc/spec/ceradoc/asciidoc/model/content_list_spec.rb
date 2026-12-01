@@ -70,7 +70,7 @@ RSpec.describe Ceradoc::AsciiDoc::Model::ContentList do
   describe '#[]' do
     it 'returns the item at the given index' do
       content = described_class.new('Hello', 'World')
-      expect(content[0].content).to eq('Hello')
+      expect(content[0].content).join).to eq('Hello')
       expect(content[1].content).to eq('World')
       expect(content[2]).to be_nil
     end

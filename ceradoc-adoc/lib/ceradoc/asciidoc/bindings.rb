@@ -90,13 +90,21 @@ module Ceradoc
         def dlist_term(attributes)
           term = attributes.fetch(:term)
           delimiter = attributes.fetch(:delimiter).to_s
+          # The raw term text may arrive as a string, a TextElement, or —
+          # under the engine's multi-parse state — a raw inline array;
+          # flatten every shape to its spelled text.
+          flat = lambda do |text|
+            case text
+            when String, nil then text.to_s
+            when Model::TextElement then text.to_s
+            else Array(text).map { |part| part.is_a?(String) ? part : part.to_s }.join
+            end
+          end
           case term
           when Hash
-            text = term[:text]
-            text = text.content.to_s if text.is_a?(Model::TextElement)
-            { text: text.to_s, id: term[:id]&.to_s, delimiter: }
+            { text: flat.call(term[:text]), id: term[:id]&.to_s, delimiter: }
           when Model::TextElement
-            { text: term.content.to_s, id: term.id, delimiter: }
+            { text: flat.call(term), id: term.id, delimiter: }
           else
             { text: term.to_s, id: nil, delimiter: }
           end
@@ -115,7 +123,13 @@ module Ceradoc
 
             id ||= term[:id].to_s if term[:id]
             delimiter = term[:delimiter].to_s if term[:delimiter]
-            term[:text].to_s
+            # The term text capture may be a string, a TextElement or a
+            # raw inline array — flatten each shape to its spelled text.
+            case text = term[:text]
+            when String, nil then text.to_s
+            when Model::TextElement then text.to_s
+            else Array(text).map { |part| part.is_a?(String) ? part : part.to_s }.join
+            end
           end
 
           { terms:, contents:, id:, delimiter:, attached: Array(data[:attached]) }

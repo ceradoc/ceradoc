@@ -19,12 +19,17 @@ module Ceradoc
         end
 
         attribute :id, :string
+        # lutaml's resolver gate needs a concrete model class in the
+        # polymorphic list — [Type::String, :array] alone rejects every
+        # shape at data-serialization time (self-reference supplies it;
+        # values are stored as a collection, scalars wrapped).
         attribute :content,
                   Lutaml::Model::Serializable,
-                  default: -> { '' },
+                  collection: true,
+                  initialize_empty: true,
                   polymorphic: [
                     Lutaml::Model::Type::String,
-                    :array
+                    Ceradoc::AsciiDoc::Model::TextElement
                   ]
         attribute :line_break, :string, default: -> { '' }
 
@@ -61,6 +66,12 @@ module Ceradoc
             i = j
           end
           chars.each_with_index.map { |ch, k| escaped[k] ? subs[ch] : ch }.join
+        end
+
+        def to_s
+          content.map do |part|
+            part.is_a?(String) ? part : part.to_s
+          end.join
         end
 
         # Get text content as a string. Handles the polymorphic shape of

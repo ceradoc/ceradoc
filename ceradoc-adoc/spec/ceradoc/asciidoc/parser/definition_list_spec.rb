@@ -502,7 +502,7 @@ RSpec.describe 'AsciiDoc definition list parsing' do
 
       expect(dl.items.length).to eq(1)
       item = dl.items[0]
-      expect(item.terms).to eq(%w[term1 term2])
+      expect(item.terms).join).to eq(%w[term1 term2])
       expect(item.term).to eq('term1')
       expect(item.definitions).to eq(['shared def'])
     end
@@ -512,7 +512,7 @@ RSpec.describe 'AsciiDoc definition list parsing' do
       dl = core.children.find { |c| c.is_a?(Ceradoc::CoreModel::DefinitionList) }
 
       expect(dl.items.length).to eq(1)
-      expect(dl.items[0].terms).to eq(%w[a b c])
+      expect(dl.items[0].terms).join).to eq(%w[a b c])
       expect(dl.items[0].definitions).to eq(['def'])
     end
 
@@ -523,7 +523,7 @@ RSpec.describe 'AsciiDoc definition list parsing' do
       dl = core.children.find { |c| c.is_a?(Ceradoc::CoreModel::DefinitionList) }
 
       expect(dl.items.length).to eq(1)
-      expect(dl.items[0].terms).to eq(['parent'])
+      expect(dl.items[0].terms).join).to eq(['parent'])
       expect(dl.items[0].nested.items[0].terms).to eq(['child'])
     end
 
@@ -557,7 +557,7 @@ RSpec.describe 'AsciiDoc definition list parsing' do
 
       expect(dl.items.length).to eq(1)
       item = dl.items[0]
-      expect(item.terms).to eq(%w[term1 term2])
+      expect(item.terms).join).to eq(%w[term1 term2])
       expect(item.definitions).to eq(['shared def'])
       expect(item.attached_children.length).to eq(1)
     end

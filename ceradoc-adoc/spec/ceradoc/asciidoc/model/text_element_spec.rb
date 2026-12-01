@@ -7,13 +7,13 @@ RSpec.describe Ceradoc::AsciiDoc::Model::TextElement do
     it 'creates text element with content' do
       text = described_class.new(content: 'Hello World')
 
-      expect(text.content).to eq('Hello World')
+      expect(text.content).join).to eq('Hello World')
     end
 
     it 'creates text element with empty content' do
       text = described_class.new(content: '')
 
-      expect(text.content).to eq('')
+      expect(text.content).join).to eq('')
     end
 
     it 'creates text element with line break' do
@@ -62,13 +62,13 @@ RSpec.describe Ceradoc::AsciiDoc::Model::TextElement do
     it 'handles special characters' do
       text = described_class.new(content: 'Text with *asterisks*')
 
-      expect(text.content).to eq('Text with *asterisks*')
+      expect(text.content).join).to eq('Text with *asterisks*')
     end
 
     it 'handles newlines' do
       text = described_class.new(content: "Line 1\nLine 2")
 
-      expect(text.content).to include("\n")
+      expect(text.content).join).to include("\n")
     end
   end
 end

@@ -13,7 +13,7 @@ RSpec.describe Ceradoc::AsciiDoc::Model::Admonition do
     it 'creates admonition with content' do
       adm = described_class.new(type: 'NOTE', content: 'This is a note')
 
-      expect(adm.content).to eq('This is a note')
+      expect(adm.content).join).to eq('This is a note')
     end
 
     it 'creates admonition with line_break' do
@@ -59,7 +59,7 @@ RSpec.describe Ceradoc::AsciiDoc::Model::Admonition do
     it 'accepts string content' do
       adm = described_class.new(type: 'NOTE', content: 'Simple string')
 
-      expect(adm.content).to eq('Simple string')
+      expect(adm.content).join).to eq('Simple string')
     end
 
     it 'can have empty content' do
