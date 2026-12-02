@@ -53,7 +53,7 @@ module Ceradoc
             content
           when Array
             content.map do |item|
-              item.to_s
+              item.is_a?(Ceradoc::AsciiDoc::Model::TextElement) ? item.content.to_s : item.to_s
             end.join
           else
             content.to_s

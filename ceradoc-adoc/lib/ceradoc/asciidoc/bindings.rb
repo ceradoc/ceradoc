@@ -86,27 +86,27 @@ module Ceradoc
           end
         end
 
+        # The raw term text may arrive as a string, a TextElement, or a
+        # raw inline array — flatten every shape to its spelled text.
+        def flatten_term_text(text)
+          case text
+          when String, nil then text.to_s
+          when Model::TextElement then text.to_s
+          else Array(text).map { |part| part.is_a?(String) ? part : part.to_s }.join
+          end
+        end
+
         # Definition-list term: flatten to `{text:, id:, delimiter:}`.
         def dlist_term(attributes)
           term = attributes.fetch(:term)
           delimiter = attributes.fetch(:delimiter).to_s
-          # The raw term text may arrive as a string, a TextElement, or —
-          # under the engine's multi-parse state — a raw inline array;
-          # flatten every shape to its spelled text.
-          flat = lambda do |text|
-            case text
-            when String, nil then text.to_s
-            when Model::TextElement then text.to_s
-            else Array(text).map { |part| part.is_a?(String) ? part : part.to_s }.join
-            end
-          end
           case term
           when Hash
-            { text: flat.call(term[:text]), id: term[:id]&.to_s, delimiter: }
+            { text: flatten_term_text(term[:text]), id: term[:id]&.to_s, delimiter: }
           when Model::TextElement
-            { text: flat.call(term), id: term.id, delimiter: }
+            { text: flatten_term_text(term), id: term.id, delimiter: }
           else
-            { text: term.to_s, id: nil, delimiter: }
+            { text: flatten_term_text(term), id: nil, delimiter: }
           end
         end
 
@@ -119,17 +119,11 @@ module Ceradoc
           id = nil
           delimiter = '::'
           terms = Array(data[:terms]).map do |term|
-            next term.to_s unless term.is_a?(Hash)
+            next flatten_term_text(term) unless term.is_a?(Hash)
 
             id ||= term[:id].to_s if term[:id]
             delimiter = term[:delimiter].to_s if term[:delimiter]
-            # The term text capture may be a string, a TextElement or a
-            # raw inline array — flatten each shape to its spelled text.
-            case text = term[:text]
-            when String, nil then text.to_s
-            when Model::TextElement then text.to_s
-            else Array(text).map { |part| part.is_a?(String) ? part : part.to_s }.join
-            end
+            flatten_term_text(term[:text])
           end
 
           { terms:, contents:, id:, delimiter:, attached: Array(data[:attached]) }

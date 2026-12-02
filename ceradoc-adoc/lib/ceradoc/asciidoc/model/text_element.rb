@@ -68,12 +68,6 @@ module Ceradoc
           chars.each_with_index.map { |ch, k| escaped[k] ? subs[ch] : ch }.join
         end
 
-        def to_s
-          content.map do |part|
-            part.is_a?(String) ? part : part.to_s
-          end.join
-        end
-
         # Get text content as a string. Handles the polymorphic shape of
         # `content` (String, Array of mixed String/Model elements, nested
         # Serializable). When the content is an Array, each element is

@@ -30,7 +30,11 @@ module Ceradoc
           include Ceradoc::AsciiDoc::Model::Anchorable
 
           attribute :id, :string
-          attribute :terms, Ceradoc::AsciiDoc::Model::Term, collection: true
+          # Terms are the spelled dt strings on both inflation paths
+          # (bound hooks and the legacy rules alike) — the Term-model
+          # declaration made lutaml cast every string through Term and
+          # data-lanes reject the result (IncorrectModelError).
+          attribute :terms, :string, collection: true
           attribute :contents, Ceradoc::AsciiDoc::Model::TextElement, collection: true
           attribute :delimiter, :string, default: -> { '::' }
           # `+`-continuation blocks attached to this dd (paragraphs,
@@ -39,18 +43,18 @@ module Ceradoc
           # `+` line follows the dd.
           attribute :attached,
                     Ceradoc::AsciiDoc::Model::Attached,
-                    collection: true,
-                    initialize_empty: true,
                     polymorphic: [
                       Ceradoc::AsciiDoc::Model::Admonition,
                       Ceradoc::AsciiDoc::Model::Paragraph,
                       Ceradoc::AsciiDoc::Model::Block::Core
-                    ]
+                    ],
+                    collection: true,
+                    initialize_empty: true
           attribute :nested,
                     Ceradoc::AsciiDoc::Model::Base,
+                    polymorphic: [Ceradoc::AsciiDoc::Model::List::Definition],
                     collection: true,
-                    initialize_empty: true,
-                    polymorphic: [Ceradoc::AsciiDoc::Model::List::Definition]
+                    initialize_empty: true
 
           def to_adoc(delimiter: '')
             Ceradoc::AsciiDoc::Serializer.serialize(self, delimiter: delimiter)
