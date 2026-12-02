@@ -73,7 +73,7 @@ RSpec.describe Ceradoc::AsciiDoc::Model::Highlight do
     it 'creates a highlight element' do
       highlight = described_class.new(content: 'highlighted')
 
-      expect(highlight.content).join).to eq('highlighted')
+      expect(highlight.content).to eq('highlighted')
     end
   end
 
@@ -119,7 +119,7 @@ RSpec.describe Ceradoc::AsciiDoc::Model::ReviewerNote do
         content: 'Review this section'
       )
 
-      expect(note.content).join).to eq('Review this section')
+      expect(note.content).to eq('Review this section')
     end
   end
 

@@ -46,8 +46,7 @@ module Ceradoc
           attribute :id, :string
           attribute :content,
                     Ceradoc::AsciiDoc::Model::Base,
-                    collection: true,
-polymorphic: [
+                    polymorphic: [
                       Ceradoc::AsciiDoc::Model::TextElement,
                       Ceradoc::AsciiDoc::Model::Section
                     ]
@@ -57,13 +56,13 @@ polymorphic: [
 
           attribute :attached,
                     Ceradoc::AsciiDoc::Model::Attached,
-                    collection: true,
-                    initialize_empty: true,
                     polymorphic: [
                       Ceradoc::AsciiDoc::Model::Admonition,
                       Ceradoc::AsciiDoc::Model::Paragraph,
                       Ceradoc::AsciiDoc::Model::Block::Core
-                    ]
+                    ],
+                    collection: true,
+                    initialize_empty: true
 
           attribute :nested, Ceradoc::AsciiDoc::Model::List::Nestable
         end
