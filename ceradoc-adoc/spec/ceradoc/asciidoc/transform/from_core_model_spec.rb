@@ -443,8 +443,8 @@ RSpec.describe Ceradoc::AsciiDoc::Transform::FromCoreModel do
         result = described_class.transform(core_abbr)
 
         expect(result).to be_a(Ceradoc::AsciiDoc::Model::TextElement)
-        expect(result.content).to include('API')
-        expect(result.content).to include('Application Programming Interface')
+        expect(result.to_s).to include('API')
+        expect(result.to_s).to include('Application Programming Interface')
       end
     end
 
@@ -471,7 +471,7 @@ RSpec.describe Ceradoc::AsciiDoc::Transform::FromCoreModel do
         result = described_class.transform(core_toc)
 
         expect(result).to be_a(Ceradoc::AsciiDoc::Model::TextElement)
-        expect(result.content).to include('toc')
+        expect(result.to_s).to include('toc')
       end
     end
 

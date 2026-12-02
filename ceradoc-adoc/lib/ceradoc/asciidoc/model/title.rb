@@ -52,9 +52,7 @@ module Ceradoc
           when String
             content
           when Array
-            content.map do |item|
-              item.is_a?(Ceradoc::AsciiDoc::Model::TextElement) ? item.content.to_s : item.to_s
-            end.join
+            content.map(&:to_s).join
           else
             content.to_s
           end

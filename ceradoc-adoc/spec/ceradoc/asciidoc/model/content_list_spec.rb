@@ -42,7 +42,7 @@ RSpec.describe Ceradoc::AsciiDoc::Model::ContentList do
     it 'iterates over items' do
       content = described_class.new('Hello', 'World')
       items = []
-      content.each { |item| items << item.content }
+      content.each { |item| items << item.to_s }
       expect(items).to eq(%w[Hello World])
     end
   end
@@ -70,8 +70,8 @@ RSpec.describe Ceradoc::AsciiDoc::Model::ContentList do
   describe '#[]' do
     it 'returns the item at the given index' do
       content = described_class.new('Hello', 'World')
-      expect(content[0].content).to eq('Hello')
-      expect(content[1].content).to eq('World')
+      expect(content[0].to_s).to eq('Hello')
+      expect(content[1].to_s).to eq('World')
       expect(content[2]).to be_nil
     end
   end

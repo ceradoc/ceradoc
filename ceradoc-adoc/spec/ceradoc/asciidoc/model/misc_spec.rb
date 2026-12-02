@@ -73,7 +73,7 @@ RSpec.describe Ceradoc::AsciiDoc::Model::Highlight do
     it 'creates a highlight element' do
       highlight = described_class.new(content: 'highlighted')
 
-      expect(highlight.content).to eq('highlighted')
+      expect(highlight.to_s).to eq('highlighted')
     end
   end
 
