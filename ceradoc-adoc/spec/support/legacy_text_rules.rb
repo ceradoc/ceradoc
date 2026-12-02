@@ -9,12 +9,23 @@ module Ceradoc
     class Transformer < Parsanol::Transform
       # Module containing text and paragraph transformation rules
       module LegacyTextRules
+        # Mirror of the bound path's text spelling: a captured text may
+        # be a Slice, a String, a TextElement or — under the collection
+        # declarations — a raw inline array.
+        def self.spell_text(value)
+          case value
+          when String then value.to_s
+          when Array then value.map { |part| spell_text(part) }.join
+          else value.to_s
+          end
+        end
+
         def self.apply(transformer_class)
           transformer_class.class_eval do
             # Text Model
             rule(text: simple(:text)) do
               Model::TextElement.new(
-                content: text.to_s
+                content: LegacyTextRules.spell_text(text)
               )
             end
 
@@ -24,7 +35,7 @@ module Ceradoc
 
             rule(text: simple(:text), line_break: simple(:line_break)) do
               Model::TextElement.new(
-                content: text.to_s,
+                content: LegacyTextRules.spell_text(text),
                 line_break: line_break
               )
             end
@@ -38,7 +49,7 @@ module Ceradoc
 
             rule(id: simple(:id), text: simple(:text)) do
               Model::TextElement.new(
-                content: text.to_s,
+                content: LegacyTextRules.spell_text(text),
                 id: id.to_s
               )
             end
@@ -55,7 +66,7 @@ module Ceradoc
               line_break: simple(:line_break)
             ) do
               Model::TextElement.new(
-                content: text.to_s,
+                content: LegacyTextRules.spell_text(text),
                 id: id.to_s,
                 line_break: line_break
               )
@@ -82,7 +93,7 @@ module Ceradoc
 
             # Unparsed text
             rule(unparsed: simple(:text)) do
-              text.to_s
+              LegacyTextRules.spell_text(text)
             end
 
             # Paragraph is bound: see the artifact's model-bindings table

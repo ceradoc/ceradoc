@@ -5,6 +5,18 @@
 # applies them to a Transformer subclass as the reference the bindings must
 # match; the pure tree-building helper is shared with production.
 module LegacyListRules
+  # Mirror of the bound hooks' flatten_term_text: the term text may be a
+  # string, a TextElement or a raw inline array under the collection
+  # declarations — spell each out.
+  def self.spell_term_text(value)
+    case value
+    when String, nil then value.to_s
+    when Ceradoc::AsciiDoc::Model::TextElement then value.to_s
+    when Array then value.map { |part| spell_term_text(part) }.join
+    else value.to_s
+    end
+  end
+
   def self.apply(transformer_class)
     transformer_class.class_eval do
       # List item
@@ -87,12 +99,13 @@ module LegacyListRules
         when Hash
           text = term_data[:text]
           text = text.to_s if text.is_a?(Parsanol::Slice) || text.is_a?(String)
-          text = text.content.to_s if text.is_a?(Ceradoc::AsciiDoc::Model::TextElement)
+          text = text.to_s if text.is_a?(Ceradoc::AsciiDoc::Model::TextElement)
+          text = text.map { |part| part.is_a?(String) ? part : part.to_s }.join if text.is_a?(Array)
           id = term_data[:id]
           id = id.to_s if id.is_a?(Parsanol::Slice)
           { text: text.to_s, id: id, delimiter: delim.to_s }
         when Ceradoc::AsciiDoc::Model::TextElement
-          { text: term_data.content.to_s, id: term_data.id, delimiter: delim.to_s }
+          { text: term_data.to_s, id: term_data.id, delimiter: delim.to_s }
         else
           { text: term_data.to_s, id: nil, delimiter: delim.to_s }
         end
@@ -128,9 +141,9 @@ module LegacyListRules
           when Hash
             item_id ||= t[:id].to_s if t[:id]
             item_delim = t[:delimiter].to_s if t[:delimiter]
-            t[:text].to_s
+            LegacyListRules.spell_term_text(t[:text])
           else
-            t.to_s
+            LegacyListRules.spell_term_text(t)
           end
         end
 

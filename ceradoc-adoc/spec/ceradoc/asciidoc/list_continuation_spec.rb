@@ -29,9 +29,7 @@ RSpec.describe 'AsciiDoc List Continuation' do
       expect(item).to be_a(Ceradoc::AsciiDoc::Model::List::Item)
       # structural assertion: Array#to_s/inspect is not a contract —
       # lutaml-model's bounded inspect redacts nested model content
-      texts = Array(item.content).map do |element|
-        element.respond_to?(:content) ? element.content.to_s : element.to_s
-      end.join
+      texts = Array(item.content).map(&:to_s).join
       expect(texts).to include('Item one')
     end
 

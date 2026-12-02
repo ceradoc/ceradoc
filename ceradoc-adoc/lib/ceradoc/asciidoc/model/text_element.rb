@@ -19,10 +19,9 @@ module Ceradoc
         end
 
         attribute :id, :string
-        # lutaml's resolver gate needs a concrete model class in the
-        # polymorphic list — [Type::String, :array] alone rejects every
-        # shape at data-serialization time (self-reference supplies it;
-        # values are stored as a collection, scalars wrapped).
+        # Stored as a collection (scalars wrap); the data lanes still
+        # reject String values here on lutaml 0.8.19x — lutaml-model#1292
+        # tracks the resolver-side fix.
         attribute :content,
                   Lutaml::Model::Serializable,
                   collection: true,
@@ -113,6 +112,7 @@ module Ceradoc
           when Ceradoc::AsciiDoc::Model::Base then element.to_adoc
           when String then element
           when nil then ''
+          when Array then element.map { |part| element_to_s(part) }.join
           else element.to_s
           end
         end
