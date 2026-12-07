@@ -35,6 +35,18 @@ module Ceradoc
       #   @return [String] the text content of the list item
       attribute :content, :string
 
+      # @!attribute nested_list
+      #   @return [ListBlock, nil] nested list within this item
+      # Self-referential slot (ListItem <-> ListBlock cycle). polymorphic_class
+      # routes it through the discriminator on data-serialization loads so
+      # nested lists never depend on cycle-pruned child-transformation
+      # memoization (issue #384).
+      # Declared here, not reopened from list_block.rb: the serialization
+      # walker declares each class's mapping the first time its constant
+      # loads, so an attribute side-effected from another file's load made
+      # the generated mapping depend on autoload order.
+      attribute :nested_list, Ceradoc::CoreModel::ListBlock, polymorphic_class: true
+
       # @!attribute children
       #   @return [Array] array of attached blocks/elements (mixed content, via ChildrenContent)
 

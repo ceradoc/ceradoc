@@ -94,48 +94,8 @@ module Ceradoc
     # - A nested list
     # - Child elements (paragraphs, blocks, etc.)
     #
-    # @example Simple list item
-    #   item = ListItem.new(
-    #     marker: "*",
-    #     content: "Item text"
-    #   )
-    #
-    # @example List item with nested list
-    #   item = ListItem.new(
-    #     marker: "*",
-    #     content: "Parent item",
-    #     nested_list: nested_list_block
-    #   )
-    class ListItem < Base
-      # @!attribute marker
-      #   @return [String, nil] the marker character(s) for this item
-      #     (e.g., '*', '**', '.', '..', '-')
-      attribute :marker, :string
-
-      # @!attribute content
-      #   @return [String, nil] text content of the list item
-      attribute :content, :string
-
-      # @!attribute nested_list
-      #   @return [ListBlock, nil] nested list within this item
-      # Self-referential slot (ListItem ↔ ListBlock cycle). polymorphic_class
-      # routes it through the discriminator on data-serialization loads so
-      # nested lists never depend on cycle-pruned child-transformation
-      # memoization (issue #384).
-      attribute :nested_list, Ceradoc::CoreModel::ListBlock, polymorphic_class: true
-
-      private
-
-      # Attributes to compare for semantic equivalence
-      #
-      # List items are semantically equivalent if they have the same
-      # content, nested list, and children, regardless of the specific
-      # marker used.
-      #
-      # @return [Array<Symbol>] list of comparable attributes
-      def comparable_attributes
-        %i[content nested_list children]
-      end
-    end
+    # The ListItem model lives in list_item.rb (one class, one file — the
+    # former reopen here added ListItem#nested_list from this file's load,
+    # which made generated mappings depend on autoload order).
   end
 end
