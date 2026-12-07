@@ -68,7 +68,7 @@ module Ceradoc
         write_tree(results)
         write_gaps(results)
         write_manifest(results)
-        prune_stale(results)
+        results.merge!(prune_stale(results))
         { vectors: results[:vectors].size, files: results[:paths].size,
           counts: results[:counts], loader_gaps: results[:loader_gaps],
           producer_gaps: results[:producer_gaps], loader_delta: results[:loader_delta],
