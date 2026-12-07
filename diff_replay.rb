@@ -3,7 +3,7 @@
 # Replays suite-captured inputs (diff_capture.rb preloader) through the
 # PARG artifact and compares trees with the captured Ruby-DSL trees.
 
-$LOAD_PATH.unshift '/Users/mulgogi/src/parsanol/parsanol-ruby/lib'
+$LOAD_PATH.unshift File.expand_path('../parsanol/parsanol-ruby/lib', __dir__)
 $LOAD_PATH.unshift File.expand_path('ceradoc/lib', __dir__)
 $LOAD_PATH.unshift File.expand_path('ceradoc-adoc/lib', __dir__)
 require 'parsanol/parg'
@@ -18,7 +18,7 @@ def deep_str(obj)
   end
 end
 
-captures = JSON.parse(File.read(ENV.fetch('CAPTURES', '/tmp/diff_captures.json')))
+captures = JSON.parse(File.read(ENV.fetch('CAPTURES', File.join(Dir.tmpdir, 'diff_captures.json'))))
 artifact = Parsanol::PARG::Artifact.load(
   File.expand_path('ceradoc-adoc/grammar/ceradoc-adoc.artifact.json', __dir__)
 )
@@ -40,4 +40,4 @@ captures.each_with_index do |(input, dsl_tree), i|
 end
 
 puts "#{same} identical (+#{same_err} matching errors), #{diverged.size} diverged / #{captures.size}"
-File.write('/tmp/diverged.json', JSON.pretty_generate(diverged.map { |i, inp| { 'idx' => i, 'input' => inp } }))
+File.write(File.join(Dir.tmpdir, 'diverged.json'), JSON.pretty_generate(diverged.map { |i, inp| { 'idx' => i, 'input' => inp } }))
