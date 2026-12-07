@@ -5,7 +5,7 @@
 # artifact and the Ruby DSL parser. Slices normalize to their strings;
 # offsets/positions are not part of the contract.
 
-$LOAD_PATH.unshift '/Users/mulgogi/src/parsanol/parsanol-ruby/lib'
+$LOAD_PATH.unshift File.expand_path('../parsanol/parsanol-ruby/lib', __dir__)
 $LOAD_PATH.unshift File.expand_path('ceradoc/lib', __dir__)
 $LOAD_PATH.unshift File.expand_path('ceradoc-adoc/lib', __dir__)
 require 'parsanol'
