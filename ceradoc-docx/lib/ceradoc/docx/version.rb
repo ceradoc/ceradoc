@@ -2,6 +2,6 @@
 
 module Ceradoc
   module Docx
-    VERSION = '0.1.9'
+    VERSION = '0.1.10'
   end
 end
