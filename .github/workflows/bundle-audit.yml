@@ -7,6 +7,7 @@ on:
   schedule:
     # every day at 9:00 UTC
     - cron: '0 9 * * *'
+  workflow_dispatch:
 
 jobs:
   audit:
@@ -46,6 +47,10 @@ jobs:
           #
           # Use the version that matches the one in gemspec & .rubocop.yml
           ruby-version: ${{ env.RUBY_VERSION }}
+          # Without bundler-cache the gems are never installed, and
+          # `bundle exec bundle-audit` fails with "command not found"
+          # (exit 127) — bundler-cache: false skips the implicit install.
+          bundler-cache: true
       - name: Run audit
         shell: bash
         run: |
