@@ -93,6 +93,7 @@ module Ceradoc
     autoload :IncludeOptions, "#{__dir__}/core_model/include_options"
     autoload :IncludeLevelOffset, "#{__dir__}/core_model/include_level_offset"
     autoload :OutputArtifact, "#{__dir__}/core_model/output_artifact"
+    autoload :LanguageSelector, "#{__dir__}/core_model/language_selector"
 
     # Data-serialization registry + generated mappings (issue #384).
     # Load-time side effect (populates CoreModel::TYPE_TO_CLASS /

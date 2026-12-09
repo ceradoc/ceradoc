@@ -101,6 +101,7 @@ module Ceradoc
                 title: title_text,
                 children: content_children + nested_sections,
                 attributes: section_metadata_from(section),
+                lang: Ceradoc::AsciiDoc::Transform::AttributeListToMetadata.lang_from(section.attribute_list),
                 source_line: section.source_line
               )
             end
