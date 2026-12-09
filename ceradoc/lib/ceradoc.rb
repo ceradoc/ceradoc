@@ -39,4 +39,5 @@ module Ceradoc
   autoload :BindingVerbs, 'ceradoc/binding_verbs'
   autoload :LinkRewriter, 'ceradoc/link_rewriter'
   autoload :RelativePath, 'ceradoc/relative_path'
+  autoload :I18n, 'ceradoc/i18n'
 end
