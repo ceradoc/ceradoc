@@ -57,6 +57,7 @@ module Ceradoc
                 register(:citation, options_class: Edge::CitationOptions)
                 register(:link, options_class: Edge::LinkOptions)
                 register(:include, options_class: Edge::IncludeOptions)
+                register(:embed, options_class: Edge::IncludeOptions)
                 register(:image_ref, options_class: Edge::ImageRefOptions)
                 register(:footnote_ref, options_class: Edge::FootnoteRefOptions)
                 @builtins_registered = true

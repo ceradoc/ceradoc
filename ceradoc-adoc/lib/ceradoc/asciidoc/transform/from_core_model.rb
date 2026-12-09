@@ -524,6 +524,16 @@ module Ceradoc
             )
           end
 
+          # The document-adoption directive (#397): same attribute
+          # surface as include, its own model.
+          def transform_embed(embed)
+            Ceradoc::AsciiDoc::Model::Embed.new(
+              path: embed.target.to_s,
+              attributes: build_include_attributes(embed),
+              line_break: embed.line_break.to_s
+            )
+          end
+
           # Public: shared with Transform::ListBuilding so list-item
           # lines rebuild inline-faithfully (markup + constraint), the
           # same path paragraphs take (#376).

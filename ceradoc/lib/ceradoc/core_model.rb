@@ -90,10 +90,12 @@ module Ceradoc
     autoload :IdGenerator, "#{__dir__}/core_model/id_generator"
     autoload :AttributeReferenceResolver, "#{__dir__}/core_model/attribute_reference_resolver"
     autoload :Include, "#{__dir__}/core_model/include"
+    autoload :Embed, "#{__dir__}/core_model/embed"
     autoload :IncludeOptions, "#{__dir__}/core_model/include_options"
     autoload :IncludeLevelOffset, "#{__dir__}/core_model/include_level_offset"
     autoload :OutputArtifact, "#{__dir__}/core_model/output_artifact"
     autoload :LanguageSelector, "#{__dir__}/core_model/language_selector"
+    autoload :AdoptionPolicy, "#{__dir__}/core_model/adoption_policy"
 
     # Data-serialization registry + generated mappings (issue #384).
     # Load-time side effect (populates CoreModel::TYPE_TO_CLASS /

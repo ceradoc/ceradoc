@@ -26,6 +26,24 @@ module Ceradoc
               )
             end
 
+            # The document-adoption directive (#397): same capture shape
+            # as include, its own CoreModel node and Edge kind.
+            # @param model [Ceradoc::AsciiDoc::Model::Embed]
+            # @return [Ceradoc::CoreModel::Embed]
+            def transform_embed(model)
+              options_hash = extract_options_hash(model.attributes)
+              options = CoreModel::IncludeOptions.from_hash(options_hash)
+              raw = extract_raw_options(model.attributes)
+
+              CoreModel::Embed.new(
+                target: model.path.to_s,
+                options: options,
+                raw_options: raw,
+                line_break: model.line_break.to_s,
+                source_line: model.source_line
+              )
+            end
+
             private
 
             def extract_options_hash(attrs)

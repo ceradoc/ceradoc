@@ -167,6 +167,9 @@ to_core_model:
   BibliographyEntry:
     transformer: other
     hook: transform_bibliography_entry
+  Embed:
+    transformer: include
+    hook: transform_embed
   Include:
     transformer: include
     hook: transform_include
@@ -246,6 +249,9 @@ from_core_model:
   CommentLine:
     transformer: core
     hook: transform_comment_line
+  Embed:
+    transformer: core
+    hook: transform_embed
   Include:
     transformer: core
     hook: transform_include

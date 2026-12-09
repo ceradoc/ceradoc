@@ -70,6 +70,8 @@ module Ceradoc
 
     def resolve_includes(document, **) = Pipeline.resolve_includes(document, **)
 
+    def resolve_embeds(document, **) = Pipeline.resolve_embeds(document, **)
+
     def resolve_references(document, **) = Pipeline.resolve_references(document, **)
 
     def rewrite_links(...) = Pipeline.rewrite_links(...)
@@ -149,6 +151,7 @@ module Ceradoc
   autoload :IncludeResolver, "#{__dir__}/include_resolver"
   autoload :IncludeSelectors, "#{__dir__}/include_selectors"
   autoload :ResolveIncludes, "#{__dir__}/resolve_includes"
+  autoload :ResolveEmbeds, "#{__dir__}/resolve_embeds"
   autoload :SourceGraph, "#{__dir__}/source_graph"
   autoload :Incremental, "#{__dir__}/incremental"
   autoload :Lint, "#{__dir__}/lint"

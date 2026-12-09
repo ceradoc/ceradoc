@@ -29,6 +29,7 @@ module Ceradoc
       autoload :CommentLine, "#{__dir__}/model/comment_line"
       autoload :Glossaries, "#{__dir__}/model/glossaries"
       autoload :Include, "#{__dir__}/model/include"
+      autoload :Embed, "#{__dir__}/model/embed"
       autoload :Tag, "#{__dir__}/model/tag"
 
       # Layer 2-3: Text types
