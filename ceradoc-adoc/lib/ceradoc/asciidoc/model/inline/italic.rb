@@ -23,6 +23,10 @@ module Ceradoc
         # @see Ceradoc::AsciiDoc::Model::Inline::Monospace Monospace text
         #
         class Italic < Base
+          include AdocWrap
+
+          adoc_wrap '_', escape: '_', unconstrained: '__'
+
           attribute :content,
                     Lutaml::Model::Serializable,
                     default: -> {},

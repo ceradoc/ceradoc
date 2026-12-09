@@ -19,6 +19,10 @@ module Ceradoc
         # @see Ceradoc::AsciiDoc::Model::Inline::Superscript Superscript text
         #
         class Subscript < Base
+          include AdocWrap
+
+          adoc_wrap '~', escape: '~', unconstrained: '~~'
+
           attribute :content,
                     Lutaml::Model::Serializable,
                     default: -> {},
