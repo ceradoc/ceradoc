@@ -225,6 +225,12 @@ module Ceradoc
               transform_verbatim_block(block, Ceradoc::CoreModel::LiteralBlock)
             end
 
+            # Correspondence-table hook (#387): the generic Block dispatch
+            # passes the block's own delimiter as the semantic argument.
+            def transform_core_block(block)
+              transform_block(block, block.delimiter.to_s)
+            end
+
             def transform_block(block, semantic_type_or_delimiter)
               source_lines = ToCoreModel.extract_source_lines(block.lines)
               semantic_type = if semantic_type_or_delimiter.is_a?(Symbol)
