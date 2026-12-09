@@ -39,44 +39,10 @@ module Ceradoc
         end
 
         def transform(core)
-          case core
-          when Ceradoc::CoreModel::StructuralElement
-            transform_structural_element(core)
-          when Ceradoc::CoreModel::AnnotationBlock
-            transform_annotation_block(core)
-          when Ceradoc::CoreModel::Block
-            transform_block(core)
-          when Ceradoc::CoreModel::ListBlock
-            transform_list(core)
-          when Ceradoc::CoreModel::Table
-            transform_table(core)
-          when Ceradoc::CoreModel::Image
-            transform_image(core)
-          when Ceradoc::CoreModel::InlineElement
-            transform_inline(core)
-          when Ceradoc::CoreModel::FootnoteReference
-            build_ooxml_footnote_reference(core)
-          when Ceradoc::CoreModel::Footnote
-            build_ooxml_footnote(core)
-          when Ceradoc::CoreModel::DefinitionList
-            build_ooxml_definition_list(core)
-          when Ceradoc::CoreModel::Toc
-            build_ooxml_toc(core)
-          when Ceradoc::CoreModel::Term
-            build_ooxml_term(core)
-          when Ceradoc::CoreModel::Abbreviation
-            build_ooxml_abbreviation(core)
-          when Ceradoc::CoreModel::Bibliography
-            build_ooxml_bibliography(core)
-          when Ceradoc::CoreModel::BibliographyEntry
-            build_ooxml_bibliography_entry(core)
-          when Ceradoc::CoreModel::TocEntry
-            build_ooxml_toc_entry(core)
-          when Array
-            transform_array(core)
-          else
-            core
-          end
+          return transform_array(core) if core.is_a?(Array)
+
+          hook = Correspondence.from_core(core.class)
+          hook ? public_send(hook, core) : core
         end
 
         private
@@ -602,6 +568,18 @@ module Ceradoc
           para.runs << run
           para
         end
+
+        # The correspondence-declared hooks (#387) are the dispatch
+        # surface: the table names them, so they stay public to the
+        # dispatcher.
+        public :transform_structural_element, :transform_annotation_block,
+               :transform_block, :transform_list, :transform_table,
+               :transform_image, :transform_inline,
+               :build_ooxml_footnote_reference, :build_ooxml_footnote,
+               :build_ooxml_definition_list, :build_ooxml_toc,
+               :build_ooxml_term, :build_ooxml_abbreviation,
+               :build_ooxml_bibliography, :build_ooxml_bibliography_entry,
+               :build_ooxml_toc_entry
       end
     end
   end

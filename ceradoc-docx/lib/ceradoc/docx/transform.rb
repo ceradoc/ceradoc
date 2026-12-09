@@ -5,6 +5,7 @@ module Ceradoc
     module Transform
       autoload :Rule, 'ceradoc/docx/transform/rule'
       autoload :RuleRegistry, 'ceradoc/docx/transform/rule_registry'
+      autoload :Correspondence, 'ceradoc/docx/transform/correspondence'
       autoload :Context, 'ceradoc/docx/transform/context'
       autoload :ToCoreModel, 'ceradoc/docx/transform/to_core_model'
       autoload :FromCoreModel, 'ceradoc/docx/transform/from_core_model'
