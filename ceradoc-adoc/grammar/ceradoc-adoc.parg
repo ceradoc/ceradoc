@@ -75,6 +75,10 @@ grammar CeradocAdoc version "0.2.0" {
 
   include_directive = (("include::" file_path as path attribute_list [newline] as line_break)) as include
 
+  # embed:: (metanorma flavor, #397): a whole document adopted at the
+  # directive position — the document-grain sibling of include::.
+  embed_directive = (("embed::" file_path as path attribute_list [newline] as line_break)) as embed
+
   # ---- content.rb text_line(verbatim:) : text + own line ending ----
   # tl >> (line_ending.as(:line_break) | eof?) — the newline rides INSIDE
   # the same iteration hash (parslet sequence merge), matching the DSL.
@@ -377,7 +381,7 @@ grammar CeradocAdoc version "0.2.0" {
   section_title_6 = ((((6*8("="))) as level) !("=") [*" "] (text as text) endline_r)
   section_title_7 = ((((7*8("="))) as level) !("=") [*" "] (text as text) endline_r)
   section_title_8 = ((((8*8("="))) as level) !("=") [*" "] (text as text) endline_r)
-  contents_r = ((1*(bib_entry / block_image / tag / comment_block / comment_line / include_directive / admonition_line / block_3 / (table as table) / (page_break as page_break) / paragraph / list_1 / (empty_line as line_break))) as contents)
+  contents_r = ((1*(bib_entry / block_image / tag / comment_block / comment_line / include_directive / embed_directive / admonition_line / block_3 / (table as table) / (page_break as page_break) / paragraph / list_1 / (empty_line as line_break))) as contents)
   section_block_2 = (section_header (section_title_2 as title) [(contents_r)])
   section_block_3 = (section_header (section_title_3 as title) [(contents_r)])
   section_block_4 = (section_header (section_title_4 as title) [(contents_r)])
@@ -425,7 +429,7 @@ grammar CeradocAdoc version "0.2.0" {
   # ---- base.rb rule(:document) — ported members in Ruby order ----
   # the repetition itself is the capture: parenthesize so `as` binds to
   # the star, not the body (per-iteration capture would fragment the tree)
-  document = (*(((header) as header) / document_attributes / section_2 / admonition_line / bib_entry / block_3 / block_image / comment_block / comment_line / include_directive / list_1 / (table) as table / (page_break) as page_break / paragraph / tag / (empty_line as line_break) / (any_char as unparsed))) as document
+  document = (*(((header) as header) / document_attributes / section_2 / admonition_line / bib_entry / block_3 / block_image / comment_block / comment_line / include_directive / embed_directive / list_1 / (table) as table / (page_break) as page_break / paragraph / tag / (empty_line as line_break) / (any_char as unparsed))) as document
 
   entry document: document
 

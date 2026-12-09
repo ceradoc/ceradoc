@@ -540,3 +540,16 @@ rules:
           as: string
         attributes: attribute_list
         line_break: line_break
+  embed:
+    keys: [embed]
+    model: Embed
+    children:
+      embed: embed
+    via:
+      verb: promote
+      source: embed
+      attrs:
+        path:
+          as: string
+        attributes: attribute_list
+        line_break: line_break

@@ -52,6 +52,24 @@ module Ceradoc
         Ceradoc::LinkRewriter.rewrite(document, rewriter: rewriter, &)
       end
 
+      # Explicit adoption pass for +embed::+ link nodes (#397): splices
+      # the adopted document in with header merge + clause dedup per the
+      # policy. Never runs during parse (two-step API).
+      def resolve_embeds(document, base_dir:,
+                         policy: CoreModel::AdoptionPolicy.new,
+                         resolver: nil,
+                         max_depth: Ceradoc::ResolveEmbeds::DEFAULT_MAX_DEPTH,
+                         diagnostics: nil)
+        Ceradoc::ResolveEmbeds.call(
+          document,
+          base_dir: base_dir,
+          policy: policy,
+          resolver: resolver,
+          max_depth: max_depth,
+          diagnostics: diagnostics
+        )
+      end
+
       # Resolve every reference (xref, citation, link, include, image,
       # footnote) in a parsed document using a unified content-graph
       # model. Mirrors +resolve_includes+ in shape: two-step, immutable.
