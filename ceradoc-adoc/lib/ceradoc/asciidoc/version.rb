@@ -2,6 +2,6 @@
 
 module Ceradoc
   module AsciiDoc
-    VERSION = '2.0.42'
+    VERSION = '2.0.43'
   end
 end
