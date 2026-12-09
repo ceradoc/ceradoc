@@ -20,9 +20,10 @@ Gem::Specification.new do |spec|
   spec.metadata['source_code_uri'] = 'https://github.com/ceradoc/ceradoc'
   spec.metadata['changelog_uri'] = 'https://github.com/ceradoc/ceradoc/releases'
 
-  # Include all lib/ files
+  # Include all lib/ files — Liquid templates, CSS, and JS are runtime
+  # assets, not packaging extras (#438)
   spec.files = Dir.chdir(__dir__) do
-    Dir['lib/**/*.rb'] + ['LICENSE.txt']
+    Dir['lib/**/*.rb', 'lib/**/*.liquid', 'lib/**/*.css', 'lib/**/*.js'] + ['LICENSE.txt']
   end
 
   spec.bindir = 'exe'
@@ -33,7 +34,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'ceradoc', '~> 3.0'
   spec.add_dependency 'ceradoc-adoc', '~> 2.0'
   spec.add_dependency 'leptris', '~> 1.9.464'
-  spec.add_dependency 'marcel', '~> 2.0'
+  spec.add_dependency 'marcel', '~> 2.1.0'
   spec.add_dependency 'plurimath', '~> 0.12'
 
   # Development dependencies
