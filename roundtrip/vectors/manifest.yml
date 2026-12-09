@@ -4,9 +4,9 @@ schema: 1
 counts:
   format-model/asciidoc: 3
   format-model/markdown: 234
-  hub/asciidoc: 82
+  hub/asciidoc: 83
   hub/markdown: 234
-  total: 553
+  total: 554
 entries:
   asciidoc:README.Docker.adoc@hub:
     layer: hub
@@ -261,6 +261,17 @@ entries:
       input: b2af4b2f4a8781fc951e664e59d609fd239b5fed07a9afe74fecc1cff0995d98
       json: 69ed90fe8d3b23dc998179127d6fa8a414f80b7964a23ca4b304975fcbb3adf3
       yaml: fd3caea3e3e1a728569b493f8cf02dc04e342dfb1b75792a251ed514eac05128
+  asciidoc:docs/_references/bindings-hooks-contract.adoc@hub:
+    layer: hub
+    format: asciidoc
+    input: asciidoc/hub/docs/_references/bindings-hooks-contract.adoc.input
+    sealed:
+      json: asciidoc/hub/docs/_references/bindings-hooks-contract.adoc.json
+      yaml: asciidoc/hub/docs/_references/bindings-hooks-contract.adoc.yaml
+    sha256:
+      input: f52043dc21b13ba2acdea6bf5c0da991b46d9cfa4a6ed9986ac295c44244c32b
+      json: 23c48cb3bd9b3c02a72f6bdecfb118b8bd9a00cc83fbdaa6b74f582908c09074
+      yaml: 16b80514642f66b4e47f2bc4d5aaa00575384cb70100b0da7d0e0a6d9497acc0
   asciidoc:docs/_references/extension-points.adoc@hub:
     layer: hub
     format: asciidoc

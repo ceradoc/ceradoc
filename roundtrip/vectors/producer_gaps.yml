@@ -97,6 +97,10 @@ asciidoc:docs/_references/api-reference.adoc@format-model:json: 'Lutaml::Model::
   attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
 asciidoc:docs/_references/api-reference.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+asciidoc:docs/_references/bindings-hooks-contract.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
+  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+asciidoc:docs/_references/bindings-hooks-contract.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
+  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
 asciidoc:docs/_references/extension-points.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
 asciidoc:docs/_references/extension-points.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
