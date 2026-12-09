@@ -110,6 +110,32 @@ module Ceradoc
                 source_line: stem.source_line
               )
             end
+
+            # Correspondence-table hooks (#387): the former inline
+            # registration lambdas as named dispatch targets.
+            def transform_attribute_reference(reference)
+              name = reference.name.to_s
+              Ceradoc::CoreModel::InlineElement.new(
+                format_type: 'attribute_reference',
+                target: name,
+                content: "{#{name}}"
+              )
+            end
+
+            def transform_passthrough(passthrough)
+              Ceradoc::CoreModel::RawInlineElement.new(
+                content: passthrough.content.to_s
+              )
+            end
+
+            # Inline hard break — distinct from the structural Model::LineBreak
+            # (paragraph-separator blank lines, dropped at the CoreModel
+            # boundary). Hard breaks are semantic and round-trip as
+            # CoreModel::HardLineBreakElement so HTML/Markdown renderers can
+            # map them to <br>.
+            def transform_hard_line_break(_hard_line_break)
+              Ceradoc::CoreModel::HardLineBreakElement.new(content: '')
+            end
           end
         end
       end

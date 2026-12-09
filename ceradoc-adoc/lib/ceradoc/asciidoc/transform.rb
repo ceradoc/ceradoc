@@ -5,6 +5,7 @@ module Ceradoc
     module Transform
       autoload :TransformerRegistry, "#{__dir__}/transform/transformer_registry"
       autoload :Registry, "#{__dir__}/transform/transformer_registry"
+      autoload :Correspondence, "#{__dir__}/transform/correspondence"
       autoload :ToCoreModel, "#{__dir__}/transform/to_core_model"
       autoload :ToCoreModelRegistrations, "#{__dir__}/transform/to_core_model_registrations"
       autoload :FromCoreModel, "#{__dir__}/transform/from_core_model"

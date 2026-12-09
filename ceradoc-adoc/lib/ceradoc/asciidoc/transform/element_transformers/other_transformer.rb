@@ -15,6 +15,20 @@ module Ceradoc
               )
             end
 
+            # Correspondence-table hooks (#387): comment models become
+            # their same-named CoreModel nodes carrying the raw text.
+            def transform_comment_block(comment)
+              Ceradoc::CoreModel::CommentBlock.new(
+                content: comment.text.to_s
+              )
+            end
+
+            def transform_comment_line(comment)
+              Ceradoc::CoreModel::CommentLine.new(
+                text: comment.text.to_s
+              )
+            end
+
             def transform_admonition(admonition)
               canonical = Ceradoc::AsciiDoc::Transform::ElementTransformers::AdmonitionStyles.canonicalize(admonition.type) || admonition.type.to_s
               inline = ToCoreModel.transform_inline_content(admonition.content)
