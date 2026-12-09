@@ -21,6 +21,10 @@ module Ceradoc
         #   highlight.to_adoc # => "#Important#"
         #
         class Highlight < Base
+          include AdocWrap
+
+          adoc_wrap '#', escape: '#', unconstrained: '##'
+
           attribute :content,
                     Lutaml::Model::Serializable,
                     default: -> {},

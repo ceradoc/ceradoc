@@ -30,6 +30,7 @@ module Ceradoc
       autoload :Glossaries, "#{__dir__}/model/glossaries"
       autoload :Include, "#{__dir__}/model/include"
       autoload :Embed, "#{__dir__}/model/embed"
+      autoload :AdocWrap, "#{__dir__}/model/adoc_wrap"
       autoload :Tag, "#{__dir__}/model/tag"
 
       # Layer 2-3: Text types

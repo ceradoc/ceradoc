@@ -23,6 +23,12 @@ module Ceradoc
         # @see Ceradoc::AsciiDoc::Model::Inline::Monospace Monospace text
         #
         class Bold < Base
+          include AdocWrap
+
+          # Declared mapping (SSOT stage 4, #388): the generic Wrap
+          # strategy renders it; the per-element class retired.
+          adoc_wrap '*', escape: '*', unconstrained: '**'
+
           attribute :content,
                     Lutaml::Model::Serializable,
                     default: -> {},
