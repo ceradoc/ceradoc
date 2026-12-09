@@ -150,5 +150,40 @@ RSpec.describe Ceradoc::AsciiDoc::Transform::ElementTransformers::DocumentTransf
 
       expect(described_class.transform_section(section).attributes).to be_nil
     end
+
+    # i18n M1a (#391): the `[lang=...]` heading attribute list becomes
+    # the section's typed lang; legacy `jp` canonicalizes to `ja`.
+    it 'captures lang from the heading attribute list' do
+      list = Ceradoc::AsciiDoc::Model::AttributeList.new
+      list.add_named('lang', 'ja')
+      section = Ceradoc::AsciiDoc::Model::Section.new(
+        level: 1,
+        title: Ceradoc::AsciiDoc::Model::Title.new(content: [Ceradoc::AsciiDoc::Model::TextElement.new(content: 'Ja Section')]),
+        attribute_list: list
+      )
+
+      expect(described_class.transform_section(section).lang).to eq('ja')
+    end
+
+    it 'canonicalizes the legacy jp code to ja' do
+      list = Ceradoc::AsciiDoc::Model::AttributeList.new
+      list.add_named('lang', 'jp')
+      section = Ceradoc::AsciiDoc::Model::Section.new(
+        level: 1,
+        title: Ceradoc::AsciiDoc::Model::Title.new(content: [Ceradoc::AsciiDoc::Model::TextElement.new(content: 'Legacy Section')]),
+        attribute_list: list
+      )
+
+      expect(described_class.transform_section(section).lang).to eq('ja')
+    end
+
+    it 'leaves lang unset without a lang attribute' do
+      section = Ceradoc::AsciiDoc::Model::Section.new(
+        level: 1,
+        title: Ceradoc::AsciiDoc::Model::Title.new(content: [Ceradoc::AsciiDoc::Model::TextElement.new(content: 'Plain')])
+      )
+
+      expect(described_class.transform_section(section).lang).to be_nil
+    end
   end
 end

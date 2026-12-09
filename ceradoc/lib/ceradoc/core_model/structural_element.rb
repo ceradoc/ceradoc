@@ -117,6 +117,11 @@ module Ceradoc
 
     # Section with a heading at a specific level
     class SectionElement < StructuralElement
+      # Section-level language tag (i18n M1a, #391): declared by the
+      # `[lang=...]` heading attribute list. Canonical BCP-47 lowercase
+      # code internally; legacy `jp` is canonicalized to `ja` on input.
+      attribute :lang, :string
+
       def section?
         true
       end

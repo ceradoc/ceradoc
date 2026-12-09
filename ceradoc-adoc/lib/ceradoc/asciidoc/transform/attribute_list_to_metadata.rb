@@ -17,6 +17,10 @@ module Ceradoc
       module AttributeListToMetadata
         module_function
 
+        # Legacy language-tag spellings accepted on input (i18n M1a,
+        # #391): canonical code internally.
+        LANG_ALIASES = { 'jp' => 'ja' }.freeze
+
         def call(list)
           return nil unless list.is_a?(Ceradoc::AsciiDoc::Model::AttributeList)
 
@@ -26,6 +30,18 @@ module Ceradoc
           named_role = list.named.find { |n| n.name == 'role' }
           metadata['role'] = named_role.value.first if named_role&.value&.any?
           metadata
+        end
+
+        # The section-level `lang=` named attribute: nil when the list
+        # carries none (the attribute stays off the wire).
+        def lang_from(list)
+          return nil unless list.is_a?(Ceradoc::AsciiDoc::Model::AttributeList)
+
+          named_lang = list.named.find { |n| n.name == 'lang' }
+          return nil unless named_lang&.value&.any?
+
+          raw = named_lang.value.first.to_s
+          LANG_ALIASES.fetch(raw, raw)
         end
       end
     end
