@@ -84,6 +84,39 @@ module Ceradoc
       puts "Ceradoc #{Ceradoc::VERSION}"
     end
 
+    desc 'select FILE', 'Output the document content in the selected language (#127)'
+    option :lang, aliases: '-l', required: true,
+                  desc: 'Language code to select (canonical, e.g. ja; legacy jp accepted)', type: :string
+    option :format, aliases: '-f', desc: 'Source format (auto-detected from extension)', type: :string
+    option :to, desc: 'Output format (default: the source format)', type: :string
+    option :output, aliases: '-o', desc: 'Output file path (default: stdout)', type: :string
+    option :verbose, desc: 'Enable verbose output', type: :boolean, default: false
+    def select(file)
+      source_format = resolve_format(file)
+      unless source_format
+        error 'Error: Could not determine format. Use --format option.'
+        exit 1
+      end
+
+      target_format = options[:to] ? Ceradoc.normalize_format(options[:to]) : source_format
+      unless Ceradoc.serialize_format?(target_format)
+        error "Error: Serializing to #{target_format} is not yet supported."
+        exit 1
+      end
+
+      verbose_log "Selecting language #{options[:lang]} from #{file} (#{source_format})"
+
+      doc = Ceradoc.parse_file(file, format: source_format)
+      tree = CoreModel::LanguageSelector.select(doc, options[:lang])
+      write_output(Ceradoc.serialize(tree, to: target_format), options[:output])
+    rescue Ceradoc::Error => e
+      error "Error: #{e.message}"
+      exit 1
+    rescue ArgumentError => e
+      error "Error: #{e.message}"
+      exit 1
+    end
+
     desc 'format FILE', 'Canonical-format a document (like rufo, #110)'
     option :format, aliases: '-f', desc: 'Source format (auto-detected from extension)', type: :string
     option :in_place, aliases: '-i', desc: 'Rewrite the file in place', type: :boolean, default: false
