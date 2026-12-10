@@ -111,7 +111,7 @@ PATH
 PATH
   remote: ../ceradoc
   specs:
-    ceradoc (3.0.12)
+    ceradoc (3.0.13)
       lutaml-model (~> 0.8.218)
       thor (~> 1.5)
 
@@ -400,7 +400,7 @@ GEM
     libpng (1.6.58.6-x86_64-linux)
       ffi (~> 1.0)
     link_header (0.0.8)
-    liquid (5.14.0)
+    liquid (5.14.1)
       bigdecimal
       strscan (>= 3.1.1)
     loc_mods (0.3.0)
@@ -512,7 +512,7 @@ GEM
       uri
     mn2pdf (2.74)
     mnconvert (1.89.0)
-    moxml (0.6.43)
+    moxml (0.6.45)
     multi_json (1.21.2)
     net-http (0.10.0)
       net-protocol (>= 0.3.0)
@@ -879,7 +879,7 @@ CHECKSUMS
   bundler (4.0.24) sha256=16ca64e20816a0cf151a948fb141d788602996d2b4d73577b74388fe84fa98bc
   camertron-eprun (2.0.1) sha256=6d5dc4cf7989622d7f7fdd4888d4fc2a831984c6b6a589bbaecdecd29d3fe2c1
   canon (0.3.132) sha256=2d08171871bd5693fc485c85d0d3bb75e73a1bd161783f17b0f0e1c94b5b68dc
-  ceradoc (3.0.12)
+  ceradoc (3.0.13)
   ceradoc-adoc (2.0.47)
   ceradoc-markdown (1.0.22)
   cldr-plurals-runtime-rb (1.2.0) sha256=8fa697e8b3cc2e7e37f48f871ccd967eff5acc59067a186895e897c8f88829eb
@@ -946,7 +946,7 @@ CHECKSUMS
   libpng (1.6.58.6-arm64-darwin) sha256=7bb72fe9dae352bd755f423f34501c4c1824e074fc789ba21614c1ed55fc2d08
   libpng (1.6.58.6-x86_64-linux) sha256=50e98e877fae3d7901b1f71906fb4223a4fb3d11413c601561abf0bcbda54b0d
   link_header (0.0.8) sha256=15c65ce43b29f739b30d05e5f25c22c23797e89cf6f905dbb595fb4c70cb55f9
-  liquid (5.14.0) sha256=e1020c2b2ee58c7a4d3bfdc7a331537bd27a783353748bff0bf27c6ac0c17065
+  liquid (5.14.1) sha256=b75119f149a67a667593587119cd6ec19926a198ef714bd49d859768d505d42c
   loc_mods (0.3.0) sha256=b261f560891119815ce735b6ff0f54607d2e6b13721708a3f01789c2f46dc106
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
   lutaml-hal (0.2.9) sha256=a685015d43ff7fa17e486991d8bd6d965186c2c36bd67c2c79946b0c0338f5db
@@ -979,7 +979,7 @@ CHECKSUMS
   mn-requirements (0.5.17) sha256=28e54938a9dfebf824370d8cf5eb9a4dd04e2c777dc40072b6c6219c28458fcd
   mn2pdf (2.74) sha256=09017e4e4acb688709ba0bb7fc7bdcfa6d0152ea9f2d7b417d2b426f6302122a
   mnconvert (1.89.0) sha256=02edfbf41118a8ff767f7c04f44db0c1faaed84e326f417fb24c4ed4e25f4b53
-  moxml (0.6.43) sha256=316a7f5bb105335d4f63cb2d42a2511346c19b15b98c3b9c26869ae6febe8271
+  moxml (0.6.45) sha256=fca10dee046b9e0abb4c2d1d9e96e0c7c4cfa99b60d734cfd3d2a24de4511553
   multi_json (1.21.2) sha256=245531eaf54bdba57aba515ff08b4503505c5e09911daa89c5a561e2f85bea8e
   net-http (0.10.0) sha256=1a2ff6e37a05724973c43f2bf7bf105f59c36a4cd0a7e9b1c021a0a566987c27
   net-http-digest_auth (1.4.1) sha256=4b8ad50ed8d180a58db5d6c49449b987dd0466fe01e24037945bc007562a08db
