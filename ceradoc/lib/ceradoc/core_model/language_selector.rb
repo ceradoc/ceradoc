@@ -14,6 +14,18 @@ module Ceradoc
     module LanguageSelector
       module_function
 
+      # Legacy spellings accepted on selection (i18n M1a canonicalized
+      # jp to ja on input; the selector mirrors it so either tag finds
+      # the same tree).
+      LANG_ALIASES = { 'jp' => 'ja' }.freeze
+
+      def normalize(lang)
+        return nil if lang.nil?
+
+        down = lang.to_s.downcase
+        LANG_ALIASES.fetch(down, down)
+      end
+
       # @param tree [StructuralElement] a document or section tree
       # @param lang [String, nil] canonical language code; nil selects
       #   the base (untagged) tree
@@ -23,7 +35,7 @@ module Ceradoc
         raise ArgumentError, "expected a StructuralElement tree, got #{tree.class}" unless tree.is_a?(StructuralElement)
 
         copy = tree.class.from_hash(tree.to_hash)
-        keep_subtrees!(copy, lang, nil)
+        keep_subtrees!(copy, normalize(lang), nil)
         copy
       end
 
@@ -35,7 +47,9 @@ module Ceradoc
         node.children = Array(node.children).filter_map do |child|
           next child unless child.is_a?(StructuralElement)
 
-          effective = child.lang || inherited
+          # Only sections carry lang; other structural nodes inherit.
+          own = child.class.attributes.key?(:lang) ? child.lang : nil
+          effective = own || inherited
           next nil unless matches?(effective, requested)
 
           keep_subtrees!(child, requested, effective)
