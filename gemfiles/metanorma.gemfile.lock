@@ -95,7 +95,7 @@ GIT
 PATH
   remote: ../ceradoc-adoc
   specs:
-    ceradoc-adoc (2.0.48)
+    ceradoc-adoc (2.0.49)
       ceradoc (~> 3.0)
       lutaml (~> 0.12.5)
       parsanol (~> 1.7)
@@ -103,7 +103,7 @@ PATH
 PATH
   remote: ../ceradoc-markdown
   specs:
-    ceradoc-markdown (1.0.23)
+    ceradoc-markdown (1.0.24)
       ceradoc (~> 3.0)
       lutaml (~> 0.12.5)
       parsanol (~> 1.7)
@@ -111,7 +111,7 @@ PATH
 PATH
   remote: ../ceradoc
   specs:
-    ceradoc (3.0.14)
+    ceradoc (3.0.15)
       lutaml (~> 0.12.5)
       thor (~> 1.5)
 
@@ -890,9 +890,9 @@ CHECKSUMS
   bundler (4.0.24) sha256=16ca64e20816a0cf151a948fb141d788602996d2b4d73577b74388fe84fa98bc
   camertron-eprun (2.0.1) sha256=6d5dc4cf7989622d7f7fdd4888d4fc2a831984c6b6a589bbaecdecd29d3fe2c1
   canon (0.3.132) sha256=2d08171871bd5693fc485c85d0d3bb75e73a1bd161783f17b0f0e1c94b5b68dc
-  ceradoc (3.0.14)
-  ceradoc-adoc (2.0.48)
-  ceradoc-markdown (1.0.23)
+  ceradoc (3.0.15)
+  ceradoc-adoc (2.0.49)
+  ceradoc-markdown (1.0.24)
   cldr-plurals-runtime-rb (1.2.0) sha256=8fa697e8b3cc2e7e37f48f871ccd967eff5acc59067a186895e897c8f88829eb
   cliver (0.3.2) sha256=8775445218c612bb57f50c392c4906a1ab5cca067eab093bde3cc77d6426ce24
   cnccs (0.1.6) sha256=01f47296fb351db9f7b66c330eede6336c5a0a895316ff2153b64c24d2e91344
