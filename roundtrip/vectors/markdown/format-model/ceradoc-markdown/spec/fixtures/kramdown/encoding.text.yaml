@@ -53,6 +53,7 @@ blocks:
     children:
     - attributes: []
       content: Ho ho höher! Sind *wir* da?
+  start_number: 1
 - attributes: []
   level: 1
   text: Titel sind urschön

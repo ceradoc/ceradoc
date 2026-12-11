@@ -24,6 +24,7 @@ blocks:
       text: semantic_type
     - attributes: []
       content: " but have no test coverage"
+  start_number: 1
 - attributes: []
   text: |-
     **Severity:** MEDIUM
@@ -112,3 +113,4 @@ blocks:
       text: comparable_attributes
     - attributes: []
       content: " works correctly"
+  start_number: 1

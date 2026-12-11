@@ -61,6 +61,7 @@ blocks:
       text: document_builder.rb
     - attributes: []
       content: " in core remains format-neutral"
+  start_number: 1
 - attributes: []
   text: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/builder/` (all files)"
   children:

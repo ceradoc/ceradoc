@@ -26,3 +26,4 @@ blocks:
       content: "\n"
     - attributes: []
       content: "{:toc}"
+  start_number: 1

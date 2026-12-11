@@ -38,6 +38,7 @@ blocks:
     children:
     - attributes: []
       content: Requires 80+ file rewrite — deferred to a separate PR
+  start_number: 1
 - attributes: []
   text: "**Severity:** CRITICAL  \n**Location:** Entire `ceradoc-html/lib/` tree (~80 files, 435+ CoreModel references)"
   children:
@@ -136,6 +137,7 @@ blocks:
     - attributes: []
       content: ' — returns CoreModel object unchanged. Comment: "HTML converters already
         support CoreModel directly."'
+  start_number: 1
 - attributes: []
   level: 3
   text: 7C. Input converters directly instantiate CoreModel (67 refs, 30 files)
@@ -192,6 +194,7 @@ blocks:
     children:
     - attributes: []
       content: Plus 26 more converters
+  start_number: 1
 - attributes: []
   level: 3
   text: 7D. Output converters directly consume CoreModel (195 refs, 50 files)
@@ -336,6 +339,7 @@ blocks:
       text: CoreModel.constants(false)
     - attributes: []
       content: " to create Liquid drops"
+  start_number: 1
 - attributes: []
   level: 3
   text: 7I. Top-level `html.rb` rejects non-CoreModel input

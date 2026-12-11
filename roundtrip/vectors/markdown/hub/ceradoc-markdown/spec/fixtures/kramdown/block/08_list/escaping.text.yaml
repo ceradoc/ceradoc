@@ -9,6 +9,7 @@ children:
   callouts: []
 - type: ListBlock
   marker_type: ordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -18,6 +19,7 @@ children:
     content: It was great
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -50,6 +52,7 @@ children:
   callouts: []
 - type: ListBlock
   marker_type: ordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -65,6 +68,7 @@ children:
   callouts: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:

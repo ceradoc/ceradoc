@@ -36,6 +36,7 @@ children:
   - type: Image
     src: image.png
     alt: alt
+    inline: false
     edges:
     - kind: image_ref
       address:

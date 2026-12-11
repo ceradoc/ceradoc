@@ -56,6 +56,7 @@ children:
   - type: ListBlock
     source_line: 9
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 9
@@ -111,6 +112,7 @@ children:
   - type: ListBlock
     source_line: 17
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 17
@@ -212,6 +214,7 @@ children:
     - type: ListBlock
       source_line: 55
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 55
@@ -335,6 +338,7 @@ children:
     - type: ListBlock
       source_line: 109
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 109
@@ -457,6 +461,7 @@ children:
     - type: ListBlock
       source_line: 159
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 159
@@ -582,6 +587,7 @@ children:
     - type: ListBlock
       source_line: 214
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 214
@@ -710,6 +716,7 @@ children:
     - type: ListBlock
       source_line: 272
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 272
@@ -776,6 +783,7 @@ children:
   - type: ListBlock
     source_line: 292
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 292
@@ -847,6 +855,7 @@ children:
   - type: ListBlock
     source_line: 303
     marker_type: ordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 303
@@ -906,6 +915,7 @@ children:
   - type: ListBlock
     source_line: 310
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 310
@@ -985,6 +995,7 @@ children:
   - type: ListBlock
     source_line: 318
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 318

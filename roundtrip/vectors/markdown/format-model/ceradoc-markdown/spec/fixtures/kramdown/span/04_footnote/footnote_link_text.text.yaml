@@ -9,6 +9,8 @@ blocks:
 - id: ab
   attributes: []
   content: Some text.
+  backlink: true
 - id: bc
   attributes: []
   content: Some other text.
+  backlink: true

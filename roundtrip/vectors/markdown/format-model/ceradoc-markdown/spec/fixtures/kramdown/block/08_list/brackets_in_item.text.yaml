@@ -9,3 +9,4 @@ blocks:
     children:
     - attributes: []
       content: "[and] another"
+  start_number: 1

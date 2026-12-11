@@ -26,6 +26,7 @@ blocks:
       content: "\n"
     - attributes: []
       content: list item
+  start_number: 1
 - attributes: []
   ordered: false
   items:
@@ -34,6 +35,7 @@ blocks:
     children:
     - attributes: []
       content: Followed by
+  start_number: 1
 - attributes: []
   code: a para list item
 - attributes: []
@@ -54,6 +56,7 @@ blocks:
     children:
     - attributes: []
       content: and
+  start_number: 1
 - attributes: []
   code: a para
 - attributes: []
@@ -80,6 +83,7 @@ blocks:
       content: "\n"
     - attributes: []
       content: list item
+  start_number: 1
 - attributes: []
   text: para
   children:
@@ -120,3 +124,4 @@ blocks:
       content: "\n"
     - attributes: []
       content: two lines
+  start_number: 1

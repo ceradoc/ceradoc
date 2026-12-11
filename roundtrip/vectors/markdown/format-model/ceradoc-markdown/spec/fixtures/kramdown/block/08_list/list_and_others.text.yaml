@@ -9,6 +9,7 @@ blocks:
     children:
     - attributes: []
       content: list item
+  start_number: 1
 - attributes: []
   content: blockquote
 - attributes: []
@@ -36,6 +37,7 @@ blocks:
     children:
     - attributes: []
       content: item
+  start_number: 1
 - attributes: []
   content: block
 - attributes: []
@@ -49,6 +51,7 @@ blocks:
     children:
     - attributes: []
       content: test
+  start_number: 1
 - attributes: []
   code: "  codeblock"
 - attributes: []

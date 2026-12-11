@@ -86,6 +86,7 @@ blocks:
       text: comparable_attributes
     - attributes: []
       content: " for equality checking"
+  start_number: 1
 - attributes: []
   text: |-
     **Severity:** HIGH
@@ -452,6 +453,7 @@ blocks:
       text: include ChildrenContent
     - attributes: []
       content: " or equivalent support for storing inline elements alongside the term text. Consider separate children arrays for term and definitions, since term and definitions are independent content areas."
+  start_number: 1
 - attributes: []
   text: 'One approach: add `term_children` and `definition_children` attributes (arrays
     of mixed String + InlineElement), with a `term_renderable` method that follows
@@ -543,3 +545,4 @@ blocks:
       text: children
     - attributes: []
       content: "."
+  start_number: 1

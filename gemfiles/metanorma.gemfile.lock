@@ -97,7 +97,7 @@ PATH
   specs:
     ceradoc-adoc (2.0.47)
       ceradoc (~> 3.0)
-      lutaml-model (~> 0.8.218)
+      lutaml (~> 0.12.3)
       parsanol (~> 1.7)
 
 PATH
@@ -105,14 +105,14 @@ PATH
   specs:
     ceradoc-markdown (1.0.22)
       ceradoc (~> 3.0)
-      lutaml-model (~> 0.8.218)
+      lutaml (~> 0.12.3)
       parsanol (~> 1.7)
 
 PATH
   remote: ../ceradoc
   specs:
     ceradoc (3.0.13)
-      lutaml-model (~> 0.8.218)
+      lutaml (~> 0.12.3)
       thor (~> 1.5)
 
 GEM
@@ -408,6 +408,17 @@ GEM
       nokogiri
       thor
     logger (1.7.0)
+    lutaml (0.12.3)
+      base64 (>= 0.1.1)
+      bigdecimal
+      canon
+      concurrent-ruby
+      liquid (~> 5.14)
+      moxml (~> 0.6.23)
+      ostruct
+      parsanol (~> 1.7)
+      rubyzip (~> 3.7)
+      thor (~> 1.4)
     lutaml-hal (0.2.9)
       faraday (~> 2.7)
       faraday-follow_redirects (~> 0.5)
@@ -949,6 +960,7 @@ CHECKSUMS
   liquid (5.14.1) sha256=b75119f149a67a667593587119cd6ec19926a198ef714bd49d859768d505d42c
   loc_mods (0.3.0) sha256=b261f560891119815ce735b6ff0f54607d2e6b13721708a3f01789c2f46dc106
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+  lutaml (0.12.3) sha256=8b7208c09bde538ca9c7bb3973cf50ce09762c487ff50df6aca94b3ca6becb16
   lutaml-hal (0.2.9) sha256=a685015d43ff7fa17e486991d8bd6d965186c2c36bd67c2c79946b0c0338f5db
   lutaml-jsonschema (0.1.29) sha256=96bbc8cc11dbe385f3df7fb250d51392e582e7abced8e98de44315331d9ce1c3
   lutaml-lml (0.3.9) sha256=8d918f592abf17dc96234a73bdeaa434b38ebae077e897e5131ec44ab670afe5

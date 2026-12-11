@@ -83,6 +83,7 @@ blocks:
       text: HorizontalRuleBlock
     - attributes: []
       content: " subclasses created"
+  start_number: 1
 - attributes: []
   text: "**Severity:** MEDIUM  \n**Location:** Multiple CoreModel files"
   children:
@@ -332,6 +333,7 @@ blocks:
       text: start
     - attributes: []
       content: ")"
+  start_number: 1
 - attributes: []
   text: The class that gets loaded depends on autoload order.
   children:
@@ -380,6 +382,7 @@ blocks:
       text: definition_list.rb:8
     - attributes: []
       content: ': "This maps to Kramdown definition lists and AsciiDoc labeled lists"'
+  start_number: 1
 - attributes: []
   level: 2
   text: Fix
@@ -429,3 +432,4 @@ blocks:
     children:
     - attributes: []
       content: Update comments to be format-neutral
+  start_number: 1

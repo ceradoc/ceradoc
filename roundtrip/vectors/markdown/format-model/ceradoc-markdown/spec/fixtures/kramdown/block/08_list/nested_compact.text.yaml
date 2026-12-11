@@ -18,6 +18,7 @@ blocks:
       - attributes: []
         text: Sub sub item
         children: []
+      start_number: 1
     children:
     - attributes: []
       content: Sub item 1
@@ -36,3 +37,4 @@ blocks:
     children:
     - attributes: []
       content: Sub item
+  start_number: 1

@@ -27,6 +27,7 @@ blocks:
     - attributes: []
       content: Proper Markdown model classes handle string representation via the
         serializer layer
+  start_number: 1
 - attributes: []
   text: "**Severity:** LOW  \n**Location:** `ceradoc-markdown/lib/ceradoc/markdown/transform/from_core_model.rb`"
   children:

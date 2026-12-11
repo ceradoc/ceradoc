@@ -58,6 +58,7 @@ blocks:
       text: dlist_definition
     - attributes: []
       content: " parser still uses raw text capture but inline structure is recovered in the ToCoreModel transformer"
+  start_number: 1
 - attributes: []
   text: |-
     **Severity:** HIGH
@@ -380,3 +381,4 @@ blocks:
       text: CoreModel
     - attributes: []
       content: ": See report 10 for DefinitionItem model changes needed to receive this structured content."
+  start_number: 1

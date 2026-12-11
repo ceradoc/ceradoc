@@ -12,6 +12,7 @@ children:
   children: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -124,6 +125,7 @@ children:
       children: []
       content: '`%(<div#{attrs}>\n...#{content}...</div>)`, `"<p>#{...}</p>"`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -134,6 +136,7 @@ children:
       children: []
       content: '`"<!-- :#{key}: -->"`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -144,6 +147,7 @@ children:
       children: []
       content: heredocs for `<figure>/<audio>`, `%(<source src=...>)`
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -154,6 +158,7 @@ children:
       children: []
       content: "`%(<section#{attrs}>...#{content}...</section>)`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -164,6 +169,7 @@ children:
       children: []
       content: "`%(<a id=...>)`, `%(<div#{attrs}>...</div>)`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -174,6 +180,7 @@ children:
       children: []
       content: '`"<!--\n#{content}\n-->"`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -184,6 +191,7 @@ children:
       children: []
       content: '`"<!-- #{content} -->"`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -194,6 +202,7 @@ children:
       children: []
       content: "`%(<a href=...>#{text}</a>)`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -204,6 +213,7 @@ children:
       children: []
       content: '`%(<div#{attrs}>...#{content}...</div>)`, `"<p>#{...}</p>"`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -214,6 +224,7 @@ children:
       children: []
       content: '`"<!-- #{content} -->"`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -224,6 +235,7 @@ children:
       children: []
       content: "`%(<pre#{attrs}>#{content}</pre>)`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -234,6 +246,7 @@ children:
       children: []
       content: "`%(<pre#{attrs}>#{content}</pre>)`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -244,6 +257,7 @@ children:
       children: []
       content: '`"<div#{attrs}>...#{content}...</div>"`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -254,6 +268,7 @@ children:
       children: []
       content: '`"<blockquote#{attrs}>...#{content}...</blockquote>"`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -264,6 +279,7 @@ children:
       children: []
       content: multiline `%(<div#{attrs}>...)`
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -274,6 +290,7 @@ children:
       children: []
       content: multiline `%(<aside#{attrs}>...)`
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -284,6 +301,7 @@ children:
       children: []
       content: "`%(<aside#{attrs}>...#{content}...</aside>)`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -294,6 +312,7 @@ children:
       children: []
       content: "`%(<pre...><code...>#{content}</code></pre>)`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -304,6 +323,7 @@ children:
       children: []
       content: '`"<#{tag}#{attrs}>#{content}</#{tag}>"`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -314,6 +334,7 @@ children:
       children: []
       content: '`"<tr#{attrs}>...#{content}...</tr>"`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -324,6 +345,7 @@ children:
       children: []
       content: "`%(<span class=...>#{text}</span>)`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -334,6 +356,7 @@ children:
       children: []
       content: '`%(<pre class="verse">#{content}</pre>)`'
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -344,6 +367,7 @@ children:
       children: []
       content: heredocs for `<figure>/<video>`, `%(<source src=...>)`
       header: false
+    header: false
 - type: ParagraphBlock
   children:
   - type: TextContent
@@ -352,6 +376,7 @@ children:
   callouts: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:

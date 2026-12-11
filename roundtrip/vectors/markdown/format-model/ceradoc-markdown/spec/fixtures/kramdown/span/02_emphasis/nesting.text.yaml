@@ -267,3 +267,4 @@ blocks:
     children:
     - attributes: []
       text: a b c
+  start_number: 1

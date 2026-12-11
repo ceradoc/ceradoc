@@ -15,5 +15,6 @@ blocks:
 - id: '1'
   attributes: []
   content: Something
+  backlink: true
 - attributes: []
   code: "> special here"

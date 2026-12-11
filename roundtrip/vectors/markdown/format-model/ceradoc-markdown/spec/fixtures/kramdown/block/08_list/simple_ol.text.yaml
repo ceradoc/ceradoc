@@ -14,6 +14,7 @@ blocks:
     children:
     - attributes: []
       content: Followed by another
+  start_number: 1
 - attributes: []
   text: '10.	Followed by'
   children:
@@ -34,6 +35,7 @@ blocks:
     children:
     - attributes: []
       content: and
+  start_number: 1
 - attributes: []
   code: a para
 - attributes: []

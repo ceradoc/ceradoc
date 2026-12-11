@@ -102,6 +102,7 @@ children:
   - type: ListBlock
     source_line: 15
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 15
@@ -244,12 +245,14 @@ children:
           - type: TextContent
             text: Strategy
           content: Strategy
+          header: false
         - type: TableCell
           source_line: 50
           children:
           - type: TextContent
             text: Description
           content: Description
+          header: false
         header: true
       - type: TableRow
         cells:
@@ -262,12 +265,14 @@ children:
             content: ":reference"
             constraint: constrained
           content: ":reference"
+          header: false
         - type: TableCell
           source_line: 53
           children:
           - type: TextContent
             text: Keep path as-is (default)
           content: Keep path as-is (default)
+          header: false
         header: false
       - type: TableRow
         cells:
@@ -280,12 +285,14 @@ children:
             content: ":copy"
             constraint: constrained
           content: ":copy"
+          header: false
         - type: TableCell
           source_line: 56
           children:
           - type: TextContent
             text: Copy file to output directory, update path
           content: Copy file to output directory, update path
+          header: false
         header: false
       - type: TableRow
         cells:
@@ -298,12 +305,14 @@ children:
             content: ":embed"
             constraint: constrained
           content: ":embed"
+          header: false
         - type: TableCell
           source_line: 59
           children:
           - type: TextContent
             text: Embed as data URI (base64) for self-contained output
           content: Embed as data URI (base64) for self-contained output
+          header: false
         header: false
   - type: SectionElement
     id: _document_resolution_resolution_infrastructure
@@ -326,6 +335,7 @@ children:
     - type: ListBlock
       source_line: 66
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 66
@@ -650,6 +660,7 @@ children:
     - type: ListBlock
       source_line: 165
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 165
@@ -885,6 +896,7 @@ children:
   - type: ListBlock
     source_line: 242
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 242
@@ -1136,6 +1148,7 @@ children:
   - type: ListBlock
     source_line: 297
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 297
@@ -1229,6 +1242,7 @@ children:
   - type: ListBlock
     source_line: 304
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 304

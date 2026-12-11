@@ -44,6 +44,7 @@ blocks:
       content: "\n"
     - attributes: []
       content: '{: key="val"}'
+  start_number: 1
 - attributes: []
   code: code block
 - id: other

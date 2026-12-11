@@ -33,6 +33,7 @@ children:
   - type: Image
     src: http://example.org
     alt: Über mich
+    inline: false
     edges:
     - kind: image_ref
       address:
@@ -56,6 +57,7 @@ children:
   callouts: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -134,6 +136,7 @@ children:
       children: []
       content: müde
       header: false
+    header: false
 - type: ParagraphBlock
   children:
   - type: TextContent

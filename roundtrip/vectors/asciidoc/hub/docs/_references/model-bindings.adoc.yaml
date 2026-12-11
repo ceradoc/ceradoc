@@ -160,18 +160,21 @@ children:
           - type: TextContent
             text: Field
           content: Field
+          header: false
         - type: TableCell
           source_line: 37
           children:
           - type: TextContent
             text: Applies to
           content: Applies to
+          header: false
         - type: TableCell
           source_line: 37
           children:
           - type: TextContent
             text: Meaning
           content: Meaning
+          header: false
         header: true
       - type: TableRow
         cells:
@@ -184,18 +187,21 @@ children:
             content: keys
             constraint: constrained
           content: keys
+          header: false
         - type: TableCell
           source_line: 40
           children:
           - type: TextContent
             text: every rule
           content: every rule
+          header: false
         - type: TableCell
           source_line: 41
           children:
           - type: TextContent
             text: The node's exact capture-key set. Matching is by set equality.
           content: The node's exact capture-key set. Matching is by set equality.
+          header: false
         header: false
       - type: TableRow
         cells:
@@ -208,12 +214,14 @@ children:
             content: model
             constraint: constrained
           content: model
+          header: false
         - type: TableCell
           source_line: 44
           children:
           - type: TextContent
             text: every rule
           content: every rule
+          header: false
         - type: TableCell
           source_line: 45
           children:
@@ -224,6 +232,7 @@ children:
           content: |-
             Name resolved through the consuming gem's model registry. `null` marks a
             hook-only rule: the hook's return value is the inflation result.
+          header: false
         header: false
       - type: TableRow
         cells:
@@ -243,12 +252,14 @@ children:
             content: children
             constraint: constrained
           content: captures, children
+          header: false
         - type: TableCell
           source_line: 49
           children:
           - type: TextContent
             text: pure rules
           content: pure rules
+          header: false
         - type: TableCell
           source_line: 50
           children:
@@ -259,6 +270,7 @@ children:
           content: |-
             Attribute => capture-key maps; both feed the same recursive inflation.
             `children` documents the captures that hold nested nodes.
+          header: false
         header: false
       - type: TableRow
         cells:
@@ -271,18 +283,21 @@ children:
             content: defaults
             constraint: constrained
           content: defaults
+          header: false
         - type: TableCell
           source_line: 54
           children:
           - type: TextContent
             text: pure rules
           content: pure rules
+          header: false
         - type: TableCell
           source_line: 55
           children:
           - type: TextContent
             text: Attributes fixed by the rule, as JSON-compatible values.
           content: Attributes fixed by the rule, as JSON-compatible values.
+          header: false
         header: false
       - type: TableRow
         cells:
@@ -295,12 +310,14 @@ children:
             content: raw
             constraint: constrained
           content: raw
+          header: false
         - type: TableCell
           source_line: 58
           children:
           - type: TextContent
             text: hook rules
           content: hook rules
+          header: false
         - type: TableCell
           source_line: 59
           children:
@@ -311,6 +328,7 @@ children:
           content: |-
             Attribute => capture-key map assigned as captured: never inflated and
             never sent to the residual.
+          header: false
         header: false
       - type: TableRow
         cells:
@@ -323,12 +341,14 @@ children:
             content: via
             constraint: constrained
           content: via
+          header: false
         - type: TableCell
           source_line: 63
           children:
           - type: TextContent
             text: hook rules
           content: hook rules
+          header: false
         - type: TableCell
           source_line: 64
           children:
@@ -339,6 +359,7 @@ children:
           content: |-
             Name of the hook that performs the rule's semantic step. Must be declared
             in the table's `hooks` map and resolved through the gem's hook registry.
+          header: false
         header: false
       - type: TableRow
         cells:
@@ -351,12 +372,14 @@ children:
             content: optional
             constraint: constrained
           content: optional
+          header: false
         - type: TableCell
           source_line: 68
           children:
           - type: TextContent
             text: variants
           content: variants
+          header: false
         - type: TableCell
           source_line: 69
           children:
@@ -369,6 +392,7 @@ children:
             Capture names that may be absent. The inflater expands the rule into one
             binding per present/absent combination, each carrying only the raw and
             capture assignments its key set names.
+          header: false
         header: false
       - type: TableRow
         cells:
@@ -381,12 +405,14 @@ children:
             content: scoped
             constraint: constrained
           content: scoped
+          header: false
         - type: TableCell
           source_line: 74
           children:
           - type: TextContent
             text: stateful rules
           content: stateful rules
+          header: false
         - type: TableCell
           source_line: 75
           children:
@@ -397,6 +423,7 @@ children:
           content: |-
             When true, the hook receives the document-scoped context as its second
             argument (the Markdown ALD/IAL scope).
+          header: false
         header: false
       - type: TableRow
         cells:
@@ -409,12 +436,14 @@ children:
             content: group
             constraint: constrained
           content: group
+          header: false
         - type: TableCell
           source_line: 79
           children:
           - type: TextContent
             text: multi-inflater grammars
           content: multi-inflater grammars
+          header: false
         - type: TableCell
           source_line: 80
           children:
@@ -427,6 +456,7 @@ children:
             Inclusion tag. A rule tagged `group:` is built into an inflater only when
             its tag is requested; untagged rules (shared between the block and inline
             grammars) are always included.
+          header: false
         header: false
   - type: SectionElement
     id: _specification_versioning
@@ -535,6 +565,7 @@ children:
   - type: ListBlock
     source_line: 93
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 93
@@ -663,6 +694,7 @@ children:
   - type: ListBlock
     source_line: 105
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 105
@@ -715,6 +747,7 @@ children:
   - type: ListBlock
     source_line: 120
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 120

@@ -48,6 +48,7 @@ blocks:
       content: " Nokogiri post-processing removed from "
     - attributes: []
       text: ClassicRenderer
+  start_number: 1
 - attributes: []
   text: |-
     **Severity:** MEDIUM
@@ -145,6 +146,7 @@ blocks:
       text: id
     - attributes: []
       content: " attribute but no logic to generate one from the title."
+  start_number: 1
 - attributes: []
   text: 'The result: headings without explicit anchors have no `id` attribute. The
     TOC builder in the HTML renderer generates link targets from heading text, but
@@ -353,6 +355,7 @@ blocks:
       text: id
     - attributes: []
       content: " until post-processing"
+  start_number: 1
 - attributes: []
   level: 3
   text: 11F. Current workaround
@@ -406,6 +409,7 @@ blocks:
       text: id
     - attributes: []
       content: " from the title text. The generation logic should live in one place (the transformer), not in each format gem's renderer."
+  start_number: 1
 - attributes: []
   text: 'Example:'
   children:
@@ -458,3 +462,4 @@ blocks:
       text: element.id = section.id if section.id
     - attributes: []
       content: " pattern already handles this — the fix is adding the else branch."
+  start_number: 1

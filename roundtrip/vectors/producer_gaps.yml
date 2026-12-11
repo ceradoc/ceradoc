@@ -4,273 +4,177 @@
 # this list can only shrink. Never add an entry to make CI green.
 ---
 asciidoc:README.Docker.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:README.Docker.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/block-title-attrs@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/block-title-attrs@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/dlist-attached-admonition@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/dlist-attached-admonition@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/inline-escapes@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/inline-escapes@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/nested-content-blocks@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/nested-content-blocks@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/table-colspan@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''Ceradoc::AsciiDoc::Parser::PositionedString''
-  but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/table-colspan@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''Ceradoc::AsciiDoc::Parser::PositionedString''
-  but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/unicode-punct@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:adversarial/unicode-punct@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:ceradoc-docx/README.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:ceradoc-docx/README.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2018-08-24-metanorma-wins-stevie-awards.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2018-08-24-metanorma-wins-stevie-awards.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2024-07-09-metanorma-cli-1.10.2-release.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2024-07-09-metanorma-cli-1.10.2-release.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/configuration.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/configuration.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/custom-blocks.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/custom-blocks.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/custom-inline.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/custom-inline.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/ruby-api.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/ruby-api.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/schema-system.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/schema-system.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/troubleshooting.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_guides/troubleshooting.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/architecture.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/architecture.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/getting-started.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/getting-started.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/model.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/model.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/parsing.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/parsing.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/serialization.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/serialization.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/transformation.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_pages/transformation.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/api-reference.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/api-reference.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/bindings-hooks-contract.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/bindings-hooks-contract.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/extension-points.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/extension-points.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/feature-matrix.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/feature-matrix.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/limitations.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/limitations.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/model-bindings.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/model-bindings.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/output-formats.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_references/output-formats.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_tutorials/basic-parsing.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_tutorials/basic-parsing.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_tutorials/document-modeling.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_tutorials/document-modeling.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_tutorials/round-tripping.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_tutorials/round-tripping.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_tutorials/serialization.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/_tutorials/serialization.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/guides.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/guides.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/index.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/index.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/pages.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/pages.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/references.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/references.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/tutorials.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:docs/tutorials.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/admonition@format-model:json: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/admonition@format-model:yaml: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/definition-list@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/definition-list@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/inline-markup@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/inline-markup@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/link-and-xref@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/link-and-xref@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/listing-block@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/listing-block@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:edge/nested-ordered@format-model:json: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:edge/nested-ordered@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:edge/nested-sections@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:edge/nested-sections@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:edge/nested-unordered@format-model:json: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:edge/nested-unordered@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
-asciidoc:edge/paragraph-no-trailing-newline@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/paragraph-no-trailing-newline@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/table@format-model:json: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''Ceradoc::AsciiDoc::Parser::PositionedString'' but should
-  be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/table@format-model:yaml: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''Ceradoc::AsciiDoc::Parser::PositionedString'' but should
-  be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/title-only@format-model:json: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/title-only@format-model:yaml: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/unicode@format-model:json: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:edge/unicode@format-model:yaml: 'Lutaml::Model::IncorrectModelError: attribute
-  ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
 asciidoc:examples/README.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:examples/README.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:examples/documents/article.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:examples/documents/article.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:examples/documents/basic_document.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:examples/documents/basic_document.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:examples/documents/technical_documentation.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:examples/documents/technical_documentation.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:roundtrip/corpus/iso/rice2023.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:roundtrip/corpus/iso/rice2023.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:roundtrip/corpus/iso/rice2023/body/body-en.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:roundtrip/corpus/iso/rice2023/body/body-en.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:roundtrip/corpus/iso/rice2023/document-en.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:roundtrip/corpus/iso/rice2023/document-en.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.awi.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.awi.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.cd.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.cd.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.dis.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.dis.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.fdis.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.fdis.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.np.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.np.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.prf.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.prf.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.wd.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-en.wd.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-fr.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
-asciidoc:roundtrip/corpus/iso/rice2023/document-fr.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/00-foreword.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/00-foreword.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/00-introduction.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/00-introduction.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
@@ -304,9 +208,9 @@ asciidoc:roundtrip/corpus/iso/rice2023/sections-en/09-marking.adoc@format-model:
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/09-marking.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/00-foreword.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/00-foreword.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:
-  attribute ''content'' value is a ''String'' but should be a ''Lutaml::Model::Serializable'''
+  attribute ''content'' value is a ''Array'' but should be a ''Ceradoc::AsciiDoc::Model::Base'''
 asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/05-sampling.adoc@format-model:json: 'Lutaml::Model::IncorrectModelError:
   attribute ''content'' value is a ''String'' but should be a ''Ceradoc::AsciiDoc::Model::TextElement'''
 asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/05-sampling.adoc@format-model:yaml: 'Lutaml::Model::IncorrectModelError:

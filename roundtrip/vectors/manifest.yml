@@ -2,11 +2,11 @@
 generated_by: rake roundtrip:vectors:seal
 schema: 1
 counts:
-  format-model/asciidoc: 3
+  format-model/asciidoc: 26
   format-model/markdown: 234
   hub/asciidoc: 83
   hub/markdown: 234
-  total: 554
+  total: 577
 entries:
   asciidoc:README.Docker.adoc@hub:
     layer: hub
@@ -19,6 +19,17 @@ entries:
       input: caa5ddd57d11e0c92a7d947ff9f6ad2a52e878cd98efea685e7274ba31039c02
       json: 4034d90bd41847d2cd74457093ecfe47cb3463ab8bc25ed5faa2033fa8c28b5a
       yaml: 5e33418a0e7b663744803738695d36db257f74cdd76087ef57489e7b8f1c347b
+  asciidoc:adversarial/block-title-attrs@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/adversarial/block-title-attrs.input
+    sealed:
+      json: asciidoc/format-model/adversarial/block-title-attrs.json
+      yaml: asciidoc/format-model/adversarial/block-title-attrs.yaml
+    sha256:
+      input: 7ada3078d58774bd1a88acc5f2ea298cd07da58ae84073672ba6ffed3ac1e9d9
+      json: c80627ec589a31908fa510f681dd2de5690ff3951fbedc5c55945e7f47a36b0a
+      yaml: d4385ef8e5eafee9b2305fabae1b9e7edf814863786c522eb0d6df0f12879c89
   asciidoc:adversarial/block-title-attrs@hub:
     layer: hub
     format: asciidoc
@@ -30,6 +41,17 @@ entries:
       input: 7ada3078d58774bd1a88acc5f2ea298cd07da58ae84073672ba6ffed3ac1e9d9
       json: 68e43196b8404ca0ba8b2d63f53c1ae5a9da75e4a54d21f68f1e0a7a16984705
       yaml: 990143a116ebf5ace02e785806df0661d980eaaa5e0fef39d460803beea55fde
+  asciidoc:adversarial/dlist-attached-admonition@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/adversarial/dlist-attached-admonition.input
+    sealed:
+      json: asciidoc/format-model/adversarial/dlist-attached-admonition.json
+      yaml: asciidoc/format-model/adversarial/dlist-attached-admonition.yaml
+    sha256:
+      input: '096bc760842025e9f556925093bc325508fe4ffe3a1effbed078bd114abdf885'
+      json: fcdb856126fb21b30ebed8e7ef0013f847db6be488b03fef4e69029c46d5f164
+      yaml: 3e5a5caecbec4833dd3fd78c489b6d6f00c48231dc3b29717e3b609b14fffa3d
   asciidoc:adversarial/dlist-attached-admonition@hub:
     layer: hub
     format: asciidoc
@@ -41,6 +63,17 @@ entries:
       input: '096bc760842025e9f556925093bc325508fe4ffe3a1effbed078bd114abdf885'
       json: d9598f3def6e89190f6028aad9d2c8fe5c1f8197cfab7cb217637f4502afd51d
       yaml: 87138d942a2feba90b1e8cb27ec3248b4399f6d8061b3cf395f25248119cac41
+  asciidoc:adversarial/inline-escapes@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/adversarial/inline-escapes.input
+    sealed:
+      json: asciidoc/format-model/adversarial/inline-escapes.json
+      yaml: asciidoc/format-model/adversarial/inline-escapes.yaml
+    sha256:
+      input: 972dbba8797e05a0410daa8704a56b5ae69b460ff0447dcc9420df927d96b24c
+      json: ae6ccb6f48040a8947b929048a13538ec8f05e709a6644c2fe4b2a1e43070ddf
+      yaml: 05cff587e4cc85a38e5898f3ad628b6c83849edaaab38be0919ba95e3efed4c8
   asciidoc:adversarial/inline-escapes@hub:
     layer: hub
     format: asciidoc
@@ -52,6 +85,17 @@ entries:
       input: 972dbba8797e05a0410daa8704a56b5ae69b460ff0447dcc9420df927d96b24c
       json: c1cbf5168a65c21998021a26b2a7b95fcc0bc4717f20937d28127c084f9265fe
       yaml: 1e5e86f44c363b07e262497bd54ebb3305c38684964f930f91873e69e346f0df
+  asciidoc:adversarial/nested-content-blocks@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/adversarial/nested-content-blocks.input
+    sealed:
+      json: asciidoc/format-model/adversarial/nested-content-blocks.json
+      yaml: asciidoc/format-model/adversarial/nested-content-blocks.yaml
+    sha256:
+      input: 61b719babbc556eb993b497333ca6b30a9fbadc3d298a38a78f046af3c85c3fa
+      json: bffbe1bcd070baa78b9f379f5257c91c82c8bc17c16bbd1bb25283907d0e954f
+      yaml: 3a48ca01d09d40e40d80ddcb4fbc319473fad2cf4d1a25fd39fa866a76cbfc9e
   asciidoc:adversarial/nested-content-blocks@hub:
     layer: hub
     format: asciidoc
@@ -63,6 +107,17 @@ entries:
       input: 61b719babbc556eb993b497333ca6b30a9fbadc3d298a38a78f046af3c85c3fa
       json: 6a804b61d5f772f2de772264f17da12900f9ac40e0e12b996bc9cff134ccf007
       yaml: 51bf47d3d8ed79ba16ece5c5d50e645cac4ad7d0ce993dc820fdb36fb2c8031e
+  asciidoc:adversarial/table-colspan@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/adversarial/table-colspan.input
+    sealed:
+      json: asciidoc/format-model/adversarial/table-colspan.json
+      yaml: asciidoc/format-model/adversarial/table-colspan.yaml
+    sha256:
+      input: 28972442d8382a774b0639013018573273e6a2896f7c2269cfe0f7b5aad21c44
+      json: 3cf94e45fc68545dbbef598f1faf95d22d7ec32b7e4e5a24531bdcfc54862d3c
+      yaml: '0819b9033a4d56277e82b3ec75ecc9504988536e2d73a78190a9ec5cbb08c6ce'
   asciidoc:adversarial/table-colspan@hub:
     layer: hub
     format: asciidoc
@@ -72,8 +127,19 @@ entries:
       yaml: asciidoc/hub/adversarial/table-colspan.yaml
     sha256:
       input: 28972442d8382a774b0639013018573273e6a2896f7c2269cfe0f7b5aad21c44
-      json: 2df177f1fa94d7452dfb92942f059fc7c7c8d1883c40b5adc24a47a1b6f27a0e
-      yaml: 520ca556f8342a534350b357705744dad9e92c3a96a9e71e05be7217a81fbbd2
+      json: 5b29ff4fc50feefb49170ecb174a9ae7b91c88d516d9fe985ad123d410c9e4da
+      yaml: 74f496f65483486f764f752b85c2963fa5bdc66658d83391877a044f608cb18f
+  asciidoc:adversarial/unicode-punct@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/adversarial/unicode-punct.input
+    sealed:
+      json: asciidoc/format-model/adversarial/unicode-punct.json
+      yaml: asciidoc/format-model/adversarial/unicode-punct.yaml
+    sha256:
+      input: f12276317f57009f770d639ed6c70b1c5cbf4881c6c2a1c97a053899bc68394e
+      json: cbe65c4b698a2166496224beb51c8974f39dd5e690855bb819ab7108c4899788
+      yaml: 207734e8a89fc3c39183214de1e669219709e7d2809b0dc3e173e76e76235b1c
   asciidoc:adversarial/unicode-punct@hub:
     layer: hub
     format: asciidoc
@@ -94,8 +160,8 @@ entries:
       yaml: asciidoc/hub/ceradoc-docx/README.adoc.yaml
     sha256:
       input: 259ea57591b5266b785a7070b06e09c1dd3f751756dd42fa6430561f0955b79a
-      json: 831b43647fb6a9df455fbe747ae5431f5be20d9fbe6bb02f628766fc29cf53e5
-      yaml: 1d95ee241a6563c7539d12117639ec39d29b20da63d6a1673e18ef9308aa06df
+      json: ecd07b6add810307fe61a44847fdd7cc8264535e2e6188815f02bba635d75384
+      yaml: c0229947860eabc6cea64de1bdc93b27c17e31391c0953733d25f85647928384
   asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2018-08-24-metanorma-wins-stevie-awards.adoc@hub:
     layer: hub
     format: asciidoc
@@ -105,8 +171,8 @@ entries:
       yaml: asciidoc/hub/ceradoc/spec/fixtures/metanorma_org_posts/2018-08-24-metanorma-wins-stevie-awards.adoc.yaml
     sha256:
       input: 1a164fd403400e30c3977e480733ff9e6dcebf327648cb1aaec5cb44e17ae7c4
-      json: '009d86e7bf425071a1ca4ca019eb4b428f671dc6b475c9ec9c41655897bae194'
-      yaml: 71bf3dd2c37eefc43562d660332a29daa2455e60ae015df096cddfb81cda3e44
+      json: 93bbafddcf26e9be04ce22aa29370b717871d008040c15c8d7cee22a20fe1615
+      yaml: 265d264d260f596544ccc1cf17d08dfa9d8ce6d05306c5c237e7136aba480402
   asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2024-07-09-metanorma-cli-1.10.2-release.adoc@hub:
     layer: hub
     format: asciidoc
@@ -116,8 +182,8 @@ entries:
       yaml: asciidoc/hub/ceradoc/spec/fixtures/metanorma_org_posts/2024-07-09-metanorma-cli-1.10.2-release.adoc.yaml
     sha256:
       input: a1b5bd85ff64cdbb99bcf59910db150e200ce2312c1ed51e32f2666238e85f9b
-      json: e012799b14b437e8031a6480142be29d01ad6792413d42276d4062a23f8630df
-      yaml: 37b814407b746317ff6baf54fdab20622914d789af8f37961eb84670aabb5727
+      json: e968a763685e548e9d04173a5e4c2bf4aa757bcd6d18cc039167a809b0b2b438
+      yaml: baa747bab8f7facb54dc6f72e36159b7b57db12eea9ced9fba2a89b4c6ab8693
   asciidoc:docs/_guides/configuration.adoc@hub:
     layer: hub
     format: asciidoc
@@ -127,8 +193,8 @@ entries:
       yaml: asciidoc/hub/docs/_guides/configuration.adoc.yaml
     sha256:
       input: 253ce77a99b76d10ef8cdf64a077e7d3507c50f20604a0ff2e4e27f6ab913cfe
-      json: 845cce9e2efc3a46042765e8616d5c3ad2699c8ae7518796f6012db5148a74a7
-      yaml: 1fbab1dbddc07042ec4d0e8859cf3d51127b98dd8d42ce6f3f6bdd2f9edf4990
+      json: 59534d55054e7595de4872fc3f857f05564146cc56d9cb7335ff0526d655d68b
+      yaml: 18a7ff03ea3f830383ba4b8f9e245478cebca9c29f751667b5317ed9f25df18e
   asciidoc:docs/_guides/custom-blocks.adoc@hub:
     layer: hub
     format: asciidoc
@@ -138,8 +204,8 @@ entries:
       yaml: asciidoc/hub/docs/_guides/custom-blocks.adoc.yaml
     sha256:
       input: 2cc51828467327e51ffa524285c3b498b552467c50ac43dfe71a1bebdf96fd77
-      json: 4a90ae4c0131f89518c6a2f5119fda6c84fd0bf45002b22f99702e5ce6e0283a
-      yaml: c4fd891afd78bb4a764c51556227e9acfa474d2446c8d5bd46e4ec4754f4a6d8
+      json: bbd470cb6df824a677fcffa95a722898aa8a88a0188596d03805d60fa4863f8f
+      yaml: b768481b812f496bc04ba461cad1a7e713779a7419c573a296a287c46fad21a2
   asciidoc:docs/_guides/custom-inline.adoc@hub:
     layer: hub
     format: asciidoc
@@ -149,8 +215,8 @@ entries:
       yaml: asciidoc/hub/docs/_guides/custom-inline.adoc.yaml
     sha256:
       input: 346c76dde38f69db5c1807d73aa2d8116a225ad4beb0d52b3b419e8bdce606f7
-      json: c33fbe9b34f231d78831dbb10b8d021de10655b5ee7635bafac88523b9cf64c9
-      yaml: 70a8ec16634f47f720c8e7bfe82f6f4492f7b6b69e8963cb187073333120206a
+      json: 1473b525a20e5992127cf5f2801aecee56a9fde9736fdee3c244663003690164
+      yaml: 223057c23a3eb72d4efedd287ac6b0277b4e96adc627af7f32718758ff5ef976
   asciidoc:docs/_guides/ruby-api.adoc@hub:
     layer: hub
     format: asciidoc
@@ -171,8 +237,8 @@ entries:
       yaml: asciidoc/hub/docs/_guides/schema-system.adoc.yaml
     sha256:
       input: 945240a8882d969a82fa55afa9d1d4307a8345ad7064fcbcf07c0c6dce614d92
-      json: 2c958ab6447e36830b2b9ab1511ee7bc23dba51e1a4db7688000a7992d0f5cff
-      yaml: 06665c39b11723cda2389da95521add9569f0f56764acfa05d56823abf456210
+      json: 1ba428dd993eb1f5c88717172b85b20ba6daf8b800e5fe2d1ffa739429e8ed76
+      yaml: 7529f8f4c5d216412371e31c45d8a6d6d89ed676081a390c8b9277678dc2223e
   asciidoc:docs/_guides/troubleshooting.adoc@hub:
     layer: hub
     format: asciidoc
@@ -182,8 +248,8 @@ entries:
       yaml: asciidoc/hub/docs/_guides/troubleshooting.adoc.yaml
     sha256:
       input: 5f6ac056ca3ab0b8c0b0a539e4f5fa6a63565b3c034c36353590bb27eeb38109
-      json: 68a817150945ea84f688bbde21237a12e11628b52c631fdebb71ecb69e7b0b2e
-      yaml: 3a55cf67d4307c2a7572c90445316ba6493aad8129c7a90195c556bfc1134f0d
+      json: 2068649077c8e5edf3bb70c6c77160097d72b2c547adefa774f6514bbb522d29
+      yaml: 5a1365ef05ec72a0ce6761038a6d24b2ddefa02e4d00641163676d92c0af81df
   asciidoc:docs/_pages/architecture.adoc@hub:
     layer: hub
     format: asciidoc
@@ -193,8 +259,8 @@ entries:
       yaml: asciidoc/hub/docs/_pages/architecture.adoc.yaml
     sha256:
       input: 83b72cbf2ee7876be98ca93113002bb040d133b4cb9a588a2f062fc21e295f83
-      json: edf4bf097943257fc706ad634f0797d2240cdb67307a4bd50eb9330c804880e0
-      yaml: 32876daf89df3f7d29357f10b8eb15f58f3697a1d1b5b63e67ffdfdb83559c51
+      json: f8782216b0dcd014e304dc728b022f13287706d6b668118710c00e2316885f45
+      yaml: eaee5df7bd8157b0b76de74c9fd77497c65edfd7b8b9a4b472b9916a67d7761e
   asciidoc:docs/_pages/getting-started.adoc@hub:
     layer: hub
     format: asciidoc
@@ -204,8 +270,8 @@ entries:
       yaml: asciidoc/hub/docs/_pages/getting-started.adoc.yaml
     sha256:
       input: e09db403ce77acdcc5a54118ef23b46198e5ac81701c8885d0232334c44628c6
-      json: 70b3020026f04fa3bf13c4e06ec85588857f8dcda1a15cc118c8fa01e86f9a91
-      yaml: 6baf6e84d5ee14836f6daca11eccea2979af3c17ba53c7efe4872b7cf0189cc6
+      json: 940841c84f3bf30b9ac2c31ad401902ac23aac6fa42143decc15e2500bd2a141
+      yaml: da22ea9ae3361d99fa13b0df53c7508929864c882a7e0c6f8736729051a10b20
   asciidoc:docs/_pages/model.adoc@hub:
     layer: hub
     format: asciidoc
@@ -215,8 +281,8 @@ entries:
       yaml: asciidoc/hub/docs/_pages/model.adoc.yaml
     sha256:
       input: 0e899aa6b4028f9be875257348730362db590941fc4093279d4317115989800e
-      json: d0494f2dba7fc0713d48ace6aabaa504717d19e2594a3a05be72c2860152bed0
-      yaml: 791ce4c731888dd830c492c32b3cce98e76448563272d13e5cdb70749967ce3e
+      json: 67ccbb99130ce2fdddadde81d7e1566512f6b3496b5ade8322a74fe55ba894fc
+      yaml: 1ea09dcf0f760798284e1490862670901eb8b029b4d7c050a12e61e2ba42f081
   asciidoc:docs/_pages/parsing.adoc@hub:
     layer: hub
     format: asciidoc
@@ -226,8 +292,8 @@ entries:
       yaml: asciidoc/hub/docs/_pages/parsing.adoc.yaml
     sha256:
       input: 89d5f57859e12ecd2b261c83a0f43d6c7350a3467abd05df760bcd6933d7bffa
-      json: 66d282942492803700f21f9111318f7da5b6af205b70be44ea5ecf399cab7107
-      yaml: fc4a1a3403d58167b004c895cdb77c7288b36ea16822bd88eb6af777b911c9ac
+      json: fc2d869a64389b6581724eeb91884ecdea44fbb511fef53154cb11cfa7378205
+      yaml: d426c1c93a6fc998e1df38dd45d174e333abee84a5000b5a17272cf98b509720
   asciidoc:docs/_pages/serialization.adoc@hub:
     layer: hub
     format: asciidoc
@@ -237,8 +303,8 @@ entries:
       yaml: asciidoc/hub/docs/_pages/serialization.adoc.yaml
     sha256:
       input: 285b09f9be44c5fdbd5ac72489e454cd26f8d7a4784a1ec3efae1651dddd5504
-      json: d3890a4ba37061751031a6e944571aa52bb38932da87be4a1166fd7b83fe8c7d
-      yaml: 3bb003a85fbd41595b00bc8814fe8d5f730f1ee282ad4cb2dd510e727d6a4732
+      json: 4b1a1e8a91f3fc1958664e55bea4071addc8ce4a44faba64fc3092b98e5117ca
+      yaml: d39a53e0ef7730bcc409e968a5b77c707fb16d8f7831b6dc80e7b80e587559fb
   asciidoc:docs/_pages/transformation.adoc@hub:
     layer: hub
     format: asciidoc
@@ -248,8 +314,8 @@ entries:
       yaml: asciidoc/hub/docs/_pages/transformation.adoc.yaml
     sha256:
       input: 4e3a744903213cc088e417687289a5175299768b2ba0ceedbe94fc0e0e2efd6a
-      json: a2959542a00d4a96e194ec588acfcd58e0f7749da00b1af0f566e6a675e6773f
-      yaml: 0af542e2dc9168772ef4a458c9e613dc9a4bd0e102ea02c7f4a4149f1cb3c8b3
+      json: 6dfb9097a7c7789c2bc63469665f6366162a6e7d14c24b5bb5a6cb2fd2e0b5a6
+      yaml: 3fb2e00ec60118c8a9115f6bb8ce1eeea39476b0cba4bec5247bbc036b8db6bc
   asciidoc:docs/_references/api-reference.adoc@hub:
     layer: hub
     format: asciidoc
@@ -259,8 +325,8 @@ entries:
       yaml: asciidoc/hub/docs/_references/api-reference.adoc.yaml
     sha256:
       input: b2af4b2f4a8781fc951e664e59d609fd239b5fed07a9afe74fecc1cff0995d98
-      json: 69ed90fe8d3b23dc998179127d6fa8a414f80b7964a23ca4b304975fcbb3adf3
-      yaml: fd3caea3e3e1a728569b493f8cf02dc04e342dfb1b75792a251ed514eac05128
+      json: cc2fc5839b206b0bc7f6f59dd8e51568570a33b68e4aa36d7030dd49bdf0835d
+      yaml: 925c75ba763256f9e59946fb5b924e5a4ae16b9bb1ab28b90e6d374c30e956aa
   asciidoc:docs/_references/bindings-hooks-contract.adoc@hub:
     layer: hub
     format: asciidoc
@@ -270,8 +336,8 @@ entries:
       yaml: asciidoc/hub/docs/_references/bindings-hooks-contract.adoc.yaml
     sha256:
       input: f52043dc21b13ba2acdea6bf5c0da991b46d9cfa4a6ed9986ac295c44244c32b
-      json: 23c48cb3bd9b3c02a72f6bdecfb118b8bd9a00cc83fbdaa6b74f582908c09074
-      yaml: 16b80514642f66b4e47f2bc4d5aaa00575384cb70100b0da7d0e0a6d9497acc0
+      json: e7d8b5abbe575e264bd3f46d762e66ce419de8416c07daa89126d04433a2f9f9
+      yaml: 3517a3f2e40204ad5786b36b2a62f07adf740d9ac98f6f7787b9db4c0f5d0d19
   asciidoc:docs/_references/extension-points.adoc@hub:
     layer: hub
     format: asciidoc
@@ -281,8 +347,8 @@ entries:
       yaml: asciidoc/hub/docs/_references/extension-points.adoc.yaml
     sha256:
       input: b96214cb733888641b14a4e253e9748ddd05cead7ffbf5c8d28d8b0a23521798
-      json: b398a548912686745d6419cb3a00a11514836a60ff136fb29c6f80e9d65441c4
-      yaml: eff31c4a8e790544889f5adab57818777755aab68af937666f81c550d7d7a6db
+      json: 1196ddcaa9fff489ccdc876186ff01f652cefa54e8ef9e707240d6857023b049
+      yaml: cc2516d069005ca6977e408c1c4f826a08d3783d076acf6e520d78492f8d7912
   asciidoc:docs/_references/feature-matrix.adoc@hub:
     layer: hub
     format: asciidoc
@@ -292,8 +358,8 @@ entries:
       yaml: asciidoc/hub/docs/_references/feature-matrix.adoc.yaml
     sha256:
       input: 2b79d896bf1fe1b095fec5e6da373985af75168c1ffc91ffeb979134cb1a1aa2
-      json: 1d2393910a2ab36c0c37bc03659ec3cfb45a90e5981b2c7be2c312b40842083e
-      yaml: a77e518b291a9cae8a0bdf204b9ee3a9798543f4be132ac0da1e097dd70e69d8
+      json: '0947127491a8036492bf7b4a7a84b6d3e1fddd50c4fa083f6882528e25ce8c06'
+      yaml: d7bc240de99fcbdff0d27a4d1d82b0fa076799be28faf98342fa42ff0b76f8f2
   asciidoc:docs/_references/limitations.adoc@hub:
     layer: hub
     format: asciidoc
@@ -303,8 +369,8 @@ entries:
       yaml: asciidoc/hub/docs/_references/limitations.adoc.yaml
     sha256:
       input: 55ca8b93d259e1f4dd6543db9251f355c2aa800b4f4403fd0e9b5db066634d4d
-      json: 734ba9cab2cb0f7d4864f8283c5cc6dd78ac5231c2676fdd043622af08dfae5a
-      yaml: 8d530d2e4f79ff9175a47d1d01ca768b6cf7f297f592e3606c71d2ad02c290c7
+      json: 1ded5e38496e90766a95c574c49a787bc0e7f9d9bb47fcd96a9eee587f962387
+      yaml: abde237076005aed89b62a30e7df3ec250f63bb338234f0bffda1ea593cf892d
   asciidoc:docs/_references/model-bindings.adoc@hub:
     layer: hub
     format: asciidoc
@@ -314,8 +380,8 @@ entries:
       yaml: asciidoc/hub/docs/_references/model-bindings.adoc.yaml
     sha256:
       input: 48fb59a31904cc8475fb55d1494ffe2655dcd509205a50d3dacff9d9ee2a4964
-      json: 195b6722b84bb7f8d94d4225edea98881fcc9f2d6238549518e935741b567d28
-      yaml: 388f3864c69c21148ed260611a6f39861b3e5388ad529033d90ef04b4842f4a1
+      json: 16a698d1fca01ca26836b420be2f246dbac31fedc11fd16079a892d6ed932075
+      yaml: '082e83342389fbf97c74490c37b3dc82fa127e72c8a470f198732a18344c3404'
   asciidoc:docs/_references/output-formats.adoc@hub:
     layer: hub
     format: asciidoc
@@ -325,8 +391,8 @@ entries:
       yaml: asciidoc/hub/docs/_references/output-formats.adoc.yaml
     sha256:
       input: 53fc6f3d8404a13833c58a03cbdfb8b4e27081d224ec95ee8cbbbffde83d1496
-      json: 37f6d9995e485172a559d0c20963422d227526456b462fdb224435acf29e80a8
-      yaml: bc87ab2fbe5d7a196c51401a11dfb73b044f2e4fbeb47554148fdfd50d6a346e
+      json: e1e02a88848f15d5e38645ee2542ca7fc907feb22d9ef166f11ebb4d120b1856
+      yaml: 9d3af5dcb9d9c0abc8e60a2ff39863253edad5368e7e670b036f46e6f7a672e6
   asciidoc:docs/_tutorials/basic-parsing.adoc@hub:
     layer: hub
     format: asciidoc
@@ -336,8 +402,8 @@ entries:
       yaml: asciidoc/hub/docs/_tutorials/basic-parsing.adoc.yaml
     sha256:
       input: 8ad02d939db23c270e7d6074b8bad4c1dbe407ec3619b52b626f007aa3fe082b
-      json: ccc72beaf6819e0775f26c0132b2263e50586e8ec6d6be9c37e3b2083267cc75
-      yaml: 5c34d6ead95d7828447f01f7465aad8873febf71a4c9b934ab58835f53cef6c8
+      json: 01c4f156956f64cd26ec39c0abfca570f5dc6c7301721decca19f1bbe586dd54
+      yaml: 425b5d54d50b18e03444619e0f40b8d287731bdd8442c41921986ad69bc4909b
   asciidoc:docs/_tutorials/document-modeling.adoc@hub:
     layer: hub
     format: asciidoc
@@ -347,8 +413,8 @@ entries:
       yaml: asciidoc/hub/docs/_tutorials/document-modeling.adoc.yaml
     sha256:
       input: e59a3e6c9ccc3ab8c2cbf065cd97c0a7a5d985821f0595e9c49c9ac79c57e247
-      json: 5103ddcd1463059d1dfdba3ec39c3e69718bf0262d1049ff0765fb7f20d7fc9d
-      yaml: 2445a03198a73c8785956c8aad2638637a672e34333cf668ce52bc1849bde687
+      json: 12a837043a8bfe6878f7dd53b8a93919a745eed7e08711a1713f2e19ba9f3b4e
+      yaml: 5d015d310d526384292cd8759bff4224c224bcedbeca906c03f8042a5b3bffd4
   asciidoc:docs/_tutorials/round-tripping.adoc@hub:
     layer: hub
     format: asciidoc
@@ -358,8 +424,8 @@ entries:
       yaml: asciidoc/hub/docs/_tutorials/round-tripping.adoc.yaml
     sha256:
       input: 160e428bcc8ee1f312b014f37bcbe89cf4b3ed445caf76ac4c2c5273dfb0b711
-      json: f19607cc2bc819711d14f636ff8e6bdc9e9852a3fecacbe5f40eb56b73c47237
-      yaml: 62f22a2b1ffb2f00e8dd44e62ea43a03c999cb4ead5ae0bb3c26d775ba1b3c5a
+      json: 7db8731a50f2e5e60c6ebf1452bd49579872d6017754e0239f7b66472533abd7
+      yaml: efda1463d1d7d5351cb6d15728aeb696d71f793dba4bdfd429999105417dafa7
   asciidoc:docs/_tutorials/serialization.adoc@hub:
     layer: hub
     format: asciidoc
@@ -369,8 +435,8 @@ entries:
       yaml: asciidoc/hub/docs/_tutorials/serialization.adoc.yaml
     sha256:
       input: 22535330e25d2805974e6d3146b72f3be054e1a24a168d63d604e5a9b2acffbe
-      json: 1f0a860651fb02bbfdd4b13eb260d3819839970a2da728324187622d5a8ed014
-      yaml: 2c8e568f9357066ef604fc04264010cd2a814bbffbab9332d12b8533d3432372
+      json: 15878a7eaf74db25522ac87488dac725cacfd36fbfcf46cdd5a0f5bffa8720ee
+      yaml: 7bbc0dc1fda59d4e27daad75d15f0dcecc2f85916662c84b9c7f5269e3c7c70d
   asciidoc:docs/guides.adoc@hub:
     layer: hub
     format: asciidoc
@@ -380,8 +446,8 @@ entries:
       yaml: asciidoc/hub/docs/guides.adoc.yaml
     sha256:
       input: cfdd260cf6fc900f0046828d3c4523107df7fdc905f658d122265ac96e3063ba
-      json: a39bc1fe42a9d81174146135d3a6fc03989024b1b94a23e493e3933900f73753
-      yaml: e0375e10c36cf024cc4e76e4f5292b684647e7266539f520a69b93881fb81f64
+      json: 6aacc640110828c92220d9ca8277d613c92bcca2b37e2d70c80eefedda982e08
+      yaml: 0aacd62617b56c62d4c537d199064b3643d33aab1dc5d18daadf96652515f648
   asciidoc:docs/index.adoc@hub:
     layer: hub
     format: asciidoc
@@ -391,8 +457,8 @@ entries:
       yaml: asciidoc/hub/docs/index.adoc.yaml
     sha256:
       input: d3908d88f8dcebe7bd15ba7036d76cb2e1ae03ea48c7f59dd21a744c3f8f426c
-      json: 3cdccedc63bbd0901eac0166ee56d1ebb7b5be6a32af779f397bb9bc84c1baff
-      yaml: 553f9f24c1b255f5a335732da7dd32831db395e4b1447e96981a465481b3f267
+      json: d1eb42935d4a4cdf16befa7daeb3d73f06b2bdf57a60ee51cc588623bef73ca0
+      yaml: 5042958960313e3450b9b5b5cf737cdef9e845a54d5bdf3dfa3a0438b45a28fa
   asciidoc:docs/pages.adoc@hub:
     layer: hub
     format: asciidoc
@@ -402,8 +468,8 @@ entries:
       yaml: asciidoc/hub/docs/pages.adoc.yaml
     sha256:
       input: bc0944bb56370e978a70970cbb6530e6ee84cb785a4a5f3052a56b7a8911e14f
-      json: 44c4a091cd168c41011bfba4d571e26267392ec5ed157c5c7c36f2e4fb18f901
-      yaml: 21d230a336776f81031d0d3354e93d9f98378270bf40b5044351812744e6680f
+      json: '08b386247c438dbf7f12e7009b2ce2e8756d2b58dcaf1d8a3ab0a0b2023cfdff'
+      yaml: 59f6e839d4c3b54a13dc02709c8e9e00a4b7052c9d6bf43d1d03ba3ccca4c7bb
   asciidoc:docs/references.adoc@hub:
     layer: hub
     format: asciidoc
@@ -413,8 +479,8 @@ entries:
       yaml: asciidoc/hub/docs/references.adoc.yaml
     sha256:
       input: 67585c9ecce7fbf0a1fc8aaf21d56bb7445b706ba1b0d676edf827e7b3e7e565
-      json: b0e01c00482c68a3a85e307d8432e6ecf9eace4ae04054591841a0ac9d267f39
-      yaml: 5b30f1eb4a709065e31112db7e09b416697b672353a48c657b228e70b40e52d7
+      json: c8dbed2f47acedfc2f4b9d5eaad537b3449b043282c523ced47bcfb614f747a8
+      yaml: ec5f1dc3a81a62729b61f63d43cae7f91af5ca12de7299e19f297285b0fd826f
   asciidoc:docs/tutorials.adoc@hub:
     layer: hub
     format: asciidoc
@@ -424,8 +490,19 @@ entries:
       yaml: asciidoc/hub/docs/tutorials.adoc.yaml
     sha256:
       input: 2639805329373aaf6f95acdf26367827a91030034d55a18203463d76e9bdeab9
-      json: 95fd8b80175519586eb6b6cb32e00660bdacc42df753f414bff6f57fe74eae8c
-      yaml: d31db0e5da7d888a2efc4bd40b9e69d4c7f54b51c0d2c036591fa2af40282e0d
+      json: 69009702bc67039171c6222c8d17d7d46adf03602aaeb40aaaac98a7862adaae
+      yaml: 1a31827baf8e4fd871f77f92f3260daa7adcc77ba3eb5a110df9b9a1e9afbb44
+  asciidoc:edge/admonition@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/edge/admonition.input
+    sealed:
+      json: asciidoc/format-model/edge/admonition.json
+      yaml: asciidoc/format-model/edge/admonition.yaml
+    sha256:
+      input: 0b386d51846194a20626216ee9ac45150528e8120b9298f8d98be6f5be0cc578
+      json: 2ec2a59118c8badc7e10c20b2148b4d9beb21fac74301b839daf1f5fe9049174
+      yaml: d9328865306ce3064a136ad054eaa7723bad1353d317e40baed1caa3481a1a3b
   asciidoc:edge/admonition@hub:
     layer: hub
     format: asciidoc
@@ -459,6 +536,17 @@ entries:
       input: 6a3cf5192354f71615ac51034b3e97c20eda99643fcaf5bbe6d41ad59bd12167
       json: 4e68af941ee5809dacdec7f1a92268e3f089d31db38530e8e055100cea19375d
       yaml: a8b8170ec64dd121665392023ce254bc3333683144352fb087a7bf2db9733c8d
+  asciidoc:edge/definition-list@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/edge/definition-list.input
+    sealed:
+      json: asciidoc/format-model/edge/definition-list.json
+      yaml: asciidoc/format-model/edge/definition-list.yaml
+    sha256:
+      input: 791cb9c8af76d2638078ff066f89d43179f8195af29325bd632e5cd6164ef56c
+      json: 20c5b866a5a586d56e8983bb6dcf895d6e91c5156067d84dcea2f544193f2595
+      yaml: 9d7b32ccc9b852cd096ac597c697a2d76f34ac6b57463573a301b317ec341526
   asciidoc:edge/definition-list@hub:
     layer: hub
     format: asciidoc
@@ -492,6 +580,17 @@ entries:
       input: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       json: 4e68af941ee5809dacdec7f1a92268e3f089d31db38530e8e055100cea19375d
       yaml: a8b8170ec64dd121665392023ce254bc3333683144352fb087a7bf2db9733c8d
+  asciidoc:edge/inline-markup@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/edge/inline-markup.input
+    sealed:
+      json: asciidoc/format-model/edge/inline-markup.json
+      yaml: asciidoc/format-model/edge/inline-markup.yaml
+    sha256:
+      input: 70388b23e774996cfc44b36ec50bae1bfff76d1afe4feaf785d9b18b056991d0
+      json: 21fe60bcbe816f8ed2bf7fad0fdb238d7528ee406fb4c318ef19ae76d383545a
+      yaml: f2512904b0cecae53522b09f461504c485121b78c89b81a6d83343ece12c1853
   asciidoc:edge/inline-markup@hub:
     layer: hub
     format: asciidoc
@@ -503,6 +602,17 @@ entries:
       input: 70388b23e774996cfc44b36ec50bae1bfff76d1afe4feaf785d9b18b056991d0
       json: 302d457b1e74eb5f25b3cb0afa03308b580802ec700749a22c0abda9be8e732c
       yaml: 8ee6c1bdfe45700e616d58fa11994856bb15a2658a6d8b639e5a512e260cdc95
+  asciidoc:edge/link-and-xref@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/edge/link-and-xref.input
+    sealed:
+      json: asciidoc/format-model/edge/link-and-xref.json
+      yaml: asciidoc/format-model/edge/link-and-xref.yaml
+    sha256:
+      input: c7c2d2a621a02f0a06b2ced59b9cc8f03cceb150221b891bc80eb0d5014640ae
+      json: 356ced75373b4074f4f85a04462055ad71dc9d6fd093557276171235fe6146c9
+      yaml: 017a1e3908aed267398bd53aa942cd6e7100634874e449f094c1107939e5ad93
   asciidoc:edge/link-and-xref@hub:
     layer: hub
     format: asciidoc
@@ -514,6 +624,17 @@ entries:
       input: c7c2d2a621a02f0a06b2ced59b9cc8f03cceb150221b891bc80eb0d5014640ae
       json: 5e5c2746d959f5205c3291f936a251c3658b182549de8e5da87c7650f782fd88
       yaml: '07569f58dd84aa53c0264da497be755cffc1d86f9c8d88d2f34d6c347fbb4c53'
+  asciidoc:edge/listing-block@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/edge/listing-block.input
+    sealed:
+      json: asciidoc/format-model/edge/listing-block.json
+      yaml: asciidoc/format-model/edge/listing-block.yaml
+    sha256:
+      input: 0bf61b525dba421ad2ce72f89c9e5e7747fce82dc8694c084aef379e40c4702c
+      json: '0192df081b0691d3596f020c23b3cc6f132c8f7d27fde5546d14939c3545596a'
+      yaml: f7aed9916c2955fac6ff2f04b38fa9ee91a2341229fed1747f29e6d48a250f3a
   asciidoc:edge/listing-block@hub:
     layer: hub
     format: asciidoc
@@ -534,8 +655,8 @@ entries:
       yaml: asciidoc/hub/edge/nested-ordered.yaml
     sha256:
       input: d42642e41f261b6114b785df11208098e5f1a7317d01113f55abb51ad8d6621c
-      json: 40826a0228b37628081cbd5bb7412f16fcc900945eece3dabc3cc07fc6d72c8d
-      yaml: eb2d2bf54c2484800760b8e22d97b68f261cf3e96918319b32bff329f2877173
+      json: f9bf93557d794bc7105c9810354fccf28ebbe54f9287e257370dd2d0ed4d8669
+      yaml: bdd61a8750a4c16441581e5c9a9fccce1cfa1d928338be503cbafe51917a09ea
   asciidoc:edge/nested-sections@hub:
     layer: hub
     format: asciidoc
@@ -556,8 +677,19 @@ entries:
       yaml: asciidoc/hub/edge/nested-unordered.yaml
     sha256:
       input: d1208f80425ec95bf077f08be4b64a7766ca4ca7d4d873cd16a1e7c5aa77c7e6
-      json: 4e6697a074f795f42802635b50d09776225e1f6ec32b9333b63fa6d84174362b
-      yaml: 0c37fdde0f381beb8e910becc9d1b72d0aedd7a6936d5d7120374d25585382be
+      json: c3141ebd16bbce34b55e708b2874d5640281cabd710748ff159ee9b9fdc6a91a
+      yaml: a3a6f127a728d281b8133eead61f6087394a1d3d6ad6349775708a7487a50583
+  asciidoc:edge/paragraph-no-trailing-newline@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/edge/paragraph-no-trailing-newline.input
+    sealed:
+      json: asciidoc/format-model/edge/paragraph-no-trailing-newline.json
+      yaml: asciidoc/format-model/edge/paragraph-no-trailing-newline.yaml
+    sha256:
+      input: 24caeaa8bf1a53e07a040ec866f680c7af019ffa1a4a9b545bd4dcc609395722
+      json: b53e8e8248177c49226e151c9af2881d4fe5e671758f64acfd232cfe9f478392
+      yaml: 9d7b5ea7bbba9601f4a1ffbca08e97b1efcfc111daa99bcce52c41f5c75d24db
   asciidoc:edge/paragraph-no-trailing-newline@hub:
     layer: hub
     format: asciidoc
@@ -569,6 +701,17 @@ entries:
       input: 24caeaa8bf1a53e07a040ec866f680c7af019ffa1a4a9b545bd4dcc609395722
       json: 808e8d90cf4d7df4bebbc0d114ec29be49a19f6f7d0fc15ed93557525a0f5241
       yaml: 21768071a3a6dd669516360c7292472ba7a491d8cc890964dfd341802c08b83f
+  asciidoc:edge/table@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/edge/table.input
+    sealed:
+      json: asciidoc/format-model/edge/table.json
+      yaml: asciidoc/format-model/edge/table.yaml
+    sha256:
+      input: e81c711c2bc4198dc1bb3011c30cf2c7256d1870a394fedd016ac6e53151458c
+      json: 2efbb63662667b0e01f89eda1f05a1baf317c0afba11c310a69417d1506f792c
+      yaml: c8b83d5ee43b48b487f83c9866acc5ca42979002257540c668dbe4d724e89dca
   asciidoc:edge/table@hub:
     layer: hub
     format: asciidoc
@@ -578,8 +721,19 @@ entries:
       yaml: asciidoc/hub/edge/table.yaml
     sha256:
       input: e81c711c2bc4198dc1bb3011c30cf2c7256d1870a394fedd016ac6e53151458c
-      json: ee2aad79f2b9206c17c78ad63bb9b8643357ad2de9775fd6840f593501fd24f2
-      yaml: bfe5be3a281072282f0421f171bc65ffabef03277b10c39f3cd07c9605d5bd0a
+      json: cbb10fee57721d226260d167c53cb6684375565a7da2c344a0fb66d3522120da
+      yaml: cd85d7ddfe8a6a60ef1308513032f2bfe96f45fcbde2d5244fd68ce05c2bb134
+  asciidoc:edge/title-only@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/edge/title-only.input
+    sealed:
+      json: asciidoc/format-model/edge/title-only.json
+      yaml: asciidoc/format-model/edge/title-only.yaml
+    sha256:
+      input: 7bdd385da155529b4d74c5be7b487cfae209c922e6eb0665d49d1ce3a33803f3
+      json: f0dd7351e9d7927240f1a8a47dcafc8ec8774feea0998bf280b6edcbb7571e19
+      yaml: 7ed2bed5d4fb8f8a0f5aaa409c6bf0e09a6bab0b2858e479f4a0830cb98c75a0
   asciidoc:edge/title-only@hub:
     layer: hub
     format: asciidoc
@@ -591,6 +745,17 @@ entries:
       input: 7bdd385da155529b4d74c5be7b487cfae209c922e6eb0665d49d1ce3a33803f3
       json: 30f734d2ddee573a1db846698ed0b5e5d4ac66380addf46c799f43bfbdd12be1
       yaml: 1d65a8b6f67f26317133a7b890b5128f7a5543b17b04dbf1e9bfbfbac50b5ae0
+  asciidoc:edge/unicode@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/edge/unicode.input
+    sealed:
+      json: asciidoc/format-model/edge/unicode.json
+      yaml: asciidoc/format-model/edge/unicode.yaml
+    sha256:
+      input: 4ec3ad1ba94ef91b3131df8a73e8d8ef20cf4c49f42c4c8b135ca9bfa56ec77d
+      json: b8c0146591d4197d3c5222130d31f69f56ef7669bc730f505a2ef0d320fee6e8
+      yaml: f2c26b262543016b5af8d39c32e9f47fd56a4b67e463d971285361c67c733d70
   asciidoc:edge/unicode@hub:
     layer: hub
     format: asciidoc
@@ -611,8 +776,8 @@ entries:
       yaml: asciidoc/hub/examples/README.adoc.yaml
     sha256:
       input: 2120c4d12c47d440a1103fea76214ed7b7e71f790ea9b22a772a2928930928bd
-      json: 9cac650bfe67f7f31f52c9e7d5a07b4933d6cf34a8b5e86760b4d86fc2d8501e
-      yaml: 3cf442837c51c907a7053dc13a12a46a35499ac744f37e41db2dee6d0a4c0d43
+      json: ac815ad6a8699e6d939ba921e11111ad77b3502cb9f3dd408bc96b2273eab691
+      yaml: 5edf2bf210e072ae8b67b7235ef9bb2fe5de9596f5ae9e4dbc6796cf75a46c41
   asciidoc:examples/documents/article.adoc@hub:
     layer: hub
     format: asciidoc
@@ -622,8 +787,8 @@ entries:
       yaml: asciidoc/hub/examples/documents/article.adoc.yaml
     sha256:
       input: 2d0fc4b10698e2199133907ba9bcacda82ae1523d654dd6fe30d31fb4319fcd1
-      json: 27918d341673e66aad0cc2edf48ae706072cc2b151260d35e064681589593926
-      yaml: f918203873cd4ccc6f93b86b4c7a8bde4f199b708ed6ccc700bc6b6dad33e168
+      json: bde9d2dd00c52886805ec367ce07b588cf5734d3da9d5c13ab4c8e863850af1e
+      yaml: 2302c2a1a9ff82645250f4a4bdee4d169ecdfd6e3a50d74153ae3523e744cdf3
   asciidoc:examples/documents/basic_document.adoc@hub:
     layer: hub
     format: asciidoc
@@ -633,8 +798,8 @@ entries:
       yaml: asciidoc/hub/examples/documents/basic_document.adoc.yaml
     sha256:
       input: 6f9399d593b2ef2e6f773e7705f9da86761a39390cbba6de5a98e5eb43013216
-      json: cb1dc9cfa05037a2ab7854793d93242fac6ee9a81da9f77deb1d046c05684250
-      yaml: 38b13e599199a47149290ecdafffc039784b8d0627831cc2d1e3398a514639f6
+      json: 05f9f42920a475724bcd9d92ad020fb4a58224587074183590c30f5819032c7c
+      yaml: 5f7b6707a62a4e048fee4da7877fb1d498885f9f39849c529e5143f7e13cb023
   asciidoc:examples/documents/technical_documentation.adoc@hub:
     layer: hub
     format: asciidoc
@@ -644,8 +809,8 @@ entries:
       yaml: asciidoc/hub/examples/documents/technical_documentation.adoc.yaml
     sha256:
       input: 494bd3b9714d88f3deb13f0da5988c247046e893d785a12ce0de0b8fa029a4e0
-      json: 06afa578e7549db60a29752e743acb03ea29d4ac7c8acd9613bd86f49596432d
-      yaml: 6844afaddedef1da1ffbb7cb0fb28e77e800814d7a6ed01db919245e2c170938
+      json: e627135a94686167cc64f50c90714147dda3a588ede1946e54342b929495bd95
+      yaml: f8e51e474618f4d4b1b0e959dc8720ba3f067d714fe2df4439fc13bdaf215fe0
   asciidoc:roundtrip/corpus/iso/rice2023.adoc@hub:
     layer: hub
     format: asciidoc
@@ -655,8 +820,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023.adoc.yaml
     sha256:
       input: 8409595d8bc386891ed4ccb3dd24df0d055215f5d3bd7a65e1558e3d3d37157d
-      json: de231b5683b6bc4cf2f8dee6cb473f7746b547164c1502e5ee6042e7d5951bc0
-      yaml: 4da65e5b7537f7c92f6b2fb4359714cb2fd3073c8b5b884ed9e5a0004f4159f6
+      json: 33166c3822c278c8d0c175522b33369905b7696da5f2577bbb2a8b5369efb5d5
+      yaml: 4bc6d828f929a90e0f44b44745c15b729eeb6ff1247a070ff3f62a6176665cd2
   asciidoc:roundtrip/corpus/iso/rice2023/body/body-en.adoc@hub:
     layer: hub
     format: asciidoc
@@ -666,8 +831,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/body/body-en.adoc.yaml
     sha256:
       input: 6034455b54ec21368e68e2cae025ad90eb5b64ec6cfb22f70d63b123b1745db1
-      json: 9282f9558f809c2a75b809085e82e2ec6c94ab269ebbd2e7384b046f9f00cfb4
-      yaml: b93f5f07e04a19b5e2814e53690456db6a29ca5f626df57d7ef067d76f841a47
+      json: 114888de852231e878ae3a776e5f75be16bac93f8d288f07434e2fba52a7e36f
+      yaml: '09e48a3edd1774a207b7b8b8f61e23324bdbeaf84635961b42fc4bd882359a64'
   asciidoc:roundtrip/corpus/iso/rice2023/body/body-zh.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -699,8 +864,19 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/document-en.adoc.yaml
     sha256:
       input: 8409595d8bc386891ed4ccb3dd24df0d055215f5d3bd7a65e1558e3d3d37157d
-      json: de231b5683b6bc4cf2f8dee6cb473f7746b547164c1502e5ee6042e7d5951bc0
-      yaml: 4da65e5b7537f7c92f6b2fb4359714cb2fd3073c8b5b884ed9e5a0004f4159f6
+      json: 33166c3822c278c8d0c175522b33369905b7696da5f2577bbb2a8b5369efb5d5
+      yaml: 4bc6d828f929a90e0f44b44745c15b729eeb6ff1247a070ff3f62a6176665cd2
+  asciidoc:roundtrip/corpus/iso/rice2023/document-en.awi.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.awi.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.awi.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.awi.adoc.yaml
+    sha256:
+      input: 2ff45c933b85f7f2cee910b8fb034b71360f4ff1b0733ec0d4ccfbad7368f03c
+      json: d13182937f420330ff17a52c1e6ef2fc3d93f2959bd8e8c1d1982f905531389a
+      yaml: 6016c092a53d9d9347099c5bcd4991221d3f1ca9ae2e1a0f4ee787ddf9bf8459
   asciidoc:roundtrip/corpus/iso/rice2023/document-en.awi.adoc@hub:
     layer: hub
     format: asciidoc
@@ -712,6 +888,17 @@ entries:
       input: 2ff45c933b85f7f2cee910b8fb034b71360f4ff1b0733ec0d4ccfbad7368f03c
       json: f27a569322523fcb4ec8ed8cd8b5fb6a94991bb7a54099c2935a3493c65b329b
       yaml: f01f39532dc7b2f571730d9316cdcff521aa338dece71f97ddc0a25c8514bf3a
+  asciidoc:roundtrip/corpus/iso/rice2023/document-en.cd.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.cd.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.cd.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.cd.adoc.yaml
+    sha256:
+      input: 41c4ecb20bcad612741e503bf99512e876250b00067ee7ef8146a59e4496b837
+      json: 3a806e7d54f7d9823cc944cdf3a2d90127e0345e3ed23338027193e425ea555f
+      yaml: 683910521c696b0cefdb8707c971bfb24576ac503ff687c1e5e0774ab50e2858
   asciidoc:roundtrip/corpus/iso/rice2023/document-en.cd.adoc@hub:
     layer: hub
     format: asciidoc
@@ -723,6 +910,17 @@ entries:
       input: 41c4ecb20bcad612741e503bf99512e876250b00067ee7ef8146a59e4496b837
       json: 41c40b0f6275cf8732d81ca4592200d1c44b87f4f4dc927c5dbaf24db92832a4
       yaml: 93c3899fd644989a7ba35d9f850a2f603f90c1dd1d45ee61b80f79a6b5b59bad
+  asciidoc:roundtrip/corpus/iso/rice2023/document-en.dis.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.dis.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.dis.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.dis.adoc.yaml
+    sha256:
+      input: a9638d61f4120adf4b4a4452e522c360a066822e62aea8185cfbcddd17376925
+      json: 7cd3f70652da42f2244f81b31976ffa6327ab654d74f691346af71f35fd458b5
+      yaml: 49bd806ea3c9c9f798d5c879fbeed8ae8cb54eb5c9036a0f1723308e420ce67f
   asciidoc:roundtrip/corpus/iso/rice2023/document-en.dis.adoc@hub:
     layer: hub
     format: asciidoc
@@ -734,6 +932,17 @@ entries:
       input: a9638d61f4120adf4b4a4452e522c360a066822e62aea8185cfbcddd17376925
       json: be7bba8a723b4f5375cfef20956230b11687ce6df8917f7815bab605b0fb3180
       yaml: efa715298be8e79b06bb57c9bdb70782a0e52fc4c8cca15efa98f8886159859a
+  asciidoc:roundtrip/corpus/iso/rice2023/document-en.fdis.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.fdis.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.fdis.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.fdis.adoc.yaml
+    sha256:
+      input: 2c59a4088aa2e2bd25bcc3da67156dd861bfe36ac190f3dcf78d378f21dfe9b9
+      json: ecdda0d96b1779fbdb593eb54e4552e56c068004d74cd601ce35ea5616a365fe
+      yaml: 68ea73cde72b7cc24d2788da1cc1dc1bcfd2907668980e69f20363229df530e2
   asciidoc:roundtrip/corpus/iso/rice2023/document-en.fdis.adoc@hub:
     layer: hub
     format: asciidoc
@@ -745,6 +954,17 @@ entries:
       input: 2c59a4088aa2e2bd25bcc3da67156dd861bfe36ac190f3dcf78d378f21dfe9b9
       json: b7aae915c747638a843edfb220725de4bcbffdbea16433862da60ed54e4a6935
       yaml: aee386c2327147d4a25c7c6b37222d244bf72791da3a5587bce8ab21f162816a
+  asciidoc:roundtrip/corpus/iso/rice2023/document-en.np.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.np.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.np.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.np.adoc.yaml
+    sha256:
+      input: c88dd45a2306b543272e19fbb34281db1eb17b78bc76346846de583fa61dfd68
+      json: cf8314ca215796a016e864ef90f91eb92895456f91d8212d105cc861778b15b7
+      yaml: 30406f832b82831889b86d07911d90f0050c0bea77a1bfded7c28ca453ada002
   asciidoc:roundtrip/corpus/iso/rice2023/document-en.np.adoc@hub:
     layer: hub
     format: asciidoc
@@ -756,6 +976,17 @@ entries:
       input: c88dd45a2306b543272e19fbb34281db1eb17b78bc76346846de583fa61dfd68
       json: 04f417fc3d72ab99c2da28d6e5033abff8dd42ae8185ca9e75e778daf9d70b09
       yaml: 405fa081f44ceac503a2ae79e84192ce62801b507e4153b44f971721a33d6112
+  asciidoc:roundtrip/corpus/iso/rice2023/document-en.prf.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.prf.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.prf.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.prf.adoc.yaml
+    sha256:
+      input: e6d42dd3501a214f302ca50b6b50097bb222c630d1ce14c4eed7c44ec6e92fdd
+      json: 559e8e56da14201ab0513c00d833ed73db9b6398ddc0f98679871ad4fd34d326
+      yaml: b48a8aa3236680d4d8a61dd2c58fcc1ff37b888d17f6e348d3d7717fde6d2cdf
   asciidoc:roundtrip/corpus/iso/rice2023/document-en.prf.adoc@hub:
     layer: hub
     format: asciidoc
@@ -767,6 +998,17 @@ entries:
       input: e6d42dd3501a214f302ca50b6b50097bb222c630d1ce14c4eed7c44ec6e92fdd
       json: 92374d6b25d25757df71fb525f2b93314eab625c1a041a066f626a8dc90f3642
       yaml: 2140d66277e57817b649e42ab0aaa041d089061d6e5ee4f3f6d65ee1232dab24
+  asciidoc:roundtrip/corpus/iso/rice2023/document-en.wd.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.wd.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.wd.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-en.wd.adoc.yaml
+    sha256:
+      input: 82390daac823eda34f4d6dfe5b34828e6445af9c395c08c4aa762d6471b14c7d
+      json: e5508b341ccb4bc0bd5cb303b8eae74b2423a97d42ce6d8967f5838964f38535
+      yaml: 771697fa9a12975282e69038741eddf59ef15332bdf9f76eed76b632d1d05537
   asciidoc:roundtrip/corpus/iso/rice2023/document-en.wd.adoc@hub:
     layer: hub
     format: asciidoc
@@ -778,6 +1020,17 @@ entries:
       input: 82390daac823eda34f4d6dfe5b34828e6445af9c395c08c4aa762d6471b14c7d
       json: 63d5e74bb40e7e61c85503051715a6af13a6193c517a3719288f92c614aec056
       yaml: a4ec8409e860a72c5668479939ff5acdf857ae2acc16619fb222f7ce14a988e5
+  asciidoc:roundtrip/corpus/iso/rice2023/document-fr.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-fr.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-fr.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/document-fr.adoc.yaml
+    sha256:
+      input: 75e0509f21736de63d0924d82cf1787824babff1b57b63fc9325af6b7fb99cb3
+      json: d9504bd3168257ad6b35e2cbde10a84a4b97f6eed91208ad1ec6dcd36fbe5f13
+      yaml: ca7d9a065d4eaa78a8f0e9d13616e12fb43bd78bfe137bb6273850bf0cde5691
   asciidoc:roundtrip/corpus/iso/rice2023/document-fr.adoc@hub:
     layer: hub
     format: asciidoc
@@ -798,8 +1051,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/00-foreword.adoc.yaml
     sha256:
       input: 28a1dd2804fce0034da5ae8b9ffef877ff9e188d54028ba01cae347470da552e
-      json: 257f85d055828164583c0bc1d98570e8560bfae9b9534a92e8b85e71cd84e826
-      yaml: e131717269da75a77af480378f5a9c7656025185992ec1d2be687751cfe1f6c5
+      json: 01ec8aaff5c81152f0a37a73df7ff6694c194b968d13ae9800309e104ab58455
+      yaml: 583ccb8d2ab1ceaeba222562334f728e1924abeeb4a05b0151ee5c689a0028e3
   asciidoc:roundtrip/corpus/iso/rice2023/sections-en/00-introduction.adoc@hub:
     layer: hub
     format: asciidoc
@@ -809,8 +1062,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/00-introduction.adoc.yaml
     sha256:
       input: 0ad2b3297bdecaab4b26bdee3addf0a6aafa3153e9a6f0f1fc043e20798f0514
-      json: dea7a1cad90b95edd7eb9ab6fcd426472a2e2b217b1994ce28b50688587dbe8b
-      yaml: 1770fbbc29f33a156fdc7b6931e8e261fecf9c23a1d9754ee6981e0f08a60c02
+      json: '09b21f596c06d2536d0ecb99537e36557fa73428518c35c163f9a97027f86e51'
+      yaml: af30c08f7eb3cd5a675d17ed74734156c643ea1d7dc73c2efa589f3f496b2b3a
   asciidoc:roundtrip/corpus/iso/rice2023/sections-en/01-scope.adoc@hub:
     layer: hub
     format: asciidoc
@@ -820,8 +1073,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/01-scope.adoc.yaml
     sha256:
       input: a3c3f25f5440ce53dc74dcbb7af3e207b8959d285280bf8955592a9a883ee117
-      json: 7f9a0a22af5c8132cd6544bc8b85299861df03d54dc20bcdd914526baed45c61
-      yaml: a72f4cc554d3488f352c822c5aa5a40296813b3b3afc96027904183526431069
+      json: 702c309aa5286e4ca3204dbdcb8ef550693354d27a6c0ffbe9a41dabe5c0a0d8
+      yaml: ec9274906c07eb0759628d94720a4a5208986c1c1954d2d7f1d3640b883c3123
   asciidoc:roundtrip/corpus/iso/rice2023/sections-en/03-termdef.adoc@hub:
     layer: hub
     format: asciidoc
@@ -831,8 +1084,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/03-termdef.adoc.yaml
     sha256:
       input: 597e8f1e48f515a76b999cf02254008f36b1a1ea3ee1160ef6377feaadcf9107
-      json: d125898eead2363ae2217d93260f85ea7a1d55bbf02bb700d3bbed25f7c13f25
-      yaml: bf7c4bd6dab65848a1f649ff2c2908dcc38cb4cd7ec51c17fa8c3ff64e41f295
+      json: 9f092f8442272bde062bc027886400ea55ec5da24e0974e14f9b636157ac37d0
+      yaml: db3c9672833d8bd6f473a96eb3d9fa438fadb33f61e66f0a26ca89126dec0342
   asciidoc:roundtrip/corpus/iso/rice2023/sections-en/05-sampling.adoc@hub:
     layer: hub
     format: asciidoc
@@ -853,8 +1106,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/06-testmethods.adoc.yaml
     sha256:
       input: 407e81573c17dc9959f721463434cfa2e80281e1204e0b1c61e5d49cbddd42e0
-      json: f443d5e7cf39de91c26c7da9f8b6464d4bc4362d04a808d68f4e73fbf21bf45a
-      yaml: 0f99c233ea9597768d48bbaae0b2e214df31f973689e09845fe1e4a37aa80d0a
+      json: 528e7cf46d52d6be4a102794da45dbd5a667af36ad18fd256fae8eee04ffd330
+      yaml: '09dce537c74cfa508faaf2361947ba8695547a53da7a0018172d4fcf6c60af1e'
   asciidoc:roundtrip/corpus/iso/rice2023/sections-en/07-testreport.adoc@hub:
     layer: hub
     format: asciidoc
@@ -864,8 +1117,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/07-testreport.adoc.yaml
     sha256:
       input: db647bd64f2a6616bd999288016e66ac330c9a7201bbc44420f80f5ad0197ec3
-      json: d389ac2180bcc1d4b316bbed24c82c8f12be4159d828ac60ae1ff0ea03334294
-      yaml: a71db2f2e0842b5df25a8ed1871cace92215cdd50726a18993d4660de487c3fc
+      json: 0f499fdc3a3b17cd43a903899646774b7f817e6105c3cd3f8b0c2441de69c5f1
+      yaml: 4b5abc8fc3d3ab8af3d0cd854d822b45af65af6f5975d84eef3d94d86ba0e0ef
   asciidoc:roundtrip/corpus/iso/rice2023/sections-en/08-packaging.adoc@hub:
     layer: hub
     format: asciidoc
@@ -886,8 +1139,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/09-marking.adoc.yaml
     sha256:
       input: f71938c533c442157763a1b047b593425c06cbfa96437610b2eab5c2000a5f7d
-      json: 795c5daf92177e615ef5b41767901ddad29a096358b73d6c02d8d18cb399b3b6
-      yaml: 94f7b6634f7c039d077d7cc6a15410065a5c23fa54b89240c7d665f6a1046eaf
+      json: c511f7eb9246f69f1a6705331308e52a7ba95a19f9ba49234af6d592b71d0fa8
+      yaml: dd267ebbe75dfb23aa7f283763c0ca9140c0b15d8801e1e0f6fc02fd03af88b8
   asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/00-foreword.adoc@hub:
     layer: hub
     format: asciidoc
@@ -897,8 +1150,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/00-foreword.adoc.yaml
     sha256:
       input: d5b1dde64efd00470670901b14dd3e2f663974fb9fa11ac45d2cc0377dadd82e
-      json: d0cca8a11738a50b29e225ff972e70131a2e3933b72afdcdc2c6fbf72d57925c
-      yaml: 81ed6c0f70e8ff5909c4c0253f32779579948734dcc4a170e8dfc78c13670839
+      json: 902abc9585ce588ebabc4768de90b4910c1783c7784a9d55fde58f4c34cc2102
+      yaml: 0f1f74d108c13530b014476386c3987cdd2c9c147d4d2185dc1f13bc12f02d25
   asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/05-sampling.adoc@hub:
     layer: hub
     format: asciidoc
@@ -919,8 +1172,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/06-testmethods.adoc.yaml
     sha256:
       input: 7c9d0ec81e93138b0ea0f05183c0ca590509988f22a0d2b4e75516981ef0de9b
-      json: 897430dc4512c9df2dfa2b472be5756e8e92a4d5d011c1e531723eaea0a51289
-      yaml: 298814d9583af53f82d01e9b4d141c608bcb09e3e6e2974d4f66d18b8aa38899
+      json: 0ed5c56ebb56e8799146bab10c3aea4853383e8aec64196ccea2fd00b2a1933a
+      yaml: 3bf5a1bd131647819bc43d9d2729499f0ab1d4439f0647126f35a75111b908b2
   asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/07-testreport.adoc@hub:
     layer: hub
     format: asciidoc
@@ -930,8 +1183,8 @@ entries:
       yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/07-testreport.adoc.yaml
     sha256:
       input: cd49f5f41266ee5a8457ad55d70d43df5cfd88deb82e42ad48fcdfc917b626a2
-      json: f4c438319b4c1da0633f0222f3f5be27e221229a8c64933cf46f0b5301c0139d
-      yaml: c7970f9b2890b84c438e2dbf2b779f4da456d9bb3743a54cefbd60c9babe4830
+      json: 41eedda08fe0d619f425baf58291013e3561f2f541a083dfe118b78f8df1fa11
+      yaml: 908097cf6d67d9993ff2f078c98875058ac3d2a6469b89d83091a59fd29db39c
   asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/08-packaging.adoc@hub:
     layer: hub
     format: asciidoc
@@ -963,8 +1216,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/01-core-ascii-delimiter-leakage.md.yaml
     sha256:
       input: 474555e956a8dfaf0085ff9e705a9964b1ddacc9e7c79df1f50f8600ec5a1651
-      json: d259957f8ac4a7388217ca8b0f1653e14aa1ab95484ded1e79168143cbc37d41
-      yaml: bbeb493c983bcedb558b5c14eb1e98e7d49e4cd06ca51bb67e9fd94675eb6073
+      json: fb7256e496d45e2bcad56e7095db6aeb7790116067167cc342dfdf9a49675ac6
+      yaml: 7a9fdfc76173d8fdb2698fc28b3fcbdf6d03fe3942781323b58d857fbae74b18
   markdown:BUGREPORT.model-driven/01-core-ascii-delimiter-leakage.md@hub:
     layer: hub
     format: markdown
@@ -974,8 +1227,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/01-core-ascii-delimiter-leakage.md.yaml
     sha256:
       input: 474555e956a8dfaf0085ff9e705a9964b1ddacc9e7c79df1f50f8600ec5a1651
-      json: 0557ace07f027b303b623e13127b522fe12f17865b9a813697e3022f09c3db43
-      yaml: e5e66b5ea65006de94d3f0b08add546d857339b065d85520dd5be25a761be5c9
+      json: c5f9849f7d74bd1c5cd8aaf318225a62a5adb006891408171110a052554a72b7
+      yaml: 8d8bc94f4a4adc5358f1daea93dbc5593037ca6e8b8402ed89512fe53d4726da
   markdown:BUGREPORT.model-driven/02-core-type-redundancy.md@format-model:
     layer: format-model
     format: markdown
@@ -985,8 +1238,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/02-core-type-redundancy.md.yaml
     sha256:
       input: 1b16084f4c3a178c50c03713ab9927686a46d4b360b264aa6b0d59a3df926196
-      json: b255a35bcf020b6298fc327d9e1594c9e0273f913d40d32b429ec404e43d8802
-      yaml: 9bcce4db543e70aa77a94227397c6b210c797f3f31fe4f86ad002e9925e95327
+      json: 8e1e6af402fb6a988064cabc9c23da46b36979dd826b9bfb74ebad5e08e5737f
+      yaml: d060d92950a5133a163a16e6626c3c9bdaa4263b9f3571ca77370827564cdbb7
   markdown:BUGREPORT.model-driven/02-core-type-redundancy.md@hub:
     layer: hub
     format: markdown
@@ -996,8 +1249,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/02-core-type-redundancy.md.yaml
     sha256:
       input: 1b16084f4c3a178c50c03713ab9927686a46d4b360b264aa6b0d59a3df926196
-      json: e4eb89fdc0fdd38735a56ef4014e5663b519757d8783c40673c6be96d59ea2c1
-      yaml: 701a53909d3fc344fb48569a3c69f413bc8c20eb73106409bc9d1a8a81604f69
+      json: 343dc4c94de9e6cbfbf02d417d04d4f193565aee4bf9b34f8bb7c5b836e0ddaa
+      yaml: 7253521ccf23e2e67db5edf61bc3d44131c7bc1562021fa60ab042aa76d6e76c
   markdown:BUGREPORT.model-driven/03-core-inline-string-typing.md@format-model:
     layer: format-model
     format: markdown
@@ -1007,8 +1260,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/03-core-inline-string-typing.md.yaml
     sha256:
       input: faaa20b177ad583303c4546ec0c748f047b40fcb73f701b71b9e603b02689f85
-      json: 3c2348cef6b7e49312440bf89c8d384b8d2e4559856b66bae794a7a9ced6595b
-      yaml: ffde4eb45e6ef8d630e665ef985778e8b3958e1219065239ecbe08a0cc9c9121
+      json: ec9071ee9872210cbd992bcc7e075b500c45475a49bcdadb7e8db3c398c5b1b4
+      yaml: 33ed6fdc3c4d8d525f57ed72f8bdbc76f5487e599be65845fb7a1f016c291760
   markdown:BUGREPORT.model-driven/03-core-inline-string-typing.md@hub:
     layer: hub
     format: markdown
@@ -1018,8 +1271,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/03-core-inline-string-typing.md.yaml
     sha256:
       input: faaa20b177ad583303c4546ec0c748f047b40fcb73f701b71b9e603b02689f85
-      json: f25b00e26ec1c965bfe819f9c4efb833812504b1387e5b38d7195adfb470131f
-      yaml: a4a36cd1805f0f9ac345c5dabd41b1ddbac447ee3353f80770e33a186726acfa
+      json: 1f35bcf63f79018f093a4f6c10676ddcf905dc7ed34e4d1f6603a2646c57f1fe
+      yaml: 971e870fe92ea2ae2140448478e3c3e0e48a875ffcaa84b39c7a3285f96d5adc
   markdown:BUGREPORT.model-driven/04-core-html-attribute-leakage.md@format-model:
     layer: format-model
     format: markdown
@@ -1029,8 +1282,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/04-core-html-attribute-leakage.md.yaml
     sha256:
       input: 73c94486892940135dcc9a2672f27f3150603e30d07765396140a3edc830cdf9
-      json: 9f4c99c00aef79d10a660a9cf5d3abe69735184ed39f66336267aefc83783237
-      yaml: 7052d72f1782d5169bdce7b435463bacc36996ca9d229603bf304ad9555250e8
+      json: 2af2108fe3b8a4c6667aedfb89eae2fb0b6ce6c93902b9a5e5a67d20ac95c3b5
+      yaml: 3b8917738ea067283c4316d212d75e4ebb37296fea2d31e87b193e406275bcdb
   markdown:BUGREPORT.model-driven/04-core-html-attribute-leakage.md@hub:
     layer: hub
     format: markdown
@@ -1040,8 +1293,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/04-core-html-attribute-leakage.md.yaml
     sha256:
       input: 73c94486892940135dcc9a2672f27f3150603e30d07765396140a3edc830cdf9
-      json: 5b9d8f612966d91edd96b9f0e9d968ac1725d6d7faa789e543a157ac15779776
-      yaml: c1dfe95ebe9224cacfc9e6c2a9d852834974efcc8e2f914825a47df68f0249f2
+      json: 256ef24225f3e26bb560e404245040ed98857c254461e28afd25b84f238ed7e8
+      yaml: f8a4dc5f2e8ef852bba991df065e78517bacf10bc882c34f640efeb575b713a5
   markdown:BUGREPORT.model-driven/05-core-builder-format-knowledge.md@format-model:
     layer: format-model
     format: markdown
@@ -1051,8 +1304,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/05-core-builder-format-knowledge.md.yaml
     sha256:
       input: 2b294d5262398b0639c399a851be3709f582bc61cbee552c5dbeaaae8085fa85
-      json: 2215b8b85cb9b79b96d41d39b161943c799b586c5ae5d00bb626aeceb4e04102
-      yaml: 7814ae2dd41e30f6afce5aded67ad9ad557931f0625da661ee40ef08cd20507f
+      json: 68e25144148c10e93af812e9d391459beaf5becb1736d08ff7925105f96ff3aa
+      yaml: f65a6f015639064538d290fe58c52cc6d564118c228251105e022fca0e324c0d
   markdown:BUGREPORT.model-driven/05-core-builder-format-knowledge.md@hub:
     layer: hub
     format: markdown
@@ -1062,8 +1315,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/05-core-builder-format-knowledge.md.yaml
     sha256:
       input: 2b294d5262398b0639c399a851be3709f582bc61cbee552c5dbeaaae8085fa85
-      json: 71d672a023a7be09b7c3a6b1a60dbe68c7532900964ebf08731d4bc321694a7b
-      yaml: db999341dd61c704516eee9e51158e534f52617e0b8bfb6c7e3e54e524b98285
+      json: 8468f66e765f97ee2a0df174d4bc9644de479264cbf7913d6f16b0dfc6299ea1
+      yaml: a284719e139fd43c8574d3811e6ef4c1a257fdca08c68d28a265bb991a373088
   markdown:BUGREPORT.model-driven/06-core-missing-and-misplaced-types.md@format-model:
     layer: format-model
     format: markdown
@@ -1073,8 +1326,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/06-core-missing-and-misplaced-types.md.yaml
     sha256:
       input: 7cd687c0bf80bb6ceb6f7932b9a6dc85ed913e9b8263bbb3342ca015508f96db
-      json: 19cbbdf6d41b9399a6751d61b8977c0333dd46dab14127449417fcb947d83d0e
-      yaml: d3e5ad3196372d9c0338245f15ebab27ef3df580c636657f70a8a4d8a630f3a3
+      json: f271d37f78f3fd30cacb0f17300eccd29ca93e8a5f22891269003fbd6b1b3194
+      yaml: c16c1bba656fc141407a72c49cea8d94f02c16b5eb0a96085cdcaafbae2cbfe9
   markdown:BUGREPORT.model-driven/06-core-missing-and-misplaced-types.md@hub:
     layer: hub
     format: markdown
@@ -1084,8 +1337,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/06-core-missing-and-misplaced-types.md.yaml
     sha256:
       input: 7cd687c0bf80bb6ceb6f7932b9a6dc85ed913e9b8263bbb3342ca015508f96db
-      json: 945ac2e625fd470cc8f00c1575972ab5759d869fdc26cb6fac9674516b48d821
-      yaml: 9d7b02c19f7f9583aacc1742ad14559ef7051d2ea16a6b8d16cd7d19e0ca6b86
+      json: 83bd3629bd70012e7e7112c62c50266ddb1c373c1ae89b3735cc10f578b94bd5
+      yaml: f2e2cd2cc4b752508e1ea673604cdffbbfef54669d82ec2a086381c407621a50
   markdown:BUGREPORT.model-driven/07-html-no-model-layer.md@format-model:
     layer: format-model
     format: markdown
@@ -1095,8 +1348,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/07-html-no-model-layer.md.yaml
     sha256:
       input: 1d78291ff1a7e83fd2c40b247560b0727a699c77dba302d0cf53333a579a5bc6
-      json: 99229837fbcf783c6e2e1a11a3eee8ccdabf520047bb926a82ceb4b9f27a90bd
-      yaml: 7d9093647ea4d63a8aaf0f2eab2a21bea54370aea59543012da1d4bf3ec1f933
+      json: e051add2ed9478871d93c34c6689abd30294fbdf2e3ea7a001ddd24eb03d75e5
+      yaml: b0f16b8aaf74ec36e5ab399b7097a4ad1baebac89d7688be20301f1b67ff9b15
   markdown:BUGREPORT.model-driven/07-html-no-model-layer.md@hub:
     layer: hub
     format: markdown
@@ -1106,8 +1359,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/07-html-no-model-layer.md.yaml
     sha256:
       input: 1d78291ff1a7e83fd2c40b247560b0727a699c77dba302d0cf53333a579a5bc6
-      json: 409e34e7a5f551912d15dd380666ab00bb8d6abb1bb45aa3e3bcd15780395415
-      yaml: f86d5d413574e92e0d2536c009e4591bd20d9c862c77eb0a0e0f767e047cc391
+      json: 60559ba7a43313824ad47690079c7d191fe574f2cb4cb2d9221e74c0112aaa54
+      yaml: 5f780d92d8ac0b285f791170c04fc8b51e789cdbaec5c6c1fccbe2e90883d86b
   markdown:BUGREPORT.model-driven/08-markdown-raw-strings.md@format-model:
     layer: format-model
     format: markdown
@@ -1117,8 +1370,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/08-markdown-raw-strings.md.yaml
     sha256:
       input: d1902fb434ea07273e352e31c4c449ce015d2e6c9ee508d4e48cb8f708d5b824
-      json: 64fd902666496fc9069d89f8f55e4d6bcd6daa5629c23707044ac30e278fccc3
-      yaml: 19a7ffeb89de43d7cf7ff15702bbbf4ab6168be4db6b4c47336c8a8f34cf4e2a
+      json: 46d63157ebfc4cd4677c984869de3cb51fe8a74871c1331eba61567f48d01680
+      yaml: c054fb14d806a6be6a2881c426e7a0b8c25f83b70d462d721f907221b5a77051
   markdown:BUGREPORT.model-driven/08-markdown-raw-strings.md@hub:
     layer: hub
     format: markdown
@@ -1128,8 +1381,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/08-markdown-raw-strings.md.yaml
     sha256:
       input: d1902fb434ea07273e352e31c4c449ce015d2e6c9ee508d4e48cb8f708d5b824
-      json: 364acd8eaa0977f7d3bfde59793e308b2b206d1a293a72d9cac60755f3c8064f
-      yaml: 24a2058c305720c3e0046f2c91c5c8e253307a0c9214781d20725bf83a47caf2
+      json: 79a8abddfb16ce69a879636700b1ae58943e9dbd1b709b23e0efe1f809106011
+      yaml: 340fa32e772c71bc03dc67b2f2bad755ff11d027607fc685c08924dc7085d6eb
   markdown:BUGREPORT.model-driven/09-adoc-dlist-raw-strings.md@format-model:
     layer: format-model
     format: markdown
@@ -1139,8 +1392,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/09-adoc-dlist-raw-strings.md.yaml
     sha256:
       input: 0d044d39be94ea9b3835f3b8592a4b1fa7a6e9f92f860c7ac4eb77c08446d5cb
-      json: 4269f5309f07d2981929f69c2dc4572803bb96389dd5f3952c8938051e438113
-      yaml: b9e669c82c9bc4cf44726bc0d0d623c7c5e0e4336c7cb88df422f857d84345fa
+      json: 1466bb5cf86fa996d987c616af6d4f52af3193db1780bc299d99e07a98af9eae
+      yaml: 7981610bc3bbbc4fe76b8576581ba81ae4419ad8e34777a2a907451022d6778e
   markdown:BUGREPORT.model-driven/09-adoc-dlist-raw-strings.md@hub:
     layer: hub
     format: markdown
@@ -1150,8 +1403,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/09-adoc-dlist-raw-strings.md.yaml
     sha256:
       input: 0d044d39be94ea9b3835f3b8592a4b1fa7a6e9f92f860c7ac4eb77c08446d5cb
-      json: 5cc5beb8880fe8940ed0dc22b6a5d20547bff012bb173ca8d4252891b5b2fa79
-      yaml: b3ff59b60b2f9e4c2f118725607bfaffff8f4ffb9c2f9acd00ef7484fa7c357b
+      json: db296c411d750c45388b4dc2f7d52d4a535519bac20a6073ec617c820088e5c3
+      yaml: a4dd611920212bfa791d2585175e0d2f2b5700159d613cf85bddd7105acc83f6
   markdown:BUGREPORT.model-driven/10-coremodel-dlist-string-only.md@format-model:
     layer: format-model
     format: markdown
@@ -1161,8 +1414,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/10-coremodel-dlist-string-only.md.yaml
     sha256:
       input: a35d4e9e009cf996b2799144311f299442093ac5c164542d0db2fd308dcb604b
-      json: 486c59f4b4afeda6e7e3d098925e7bcd74487fc03d71940fb8adb4d4a7005967
-      yaml: ed49c568daf4587ec0e212b2d5c7e3e3afe69bced592ae9f127f5fe57476c713
+      json: ef9a36050c4561ee8546f7cb17cc1093519639bb192f750d18c46bcfe948de0d
+      yaml: f20f1a39a684fcc7306e385ed9d6a298b3ba9a6df7b3770801dbbb37555557dd
   markdown:BUGREPORT.model-driven/10-coremodel-dlist-string-only.md@hub:
     layer: hub
     format: markdown
@@ -1172,8 +1425,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/10-coremodel-dlist-string-only.md.yaml
     sha256:
       input: a35d4e9e009cf996b2799144311f299442093ac5c164542d0db2fd308dcb604b
-      json: 25483e98f58316dd3cba9a1c33bde2863e6dc6c6c58ee76ef321255aa95f5e85
-      yaml: ccbb943b408482267159d664cd75b838fd85cc1b7a25946aa481952fcf2d83e9
+      json: 2ed4753fbb999aa62f3a3d678c00c1dbfedefec6e2c92ce0d6eb233266a7d72f
+      yaml: fae7a04c7303e39effd6008806a78e4efe8eec12c68e85aaa8577cb5a843466c
   markdown:BUGREPORT.model-driven/11-coremodel-heading-missing-ids.md@format-model:
     layer: format-model
     format: markdown
@@ -1183,8 +1436,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/11-coremodel-heading-missing-ids.md.yaml
     sha256:
       input: bdf33409defa834b789505f1c313e7a854035cea3008fca8895e33496501aa3b
-      json: 43168a921dd53b6f606bbe63d8296659f27da076e81a21384c459fcc1a186997
-      yaml: 5ffd82206df4be547ac3683a9468ac2321fb510e06472d4030e9576767685b26
+      json: a1058926dd4cdec6357e904d89095bd7c55579b2e9d446e6fcf17120f71e10c8
+      yaml: 499ca9e702187404d6a94a69b7e899de6b88f83b54df435a5d41acc66e8a6562
   markdown:BUGREPORT.model-driven/11-coremodel-heading-missing-ids.md@hub:
     layer: hub
     format: markdown
@@ -1194,8 +1447,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/11-coremodel-heading-missing-ids.md.yaml
     sha256:
       input: bdf33409defa834b789505f1c313e7a854035cea3008fca8895e33496501aa3b
-      json: 92d209124a5f6895ca300677fc8bf4dbf5f6eb86e2ba245a1666178904a55f4d
-      yaml: 26e214177c046b7d98acd2f03b4b516e69fa404a64a3067bd502d6eda8203658
+      json: 3e0ecf2d7f809ca6e56db17c604f054b64cfdb89afac5afd45efd0094da9f911
+      yaml: '08103cc012b9f1bf777f33c442ae9c7e447696e64539bb493fc07097d33cb4be'
   markdown:BUGREPORT.model-driven/12-html-raw-string-converters.md@format-model:
     layer: format-model
     format: markdown
@@ -1205,8 +1458,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/12-html-raw-string-converters.md.yaml
     sha256:
       input: e6750f0ed322a75728cd64e50e2f89722154ff636a7afd4479ab87b555305ca0
-      json: cad1ac449b7a4d7a5c4c5a924936c4d1f19eb9b8f96153ed0f860896c7fd0257
-      yaml: 5722d23c56ab7fa7cffa34bd322d0514b6a2b854638becb99c0a954855172ae3
+      json: e28cfe9931f307a100107f9117ec6cdc1f2e7758c293bfed302f8b445454000e
+      yaml: f70c0f39db9ecbc038eb22699fadce1ae8679dac1f68c876973c6c89d7e0a91e
   markdown:BUGREPORT.model-driven/12-html-raw-string-converters.md@hub:
     layer: hub
     format: markdown
@@ -1216,8 +1469,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/12-html-raw-string-converters.md.yaml
     sha256:
       input: e6750f0ed322a75728cd64e50e2f89722154ff636a7afd4479ab87b555305ca0
-      json: 00f4915eb09fc92884b6e04975b450236fc2349455316c2b1b33da1cafcfa181
-      yaml: 3ed3999b483ffc6e555d44b8466c9de91d2bdf90cc345c3b64c7ae74c0ab8ffc
+      json: af0f51206943ffc8373acfad9a2c6a418269925d379a621e42360b164b19852f
+      yaml: 8a42415c681a4c6460032c8ac610a3e417837092025ef0f823f1b278f916302c
   markdown:BUGREPORT.model-driven/13-adoc-parser-send-bypass.md@format-model:
     layer: format-model
     format: markdown
@@ -1227,8 +1480,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/13-adoc-parser-send-bypass.md.yaml
     sha256:
       input: da6654eadd8ea978bb8c400a8c4eb773385560730a8517fb17952f50dd3687b7
-      json: 6a979a5b939ac823599bd4646b6d6bddefdeb9ccf2840a8e97e8ed96a2710b3c
-      yaml: 54781e09be51c2778b37d8dc6c9f6680799860fbc000999b25e749edd907cff6
+      json: 1c36faf82dcf97cb0a626721f3c325e3aa1b6afcd9821e356aba36d9e5339614
+      yaml: c0880ae5306ebd368ae8530b725f24041d5b510f05b9dc1135c3f02d601ba8d6
   markdown:BUGREPORT.model-driven/13-adoc-parser-send-bypass.md@hub:
     layer: hub
     format: markdown
@@ -1238,8 +1491,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/13-adoc-parser-send-bypass.md.yaml
     sha256:
       input: da6654eadd8ea978bb8c400a8c4eb773385560730a8517fb17952f50dd3687b7
-      json: db9d9de92084c7d46351d22a0bc6603ed11f49ad0e77e9185d644ad34047d04a
-      yaml: 42832a738be032707fa4411ad9aec395467a862e22bff77f80cfe3744e53e3bb
+      json: b8b9dd44614cf830b84f8a6968254400d6ed17ad64586d1a1b521a918ed99b1e
+      yaml: eba449fa5825978e17244b5c40aee852e3d8c35fc10f430d6b71848ca5c36506
   markdown:BUGREPORT.model-driven/14-docx-element-type-string-dispatch.md@format-model:
     layer: format-model
     format: markdown
@@ -1249,8 +1502,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/14-docx-element-type-string-dispatch.md.yaml
     sha256:
       input: 754309501baa2f04c920aa39fb4c1c39748876a51863fcdfdbae5f8cc71193cf
-      json: ff3f232d8c1131c95c57c185fbf5514eb7a8190aba0bd79f2b8e49b0405dccb4
-      yaml: 87090b0d8084b946ac13ecaa09d4c9cc294ffae60d9ffdd2f140fce88a2023c1
+      json: 735b8052db9c8f42b9df06b93e8f9f5b2f600f18c27505d2d6c34e1b6ea6c058
+      yaml: d95370283b98c98e136e8eb9252fc581d2e5583646b2eda30d60281484a20feb
   markdown:BUGREPORT.model-driven/14-docx-element-type-string-dispatch.md@hub:
     layer: hub
     format: markdown
@@ -1260,8 +1513,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/14-docx-element-type-string-dispatch.md.yaml
     sha256:
       input: 754309501baa2f04c920aa39fb4c1c39748876a51863fcdfdbae5f8cc71193cf
-      json: 90d09b3261bf3db084c63bf5c05f8ce9e64c02317fb86855703fd39e4530fd74
-      yaml: 4fa8d05758df2fb1e8dcf6b805485c7b774351a713c39f1beb4ca358c7395ef7
+      json: 4b55a3e0639c9ab5d8e267535ddffa3e505b4d2bb832a34dc5f1e052632f2cca
+      yaml: e98379856ca3d10c5ab4af9133675a91e805badafd9924fb0dddf2a35f8d20f2
   markdown:BUGREPORT.model-driven/15-missing-coremodel-specs.md@format-model:
     layer: format-model
     format: markdown
@@ -1271,8 +1524,8 @@ entries:
       yaml: markdown/format-model/BUGREPORT.model-driven/15-missing-coremodel-specs.md.yaml
     sha256:
       input: 7e5b48441a114dd758605f7b9eb43b814c0e84ad6e4962f6923ed796017fbb6f
-      json: 7078e36709c95033120110f5537d69ac608a198d9d45289045b7065e1dc2828b
-      yaml: 50656f1089ab811987c344ed7fb809dde8272ee22df7482ca63714a0d74f69da
+      json: 5fbb204c7629899da6acee7f0b507d31c8d5663dce305ba1609f0e03d7df115b
+      yaml: f5a150837f5557723bd37ab258e9a2ff85f4e89bb16a713dba5d1f98ad7135b3
   markdown:BUGREPORT.model-driven/15-missing-coremodel-specs.md@hub:
     layer: hub
     format: markdown
@@ -1282,8 +1535,8 @@ entries:
       yaml: markdown/hub/BUGREPORT.model-driven/15-missing-coremodel-specs.md.yaml
     sha256:
       input: 7e5b48441a114dd758605f7b9eb43b814c0e84ad6e4962f6923ed796017fbb6f
-      json: e5ea3694a54e074fc5fbccd7641370f1dcc332c3ee147af77db9defbc912c769
-      yaml: a915ff3b36cad9942d651b89aae8da929ee54c571b49e640abb57320f2a59784
+      json: 224f78f1f88862784cf6bbd5bda074305e1186c4757941fd10b6bf56dd070fba
+      yaml: cf2e6efb34c2c91b9e6488d15777cd26eabc71ab33e43fb0bdc30ad8317c878b
   markdown:adversarial/hard-break-backslash@format-model:
     layer: format-model
     format: markdown
@@ -1348,8 +1601,8 @@ entries:
       yaml: markdown/hub/adversarial/link-image-titles.yaml
     sha256:
       input: 6f80392694004b1bd482e3b383fbf25f3d2e828c3e3468d1fbf1a2deb1cfdc6f
-      json: ead234b26024ff9098f51e961eaada5d797f34363543b330ea19833cf6b719ff
-      yaml: c5c9556f73da7719142cc6b8b48bb22340b0cfaed27cfd923d92ad5a9d2817f3
+      json: ac9d8eea5d94b71d221e5e0dd624d6ac1edc88d04a843a61f417683ddc936b9b
+      yaml: 57a46f1a2960ee7a070184995f20396053a5b1de4fe7ff6ca022bbf67864447c
   markdown:adversarial/list-loose-nesting@format-model:
     layer: format-model
     format: markdown
@@ -1359,8 +1612,8 @@ entries:
       yaml: markdown/format-model/adversarial/list-loose-nesting.yaml
     sha256:
       input: de7dfb652bc0e3acc967e193c551368b569392ecd4a71737b540431ec2e14a64
-      json: d60bbd5e67641182f97f37d8ce03b6fca5225cfeb3c874edfd43024baf6e130e
-      yaml: fadb2b1ac06725636038d6753ab762d2ff815e7bbbbc415835fb6fad162f751e
+      json: 1d5252a84ed3dbccbac587862ffc41090f603a6285066dd6159ce2a2dd5fb0b9
+      yaml: 83bffe52d1984d37da11d51226a836efbf6904af988dca5ddd260c5dce5c0974
   markdown:adversarial/list-loose-nesting@hub:
     layer: hub
     format: markdown
@@ -1370,8 +1623,8 @@ entries:
       yaml: markdown/hub/adversarial/list-loose-nesting.yaml
     sha256:
       input: de7dfb652bc0e3acc967e193c551368b569392ecd4a71737b540431ec2e14a64
-      json: 1296b0f180eaee033154a9ae639c4c8767bf7bfefae10daf2055ddcd6b569458
-      yaml: e435678fb119c03c8d668bbbd1e95a4dda8a51a69fc541a55a8830d6789ed85b
+      json: 439902b8bd561300b1a2c42bef56d540317d680e60c1befdeea40103cf55ab73
+      yaml: 684fe46ea37ccbef805f8f9f2b1810647782f741e550c59db025d9bd1bbca074
   markdown:adversarial/table-alignment@format-model:
     layer: format-model
     format: markdown
@@ -1392,8 +1645,8 @@ entries:
       yaml: markdown/hub/adversarial/table-alignment.yaml
     sha256:
       input: cdbbc1c7d35876bf3b4495fee856f7759e079402f5e0b222a034d5fc8a26efe3
-      json: 125c3ec96912288ed34b2250f32d9ac6746581b5ac61abab8f7888bf0bb58f0d
-      yaml: bad80b03b8467f2684b7d086600b6b62e55e965745033d977619a7052f7de0c7
+      json: a003ba5acc4fd70097681313c6af0179b255991ffb902ba5c6aea803aaf701c0
+      yaml: ff43ecc670d2b1c958fdc2f841733eb95f4d86ded96a498c485a5345d93dffcf
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/01_blank_line/spaces.text@format-model:
     layer: format-model
     format: markdown
@@ -1612,8 +1865,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/03_paragraph/standalone_image.text.yaml
     sha256:
       input: 9479e62e62ece95d55ec5e72d7f214c92731cb152293937137913480fe37c5fc
-      json: ced6e02310d1d53bb7343daae1f603d2748f2481e74f567a7b9a931e9e7a7d37
-      yaml: 8368a4459f4ddd1f93d6ef7b3480389622e64bc4858cb8fa5150705772e78711
+      json: bb4be291f6d2a31f8eef0910a402ce3faeb196f2318654c7d99f3a1b70f9336b
+      yaml: 24523f1e452f03910d82f1411a58b0dbe537bdaa09717a4faebe6a5f51ea1bba
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/03_paragraph/to_kramdown.text@format-model:
     layer: format-model
     format: markdown
@@ -2525,8 +2778,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/brackets_in_item.text.yaml
     sha256:
       input: 0f1d3a0267da7ef3e98af50dce6a9a111421000f5719e451450ab56b244d6977
-      json: 71f3ed258aebf3e88c92770dfcd35de89875ffea53913b1ab2fae84175516ec4
-      yaml: 22ef5b3f2de05d2e80b434456f51e01eba9c7c8f3d5e90aef69a56bfc374cb49
+      json: 80330328fcdaf763219e4c95d6de4c9ba9bb81c35816ff972f8f1a4812978ca0
+      yaml: d6ca4fed84c627751eae53ffade5cff2469984b76ec36ee632f81e6d0a28dc2e
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/brackets_in_item.text@hub:
     layer: hub
     format: markdown
@@ -2536,8 +2789,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/brackets_in_item.text.yaml
     sha256:
       input: 0f1d3a0267da7ef3e98af50dce6a9a111421000f5719e451450ab56b244d6977
-      json: a7fc9a6ef4406abe5b5e02e2fa29011842030a48c8ece8bbb6def06889401b65
-      yaml: acae2a41c8ac768ffe615effe022bde3e4b3cb6453b2defca9c201bb5317de0a
+      json: c86bc8c7c71a0daf286197b0cdac51b8c92148679a487b3439036ae14885955b
+      yaml: 3f6f8bbffd11107bcd74aa0783623ab0ed7c7f21597eb9d8b7f66f0c56063c41
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/escaping.text@format-model:
     layer: format-model
     format: markdown
@@ -2547,8 +2800,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/escaping.text.yaml
     sha256:
       input: ed3d29d0667988421ada9af4f1f22fe5892e24605f6ec48b0dc833ef2602c299
-      json: e8df8d2632cae42e07e5a392a717e44c3d40d5fb332eb6fcc3ab37e2ce1d62b9
-      yaml: 2d7608653f540b83a84b78dbde01579f4dd1dfd480c002316bdfaa46d05d8e30
+      json: 2c1ce538a3479cd1abfaa4ba5804930192dd4b8efe55d2522ba03b7f00403d91
+      yaml: 6f88e751fe1fff40d929ea451af1c7f44a626cbbec25633129437341b25bb0ca
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/escaping.text@hub:
     layer: hub
     format: markdown
@@ -2558,8 +2811,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/escaping.text.yaml
     sha256:
       input: ed3d29d0667988421ada9af4f1f22fe5892e24605f6ec48b0dc833ef2602c299
-      json: 7e56a7ebee118a97b317071c16f351a417ba48e54c0117e583f4e0e4b513e665
-      yaml: 6e29f88a835e06ea96aae0236ae0d0cd305bc33de6f67f1e75606584db9e27b3
+      json: c3dbd325d37e013cc126ed3f980a02f25ffd7a4e08c91997931811ec2fed04ea
+      yaml: 5613f4ce15fad45451b334e66ad8a776b99ba343ed00726999991990da3c8584
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/item_ial.text@format-model:
     layer: format-model
     format: markdown
@@ -2569,8 +2822,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/item_ial.text.yaml
     sha256:
       input: d0d454ba9a08a766fa4139152de53aceb2d55b73ee73864f18eb403f3164e1df
-      json: 9ea00af1cd996b6329fc9f02461d5b5b8fddadb67742a3ef0af236f5eef56be4
-      yaml: 7606b76b5c9439269eb087497721f056b7cb376824f1c7158b4e93d09b7d8ae1
+      json: 60d4d1dfa20ac78cf87310d6b92378ed72512093917cee86169a4a6d8852b473
+      yaml: b782b1e343080d42f2b6a29c0e699ff6402f76e372c23f4aaff2e02b18a0a0f8
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/item_ial.text@hub:
     layer: hub
     format: markdown
@@ -2580,8 +2833,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/item_ial.text.yaml
     sha256:
       input: d0d454ba9a08a766fa4139152de53aceb2d55b73ee73864f18eb403f3164e1df
-      json: ea4d9642d1090e5abeba17b387452daaf61a4283f401c22ca483ddb8c9fe0db6
-      yaml: 11d7bcf886363d664d8f44bc90ac06bc08ab7d4e401d0da1867c3dbb125686ec
+      json: 3a13aa3673169b3811970474e9e6c76a844ffe08de0e7e47054f266ead24c3c2
+      yaml: e57b42e46b0f97dd444097959d9ca1552fa794d091acf1139feff74ccd598f4e
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/lazy.text@format-model:
     layer: format-model
     format: markdown
@@ -2591,8 +2844,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/lazy.text.yaml
     sha256:
       input: 1604092304140050974d46276d7a024a02bf0ec06ee7372bf92423239b500e50
-      json: 044134ddc229e757d090e5d1bde6294839ccf455677183b33c3515fbe4dfe64e
-      yaml: de080d01de9ecea74ac487ad4287acecd6bd7f050a063a499d286313f939ceb1
+      json: 5845ccd4976c45751625d843ef3a05c591867def6d5db5ba7b1b09089f653191
+      yaml: 3fd8b1b2e5ad152290b84cf1fc6e4bf2e3217aac571b90a69ff2983ec4ecfcaf
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/lazy.text@hub:
     layer: hub
     format: markdown
@@ -2602,8 +2855,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/lazy.text.yaml
     sha256:
       input: 1604092304140050974d46276d7a024a02bf0ec06ee7372bf92423239b500e50
-      json: c71f401b3020b064d2a4600a9a3fdf8bf18fb12ad51eab4ebe54987a293b9a79
-      yaml: ad764b39e30da0c2eaf180292eb612d854ae4ed7f53a79872f1b1b48f708a658
+      json: e2d16dd888dff1fd8f55e25db0bfc069b6f2330c742afd517d3bcd158d5fb783
+      yaml: 85b6c2ab78c6bf50a7fcf4d71ec11101190724ed9104eb26980d3286b415e9c8
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/lazy_and_nested.text@format-model:
     layer: format-model
     format: markdown
@@ -2613,8 +2866,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/lazy_and_nested.text.yaml
     sha256:
       input: 8258340dd4f0fe39f1d4974d6a622402bfb943caf8118af1bf055e1e18bf90bc
-      json: 02a39d0366cdf9bd8cdd6bfe7764eb4cc06abdbaec0a46010d7096d0d5d9e73f
-      yaml: 899c75cb627465904edf8754b7afae65cd30eecd27d8c5e4ba6ca8e517850cc5
+      json: 38a08b76a9a5dbd7f471534ee76e5c820fede4ac7010580185840d309b77e94f
+      yaml: 917750794a14484810d50ca8326d4dccc40719ce7c149fbe5cc8cb06aca33735
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/lazy_and_nested.text@hub:
     layer: hub
     format: markdown
@@ -2624,8 +2877,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/lazy_and_nested.text.yaml
     sha256:
       input: 8258340dd4f0fe39f1d4974d6a622402bfb943caf8118af1bf055e1e18bf90bc
-      json: a5ded7c5b4e3c17581b0c7212983f2dda93c815928db1176a4d834b9cd22299c
-      yaml: 1a827a765261f93ffe35ddcc46f3e46f057b166d255b405bca9605af537c352c
+      json: 0045beaa12447a1b4b832ad5619f2b18b3199dc3c59d4baa3e53a47343bdb801
+      yaml: abdbde49f8ffaa384de1c562b657e284aa3e3192f87c69b5dd757462c1e47fe1
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/list_and_hr.text@format-model:
     layer: format-model
     format: markdown
@@ -2635,8 +2888,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/list_and_hr.text.yaml
     sha256:
       input: 16944991ec7c269af330b8bb502a2ba367765df08e4a42ebecb80cb4a0b370ca
-      json: 9f34894bdc245c620c59fcef685f02523a6143d330d2d6f4eb2387e0cd6a6449
-      yaml: d6e9981ce68319bfbe24790e648d30382f841eca0415b1506bcae964bc8190fd
+      json: 1f8506dd917bd381788be2cda003b4a1537f952ac39eaf03845c03828abe644d
+      yaml: 6e24c6cdafc41291f32c05378178cfbdf0a56aabd49a297c86741bacfa5673fa
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/list_and_hr.text@hub:
     layer: hub
     format: markdown
@@ -2646,8 +2899,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/list_and_hr.text.yaml
     sha256:
       input: 16944991ec7c269af330b8bb502a2ba367765df08e4a42ebecb80cb4a0b370ca
-      json: cd9ab0e4638294bdf065bde7f9f68ad886a044623c1b96869748b394bbd452d8
-      yaml: 313b6fe15f3e50d8c39a3f5c7caa11099a9ed614db69568062e69f961185a54b
+      json: c2988e9d09ad63ff7b446a557d7e076f41db978ea1ba7c7f90e922272aa87fc7
+      yaml: 9e4acf21e576e0105aa06a8bf090d297fcc41631dddb6c3f928b88f0f3899bc1
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/list_and_others.text@format-model:
     layer: format-model
     format: markdown
@@ -2657,8 +2910,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/list_and_others.text.yaml
     sha256:
       input: 8c3f6097194e79d7c325ab7a9ab68a57f1df2b5450770c0d6ae8525487c8a017
-      json: 0d4041484316f6c0946eb3224b4a11877f97f41c578f0aabfb7ef181c9e17aa8
-      yaml: 5a43e9606db1b755f527dfe4376fe71c76870a76335f67718caf7918e6271d40
+      json: b5a93d0f724eb87177227957f3e21add14a64f00218fda3470a5d9d0b85901e5
+      yaml: 9fdf386509fe536e65f2e86214e483abf0d39246e1859d1ef8c77bfccf0d31cb
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/list_and_others.text@hub:
     layer: hub
     format: markdown
@@ -2668,8 +2921,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/list_and_others.text.yaml
     sha256:
       input: 8c3f6097194e79d7c325ab7a9ab68a57f1df2b5450770c0d6ae8525487c8a017
-      json: 2b4912a07b3f2b2d34ff0d2966020cbaebb32768f7d37df956accfa473c626b8
-      yaml: 187ac29903b6cc3996abe8f765cda755a5fc0268ffc05c6f1121a61c950fabb1
+      json: 240ae9df0b5d6c77113994a8fc6c6481ac7e1205c98882293b948ea176cede46
+      yaml: f4fa0a71bf5019c25a949f2559daeafe86b60274887c89cea2218e46856a6dc1
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/nested.text@format-model:
     layer: format-model
     format: markdown
@@ -2679,8 +2932,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/nested.text.yaml
     sha256:
       input: 1697ded8ed314386e2275714e4a89825d1a756ab8cb14995e000bcd162d195ac
-      json: 662d3c90c6cf121f0a45573c57e85190383fb48906d4f2230e7b1b94c7f1c580
-      yaml: 45d07c83998677cfcb59c67d2ff05ce06139bb4cca81e61d7c533b87f4422cbe
+      json: af8a34a98de239e83509022c7ca9408ed61cc1ab8c55bfdbc3603d86c5119e4b
+      yaml: 076c9a3b8ce3f00144893eaf0179badf70cb0005be81f67403f7e59bc2b618e2
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/nested.text@hub:
     layer: hub
     format: markdown
@@ -2690,8 +2943,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/nested.text.yaml
     sha256:
       input: 1697ded8ed314386e2275714e4a89825d1a756ab8cb14995e000bcd162d195ac
-      json: b89a9079f9adbd18576dbb50794d67ec742680830ce422351264ea72d7da27ed
-      yaml: bb40dc03a451350b7a6678e77b3c5acd966fbd09f40eb3e3356dcbfb54cb6e2e
+      json: 6290729d23b7b1a0221f6491e330ed559c8c8b396b5f4654695c61c60864fe62
+      yaml: 11a438864535f1591024df049f48e5a7e68bcd78ac2131a57028823f40a7f0ca
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/nested_compact.text@format-model:
     layer: format-model
     format: markdown
@@ -2701,8 +2954,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/nested_compact.text.yaml
     sha256:
       input: 91f7146ece102ab7c377fba5394be0d057f55452bd4fe5e10a3e380945f97b36
-      json: 1c41547a5e585f51d80855462c90d74f7168ea5d4d660aefc9c3962d723bb8e7
-      yaml: bcf4ae70d7505dcf45911a00388df6d821bf9948fd125495fd1c884ed473d442
+      json: 07e68004181d9312f2c33a59c0bc0786dcd8fa1c20b787b77e3c827e0fa28cc6
+      yaml: 4be3c656efc55680ee71002441d408005cc6f4f6955c7c225b4245d0c34defca
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/nested_compact.text@hub:
     layer: hub
     format: markdown
@@ -2712,8 +2965,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/nested_compact.text.yaml
     sha256:
       input: 91f7146ece102ab7c377fba5394be0d057f55452bd4fe5e10a3e380945f97b36
-      json: 3c784acb7c73ffb0e5926caf83f86a9b9c4f156905d9af56b89141a59d2227eb
-      yaml: b0a97f08d7a97d6fe79300e89c4383e77b6edf02d1c9827fef43b350e0243d00
+      json: b168b26d5ba9f6273f7ab2684c16ae1a1acb4bc49a7eba5815ed12af5777a1e5
+      yaml: 7e48ba2fccc6fa2921102c781373502e1d7c2ea8e2f3e580db333282b36b3939
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/other_first_element.text@format-model:
     layer: format-model
     format: markdown
@@ -2723,8 +2976,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/other_first_element.text.yaml
     sha256:
       input: 74be6ccd92fe63147b002ee8e743141937115737c2ce555e57d6939998743666
-      json: 5cab5fd4e9b8bde023e19341d12745e288fc50daad338503a7ff6fae814213f5
-      yaml: 3652ea1443c16f9f7acab2ee8994af10a60c830db7696415e0db317c090f1ff0
+      json: fb4014b4ebc1026baaeb6dc750ee3ff297d8e3a88ad1b07b797877ebbcd97501
+      yaml: 838a7e8ddd7e6da47e8c63ffe85e68c4112fd7d4ff21b6bb90f38f2b4203ccc9
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/other_first_element.text@hub:
     layer: hub
     format: markdown
@@ -2734,8 +2987,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/other_first_element.text.yaml
     sha256:
       input: 74be6ccd92fe63147b002ee8e743141937115737c2ce555e57d6939998743666
-      json: '0938869ec51a7cba7d04c4dbad5ab1a00b3b1bdc0cdc14def540237a0df59abe'
-      yaml: 6cd36fbafad9cf7faf45cb3e93fc105eb673531e42c1540e24b1ea6a24a4bf61
+      json: d7c7a7ab70e0c142dca3e07dd876836380e05ece404190b029a338dc215ac716
+      yaml: 57d0ee56d1aa315a16b3251d86159d9d29f2109da63ecff31bcd40cffd59eb57
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/simple_ol.text@format-model:
     layer: format-model
     format: markdown
@@ -2745,8 +2998,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/simple_ol.text.yaml
     sha256:
       input: a52e542bbb06fbb93c3147d9c1f147afa11350ea9c343998a4d9c0c23c679c4b
-      json: bdc4bbdc893cd41c10c04072b773ad052e49a9c26ab5b047bf5709942be08ddf
-      yaml: 7d5ecd87840c6893759a8a2f72da70f4ca5b30cc082f721b20a9bfee0d068b69
+      json: c3cf19d8c3cabc8d3fc3520084acbd168e37491f98ba0fccd4da6c3f14849105
+      yaml: 1436cc57710954c092b159f496dcdd79b25e55e5b1ed9414da079ce0ace8a3fa
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/simple_ol.text@hub:
     layer: hub
     format: markdown
@@ -2756,8 +3009,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/simple_ol.text.yaml
     sha256:
       input: a52e542bbb06fbb93c3147d9c1f147afa11350ea9c343998a4d9c0c23c679c4b
-      json: f23586cbb8da1aa4e946e8a8f7e6d9cfe4120a414d0e59b208c574305ff38a74
-      yaml: 765688ca1d073c482b5a1bddcb63c3c635bc47805de832fc04bfe20dd1d9c901
+      json: 89f69a437910613259110e42e511561dd87d835bae97237831c08b7327368f94
+      yaml: 59592bab4c6aad5262487b55d1a96da847e88a799551ec473f988ae2f3ebde4c
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/simple_ul.text@format-model:
     layer: format-model
     format: markdown
@@ -2767,8 +3020,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/simple_ul.text.yaml
     sha256:
       input: 44a3fe6d702c98a16f8a3e740b7d1f1fdeaf05b75a61012e74b3f7bcd0b55546
-      json: 5c7c19bab3910978cc73f0c8de04b8eb1f33c05d431a39fb2381fdcabe81945d
-      yaml: 18434fbfd7ceee3bd38ba301a2d6948b8ddd9c32973609740cdb5bbba2c55365
+      json: 76170777e10f4f05791bf87d4138b84fc849053612b6a52899ceadebc82a1a93
+      yaml: 84413d72bb8d11bef79f7b76861af43d28e9f6ace8c7bc4d528595fdb0100f20
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/simple_ul.text@hub:
     layer: hub
     format: markdown
@@ -2778,8 +3031,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/simple_ul.text.yaml
     sha256:
       input: 44a3fe6d702c98a16f8a3e740b7d1f1fdeaf05b75a61012e74b3f7bcd0b55546
-      json: 1cbc378b425ab4d9bdc431dacb5c5a137be5fb0cef286efa5b73fe41b81ab709
-      yaml: f6658be810ad2c0380cd79b1fec10a2a715929cf7cca69b8f1cdef21829ac16c
+      json: 731fb16fec6eaac27c40d2aaf367d532cc09ec0f92fae52cd03be3b710b1d55b
+      yaml: 476322225310d967b9af20ada53f0fdf87ec0bedb15d66dafebde769354c4a4b
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/single_item.text@format-model:
     layer: format-model
     format: markdown
@@ -2789,8 +3042,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/single_item.text.yaml
     sha256:
       input: 3e0f4bab5bd2e9cec0cfe31617897626ef2449fd9897eb0f22136e55fddcb237
-      json: 63e6b57f8686ddf8893fd0f6648fc6c4d182d2a5abc9deb2a340c1cb915507a6
-      yaml: 0e62cd6d1a7d03e85846e5c8fbc280d44622afe0ad67cd11e0af72cbeefc2f61
+      json: 9641ea3a1fd91cb90ec4d26b1b74eec6fdfc4b001025bf24b1a7f8784e70c089
+      yaml: 9306b0bbd813e003a40d4b698a9bd0e1b7870137239a7bb9980c40570148ec16
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/single_item.text@hub:
     layer: hub
     format: markdown
@@ -2800,8 +3053,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/single_item.text.yaml
     sha256:
       input: 3e0f4bab5bd2e9cec0cfe31617897626ef2449fd9897eb0f22136e55fddcb237
-      json: 52da4171cd8897b4d77b8fb36fb49dc8ecd0dd338f7ef9ded94f8acd35928a48
-      yaml: 01cb88fc74adcb49b61efe6cdfe09f4a162f8df20a9101186247132bb7dfd1e8
+      json: e41895baa0d9ad154c54266776cd64838d2c02d3ccd2c3a85a4873140c201af2
+      yaml: '069f65b57a994cac3167cebe384860dbbd8e6db2aef199963ce6355516084bd7'
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/special_cases.text@format-model:
     layer: format-model
     format: markdown
@@ -2811,8 +3064,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/special_cases.text.yaml
     sha256:
       input: 1f0b6f3f64cd4e4e178c7123105226839dea979b3053aa0e93cadbc3997b83c0
-      json: c0d7edeec7c140dc35984428a1865fd89c60fbba21f82dda8a92d7490fc1990f
-      yaml: e7798ba533849f794a83f9464377045e9b19cd7bc2733e8063db090b244e2454
+      json: 06e60b37ea13c73ca7a608bec5f2e1d6fcf58bb7f9e203d59dd2a5f891e0404a
+      yaml: e95e664210f3f2edf8b83f4cf266486d3bebb54dce92ea7ed302f3f5e4f0b2a3
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/special_cases.text@hub:
     layer: hub
     format: markdown
@@ -2822,8 +3075,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/08_list/special_cases.text.yaml
     sha256:
       input: 1f0b6f3f64cd4e4e178c7123105226839dea979b3053aa0e93cadbc3997b83c0
-      json: 6f04ed4f64cdb381520ec7a3616e592afd946e5b25a9cdc6d3f321876578afdf
-      yaml: ae6c82a9da9905d7c653d936d92d3f98daa7862923f52924745600135aa02f78
+      json: f5e105656b5e2cb3667a2cd21d096592b6cdaa49973934ea992cbcdcaef209e5
+      yaml: 4d74ce6570d84e08b4948ae79aeeba1cb2f1fb2574f2851d411cf600d589f539
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/09_html/cdata_section.text@format-model:
     layer: format-model
     format: markdown
@@ -3482,8 +3735,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/09_html/standalone_image_in_div.text.yaml
     sha256:
       input: d76059fa92a0f89c6b2001f2559e9c5c90b205182fbc42e12d753564969e23d5
-      json: 243d79d7e9b9c532cf7b0f0a4666afbb166da804b5e5329609c0c80854622003
-      yaml: 3b2d17ada1c5ba73404a82b9530c6f9e09796052803d3b85c415647aea56fabe
+      json: 48d91a8176a6788ad357f2c98e13146db451b01d7088ef7db8650d6ce9f0fe7a
+      yaml: 742dcedf6c390b7111f43db4a22efb20c8dee7fe25749d84e61ce909aa1bda1b
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/09_html/table.text@format-model:
     layer: format-model
     format: markdown
@@ -3625,8 +3878,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/11_ial/simple.text.yaml
     sha256:
       input: b2fda11540b627ea0299406ae1c0d76af042331d522f8b251e05eb52ebed1a92
-      json: 608db5e4f4d56c63a8c796adbf21d46a46a8048e440e42fd24bcf0b6f2a3d235
-      yaml: 01db6ee3b9a0d65568c367a11359a702037a92a2034551ea6795b4ef9d12b7b6
+      json: 5ccc8ef1b24dbbe1bddf483ce8d6fda362a9abfbd1949de96d4fe4f004fb6b7b
+      yaml: 724300ac844f1f9382c8c84f16a0e9713c5b702f29cb6b0f2f871ac22587334c
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/11_ial/simple.text@hub:
     layer: hub
     format: markdown
@@ -3636,8 +3889,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/11_ial/simple.text.yaml
     sha256:
       input: b2fda11540b627ea0299406ae1c0d76af042331d522f8b251e05eb52ebed1a92
-      json: 888f0ee9b072975fb734bf9ac2dfc4a408093c35de2cf3eb81712e322a06c415
-      yaml: 9b1efa3195141e76932bc775e193680a7415b2a4bb1c03f850dc4e35c9677898
+      json: 6b61b60c977d47ef94908dcae445f795b902ca873579af95ff4b9c3167baacc9
+      yaml: b759bbd15f07e60cbd7e76f24b52811e2aedc0c65116164cd1fd416e3a3ed8fe
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/definition_at_beginning.text@format-model:
     layer: format-model
     format: markdown
@@ -3955,8 +4208,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/14_table/header.text.yaml
     sha256:
       input: b8e9624e885676f28de3da52ef9658d8516a56ba50b45de4178ca4966d1c5ab8
-      json: 723dbb559a4bfaa78af074b1d20e5bb16f25a55c071f21e475751fe6923bc6c6
-      yaml: b2c3da17e97e3c3ab7e7e3baaa56deb853d01b7354bf555946cbba138aa9cdf7
+      json: fef421e20876953f4a3f99883575b01e6d60eded584744f0e1e614fa4894c2a0
+      yaml: ed1c44002694a064d885f9c62c95f3b8bc303cbe0b1eae960e542f5becc9f20a
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/14_table/header.text@hub:
     layer: hub
     format: markdown
@@ -3966,8 +4219,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/14_table/header.text.yaml
     sha256:
       input: b8e9624e885676f28de3da52ef9658d8516a56ba50b45de4178ca4966d1c5ab8
-      json: 33271e4d13792756941aca3dad76c6546397fc0193e4ebaf5c6cddd82ddcc760
-      yaml: 0cd2ca9caa982ca386aa5f0dd01ebc1361cbeeda9ad665fd569ea8fdcdccc5ad
+      json: 6640a76781bed7aed9290f715566dfb9df05feb6b6d52472177c32edcf174b56
+      yaml: f599141519c4acd6af6c8ad753ceb9d398c1e84ff0a5f79557d91624782e394e
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/14_table/no_table.text@format-model:
     layer: format-model
     format: markdown
@@ -4010,8 +4263,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/14_table/simple.text.yaml
     sha256:
       input: c9bb664e21c79dc26cf6ab2881a21e7c73121ead953dd96db61896b3f5a59c86
-      json: 4a5f04258b77479ca90ddf2bceb90b028bfb3cc0f825fdd4be0521bd50ba0827
-      yaml: 6575b783d833f846afed2561c2a03322b52ebe796bc659e58f26e2ede30eb634
+      json: f9e4b5bd3fd4d4c760565a5ddccab5c73ecc5755b513f0f53d8d473e8ccb9edc
+      yaml: 4620c75ea882e93289e54fbfc08299227382169dd7889a5d67666047e03e610b
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/14_table/table_with_footnote.text@format-model:
     layer: format-model
     format: markdown
@@ -4021,8 +4274,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/14_table/table_with_footnote.text.yaml
     sha256:
       input: a063177e94ec4bc84e9207fb080c6a9d919cf11531e53880f7f3a623203af171
-      json: 68ee23863902b8066d3dc595a9a43dff53323e4530e1f53db2912c5c4f2a84c3
-      yaml: 46ee395f9bfee7f3cd68919728940efc90baabae02122ff33af529ed9a1397ab
+      json: 81d192e1e399f105574b53dc5451c865bc0a0393be93c7af0cc92101c3eda409
+      yaml: 4499be6e11668f0f07a8c21dd3f357588acf375c60c0e52dd56b6995a09a1166
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/14_table/table_with_footnote.text@hub:
     layer: hub
     format: markdown
@@ -4109,8 +4362,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/no_toc.text.yaml
     sha256:
       input: 69fa57cc7f267fcf9561d40792c21480864f5a840e516403492915f427262139
-      json: 14dd2eff8187a4746ff7a737615a57ff94cdd5faf0b781fbb014e6cfd435f344
-      yaml: 487f3bc8c55f1fd47a1056cd0a90ead2568659a51ab51d14ba8d0ca3c06e9314
+      json: 4fb9b66e3f189e525b4c67bee625940b492b770e244f0c6d27106c47e6131585
+      yaml: bf229fa814509a181d9f109451eec3bceb3e80d9d4d0f0bb8fad401068914402
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/no_toc.text@hub:
     layer: hub
     format: markdown
@@ -4120,8 +4373,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/no_toc.text.yaml
     sha256:
       input: 69fa57cc7f267fcf9561d40792c21480864f5a840e516403492915f427262139
-      json: 7e1bc42e49ab3e9ad0e53748eb6469acdb827f3a44dd824ed3241f9918227777
-      yaml: ad7e2c246e1d23176159f4f249522f774d123b240008f4459a4f50b0aecf71f3
+      json: fd775121f8a1ee690c15b802951fa7d4ecd135443e2603173abe15c531a6ae4a
+      yaml: '08273576ec84a5ce0c6aed07870393d271e18143ec4d76301cb5c9fdd3742266'
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_exclude.text@format-model:
     layer: format-model
     format: markdown
@@ -4131,8 +4384,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_exclude.text.yaml
     sha256:
       input: '09c0f6693f8df7ff6be821161fe2249f8e1fcf5971608d373c83b3080c889c60'
-      json: c55dadae03c2dbb0da186da31eb7419ffb0ebbb12dbdbdcb5f7881f3c9a0fd5c
-      yaml: 80e3a3d79c734cfbb49efaf33819c44ac3b0b33973dc2bec069283be8e1fbe17
+      json: cfe46e04a4a1fe20f3f9ac97c5dbe6bb8c7945fa6159888b828a474c1985da5b
+      yaml: 88d10b88bb654cb179bd3ad301194ad58b11a1f71f53c6cd60dfd3cd2af8e05f
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_exclude.text@hub:
     layer: hub
     format: markdown
@@ -4142,8 +4395,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_exclude.text.yaml
     sha256:
       input: '09c0f6693f8df7ff6be821161fe2249f8e1fcf5971608d373c83b3080c889c60'
-      json: fcc2c9beda1a6be56fb8f4adf12ea7fe973e163723f069dbc510b5dffcc0390a
-      yaml: 72c0633ad0bf272e048200ae2c83cc91c1ed83b504d1de8c6d6cbe5941ce4be1
+      json: a67dbf2eaf0464601babffdf09fb35ee3bf44bb741bee9db1283339e28bbe2df
+      yaml: eb437efab5b1e159314c1c9f1d36d49ff694e8f6ca177e8c90a3991fdaf1a945
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_levels.text@format-model:
     layer: format-model
     format: markdown
@@ -4153,8 +4406,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_levels.text.yaml
     sha256:
       input: c65bac5bc38ca9f219503f8eb2ba7662eeee3d2c02909dfdc6698dd14085dded
-      json: 77a2225d74a8fbedcaa1a2a86a4a9236d1a64f0a0ef8e557b6a8bba29be0c5e8
-      yaml: d560ed0705c31b845f404149ffa84091a115790a2bf6f2ec50c6b32da33f66b3
+      json: 6a9414242baeec304e8a118cdf2c12bccce760b03b52b2b0988ea2a8b562d0d7
+      yaml: 7fad3dd4385629fbf05a04e7bd4005d032ce4ce5b25eda2ee517f38d5f78b5e1
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_levels.text@hub:
     layer: hub
     format: markdown
@@ -4164,8 +4417,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_levels.text.yaml
     sha256:
       input: c65bac5bc38ca9f219503f8eb2ba7662eeee3d2c02909dfdc6698dd14085dded
-      json: f404a23a8d95a656236fde4eff2bceb3e488b8a49d9941d52d06880979ec7414
-      yaml: e351621b40a455bc56f3c849960dbf8548e7dd07c2bf6d5a23906934024ffcca
+      json: b4b44bbb25cebf699761bf5d2ac77b0cbc651029d3a4aac348f1ba5220f3f2ee
+      yaml: 5f034a523dd280e095a115399e2c13c25723e893fb355fbceb9c4203438c2553
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_with_footnotes.text@format-model:
     layer: format-model
     format: markdown
@@ -4175,8 +4428,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_with_footnotes.text.yaml
     sha256:
       input: c4e27d6cd95384038e62794b4060fda8e0c203466fed10da51cb9cb77f50a711
-      json: 545b3b6d72c79dd49794cb001340ed01fb8d149cb7e395830bd8e11f390d8abe
-      yaml: ce7d2dc847b17b7bc1edf4bb808411414bcd6246a7b374a001a4ae64da474177
+      json: c7f6d5eb9753a8796a063f362c673b506b160f796ee08e7b2ead68cb7c754cbe
+      yaml: a6ee70d73d207ddf9e05faa7abf7391281df2961fe19f75a0ec3ef8a0bc48be2
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_with_footnotes.text@hub:
     layer: hub
     format: markdown
@@ -4186,8 +4439,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_with_footnotes.text.yaml
     sha256:
       input: c4e27d6cd95384038e62794b4060fda8e0c203466fed10da51cb9cb77f50a711
-      json: 5f403ac232d53d935e04802f09c9f806f8fb23087ac1e80f6efb2743c5ab1e02
-      yaml: e04cc6c5d6617e79376c0f360ca2a15602fad6ba83406f46609bea0df85cd8e9
+      json: 1d7c78227ec46e8a267a1b86f1b6cdc6034f2c675aa78ef214c6820b45b29403
+      yaml: 3d2d7b5c8f723dd9c8b4e70dba6eaf0263ce1faf05a7b98141ef4ca3810938e5
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_with_links.text@format-model:
     layer: format-model
     format: markdown
@@ -4197,8 +4450,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_with_links.text.yaml
     sha256:
       input: 91a7c4e577f84c34d30de72bb484bd32887af0ccf8b1c5c2c0b02cbbbea14c9b
-      json: 9eea907665bcb55c48b135f49c3827e13083dc4ed22101110710d203b8cfb66d
-      yaml: 6a31103c72c652a442bae95e6274636070ee3334c3421996e47574f3929ddc24
+      json: d82c206a2ea8730095cd3e1229961542ceba91b594e26282612df23d80244c99
+      yaml: 2d57ae5fd98342a4a5cbaa71e4cfd5e97cc037e29c9a65703c0698fdf6a403b9
   markdown:ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_with_links.text@hub:
     layer: hub
     format: markdown
@@ -4208,8 +4461,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/block/16_toc/toc_with_links.text.yaml
     sha256:
       input: 91a7c4e577f84c34d30de72bb484bd32887af0ccf8b1c5c2c0b02cbbbea14c9b
-      json: 1b0f8072150c224c360cab70146b67b4b8aeec68dd74843f66ec9aa893e60b33
-      yaml: eccbbb140ef822c873ebd3f322a21e0d400564ea3a79f2cbb34a3e14f816c195
+      json: 8b4333f4463ba83168a165c81683f78f585c098bffae2b88451420b5b592ae5e
+      yaml: 338850a4af50cad7fb19b03bf145747271ac2f69e9d33c8c269738a7409784b9
   markdown:ceradoc-markdown/spec/fixtures/kramdown/cjk-line-break.text@format-model:
     layer: format-model
     format: markdown
@@ -4241,8 +4494,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/encoding.text.yaml
     sha256:
       input: 1453d7cd5c44af459fdd42537c6ebe1f0d5c880963d7250f7c91822c44f0b72d
-      json: a0abc118f9c4554481b3a41c559dd954812884113af4d011d3eb8826debd0c7f
-      yaml: 54b536fb544c0a1034bf580359d844240e3a2433c697f529edf52bb79803a137
+      json: eb24d007933a1d90bfeb3bdc4ed2b6aea0464f6585a3c2e74907aa1581f5dc19
+      yaml: a89d55243fbec0761d416275786f21e3ee8a03d471eccc2cace7f9d0de436e64
   markdown:ceradoc-markdown/spec/fixtures/kramdown/encoding.text@hub:
     layer: hub
     format: markdown
@@ -4252,8 +4505,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/encoding.text.yaml
     sha256:
       input: 1453d7cd5c44af459fdd42537c6ebe1f0d5c880963d7250f7c91822c44f0b72d
-      json: 5ecf6dd71f7f82bd4d11c607e4300ce05ba4e6fc2aa4dcf2fb90394c820d0328
-      yaml: cffaa09b1f365eed80daf119a467021a380290021d95b1ab5e9c16a86b46c5fe
+      json: 43cf8e0261323bb32a5a543453d19574077a21ed22dd06f30706ea8987a17cb1
+      yaml: d29445726ebe8dc929a5eff8be5fa2dbab50d2f516aee0a10b12dd1907496934
   markdown:ceradoc-markdown/spec/fixtures/kramdown/man/heading-name-dash-description.text@format-model:
     layer: format-model
     format: markdown
@@ -4450,8 +4703,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/span/01_link/empty_title.text.yaml
     sha256:
       input: f345ba4d88f27728d2303cc6db29efb3bb4070a48708ea011616646d0d20865f
-      json: 2e6ad69f5e0143d935a553cb59c428f8069708f8f9f399ec70e90dcb20f8d5d3
-      yaml: a349fe361086ef3c05541f455991a499950385852c0485bdb3f821c29dc16ee1
+      json: bb29df3e292f71ec1d308ae9b6a443fdb325cb1ccec8f9cf23a4f4934be7811e
+      yaml: edcb1736e27288e94e05c1a4b29a06d32f1ee125a7060e10bab32c86dfd541fe
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/01_link/image_in_a.text@format-model:
     layer: format-model
     format: markdown
@@ -4494,8 +4747,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/span/01_link/imagelinks.text.yaml
     sha256:
       input: 98b8d1eac173dab4fd91bde56bc13eea8ed67966d9c4ceafa5d2fc168620edc5
-      json: 66ed97de102af5cbe8268398dccab5128b80f6fdbbd3b8498c16874b390a5d89
-      yaml: 61bf3edfcaf1a0895c752ea831fad527983286b65514cf666ae040d64cf5dbee
+      json: 157890d082805eac9ffccc284767c2da4f3a95e77d1d13431de0ab9b5d98bd3a
+      yaml: 5ac032d4130e6fc6be28369809b2cf94f96cadac0bbb5878f84f7ff1856acd59
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/01_link/inline.text@format-model:
     layer: format-model
     format: markdown
@@ -4681,8 +4934,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/02_emphasis/nesting.text.yaml
     sha256:
       input: 9044635f3e52d16a46f4aa1b49a938c666de79cff4dadc539b29167878deba10
-      json: b1e8a77723d25fff9491bd37f7c99550ccd0ddf222cad3cb470b6863ce8c56c9
-      yaml: bb9b440d1d9900028104f02d310bc931a8a0ae59faf93f34055647e4463bfe6d
+      json: f5a37af9dc0165c7f3e38e121418bc67b56caaec5f3486fe2039f4af13ed8926
+      yaml: ee0a4e2ba2c2ea05ad94809945eeddceba3820767e1346502aa2cdf94810026f
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/02_emphasis/nesting.text@hub:
     layer: hub
     format: markdown
@@ -4692,8 +4945,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/span/02_emphasis/nesting.text.yaml
     sha256:
       input: 9044635f3e52d16a46f4aa1b49a938c666de79cff4dadc539b29167878deba10
-      json: f456e3a3111a55981794ac2d79dd264cbba6d09ce1667389abad982d3a2d4553
-      yaml: a5791bfaf18b93574b7ee2991be63a8f980dc33804d36558e9825cc597575c9f
+      json: d34ebdc5a900f5a52be93106583e77c57da7540fec39c5bd8ab043f80bfd3857
+      yaml: 8b8ffb5b46cf0d09fa817cc1980f67fb7ab17a1b826285126d477994d3ed88fe
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/03_codespan/empty.text@format-model:
     layer: format-model
     format: markdown
@@ -4857,8 +5110,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/backlink_text.text.yaml
     sha256:
       input: 6fe90ea8b26fc4ed320ab7883189418ec2941365363276590e76c0276366e6d8
-      json: c0a44fa4ada4356e996bd71078b3da8ae504af4aec9c65d7b749a5c88e8fddc8
-      yaml: cb9ef7b253c7a5c660f47f1e130f1fa7eabb202e4e616ec157ec281e7f9ec916
+      json: 89c0d68bf1854033300b6d55012c043ec19539b516225c54421f3f1898836fa8
+      yaml: d710d862049d99ee6404a4c2cb2a4387ee5af3bda651d25db496a0cea224860a
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/backlink_text.text@hub:
     layer: hub
     format: markdown
@@ -4879,8 +5132,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/footnote_link_text.text.yaml
     sha256:
       input: 4c3f4ca5af458740b3284ceb273e066b23f6df12e218d94e3bc006ae5d080b18
-      json: 56bd24cdb48e1c2c14f4cb7116a8d2f08ebe3aae8fac8aee3e24438ed0c109bf
-      yaml: 1ad9d59876e4f9d61104efe24a997db812bf507e6032f2cd574bf4d6c80b140b
+      json: cd8818953a639ac9ad61c188d9c92e90852338bd5aa247b408dd97e1ebc641a4
+      yaml: e0dc01c81eacb23410a44d173dc7936243373a63fb7e3bb0d8b8a3d540905d1f
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/footnote_link_text.text@hub:
     layer: hub
     format: markdown
@@ -4901,8 +5154,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/footnote_nr.text.yaml
     sha256:
       input: 2368e2b288c6389f2bbc30b83072a91dca4600dbf78887a52e731a80b436e6d4
-      json: 21abb679ebd09a11272b56600a59ee34f6a2dd7c39ceca68caf8e4ccc49162e8
-      yaml: 46d42200cf14c5770eb91823f948fa8111cd690cffc2166a578f986f932a3520
+      json: a7f2f040a93757ddd15a91e912ea6371ed0855093bdde4c93178c8da784f24af
+      yaml: 4983f52bcc02431fa10b0267ccad51307ce10f1fdb4a54a5871f2e72871690d3
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/footnote_nr.text@hub:
     layer: hub
     format: markdown
@@ -4923,8 +5176,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/footnote_prefix.text.yaml
     sha256:
       input: 431eeafa5bc1bb9fe32660ee3c67a81ad9f50ab30cb86b5265181121f5874f70
-      json: 56bd24cdb48e1c2c14f4cb7116a8d2f08ebe3aae8fac8aee3e24438ed0c109bf
-      yaml: 1ad9d59876e4f9d61104efe24a997db812bf507e6032f2cd574bf4d6c80b140b
+      json: cd8818953a639ac9ad61c188d9c92e90852338bd5aa247b408dd97e1ebc641a4
+      yaml: e0dc01c81eacb23410a44d173dc7936243373a63fb7e3bb0d8b8a3d540905d1f
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/footnote_prefix.text@hub:
     layer: hub
     format: markdown
@@ -4945,8 +5198,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/inside_footnote.text.yaml
     sha256:
       input: 3aa180c29d4e80b7961f85c4af768fea6d541fcf94253919efd98513dee9abeb
-      json: 551a641051642a7a82d67aaf81cce94731f76a6734a4e67d4cca2be2fb8b03e5
-      yaml: a8e16ee2b4e9453119c4b86208b1ad1c54fb372696fc0698cb7f5722d5a27397
+      json: 28fab5d52b0e5c604cce2cc9969771b84ab11c546353cf5bdddb4d40b001ea8b
+      yaml: 8f5ea32ddeed80a4a851ab1a4b73f5ed4cc522817849bcf5b2767b958e7b9a2b
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/inside_footnote.text@hub:
     layer: hub
     format: markdown
@@ -4967,8 +5220,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/markers.text.yaml
     sha256:
       input: 952b75f29e11f56ab1647148528c5cbb61c66bb2091ceb01d4d4da21d12e2348
-      json: 158435ee19d273ee5b08263abd44f5f4b0c6a59fd0de060630c8982ac221006e
-      yaml: c3e45e2f469e23b89e16a20c7ebd03b3abccf83f811479a9526145d59ae6ea2d
+      json: 587c557c5982dfaf16d2a429b03193388599530ef4da8b0d6d4ff418ad37660b
+      yaml: 382c2a1e167b03eef7687552afc996b761f7a85087c132217f24d695116a8de3
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/markers.text@hub:
     layer: hub
     format: markdown
@@ -4978,8 +5231,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/markers.text.yaml
     sha256:
       input: 952b75f29e11f56ab1647148528c5cbb61c66bb2091ceb01d4d4da21d12e2348
-      json: 014e6d74cc2e15fe715300cef1a123c1f45f7e3c43f7ad49f0dac737e6ce1594
-      yaml: 8742b8c68601d3b5d9f9ab4209ed9b6952afe8ffdabaae9a314912984813786a
+      json: 1c31e155385a3475db0b6f60d6ef78bdb4d8368cb235fd45008905757830ddf1
+      yaml: 9324b3ee816bf0ecf46c5387ed8f06cebd12e784d2a5cdecda074e3c262b6410
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/placement.text@format-model:
     layer: format-model
     format: markdown
@@ -4989,8 +5242,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/placement.text.yaml
     sha256:
       input: a76d514aa4f4a5ea9ddf7f9c692a1e568095920e4bfaa9af8169a3d715bcadfc
-      json: d37ba8c2809d490f2af1f094445a9e7e7b050ea5ffd13bdd82e4ea1bf7f08246
-      yaml: 9907a3d220c4f4b2cc5fbd0abef308199638dadb09d060ce8592c231ad189229
+      json: fcf09b58d68f7793a18034462063defdec4e1f3482f497d9a256f071a3c439a1
+      yaml: '0912b85833769e6b7b4350a13c69299151e76a810456b1c6fecded5f36e86e98'
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/placement.text@hub:
     layer: hub
     format: markdown
@@ -5000,8 +5253,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/placement.text.yaml
     sha256:
       input: a76d514aa4f4a5ea9ddf7f9c692a1e568095920e4bfaa9af8169a3d715bcadfc
-      json: 3e40d0caf553bdc6bb9c64a35a8888e9adfe0a40da270ec09cf73aadc1e21c00
-      yaml: ebd536e33cfdae74f9bb441123b6e04dc7265b96eb012883437316634280cf49
+      json: c9190bcae76c961a5c0e6f7fa01253632e91c73289d02fae183048b84f7fa7cb
+      yaml: 19134ad14ff8007cbfecb14cac5bfd1659023bf3812ef1fc5b9a56ef85b5df20
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/regexp_problem.text@format-model:
     layer: format-model
     format: markdown
@@ -5033,8 +5286,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/without_backlink.text.yaml
     sha256:
       input: 6fe90ea8b26fc4ed320ab7883189418ec2941365363276590e76c0276366e6d8
-      json: c0a44fa4ada4356e996bd71078b3da8ae504af4aec9c65d7b749a5c88e8fddc8
-      yaml: cb9ef7b253c7a5c660f47f1e130f1fa7eabb202e4e616ec157ec281e7f9ec916
+      json: 89c0d68bf1854033300b6d55012c043ec19539b516225c54421f3f1898836fa8
+      yaml: d710d862049d99ee6404a4c2cb2a4387ee5af3bda651d25db496a0cea224860a
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/without_backlink.text@hub:
     layer: hub
     format: markdown
@@ -5088,8 +5341,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/span/05_html/button.text.yaml
     sha256:
       input: 461ff17254faaaec748ca70ce4c52d0c5539c75b92adbadee805d37723a79d9b
-      json: 75e4b969837912b54cbabd731c35183f4857fcd3bc6599038a2285830e6dbb5c
-      yaml: abb73ee70f828c065a51074a2f98dada854a0cf7ae5db13eb176f47de501cc42
+      json: a64d661a650f875e77645b9ac00a2cbbee8147e62c2a0374cd3b1ff306aa4bd3
+      yaml: a15fbcc2526e50b0d346c68fa7ff08ae2e3a9e34cc171eabb4db5ef7af644992
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/05_html/invalid.text@format-model:
     layer: format-model
     format: markdown
@@ -5253,8 +5506,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/abbreviations/abbrev.text.yaml
     sha256:
       input: 15713af7bcac3b5ee143ea7347a37a2143d42ce02d6ae1a337e1770cc5463e68
-      json: e9a409834f890b628518f6a15e962d1b5f1d7cac57bda7a03da826a6e6180073
-      yaml: 23b720e551b465d3f4565f92f0774afc13c2a2806a1ff541ece5f6e97fc3c92d
+      json: f2e245a1d5c6371a287b116a09f521d4257b5b6e84e32cded739a3028a374ae2
+      yaml: 5cf15b5be8a4c6499b66639d56a00eb69deaa7ec215a7af0aa7605547d6fa6dd
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/abbreviations/abbrev.text@hub:
     layer: hub
     format: markdown
@@ -5264,8 +5517,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/span/abbreviations/abbrev.text.yaml
     sha256:
       input: 15713af7bcac3b5ee143ea7347a37a2143d42ce02d6ae1a337e1770cc5463e68
-      json: 06c225ad5496110fd513b0262c5ed6e600c144212d947a6a07a859e7dd8b3399
-      yaml: c34e74a44b3506ea68dff001abeb96458b95ba695295141676d48e49f07df009
+      json: b26fa3d41e618ac4bdc5f2c001e5f54c5255cb82fc82b248de02c476018943e9
+      yaml: b696547460458489f3d169c1d62cf7c6b005e21f893ecfe73d1efacadecac1ba
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/abbreviations/abbrev_defs.text@format-model:
     layer: format-model
     format: markdown
@@ -5319,8 +5572,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/abbreviations/in_footnote.text.yaml
     sha256:
       input: 9a0d6cffb74d45148eb84fe0ee33f60d449fb51ecd3fb9abd8707d0617fa0507
-      json: e8bc9cc6e7265808c79af4bb562d1f00da76c8cb2d2c8ff8d07ceaec23b78414
-      yaml: 664bb964ea3d4bc84cd44823416d3ecd33bc7a1bfe2523e3702f44a2c9f9f94b
+      json: 0f6abb736fc26aa6802affa1c17a01460716f37c0905ae845e87d3c6e86c652d
+      yaml: c260d83e6d01d7d31381dfe80000011246bda976ed8c54025eb30eb707240f41
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/abbreviations/in_footnote.text@hub:
     layer: hub
     format: markdown
@@ -5539,8 +5792,8 @@ entries:
       yaml: markdown/format-model/ceradoc-markdown/spec/fixtures/kramdown/span/math/normal.text.yaml
     sha256:
       input: e053536241d2876e3640d23aef79bacca45eeb6eb82e5fc021efa9640443d4ee
-      json: 14367f285dcbc133872d2502781f0ed16ce30881c3b6518e20bc5047d6033f86
-      yaml: 249d6509bb7ace43b2433c59a469bdec0865a6cb6146b34cb27c5fa3c38abddb
+      json: b0512c75424fa40b24196857b0669727b91ed9f4a14c0c378a18e92413b635d3
+      yaml: ce50d95e052aa387ab5fe2a1e3084f0b58db790641c5245b0ac1f324b508fb53
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/math/normal.text@hub:
     layer: hub
     format: markdown
@@ -5550,8 +5803,8 @@ entries:
       yaml: markdown/hub/ceradoc-markdown/spec/fixtures/kramdown/span/math/normal.text.yaml
     sha256:
       input: e053536241d2876e3640d23aef79bacca45eeb6eb82e5fc021efa9640443d4ee
-      json: 0d2cf92d5026d4becef4d8a23589c207ae1470c89b1afe214f01af87ae340434
-      yaml: 88d0133fddbb677f1ff01ba8448344f346b4e0badcb4f6b103c5aea909c7ec1b
+      json: 9109ae56df8cb47c1d141ae1c6881ab092a32bedd07c2f82e127f445d7437412
+      yaml: 40ca94422bbd5f30ac35f4b8bd4a8bf7229d4eb1dc839261b589846854d5114a
   markdown:ceradoc-markdown/spec/fixtures/kramdown/span/text_substitutions/entities.text@format-model:
     layer: format-model
     format: markdown
@@ -5968,8 +6221,8 @@ entries:
       yaml: markdown/hub/edge/link-and-image.yaml
     sha256:
       input: 76db98ddc43f1550eec42f2d42245c21fababda0a1bf9e4e530d0ecb2dd20909
-      json: e945ff869e40d6d15615dd1fab139c818e61005aa6f9cb3858502df388524201
-      yaml: eebc675a46cedc53ee76041b8e06ecbf40c3e63ae45f5f6b6b09989f3926f58d
+      json: 45e3b6d9b4523d8812db472a1402399abf5d92771ab7b5975398a570dd12b30c
+      yaml: d4f3352f9a9b03d02f658255752510d4846a35871e53bfb78946d0200b1680bb
   markdown:edge/nested-unordered@format-model:
     layer: format-model
     format: markdown
@@ -5979,8 +6232,8 @@ entries:
       yaml: markdown/format-model/edge/nested-unordered.yaml
     sha256:
       input: 1df0fb8f233e2563212c803cc21cd04763f8753af00c5e09e4d9607746ddf4f8
-      json: 17543a68ea22ce8d3e2b7d87733a8705db88f0dd4fcf31fa06529d49f77b3261
-      yaml: 1a4bd50199f9c3f9aa6f84885ecd7a87eefacd57b08d1234ee3cdfc49bbc29d2
+      json: cf0a7c3f4c8669df3bf4c7cc5fcf3f721b130471aa7be0a79ca0828fbc3299d8
+      yaml: 5c3dbb52ed5e42e58639084e56e6602e91b64e88ebdd0ec2bd0982a5a76d176d
   markdown:edge/nested-unordered@hub:
     layer: hub
     format: markdown
@@ -5990,8 +6243,8 @@ entries:
       yaml: markdown/hub/edge/nested-unordered.yaml
     sha256:
       input: 1df0fb8f233e2563212c803cc21cd04763f8753af00c5e09e4d9607746ddf4f8
-      json: b7cf4dd3a60b01875635348d757fde3555caa42a277f80983b3e1449c6dabcb2
-      yaml: 9c341bf89bee08b1c3b8c96fb600088dd5f781b62250a019892b6a61a35bd3b7
+      json: eeb3f4712f42cf7bc7e0f839f524676c4efb9fabff552b2bbc4a7d1302c0f5c3
+      yaml: 9f143fbccd4f42690c5098e677801c54b806fe8ea4d54000b4267ccff97e491b
   markdown:edge/ordered-start@format-model:
     layer: format-model
     format: markdown
@@ -6001,8 +6254,8 @@ entries:
       yaml: markdown/format-model/edge/ordered-start.yaml
     sha256:
       input: 31857a2076bbabaf06f441c7babad33024ee8f80a2e684f721e2b32c49d35e27
-      json: 8ef8bd413e1dfbaa5036031fa5c654e3e8f523a56e3696efe8292073d4154336
-      yaml: 553c034455078366906541c5314dad1260a2b2e1a1b6581caba261220467681a
+      json: 98be5a4c83b1689e8eb37872afe98437ee965fbbe9b2638433ce5fa2d8f2f888
+      yaml: af922860855b2613983486dcd92e81df6644f01f66ba84e555fa5d63bb17dba0
   markdown:edge/ordered-start@hub:
     layer: hub
     format: markdown
@@ -6012,8 +6265,8 @@ entries:
       yaml: markdown/hub/edge/ordered-start.yaml
     sha256:
       input: 31857a2076bbabaf06f441c7babad33024ee8f80a2e684f721e2b32c49d35e27
-      json: 1add449508b7c96723d9389411c20306862b4a88a3fbfa76f25241823b70e6a8
-      yaml: 6d4db44e98f2e3236eb658ef338aceb73a35ae5ff67f3bc97705225195c744eb
+      json: 11b6dcb986f01fa678865920c3d4d0f6d5c4712dee621ad12f9424f42850c26f
+      yaml: e615502629a070f925599ec53d070cc0d4fbd29c3b33743a78181be6f24ddb87
   markdown:edge/paragraph-no-trailing-newline@format-model:
     layer: format-model
     format: markdown
@@ -6078,8 +6331,8 @@ entries:
       yaml: markdown/hub/edge/table.yaml
     sha256:
       input: 4233548c84d81449c82131b2d6a7f07dbe4a2033b29dc4154f9407c7feec5bc6
-      json: 0541412020db9f18969391fd8d60342333a06479472f5fed8fd6771e82ccaf73
-      yaml: 6592406b39ab36ffdad10565e63223f3b557c31f22b7e2bd9bf7ce18adfce754
+      json: 805102e010910824a1d2ba4ec0150cdcdbe9183c1fb40ef2c9150f46d68838b4
+      yaml: '00386fe0618c8350d9d555adde1d2a021e742f37c6145d779db7197d6333bdbf'
   markdown:edge/unicode@format-model:
     layer: format-model
     format: markdown

@@ -15,9 +15,11 @@ blocks:
       content: "\n"
     - attributes: []
       content: "{:toc}"
+  start_number: 1
 - attributes: []
   level: 1
   text: Header[^1] level 1
 - id: '1'
   attributes: []
   content: Some footnote content here
+  backlink: true

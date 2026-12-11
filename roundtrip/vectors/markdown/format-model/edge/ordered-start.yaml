@@ -14,3 +14,4 @@ blocks:
     children:
     - attributes: []
       content: four
+  start_number: 1

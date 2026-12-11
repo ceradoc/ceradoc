@@ -13,6 +13,7 @@ blocks:
       - attributes: []
         text: nested
         children: []
+      start_number: 1
     children:
     - attributes: []
       content: some item
@@ -34,6 +35,7 @@ blocks:
       content: "*"
     - attributes: []
       content: "\tsome text"
+  start_number: 1
 - attributes: []
   text: "\t* nested"
   children:

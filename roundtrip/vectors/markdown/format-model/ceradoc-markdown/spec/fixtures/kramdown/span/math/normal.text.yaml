@@ -18,6 +18,7 @@ blocks:
     children:
     - attributes: []
       content: 1$$ new line characters in between.
+  start_number: 1
 - attributes: []
   text: "$$5+5$$ inline math, $5.00 \\$$no math$$"
   children:

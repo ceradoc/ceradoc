@@ -99,18 +99,21 @@ children:
         - type: TextContent
           text: Command
         content: Command
+        header: false
       - type: TableCell
         source_line: 42
         children:
         - type: TextContent
           text: Description
         content: Description
+        header: false
       - type: TableCell
         source_line: 42
         children:
         - type: TextContent
           text: Example
         content: Example
+        header: false
       header: true
     - type: TableRow
       cells:
@@ -123,12 +126,14 @@ children:
           content: ls
           constraint: constrained
         content: ls
+        header: false
       - type: TableCell
         source_line: 44
         children:
         - type: TextContent
           text: List directory contents
         content: List directory contents
+        header: false
       - type: TableCell
         source_line: 44
         children:
@@ -138,6 +143,7 @@ children:
           content: ls -la
           constraint: constrained
         content: ls -la
+        header: false
       header: false
     - type: TableRow
       cells:
@@ -150,12 +156,14 @@ children:
           content: cd
           constraint: constrained
         content: cd
+        header: false
       - type: TableCell
         source_line: 46
         children:
         - type: TextContent
           text: Change directory
         content: Change directory
+        header: false
       - type: TableCell
         source_line: 46
         children:
@@ -165,6 +173,7 @@ children:
           content: cd /home
           constraint: constrained
         content: cd /home
+        header: false
       header: false
     - type: TableRow
       cells:
@@ -177,12 +186,14 @@ children:
           content: pwd
           constraint: constrained
         content: pwd
+        header: false
       - type: TableCell
         source_line: 48
         children:
         - type: TextContent
           text: Print working directory
         content: Print working directory
+        header: false
       - type: TableCell
         source_line: 48
         children:
@@ -192,6 +203,7 @@ children:
           content: pwd
           constraint: constrained
         content: pwd
+        header: false
       header: false
 - type: SectionElement
   id: _admonitions
@@ -282,6 +294,7 @@ children:
   - type: ListBlock
     source_line: 67
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 67
@@ -301,6 +314,7 @@ children:
         type: ListBlock
         source_line: 69
         marker_type: unordered
+        marker_level: 1
         items:
         - type: ListItem
           source_line: 69
@@ -335,6 +349,7 @@ children:
   - type: ListBlock
     source_line: 75
     marker_type: ordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 75

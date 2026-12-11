@@ -15,6 +15,7 @@ blocks:
       content: "\n"
     - attributes: []
       content: "{:footnotes}"
+  start_number: 1
 - attributes: []
   text: Some para with a[^1] footnote.
   children:
@@ -23,6 +24,7 @@ blocks:
 - id: '1'
   attributes: []
   content: Footnote \\\` text
+  backlink: true
 - attributes: []
   text: And another para.
   children:
