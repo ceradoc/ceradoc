@@ -1,29 +1,42 @@
 ---
+model: Document
 source_line: 1
 sections:
-- source_line: 1
+- model: List::Definition
+  source_line: 1
   items:
-  - source_line: 1
+  - model: List::DefinitionItem
+    source_line: 1
     terms:
     - term
     contents:
-    - source_line: 1
+    - model: TextElement
+      source_line: 1
       content:
-      - source_line: 1
+      - model: TextElement
+        source_line: 1
         content:
         - def
+        line_break: ''
       line_break: "\n"
-    - source_line: 2
+    - model: TextElement
+      source_line: 2
       content:
-      - source_line: 2
+      - model: TextElement
+        source_line: 2
         content:
         - "+[NOTE]"
+        line_break: ''
       line_break: "\n"
     delimiter: "::"
+    attached: []
+    nested: []
   delimiter: "::"
-- source_line: 3
+- model: Block::Example
+  source_line: 3
   lines:
-  - source_line: 4
+  - model: TextElement
+    source_line: 4
     content:
     - note
     line_break: "\n"

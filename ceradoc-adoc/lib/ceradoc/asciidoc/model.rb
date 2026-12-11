@@ -72,6 +72,11 @@ module Ceradoc
 
       # Layer 12: Document
       autoload :Document, "#{__dir__}/model/document"
+
+      # Data-serialization walker (load-time side effect, #1292 loader
+      # lane): generated key_value mappings + the model discriminator.
+      require_relative 'model/data_serialization'
+      DataSerialization.walk!
     end
   end
 end

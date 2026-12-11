@@ -35,6 +35,14 @@ module Ceradoc
 
         attribute :id, :string
 
+        # Wire discriminator (format-model serialization, #1292 loader
+        # lane): the class path below Ceradoc::AsciiDoc::Model, emitted
+        # by the generated key_value mappings; polymorphic collections
+        # resolve through its class map on load.
+        attribute :model_type, :string, default: lambda {
+          self.class.name.to_s.delete_prefix('Ceradoc::AsciiDoc::Model::')
+        }
+
         # 1-indexed source line where this element begins, when known.
         # Populated by the Parsanol transformer from the matched Slice's
         # line_and_column. nil for programmatically constructed models.

@@ -35,7 +35,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'ceradoc', '~> 3.0'
   spec.add_dependency 'ceradoc-adoc', '~> 2.0'
   spec.add_dependency 'kotoshu', '~> 1.0'
-  spec.add_dependency 'lutaml', '~> 0.12.3'
+  spec.add_dependency 'lutaml', '~> 0.12.5'
   spec.add_dependency 'thor', '~> 1.5'
 
   spec.add_development_dependency 'rake', '~> 13.0'

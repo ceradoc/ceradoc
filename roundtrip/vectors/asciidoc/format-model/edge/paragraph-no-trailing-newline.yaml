@@ -1,9 +1,13 @@
 ---
+model: Document
 source_line: 1
 sections:
-- source_line: 1
+- model: Paragraph
+  source_line: 1
   content:
-  - source_line: 1
+  - model: TextElement
+    source_line: 1
     content:
     - Just text
+    line_break: ''
   tdsinglepara: false

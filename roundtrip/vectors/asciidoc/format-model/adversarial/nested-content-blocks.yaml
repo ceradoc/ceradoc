@@ -1,15 +1,24 @@
 ---
+model: Document
 source_line: 1
 sections:
-- source_line: 1
+- model: Block::Example
+  source_line: 1
   lines:
-  - source_line: 2
+  - model: Block::SourceCode
+    source_line: 2
     attributes:
+      model: AttributeList
       source_line: 2
       positional:
-      - value: source
+      - model: AttributeListAttribute
+        value: source
+      named: []
+      rejected_positional: []
+      rejected_named: []
     lines:
-    - source_line: 4
+    - model: TextElement
+      source_line: 4
       content:
       - code
       line_break: "\n"

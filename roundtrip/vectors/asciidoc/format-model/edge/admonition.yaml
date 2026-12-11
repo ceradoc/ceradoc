@@ -1,10 +1,14 @@
 ---
+model: Document
 source_line: 1
 sections:
-- source_line: 1
+- model: Admonition
+  source_line: 1
   content:
+    model: TextElement
     source_line: 1
     content:
     - be careful
     line_break: "\n"
   type: NOTE
+  line_break: ''

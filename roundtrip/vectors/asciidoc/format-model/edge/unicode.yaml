@@ -1,17 +1,24 @@
 ---
+model: Document
 source_line: 1
 header:
+  model: Header
   source_line: 1
   title:
+    model: Title
     content:
+      model: TextElement
       content:
       - Ünïcødé
+      line_break: ''
     level_int: 0
     line_break: "\n"
 sections:
-- source_line: 3
+- model: Paragraph
+  source_line: 3
   content:
-  - source_line: 3
+  - model: TextElement
+    source_line: 3
     content:
     - Snowman ☃ and 日本語 and emoji 🙂.
     line_break: "\n"

@@ -1,36 +1,57 @@
 ---
+model: Document
 source_line: 1
 sections:
-- source_line: 1
+- model: Paragraph
+  source_line: 1
   content:
-  - source_line: 1
+  - model: TextElement
+    source_line: 1
     content:
-    - source_line: 1
+    - model: TextElement
+      source_line: 1
       content:
       - 'Not bold: '
-    - source_line: 1
+      line_break: ''
+    - model: TextElement
+      source_line: 1
       content:
       - "*"
-    - source_line: 1
+      line_break: ''
+    - model: TextElement
+      source_line: 1
       content:
       - text
-    - source_line: 1
+      line_break: ''
+    - model: TextElement
+      source_line: 1
       content:
       - "*"
-    - source_line: 1
+      line_break: ''
+    - model: TextElement
+      source_line: 1
       content:
       - " and "
-    - source_line: 1
+      line_break: ''
+    - model: TextElement
+      source_line: 1
       content:
       - _
-    - source_line: 1
+      line_break: ''
+    - model: TextElement
+      source_line: 1
       content:
       - underline
-    - source_line: 1
+      line_break: ''
+    - model: TextElement
+      source_line: 1
       content:
       - _
-    - source_line: 1
+      line_break: ''
+    - model: TextElement
+      source_line: 1
       content:
       - " stay literal."
+      line_break: ''
     line_break: "\n"
   tdsinglepara: false

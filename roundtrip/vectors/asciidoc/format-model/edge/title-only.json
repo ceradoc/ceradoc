@@ -1,1 +1,1 @@
-{"source_line":1,"header":{"source_line":1,"title":{"content":{"content":["Title"]},"level_int":0,"line_break":"\n"}}}
+{"model":"Document","source_line":1,"header":{"model":"Header","source_line":1,"title":{"model":"Title","content":{"model":"TextElement","content":["Title"],"line_break":""},"level_int":0,"line_break":"\n"}},"sections":[]}
