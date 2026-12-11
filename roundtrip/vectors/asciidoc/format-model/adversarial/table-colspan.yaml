@@ -1,29 +1,53 @@
 ---
+model: Document
 source_line: 1
 sections:
-- source_line: 1
+- model: Table
+  source_line: 1
   rows:
-  - columns:
-    - source_line: 2
+  - model: TableRow
+    columns:
+    - model: TableCell
+      source_line: 2
       content:
-      - content:
+      - model: TextElement
+        content:
         - a 2+
+        line_break: ''
       repeat: false
-    - source_line: 2
+      colrowattr: ''
+      alignattr: ''
+    - model: TableCell
+      source_line: 2
       content:
-      - content:
+      - model: TextElement
+        content:
         - b
+        line_break: ''
       repeat: false
+      colrowattr: ''
+      alignattr: ''
     header: true
-  - columns:
-    - source_line: 3
+  - model: TableRow
+    columns:
+    - model: TableCell
+      source_line: 3
       content:
-      - content:
+      - model: TextElement
+        content:
         - c
+        line_break: ''
       repeat: false
-    - source_line: 3
+      colrowattr: ''
+      alignattr: ''
+    - model: TableCell
+      source_line: 3
       content:
-      - content:
+      - model: TextElement
+        content:
         - d
+        line_break: ''
       repeat: false
+      colrowattr: ''
+      alignattr: ''
     header: false

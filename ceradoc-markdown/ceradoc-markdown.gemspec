@@ -34,7 +34,7 @@ Gem::Specification.new do |spec|
 
   # Core dependencies
   spec.add_dependency 'ceradoc', '~> 3.0'
-  spec.add_dependency 'lutaml', '~> 0.12.3'
+  spec.add_dependency 'lutaml', '~> 0.12.5'
   spec.add_dependency 'parsanol', '~> 1.7'
 
   # Development dependencies

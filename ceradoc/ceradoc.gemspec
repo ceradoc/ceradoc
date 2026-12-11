@@ -32,7 +32,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   # Dependencies
-  spec.add_dependency 'lutaml', '~> 0.12.3'
+  spec.add_dependency 'lutaml', '~> 0.12.5'
   spec.add_dependency 'thor', '~> 1.5'
   spec.metadata['rubygems_mfa_required'] = 'true'
 end

@@ -1,18 +1,26 @@
 ---
+model: Document
 source_line: 1
 sections:
-- source_line: 1
+- model: Paragraph
+  source_line: 1
   content:
-  - source_line: 1
+  - model: TextElement
+    source_line: 1
     content:
-    - source_line: 1
+    - model: Inline::Bold
+      source_line: 1
       content:
-      - source_line: 1
+      - model: TextElement
+        source_line: 1
         content:
         - Émphasis
+        line_break: ''
       unconstrained: false
-    - source_line: 1
+    - model: TextElement
+      source_line: 1
       content:
       - " with ☃ and 「quotes」 — em—dash"
+      line_break: ''
     line_break: "\n"
   tdsinglepara: false
