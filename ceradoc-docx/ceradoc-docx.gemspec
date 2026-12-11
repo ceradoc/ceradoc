@@ -30,7 +30,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   spec.add_dependency 'ceradoc', '~> 3.0'
-  spec.add_dependency 'lutaml-model', '~> 0.8.218'
+  spec.add_dependency 'lutaml', '~> 0.12.0'
   spec.add_dependency 'uniword', '~> 1.7'
 
   spec.add_development_dependency 'rake'
