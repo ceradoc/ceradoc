@@ -32,6 +32,7 @@ blocks:
       text: public_send
     - attributes: []
       content: " is safe"
+  start_number: 1
 - attributes: []
   text: |-
     **Severity:** MEDIUM

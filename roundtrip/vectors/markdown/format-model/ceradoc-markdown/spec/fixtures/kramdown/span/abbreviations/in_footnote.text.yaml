@@ -12,3 +12,4 @@ blocks:
 - id: '1'
   attributes: []
   content: A TXT file.
+  backlink: true

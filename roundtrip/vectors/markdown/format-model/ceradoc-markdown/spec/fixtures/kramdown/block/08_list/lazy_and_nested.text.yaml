@@ -9,6 +9,7 @@ blocks:
     children:
     - attributes: []
       content: Root level
+  start_number: 1
 - attributes: []
   ordered: false
   items:
@@ -21,6 +22,7 @@ blocks:
       - attributes: []
         text: Third level
         children: []
+      start_number: 1
     children:
     - attributes: []
       content: Second level
@@ -29,3 +31,4 @@ blocks:
     children:
     - attributes: []
       content: Back to second level
+  start_number: 1

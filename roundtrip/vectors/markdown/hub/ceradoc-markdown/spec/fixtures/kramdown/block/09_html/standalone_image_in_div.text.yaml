@@ -10,6 +10,7 @@ children:
   - type: Image
     src: src.png
     alt: inside
+    inline: false
     edges:
     - kind: image_ref
       address:

@@ -5,6 +5,7 @@ children:
 - type: ListBlock
   source_line: 1
   marker_type: ordered
+  marker_level: 1
   items:
   - type: ListItem
     source_line: 1
@@ -17,6 +18,7 @@ children:
       type: ListBlock
       source_line: 2
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 2
@@ -29,6 +31,7 @@ children:
           type: ListBlock
           source_line: 3
           marker_type: ordered
+          marker_level: 1
           items:
           - type: ListItem
             source_line: 3

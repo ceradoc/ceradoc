@@ -1,0 +1,36 @@
+---
+source_line: 1
+sections:
+- source_line: 1
+  content:
+  - source_line: 1
+    content:
+    - source_line: 1
+      content:
+      - 'Not bold: '
+    - source_line: 1
+      content:
+      - "*"
+    - source_line: 1
+      content:
+      - text
+    - source_line: 1
+      content:
+      - "*"
+    - source_line: 1
+      content:
+      - " and "
+    - source_line: 1
+      content:
+      - _
+    - source_line: 1
+      content:
+      - underline
+    - source_line: 1
+      content:
+      - _
+    - source_line: 1
+      content:
+      - " stay literal."
+    line_break: "\n"
+  tdsinglepara: false

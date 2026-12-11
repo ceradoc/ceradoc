@@ -8,6 +8,7 @@ children:
   - type: Image
     src: "/images/other.png"
     alt: alt text
+    inline: false
     edges:
     - kind: image_ref
       address:
@@ -26,6 +27,7 @@ children:
   - type: Image
     src: /images/other.png "title"
     alt: alt text
+    inline: false
     edges:
     - kind: image_ref
       address:
@@ -86,6 +88,7 @@ children:
   - type: Image
     src: other.png
     alt: an \| pipe
+    inline: false
     edges:
     - kind: image_ref
       address:

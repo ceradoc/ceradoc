@@ -24,3 +24,4 @@ children:
       children: []
       content: '2'
       header: false
+    header: false

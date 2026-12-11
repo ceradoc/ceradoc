@@ -66,6 +66,7 @@ blocks:
       text: Image
     - attributes: []
       content: " (used by both AsciiDoc and HTML output)"
+  start_number: 1
 - attributes: []
   text: "**Severity:** MEDIUM  \n**Location:** `lib/ceradoc/core_model/table.rb`, `lib/ceradoc/core_model/image.rb`"
   children:
@@ -190,3 +191,4 @@ blocks:
       text: element_attributes
     - attributes: []
       content: " mechanism to carry format-specific key-value pairs."
+  start_number: 1

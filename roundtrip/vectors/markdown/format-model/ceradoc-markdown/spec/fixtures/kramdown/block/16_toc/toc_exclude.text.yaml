@@ -21,6 +21,7 @@ blocks:
       content: "\n"
     - attributes: []
       content: "{:toc}"
+  start_number: 1
 - attributes: []
   level: 1
   text: Header level 1

@@ -39,6 +39,7 @@ blocks:
       text: Block
     - attributes: []
       content: " for format-specific round-trip serialization (correct design)"
+  start_number: 1
 - attributes: []
   text: "**Severity:** CRITICAL  \n**Location:** `lib/ceradoc/core_model/block.rb`, `lib/ceradoc/core_model/builder/block_builder.rb`"
   children:
@@ -295,3 +296,4 @@ blocks:
       text: ceradoc-adoc
     - attributes: []
       content: "'s ToCoreModel transformer, which should resolve the semantic type before constructing CoreModel objects."
+  start_number: 1

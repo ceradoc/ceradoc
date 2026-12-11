@@ -14,6 +14,7 @@ blocks:
     children:
     - attributes: []
       content: It was great
+  start_number: 1
 - attributes: []
   ordered: false
   items:
@@ -22,6 +23,7 @@ blocks:
     children:
     - attributes: []
       content: other say that, too!
+  start_number: 1
 - attributes: []
   text: |-
     I have read the book
@@ -51,6 +53,7 @@ blocks:
     children:
     - attributes: []
       content: It was great.
+  start_number: 1
 - attributes: []
   text: I have read the book 1984.
   children:
@@ -64,6 +67,7 @@ blocks:
     children:
     - attributes: []
       content: it was great!
+  start_number: 1
 - attributes: []
   text: 1984\. Was great!
   children:

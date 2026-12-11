@@ -48,6 +48,7 @@ blocks:
       content: " simplified to check class hierarchy first, then fall back to "
     - attributes: []
       text: block_semantic_type
+  start_number: 1
 - attributes: []
   text: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/block.rb`, all typed block subclasses"
   children:
@@ -138,6 +139,7 @@ blocks:
       content: " constant "
     - attributes: []
       text: "= :source_code"
+  start_number: 1
 - attributes: []
   level: 2
   text: Evidence
@@ -325,3 +327,4 @@ blocks:
       text: Block
     - attributes: []
       content: " class for truly generic instances."
+  start_number: 1

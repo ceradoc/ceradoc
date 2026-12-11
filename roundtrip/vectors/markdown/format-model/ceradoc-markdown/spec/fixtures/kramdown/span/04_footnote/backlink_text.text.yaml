@@ -9,3 +9,4 @@ blocks:
 - id: fn
   attributes: []
   content: Some text here
+  backlink: true

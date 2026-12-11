@@ -15,6 +15,7 @@ blocks:
       content: "\n"
     - attributes: []
       content: "  here"
+  start_number: 1
 - attributes: []
   code: "> blockquote"
 - attributes: []
@@ -31,6 +32,7 @@ blocks:
       content: "\n"
     - attributes: []
       content: here
+  start_number: 1
 - attributes: []
   code: ">blockquote"
 - attributes: []
@@ -51,6 +53,7 @@ blocks:
     children:
     - attributes: []
       content: this too
+  start_number: 1
 - attributes: []
   text: A paragraph
   children:
@@ -64,6 +67,7 @@ blocks:
     children:
     - attributes: []
       content: followed not by ol
+  start_number: 1
 - attributes: []
   ordered: false
   items:
@@ -72,6 +76,7 @@ blocks:
     children:
     - attributes: []
       content: followed not by ul
+  start_number: 1
 - attributes: []
   text: 'A compact list:'
   children:
@@ -95,6 +100,7 @@ blocks:
     children:
     - attributes: []
       content: items
+  start_number: 1
 - attributes: []
   text: 'A normal list:'
   children:
@@ -118,6 +124,7 @@ blocks:
     children:
     - attributes: []
       content: but here
+  start_number: 1
 - attributes: []
   text: 'List item without content:'
   children:
@@ -144,6 +151,7 @@ blocks:
       content: "\n"
     - attributes: []
       content: "^"
+  start_number: 1
 - attributes: []
   text: "* "
   children:
@@ -164,3 +172,4 @@ blocks:
     children:
     - attributes: []
       content: two
+  start_number: 1

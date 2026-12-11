@@ -13,9 +13,11 @@ blocks:
       - attributes: []
         text: b
         children: []
+      start_number: 1
     children:
     - attributes: []
       content: a
+  start_number: 1
 - attributes: []
   code: "    - c"
 - attributes: []
@@ -26,3 +28,4 @@ blocks:
     children:
     - attributes: []
       content: d
+  start_number: 1

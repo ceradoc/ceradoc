@@ -12,6 +12,7 @@ children:
   children: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -137,6 +138,7 @@ children:
   children: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -183,6 +185,7 @@ children:
   callouts: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -379,6 +382,7 @@ children:
   children: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:

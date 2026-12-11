@@ -93,6 +93,7 @@ children:
     - type: ListBlock
       source_line: 22
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 22
@@ -202,6 +203,7 @@ children:
     - type: ListBlock
       source_line: 43
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 43
@@ -276,6 +278,7 @@ children:
     - type: ListBlock
       source_line: 59
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 59
@@ -520,6 +523,7 @@ children:
     - type: ListBlock
       source_line: 117
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 117
@@ -583,6 +587,7 @@ children:
     - type: ListBlock
       source_line: 140
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 140
@@ -646,6 +651,7 @@ children:
     - type: ListBlock
       source_line: 157
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 157
@@ -781,6 +787,7 @@ children:
     - type: ListBlock
       source_line: 176
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 176
@@ -867,6 +874,7 @@ children:
     - type: ListBlock
       source_line: 193
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 193
@@ -1118,6 +1126,7 @@ children:
     - type: ListBlock
       source_line: 289
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 289
@@ -1356,6 +1365,7 @@ children:
     - type: ListBlock
       source_line: 367
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 367
@@ -1429,6 +1439,7 @@ children:
     - type: ListBlock
       source_line: 373
       marker_type: unordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 373

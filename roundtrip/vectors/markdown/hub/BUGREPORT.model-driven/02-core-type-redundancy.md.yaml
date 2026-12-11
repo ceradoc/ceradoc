@@ -12,6 +12,7 @@ children:
   children: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -108,6 +109,7 @@ children:
   callouts: []
 - type: ListBlock
   marker_type: ordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -222,6 +224,7 @@ children:
       children: []
       content: "`'source_code'`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -240,6 +243,7 @@ children:
       children: []
       content: "`'quote'`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -258,6 +262,7 @@ children:
       children: []
       content: "`'example'`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -276,6 +281,7 @@ children:
       children: []
       content: "`'sidebar'`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -294,6 +300,7 @@ children:
       children: []
       content: "`'literal'`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -312,6 +319,7 @@ children:
       children: []
       content: "`'open'`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -330,6 +338,7 @@ children:
       children: []
       content: "`'pass'`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -348,6 +357,7 @@ children:
       children: []
       content: "`'verse'`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -366,6 +376,7 @@ children:
       children: []
       content: "`'listing'`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -384,6 +395,7 @@ children:
       children: []
       content: "`'reviewer'`"
       header: false
+    header: false
 - type: ParagraphBlock
   children:
   - type: TextContent
@@ -509,6 +521,7 @@ children:
   children: []
 - type: ListBlock
   marker_type: ordered
+  marker_level: 1
   items:
   - type: ListItem
     children:

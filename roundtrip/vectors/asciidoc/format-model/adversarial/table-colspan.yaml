@@ -1,0 +1,29 @@
+---
+source_line: 1
+sections:
+- source_line: 1
+  rows:
+  - columns:
+    - source_line: 2
+      content:
+      - content:
+        - a 2+
+      repeat: false
+    - source_line: 2
+      content:
+      - content:
+        - b
+      repeat: false
+    header: true
+  - columns:
+    - source_line: 3
+      content:
+      - content:
+        - c
+      repeat: false
+    - source_line: 3
+      content:
+      - content:
+        - d
+      repeat: false
+    header: false

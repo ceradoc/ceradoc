@@ -32,6 +32,7 @@ blocks:
     children:
     - attributes: []
       content: The clean pattern exists and is well-established — conversion is mechanical
+  start_number: 1
 - attributes: []
   text: |-
     **Severity:** HIGH
@@ -195,6 +196,7 @@ blocks:
       text: "<meta>"
     - attributes: []
       content: " strings)"
+  start_number: 1
 - attributes: []
   level: 2
   text: Clean Pattern (from bold.rb, paragraph.rb, etc.)

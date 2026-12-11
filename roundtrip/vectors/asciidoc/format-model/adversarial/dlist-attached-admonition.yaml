@@ -1,0 +1,31 @@
+---
+source_line: 1
+sections:
+- source_line: 1
+  items:
+  - source_line: 1
+    terms:
+    - term
+    contents:
+    - source_line: 1
+      content:
+      - source_line: 1
+        content:
+        - def
+      line_break: "\n"
+    - source_line: 2
+      content:
+      - source_line: 2
+        content:
+        - "+[NOTE]"
+      line_break: "\n"
+    delimiter: "::"
+  delimiter: "::"
+- source_line: 3
+  lines:
+  - source_line: 4
+    content:
+    - note
+    line_break: "\n"
+  delimiter_char: "="
+  delimiter_len: 4

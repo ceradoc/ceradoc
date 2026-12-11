@@ -13,6 +13,7 @@ blocks:
 - id: fn
   attributes: []
   content: Some foot note text
+  backlink: true
 - classes:
   - class
   attributes: []
@@ -26,17 +27,20 @@ blocks:
     children:
     - attributes: []
       content: and a list item [^1]
+  start_number: 1
 - attributes: []
   level: 1
   text: And a header[^now]
 - id: '1'
   attributes: []
   content: some *text*
+  backlink: true
 - id: '3'
   attributes: []
   content: |-
     other text
     with more lines
+  backlink: true
 - attributes: []
   code: "> and a quote"
 - attributes: []

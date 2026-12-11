@@ -30,6 +30,7 @@ blocks:
       text: case element; when DocumentElement
     - attributes: []
       content: " pattern"
+  start_number: 1
 - attributes: []
   text: |-
     **Severity:** MEDIUM

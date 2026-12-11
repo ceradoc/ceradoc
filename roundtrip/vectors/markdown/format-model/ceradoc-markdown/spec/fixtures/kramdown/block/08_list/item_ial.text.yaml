@@ -47,3 +47,4 @@ blocks:
     children:
     - attributes: []
       content: '{::nomarkdown type="html"}X{:/nomarkdown} OK'
+  start_number: 1

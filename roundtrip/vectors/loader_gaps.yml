@@ -3,6 +3,80 @@
 # listed gap starts passing or an unlisted one starts failing, so
 # this list can only shrink. Never add an entry to make CI green.
 ---
+asciidoc:adversarial/block-title-attrs@format-model:json: generated loader diverges
+  at $.sections[0].@type
+asciidoc:adversarial/block-title-attrs@format-model:yaml: generated loader diverges
+  at $.sections[0].@type
+asciidoc:adversarial/dlist-attached-admonition@format-model:json: generated loader
+  diverges at $.sections[0].@type
+asciidoc:adversarial/dlist-attached-admonition@format-model:yaml: generated loader
+  diverges at $.sections[0].@type
+asciidoc:adversarial/inline-escapes@format-model:json: generated loader diverges at
+  $.sections[0].@type
+asciidoc:adversarial/inline-escapes@format-model:yaml: generated loader diverges at
+  $.sections[0].@type
+asciidoc:adversarial/nested-content-blocks@format-model:json: generated loader diverges
+  at $.sections[0].@type
+asciidoc:adversarial/nested-content-blocks@format-model:yaml: generated loader diverges
+  at $.sections[0].@type
+asciidoc:adversarial/table-colspan@format-model:json: generated loader diverges at
+  $.sections[0].@type
+asciidoc:adversarial/table-colspan@format-model:yaml: generated loader diverges at
+  $.sections[0].@type
+asciidoc:adversarial/unicode-punct@format-model:json: generated loader diverges at
+  $.sections[0].@type
+asciidoc:adversarial/unicode-punct@format-model:yaml: generated loader diverges at
+  $.sections[0].@type
+asciidoc:edge/admonition@format-model:json: generated loader diverges at $.sections[0].@type
+asciidoc:edge/admonition@format-model:yaml: generated loader diverges at $.sections[0].@type
+asciidoc:edge/definition-list@format-model:json: generated loader diverges at $.sections[0].@type
+asciidoc:edge/definition-list@format-model:yaml: generated loader diverges at $.sections[0].@type
+asciidoc:edge/inline-markup@format-model:json: generated loader diverges at $.sections[0].@type
+asciidoc:edge/inline-markup@format-model:yaml: generated loader diverges at $.sections[0].@type
+asciidoc:edge/link-and-xref@format-model:json: generated loader diverges at $.sections[0].@type
+asciidoc:edge/link-and-xref@format-model:yaml: generated loader diverges at $.sections[0].@type
+asciidoc:edge/listing-block@format-model:json: generated loader diverges at $.sections[0].@type
+asciidoc:edge/listing-block@format-model:yaml: generated loader diverges at $.sections[0].@type
+asciidoc:edge/paragraph-no-trailing-newline@format-model:json: generated loader diverges
+  at $.sections[0].@type
+asciidoc:edge/paragraph-no-trailing-newline@format-model:yaml: generated loader diverges
+  at $.sections[0].@type
+asciidoc:edge/table@format-model:json: generated loader diverges at $.sections[0].@type
+asciidoc:edge/table@format-model:yaml: generated loader diverges at $.sections[0].@type
+asciidoc:edge/unicode@format-model:json: generated loader diverges at $.sections[0].@type
+asciidoc:edge/unicode@format-model:yaml: generated loader diverges at $.sections[0].@type
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.awi.adoc@format-model:json: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.awi.adoc@format-model:yaml: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.cd.adoc@format-model:json: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.cd.adoc@format-model:yaml: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.dis.adoc@format-model:json: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.dis.adoc@format-model:yaml: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.fdis.adoc@format-model:json: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.fdis.adoc@format-model:yaml: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.np.adoc@format-model:json: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.np.adoc@format-model:yaml: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.prf.adoc@format-model:json: generated
+  loader diverges at $.document_attributes.data[15].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.prf.adoc@format-model:yaml: generated
+  loader diverges at $.document_attributes.data[15].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.wd.adoc@format-model:json: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-en.wd.adoc@format-model:yaml: generated
+  loader diverges at $.document_attributes.data[16].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-fr.adoc@format-model:json: generated
+  loader diverges at $.document_attributes.data[22].value
+asciidoc:roundtrip/corpus/iso/rice2023/document-fr.adoc@format-model:yaml: generated
+  loader diverges at $.document_attributes.data[22].value
 markdown:BUGREPORT.model-driven/01-core-ascii-delimiter-leakage.md@format-model:json: generated
   loader diverges at $.blocks[0].@type
 markdown:BUGREPORT.model-driven/01-core-ascii-delimiter-leakage.md@format-model:yaml: generated

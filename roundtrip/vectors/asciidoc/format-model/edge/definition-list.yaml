@@ -1,0 +1,28 @@
+---
+source_line: 1
+sections:
+- source_line: 1
+  items:
+  - source_line: 1
+    terms:
+    - term
+    contents:
+    - source_line: 1
+      content:
+      - source_line: 1
+        content:
+        - definition
+      line_break: "\n"
+    delimiter: "::"
+  - source_line: 2
+    terms:
+    - other
+    contents:
+    - source_line: 2
+      content:
+      - source_line: 2
+        content:
+        - more
+      line_break: "\n"
+    delimiter: "::"
+  delimiter: "::"

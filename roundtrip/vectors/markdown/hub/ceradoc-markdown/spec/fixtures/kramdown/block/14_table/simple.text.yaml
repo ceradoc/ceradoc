@@ -175,6 +175,7 @@ children:
       children: []
       content: '[:last_cell, {cell: "cell2"@583}]'
       header: false
+    header: false
 - type: Table
   rows:
   - type: TableRow
@@ -206,6 +207,7 @@ children:
       children: []
       content: '[:last_cell, {cell: "cell2"@629}]'
       header: false
+    header: false
 - type: ParagraphBlock
   children:
   - type: TextContent
@@ -250,3 +252,4 @@ children:
       children: []
       content: '`"UNKNOWN"`'
       header: false
+    header: false

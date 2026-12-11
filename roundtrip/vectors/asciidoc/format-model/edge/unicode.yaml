@@ -1,0 +1,18 @@
+---
+source_line: 1
+header:
+  source_line: 1
+  title:
+    content:
+      content:
+      - Ünïcødé
+    level_int: 0
+    line_break: "\n"
+sections:
+- source_line: 3
+  content:
+  - source_line: 3
+    content:
+    - Snowman ☃ and 日本語 and emoji 🙂.
+    line_break: "\n"
+  tdsinglepara: false

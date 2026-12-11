@@ -12,6 +12,7 @@ children:
   children: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:
@@ -78,6 +79,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/comment_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -88,6 +90,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/example_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -98,6 +101,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/horizontal_rule_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -108,6 +112,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/listing_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -118,6 +123,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/literal_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -128,6 +134,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/open_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -138,6 +145,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/paragraph_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -148,6 +156,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/pass_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -158,6 +167,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/quote_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -168,6 +178,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/reviewer_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -178,6 +189,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/sidebar_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -188,6 +200,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/source_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -198,6 +211,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/verse_block.rb`"
       header: false
+    header: false
   - type: TableRow
     cells:
     - type: TableCell
@@ -208,6 +222,7 @@ children:
       children: []
       content: "`lib/ceradoc/core_model/definition_item.rb`"
       header: false
+    header: false
 - type: SectionElement
   title: Fix
   level: 2
@@ -226,6 +241,7 @@ children:
   callouts: []
 - type: ListBlock
   marker_type: unordered
+  marker_level: 1
   items:
   - type: ListItem
     children:

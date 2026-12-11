@@ -359,6 +359,7 @@ children:
     - type: ListBlock
       source_line: 150
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 150
@@ -431,6 +432,7 @@ children:
     - type: ListBlock
       source_line: 158
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 158
@@ -489,6 +491,7 @@ children:
     - type: ListBlock
       source_line: 165
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 165
@@ -547,6 +550,7 @@ children:
     - type: ListBlock
       source_line: 172
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 172

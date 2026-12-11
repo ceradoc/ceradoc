@@ -161,6 +161,7 @@ children:
     - type: ListBlock
       source_line: 57
       marker_type: ordered
+      marker_level: 1
       items:
       - type: ListItem
         source_line: 57
@@ -639,6 +640,7 @@ children:
   - type: ListBlock
     source_line: 162
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 162
@@ -729,6 +731,7 @@ children:
   - type: ListBlock
     source_line: 169
     marker_type: unordered
+    marker_level: 1
     items:
     - type: ListItem
       source_line: 169

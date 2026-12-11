@@ -124,6 +124,7 @@ blocks:
       content: "\n"
     - attributes: []
       content: "| cell5 | cell6"
+  start_number: 1
 - attributes: []
   text: Sep line with tab
   children:

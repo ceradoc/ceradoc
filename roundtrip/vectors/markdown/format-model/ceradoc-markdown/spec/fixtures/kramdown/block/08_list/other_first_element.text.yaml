@@ -31,6 +31,7 @@ blocks:
       content: "\n"
     - attributes: []
       content: "^"
+  start_number: 1
 - attributes: []
   text: "* \nThis is a code block."
   children:
@@ -86,6 +87,7 @@ blocks:
       - attributes: []
         text: other nested item
         children: []
+      start_number: 1
     children:
     - attributes: []
       content: "*"
@@ -96,3 +98,4 @@ blocks:
     children:
     - attributes: []
       content: item 2
+  start_number: 1
