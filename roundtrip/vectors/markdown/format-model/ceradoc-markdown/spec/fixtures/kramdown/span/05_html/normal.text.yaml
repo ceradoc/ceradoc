@@ -1,137 +1,191 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Empty <a NaMe="anchor" ID="anchor" cLaSs></A>!
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Empty <a NaMe="anchor" ID="anchor" cLaSs></A>!
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: <a href="test">title</a> is a title.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <a href="test">title</a> is a title.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is <? a PI ?>.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <? a PI ?>.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is <!-- a --> comment.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <!-- a --> comment.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is <!-- a
     --> multiline comment.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <!-- a
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "--> multiline comment."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is <span>tag
     now </span>.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <span>tag
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: now </span>.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is <sPAn>tag
     </SPAN> now.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <sPAn>tag
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</SPAN> now."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is an empty <span></span> tag.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is an empty <span></span> tag.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is _something<span test="do_it" /> strange_.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is '
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: something<span test="do_it" /> strange
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Auto-closing: <br>'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Auto-closing: <br>'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Expanding: <textarea></textarea>'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Expanding: <textarea></textarea>'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'An invalid tag: <hR>'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'An invalid tag: <hR>'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: A <p>block tag</p>.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: A <p>block tag</p>.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: An invalid </closing> tag.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: An invalid </closing> tag.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: A <script>*not*</script> tag.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: A <script>
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: not
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</script> tag."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: An <span>unclosed *tag.*
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'An <span>unclosed '
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: tag.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Some <code>element with | pipe symbol</code>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Some <code>element with | pipe symbol</code>
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Some <span><code>element with | pipe symbol</code></span>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Some <span><code>element with | pipe symbol</code></span>
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     Some <code>element with | pipe
     symbol|</code>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Some <code>element with | pipe
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: symbol|</code>
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<u>underlined</u>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<u>underlined</u>"

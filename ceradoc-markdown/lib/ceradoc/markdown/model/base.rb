@@ -10,6 +10,14 @@ module Ceradoc
     class Base < Lutaml::Model::Serializable
       attribute :id, :string
 
+      # Wire discriminator (format-model serialization, #1292 loader
+      # lane): the demodulized class name, emitted by the generated
+      # key_value mappings; polymorphic collections resolve through its
+      # class map on load.
+      attribute :model_type, :string, default: lambda {
+        self.class.name.to_s.split('::').last
+      }
+
       # Attribute list for IAL (Inline Attribute List) support
       # This allows attaching classes, id, and other attributes to elements
       # Example: {:.highlight #intro data-role="main"}

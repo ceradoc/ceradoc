@@ -1,41 +1,57 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is $$\lambda_\alpha > 5$$ some math. With $$1
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is $$\lambda
-  - attributes: []
+  - model: Text
+    attributes: []
     content: _
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\\alpha > 5$$ some math. With $$1"
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: 1$$ new line characters in between.
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 1$$ new line characters in between.
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "$$5+5$$ inline math, $5.00 \\$$no math$$"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$ inline math, $5.00 $$no math$$"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "\\$\\$5+5$$ inline math"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$ inline math"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "\\$$5+5$$"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "\\$\\$5+5$$"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$"

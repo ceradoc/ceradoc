@@ -1,9 +1,13 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"

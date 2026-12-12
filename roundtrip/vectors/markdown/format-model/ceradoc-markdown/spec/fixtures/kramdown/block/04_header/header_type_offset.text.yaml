@@ -1,21 +1,28 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Lorem ipsum
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Lorem ipsum
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: Lorem ipsum
-- attributes: []
+- model: Heading
+  attributes: []
   level: 6
   text: Lorem ipsum
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Lorem ipsum
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Lorem ipsum

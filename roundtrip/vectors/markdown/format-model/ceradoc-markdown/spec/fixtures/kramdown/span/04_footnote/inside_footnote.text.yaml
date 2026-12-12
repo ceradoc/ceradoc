@@ -1,25 +1,33 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Lorem ipsum[^first] dolor sit amet.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Lorem ipsum[^first] dolor sit amet.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Lorem ipsum[^second] dolor sit amet.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Lorem ipsum[^second] dolor sit amet.
-- id: first
+- model: Footnote
+  id: first
   attributes: []
   content: Consecutur adisping.[^third]
   backlink: true
-- id: second
+- model: Footnote
+  id: second
   attributes: []
   content: Sed ut perspiciatis unde omnis.
   backlink: true
-- id: third
+- model: Footnote
+  id: third
   attributes: []
   content: Sed ut.
   backlink: true

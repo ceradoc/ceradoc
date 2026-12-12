@@ -1,24 +1,33 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is <em>sized<strong>hallo</strong></em>.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <em>sized<strong>hallo</strong></em>.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is <b>strong<i>italic</i>, yes!</b>.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <b>strong<i>italic</i>, yes!</b>.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is <em> not</em> converted, as <em>is
     </em> this.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <em> not</em> converted, as <em>is
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</em> this."

@@ -1,5 +1,7 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Text
+  attributes: []
   content: ''

@@ -1,99 +1,136 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     This is some text
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is some text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div><div>
     This is some text
     </div></div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div><div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is some text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div></div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     </p>
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     <p><a href="/">Foo</a></p>
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <p><a href="/">Foo</a></p>
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p>This is some
     text</p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>This is some"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: text</p>
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<http://example.com>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<http://example.com>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     <http://example.com>
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<http://example.com>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"

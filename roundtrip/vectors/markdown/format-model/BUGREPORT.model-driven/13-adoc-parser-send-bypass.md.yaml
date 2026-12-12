@@ -1,98 +1,138 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '13: AsciiDoc parser uses `send` instead of `public_send`'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: 'Status: FIXED'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: 3 `send` calls in `parser/base.rb` bypass access control
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '3 '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: send
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " calls in "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: parser/base.rb
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " bypass access control"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: All target methods are public, so `public_send` is safe
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'All target methods are public, so '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: public_send
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " is safe"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     **Severity:** MEDIUM
     **Location:** `ceradoc-adoc/lib/ceradoc/asciidoc/parser/base.rb`
   children:
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Severity:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " MEDIUM"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Location:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ceradoc-adoc/lib/ceradoc/asciidoc/parser/base.rb
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Evidence
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     Line 93: `send(rule_name, *args, **kwargs)`
     Line 99: `send(dispatch_method)`
     Line 143: `send(alias_name)`
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Line 93: '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: send(rule_name, *args, **kwargs)
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Line 99: '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: send(dispatch_method)
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Line 143: '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: send(alias_name)
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: All three call dynamically computed method names for Parslet rule dispatch.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: All three call dynamically computed method names for Parslet rule dispatch.
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Fix
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Replace all 3 `send` calls with `public_send`.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Replace all 3 '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: send
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " calls with "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: public_send
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "."

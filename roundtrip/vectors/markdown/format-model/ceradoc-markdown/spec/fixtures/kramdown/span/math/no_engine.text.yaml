@@ -1,8 +1,11 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "$$5+5$$ inline math"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$ inline math"

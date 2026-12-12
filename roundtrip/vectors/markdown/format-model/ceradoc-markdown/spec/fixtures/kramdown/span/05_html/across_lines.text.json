@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"text":"Link: <a href=\"test\nfoo\">test</a>","children":[{"attributes":[],"content":"Link: <a href=\"test"},{"attributes":[],"content":"\n"},{"attributes":[],"content":"foo\">test</a>"}]}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"Paragraph","attributes":[],"text":"Link: <a href=\"test\nfoo\">test</a>","children":[{"model":"Text","attributes":[],"content":"Link: <a href=\"test"},{"model":"Text","attributes":[],"content":"\n"},{"model":"Text","attributes":[],"content":"foo\">test</a>"}]}]}

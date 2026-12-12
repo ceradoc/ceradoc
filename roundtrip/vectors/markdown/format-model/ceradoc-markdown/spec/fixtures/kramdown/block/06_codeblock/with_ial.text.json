@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"code":"code block\n\ncontinued here"},{"classes":["cls"],"attributes":[]},{"attributes":[],"code":"new block here"}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"CodeBlock","attributes":[],"code":"code block\n\ncontinued here"},{"model":"AttributeList","classes":["cls"],"attributes":[]},{"model":"CodeBlock","attributes":[],"code":"new block here"}]}

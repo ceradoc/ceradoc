@@ -1,13 +1,18 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: x = Class.new
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "<a>href</a>"
-- classes:
+- model: AttributeList
+  classes:
   - language-html
   attributes: []
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: php?start_inline=1
   code: "$foo = new Bar;"

@@ -1,45 +1,56 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def what?
       42
     end
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def what?
       42
     end
-- classes:
+- model: AttributeList
+  classes:
   - class1
   attributes: []
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: |-
     def what?
       42
     end
-- classes:
+- model: AttributeList
+  classes:
   - language-ruby
   attributes: []
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def what?
       42
     end
-- classes:
+- model: AttributeList
+  classes:
   - language-python
   attributes: []
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def what?
       42
     end
-- classes: []
+- model: AttributeList
+  classes: []
   attributes:
-  - name: class
+  - model: NamedValue
+    name: class
     value: language-python

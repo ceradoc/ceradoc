@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"code":"test  "},{"attributes":[],"text":"test","children":[{"attributes":[],"content":"test"}]}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"CodeBlock","attributes":[],"code":"test  "},{"model":"Paragraph","attributes":[],"text":"test","children":[{"model":"Text","attributes":[],"content":"test"}]}]}

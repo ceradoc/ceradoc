@@ -1,7 +1,9 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: |-
     This is a block quote
     with no newline.

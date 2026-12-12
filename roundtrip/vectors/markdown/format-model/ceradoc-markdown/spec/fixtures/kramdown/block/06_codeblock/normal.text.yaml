@@ -1,19 +1,27 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: starting code
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: paragraph
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: paragraph
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "other code  \nwith samples "
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: paragraph
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: paragraph
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "  ending code"

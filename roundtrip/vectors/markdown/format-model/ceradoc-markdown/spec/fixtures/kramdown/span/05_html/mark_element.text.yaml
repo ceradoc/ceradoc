@@ -1,13 +1,18 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Lorem ipsum.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Lorem ipsum.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<mark>Test</mark>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<mark>Test</mark>"

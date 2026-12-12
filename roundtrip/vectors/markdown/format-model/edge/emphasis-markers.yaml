@@ -1,24 +1,35 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "*a* _b_ **c** __d__ `e`"
   children:
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: a
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: b
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: c
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: d
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: e

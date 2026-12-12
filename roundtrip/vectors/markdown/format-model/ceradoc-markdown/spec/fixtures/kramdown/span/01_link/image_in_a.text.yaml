@@ -1,37 +1,52 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Simple: [Some ![alt text](/images/other.png)](local.html)'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Simple: '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: Some ![alt text
     url: "/images/other.png"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "](local.html)"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Nested: [Some ![alt ![img](text.png) text](/images/other.png)](local.html)'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Nested: '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: Some ![alt ![img
     url: text.png
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " text](/images/other.png)](local.html)"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Simple: [Some *text ![alt text](/images/other.png) text*](local.html)'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Simple: '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: Some *text ![alt text
     url: "/images/other.png"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " text"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "](local.html)"

@@ -1,72 +1,97 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: DefinitionList
+  attributes: []
   items:
-  - attributes: []
+  - model: DefinitionTerm
+    attributes: []
     text: kram
     definitions:
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: this is some text
       inline_content: []
     text_children: []
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     :   this is some
     more text
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":   this is some"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: more text
-- attributes: []
+- model: DefinitionList
+  attributes: []
   items:
-  - attributes: []
+  - model: DefinitionTerm
+    attributes: []
     text: kram
     definitions:
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: "> blockquote"
       inline_content: []
     text_children: []
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: kram
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: kram
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: ": \ncode"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ": "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: code
-- attributes: []
+- model: DefinitionList
+  attributes: []
   items:
-  - attributes: []
+  - model: DefinitionTerm
+    attributes: []
     text: kram
     definitions:
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: kram
       inline_content: []
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: down
       inline_content: []
     text_children: []
-  - attributes: []
+  - model: DefinitionTerm
+    attributes: []
     text: kram
     definitions:
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: "# header"
       inline_content: []
     text_children: []
-  - attributes: []
+  - model: DefinitionTerm
+    attributes: []
     text: kram
     definitions:
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: "* list * items"
       inline_content: []
     text_children: []

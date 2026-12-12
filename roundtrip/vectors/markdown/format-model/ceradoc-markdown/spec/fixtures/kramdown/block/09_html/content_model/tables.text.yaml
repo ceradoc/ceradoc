@@ -1,7 +1,9 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <table class="examples">
     <tr>
@@ -14,68 +16,98 @@ blocks:
     <td markdown="span">Some *data*</td>
     <td markdown="1">
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <table class="examples">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<tr>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <th markdown="span">
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: Usage
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</th>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<th>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Output
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</th>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</tr>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<tr>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '<td markdown="span">Some '
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: data
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</td>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <td markdown="1">
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Some more
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     </td>
     </tr>
     </table>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</td>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</tr>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</table>"

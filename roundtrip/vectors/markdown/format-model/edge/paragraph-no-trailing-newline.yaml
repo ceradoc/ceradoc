@@ -1,8 +1,11 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Just text
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Just text

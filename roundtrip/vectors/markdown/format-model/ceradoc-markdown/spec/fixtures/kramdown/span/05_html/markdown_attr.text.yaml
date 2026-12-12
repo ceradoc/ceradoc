@@ -1,7 +1,9 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is <span markdown="1">*text*</span>
     This is <span markdown="0">*text*</span>
@@ -10,49 +12,72 @@ blocks:
     This is <span markdown="0">*nothing* <strong markdown="1">to *fear*</strong> about</span>.
     This is <span markdown="0"><http://example.com></span>.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <span markdown="1">
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</span>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <span markdown="0">
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</span>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <span markdown="span">
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</span>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <span markdown="block">
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</span>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <span markdown="0">
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: nothing
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ' <strong markdown="1">to '
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: fear
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</strong> about</span>."
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is <span markdown="0"><http://example.com></span>.

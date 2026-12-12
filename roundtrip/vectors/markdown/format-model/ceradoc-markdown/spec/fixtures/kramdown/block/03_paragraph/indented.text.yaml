@@ -1,34 +1,47 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is a para.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a para.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is a para.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a para.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is a para.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a para.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is a para.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a para.
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "This is a code block.\n\n\n   "
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: And this is another.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: And this is another.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     A para
     with
@@ -36,21 +49,30 @@ blocks:
     indents.
     and with much indent
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: A para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: with
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: mixed
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: indents.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: and with much indent

@@ -1,94 +1,127 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: This is a header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: This is a header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: This is a header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 4
   text: This is a header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 5
   text: This is a header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 6
   text: This is a header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Header
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "##Header   #####"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "##Header   #####"
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: blockquote
-- attributes: []
+- model: Heading
+  attributes: []
   level: 6
   text: header
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: paragraph
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: paragraph
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: blockquote
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: not a header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: header#
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "#header#"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "#header#"
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: header \#
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: ''
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: ''
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: Header {#id}
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 'Header ## {#Id}'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 'Header    ##    {#id}'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: Header {#A-Za-z0-9_:t}
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: Header {#9ab}
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: Header{#noid}
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 'Header ##{#noid}'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: Last

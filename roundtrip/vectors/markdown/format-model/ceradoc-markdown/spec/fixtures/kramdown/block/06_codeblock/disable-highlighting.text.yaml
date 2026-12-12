@@ -1,11 +1,16 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: x = Class.new
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "<a>href</a>"
-- classes: []
+- model: AttributeList
+  classes: []
   attributes:
-  - name: lang
+  - model: NamedValue
+    name: lang
     value: html

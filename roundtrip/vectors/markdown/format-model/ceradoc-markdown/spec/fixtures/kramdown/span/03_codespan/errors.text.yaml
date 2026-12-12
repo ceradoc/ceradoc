@@ -1,8 +1,11 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Not ended `span.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Not ended `span.

@@ -1,13 +1,18 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: x = Class.new
-- classes:
+- model: AttributeList
+  classes:
   - language-ruby
   attributes: []
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "<a>this is a reaally, reaally, reaally, reaally, reaally, reaally, reaally, reaally, reaally, reaally, reaally, long link</a>"
-- classes:
+- model: AttributeList
+  classes:
   - language-html
   attributes: []

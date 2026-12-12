@@ -1,40 +1,54 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: This is a header
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: 12. Another one-1-here
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: Do ^& it now
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Hallo
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Not now
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Hallo
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '23232'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '33333'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: hallO
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Header without ID
-- classes: []
+- model: AttributeList
+  classes: []
   attributes:
-  - name: id
+  - model: NamedValue
+    name: id
     value: ''
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: 'Transliterated: Đây-là-ví-dụ'

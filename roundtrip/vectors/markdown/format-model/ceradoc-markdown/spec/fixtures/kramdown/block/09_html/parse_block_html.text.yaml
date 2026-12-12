@@ -1,23 +1,31 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <DIV>
     test
     </diV>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<DIV>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</diV>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     test
@@ -26,52 +34,73 @@ blocks:
     </div>
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     code block with </div>
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: code block with </div>
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     No matching end tag
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: No matching end tag

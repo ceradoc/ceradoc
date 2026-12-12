@@ -1,18 +1,25 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<https://example.com/~tilde/>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<https://example.com/~tilde/>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<http://example.com/percent%20percent>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<http://example.com/percent%20percent>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<http://example.com/hash#hash>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<http://example.com/hash#hash>"

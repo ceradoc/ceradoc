@@ -1,13 +1,18 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This ... something---this too--!
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This ... something---this too--!
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This <<is>> some text, << this >> too!
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This <<is>> some text, << this >> too!

@@ -1,37 +1,50 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div class="example-1" markdown="1">
     ![inside](src.png)
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <div class="example-1" markdown="1">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Image
+    attributes: []
     alt: inside
     src: src.png
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div class="example-2" markdown="1">
     [text](website.html)
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <div class="example-2" markdown="1">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Link
+    attributes: []
     text: text
     url: website.html
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"

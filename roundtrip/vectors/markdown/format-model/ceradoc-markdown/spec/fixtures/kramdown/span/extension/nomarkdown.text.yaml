@@ -1,12 +1,17 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is {::nomarkdown}*some*{:/} text.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is {::nomarkdown}
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: some
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "{:/} text."

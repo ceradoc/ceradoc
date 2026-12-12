@@ -1,73 +1,101 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<div>   \ntest\n</div>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>   "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p>
     para2
     </p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para2
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div id='test'>
     <p>tes</p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div id='test'>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>tes</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p>test
     weiter
     </p>
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>test"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: weiter
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para4
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para4
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     <div>
@@ -80,61 +108,87 @@ blocks:
     </div>
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: foo
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '[" "]'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '[" "]'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para5
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para5
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>id
     </div> test
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>id"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div> test"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     hallo
@@ -142,73 +196,102 @@ blocks:
     hallo
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: hallo
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div> <div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: hallo
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para6
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para6
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div><DiV cLASs="clear"></dIv>
     Another para.
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <div><DiV cLASs="clear"></dIv>
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Another para.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<em>Test</em>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<em>Test</em>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<p><em>Test</em></p>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p><em>Test</em></p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p><em>Test
     </em>
     </p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p><em>Test"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</em>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<iframe></iframe>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<iframe></iframe>"

@@ -1,130 +1,183 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '06: Missing types, duplicate definitions, and misplaced concepts in CoreModel'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: 'Status: FIXED'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`StructuralElement` subclasses created: `DocumentElement`, `SectionElement`, `PreambleElement`, `HeaderElement`"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: StructuralElement
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " subclasses created: "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: DocumentElement
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: SectionElement
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: PreambleElement
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: HeaderElement
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`element_type` removed from `StructuralElement` (now a derived method via class hierarchy)"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: element_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " removed from "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: StructuralElement
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " (now a derived method via class hierarchy)"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`ListBlock` duplicate definition resolved"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ListBlock
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " duplicate definition resolved"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`marker_type` uses semantic terms (`unordered`, `ordered`, `definition`) instead of AsciiDoc vocabulary"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: marker_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " uses semantic terms ("
-    - attributes: []
+    - model: Code
+      attributes: []
       text: unordered
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ordered
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: definition
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ") instead of AsciiDoc vocabulary"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`ParagraphBlock`, `CommentBlock`, `HorizontalRuleBlock` subclasses created"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ParagraphBlock
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: CommentBlock
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: HorizontalRuleBlock
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " subclasses created"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "**Severity:** MEDIUM  \n**Location:** Multiple CoreModel files"
   children:
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Severity:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " MEDIUM  "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Location:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " Multiple CoreModel files"
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Problem
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'CoreModel has several structural issues: missing subclass types that are
     defined as constants but never implemented, duplicate class definitions that create
     runtime ambiguity, and attributes using format-specific vocabulary instead of
     semantic terms.'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'CoreModel has several structural issues: missing subclass types that
       are defined as constants but never implemented, duplicate class definitions
       that create runtime ambiguity, and attributes using format-specific vocabulary
       instead of semantic terms.'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Evidence
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 6A. `StructuralElement` uses string-based `element_type` instead of subclasses
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/structural_element.rb:40-43,67-74`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/structural_element.rb:40-43,67-74
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     attribute :element_type, :string
@@ -136,300 +189,426 @@ blocks:
     def document?
       element_type == 'document'
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Same anti-pattern as `InlineElement.format_type`. Should have `Section`, `Document`,
     `Preamble` subclasses matching the Block pattern.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Same anti-pattern as '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: InlineElement.format_type
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ". Should have "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: Section
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: Document
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: Preamble
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " subclasses matching the Block pattern."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 6B. `ListBlock.marker_type` uses AsciiDoc vocabulary
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/list_block.rb:95-98`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/list_block.rb:95-98
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     attribute :marker_type, :string
     # values: 'asterisk', 'dash', 'numbered', 'labeled'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`'asterisk'` and `'labeled'` are AsciiDoc vocabulary. Format-neutral terms should be `'unordered'`, `'ordered'`, `'definition'`. The specific marker character is a rendering detail."
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'asterisk'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " and "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'labeled'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " are AsciiDoc vocabulary. Format-neutral terms should be "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'unordered'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'ordered'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'definition'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ". The specific marker character is a rendering detail."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 6C. `ListItem.marker` stores raw format-specific marker strings
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/list_item.rb:29`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/list_item.rb:29
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: attribute :marker, :string
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: The raw marker character (`"*"`, `"**"`, `"::"`) is AsciiDoc-specific.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: The raw marker character (
-  - attributes: []
+  - model: Code
+    attributes: []
     text: '"*"'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: '"**"'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: '"::"'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ") is AsciiDoc-specific."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 6D. No `Paragraph` class
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`BlockSemanticType::PARAGRAPH = :paragraph` exists but there is no `ParagraphBlock` subclass. Paragraphs are represented as `Block` with `block_semantic_type: 'paragraph'` — string-based."
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: BlockSemanticType::PARAGRAPH = :paragraph
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " exists but there is no "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ParagraphBlock
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " subclass. Paragraphs are represented as "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: Block
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " with "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: 'block_semantic_type: ''paragraph'''
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " — string-based."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 6E. No `CommentBlock` subclass
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`BlockSemanticType::COMMENT = :comment` exists but no subclass."
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: BlockSemanticType::COMMENT = :comment
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " exists but no subclass."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 6F. No subclasses for `VIDEO`, `AUDIO`, `HORIZONTAL_RULE`
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`BlockSemanticType` defines constants for these but they have no implementations."
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: BlockSemanticType
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " defines constants for these but they have no implementations."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 6G. Duplicate `ListBlock` definitions
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/list_block.rb` and `lib/ceradoc/core_model/list_item.rb` both define `ListBlock` with different attributes:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/list_block.rb
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " and "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/list_item.rb
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " both define "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ListBlock
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " with different attributes:"
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`list_block.rb`: `marker_type`, `marker_level`, `start`, `items`"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: list_block.rb
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ": "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: marker_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: marker_level
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: start
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: items
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`list_item.rb`: `marker_type`, `marker_level`, `items` (no `start`)"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: list_item.rb
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ": "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: marker_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: marker_level
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: items
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " (no "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: start
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ")"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: The class that gets loaded depends on autoload order.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: The class that gets loaded depends on autoload order.
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 6H. Comments reference specific formats
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: '`inline_element.rb:7`: "Represents all inline text formatting in AsciiDoc:"'
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: inline_element.rb:7
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ': "Represents all inline text formatting in AsciiDoc:"'
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: '`list_item.rb:5`: "Represents a list item in AsciiDoc"'
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: list_item.rb:5
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ': "Represents a list item in AsciiDoc"'
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: '`list_block.rb:58`: "Handles all AsciiDoc list types:"'
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: list_block.rb:58
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ': "Handles all AsciiDoc list types:"'
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: '`bibliography.rb:8`: "typically marked with [bibliography] attribute in
       AsciiDoc"'
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: bibliography.rb:8
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ': "typically marked with [bibliography] attribute in AsciiDoc"'
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: '`definition_list.rb:8`: "This maps to Kramdown definition lists and AsciiDoc
       labeled lists"'
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: definition_list.rb:8
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ': "This maps to Kramdown definition lists and AsciiDoc labeled lists"'
   start_number: 1
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Fix
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Create typed subclasses where constants exist but implementations don't
       (Paragraph, Comment, etc.)
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Create typed subclasses where constants exist but implementations don't
         (Paragraph, Comment, etc.)
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Remove duplicate `ListBlock` from `list_item.rb`
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Remove duplicate '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ListBlock
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " from "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: list_item.rb
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Rename `marker_type` values from AsciiDoc vocabulary to semantic terms
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Rename '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: marker_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " values from AsciiDoc vocabulary to semantic terms"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Make `StructuralElement` use subclasses instead of string `element_type`
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Make '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: StructuralElement
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " use subclasses instead of string "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: element_type
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Update comments to be format-neutral
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Update comments to be format-neutral
   start_number: 1

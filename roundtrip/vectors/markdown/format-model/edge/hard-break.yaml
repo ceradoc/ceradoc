@@ -1,12 +1,17 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "line one  \nline two"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'line one  '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: line two

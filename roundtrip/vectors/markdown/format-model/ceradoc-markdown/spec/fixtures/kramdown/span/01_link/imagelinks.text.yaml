@@ -1,63 +1,87 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Simple: ![alt text](/images/other.png)'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Simple: '
-  - attributes: []
+  - model: Image
+    attributes: []
     alt: alt text
     src: "/images/other.png"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Simple with title: ![alt text](/images/other.png "title")'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Simple with title: '
-  - attributes: []
+  - model: Image
+    attributes: []
     alt: alt text
     src: /images/other.png "title"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Empty img link: ![alt text]()'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Empty img link: ![alt text]()'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Reference style: ![alt text][img]'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Reference style: ![alt text][img]'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Reference style with title: ![alt text][imgo]'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Reference style with title: ![alt text][imgo]'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'No alt text: ![](other.png)'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'No alt text: ![](other.png)'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'No id: ![imgo]'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'No id: ![imgo]'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     [img]: other.png
     [imgo]: other.png "Title"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[img]: other.png"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '[imgo]: other.png "Title"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'With escaped pipe: ![an \| pipe](other.png)'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'With escaped pipe: '
-  - attributes: []
+  - model: Image
+    attributes: []
     alt: an \| pipe
     src: other.png

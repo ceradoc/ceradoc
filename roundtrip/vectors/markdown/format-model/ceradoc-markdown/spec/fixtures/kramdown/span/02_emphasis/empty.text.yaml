@@ -1,25 +1,36 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This __is **empty.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: __
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'is '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "**"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: empty.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This ****is empty.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "****"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: is empty.

@@ -1,56 +1,81 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is a *star.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is a '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: star.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is a **star.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is a '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "**"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: star.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is **a *star*.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "**"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'a '
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: star
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is *a star\*.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: a star*.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This** is** a star.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "**"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " is"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "**"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " a star."

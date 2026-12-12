@@ -1,15 +1,20 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is raw <kbd>--version</kbd> and <samp>--version</samp> and <var>--version</var> and
     <code>---version</code>.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is raw <kbd>--version</kbd> and <samp>--version</samp> and <var>--version</var>
       and
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<code>---version</code>."

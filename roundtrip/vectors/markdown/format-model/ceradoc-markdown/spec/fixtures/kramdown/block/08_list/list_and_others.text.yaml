@@ -1,78 +1,108 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: list item
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: list item
   start_number: 1
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: blockquote
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: no list
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: no list
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: item
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: item
   start_number: 1
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: block
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: header
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: test
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: test
   start_number: 1
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "  codeblock"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: test
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "*\ttest"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\ttest"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "\t\tcodeblock"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\t\tcodeblock"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "\ttest"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\ttest"

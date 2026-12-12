@@ -1,7 +1,9 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <ol>
     <li>This is a simple list item</li>
@@ -11,65 +13,92 @@ blocks:
     <li>
     <p>Followed by</p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<ol>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<li>This is a simple list item</li>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<li>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>Followed by another</p>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</li>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<li>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>Followed by</p>"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "<p>a para list item</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     </li>
     <li>and a normal one</li>
     <li>
     <p>and</p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</li>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<li>and a normal one</li>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<li>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>and</p>"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "<p>a para</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     </li>
     </ol>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</li>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</ol>"

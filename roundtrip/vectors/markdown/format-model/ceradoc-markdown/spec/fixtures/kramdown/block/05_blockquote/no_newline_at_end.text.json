@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"content":"This is a block quote\nwith no newline."}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"Blockquote","attributes":[],"content":"This is a block quote\nwith no newline."}]}

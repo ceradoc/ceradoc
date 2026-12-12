@@ -1,23 +1,32 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is a [link](<with angle.html>).
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is a '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: link
     url: "<with angle.html>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is a [link](<with angle.html> 'and title').
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is a '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: link
     url: "<with angle.html> 'and title'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "."

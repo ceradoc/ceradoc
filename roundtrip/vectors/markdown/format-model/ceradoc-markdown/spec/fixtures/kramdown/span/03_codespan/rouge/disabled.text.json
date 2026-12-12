@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"text":"You can say `Class`{:.language-ruby}.","children":[{"attributes":[],"content":"You can say "},{"attributes":[],"text":"Class"},{"attributes":[],"content":"{:.language-ruby}."}]}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"Paragraph","attributes":[],"text":"You can say `Class`{:.language-ruby}.","children":[{"model":"Text","attributes":[],"content":"You can say "},{"model":"Code","attributes":[],"text":"Class"},{"model":"Text","attributes":[],"content":"{:.language-ruby}."}]}]}

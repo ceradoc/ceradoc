@@ -1,36 +1,51 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<button>Some Text</button>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<button>Some Text</button>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: First some text and then a <button>here</button>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: First some text and then a <button>here</button>
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<button>A button</button> and then text."
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<button>A button</button> and then text."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: A <button>with **some** `code` in ![alt](image.png)</button> it.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'A <button>with '
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: some
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: code
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " in "
-  - attributes: []
+  - model: Image
+    attributes: []
     alt: alt
     src: image.png
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</button> it."

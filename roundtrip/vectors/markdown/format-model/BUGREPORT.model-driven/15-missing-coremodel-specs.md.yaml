@@ -1,51 +1,70 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '15: 14 CoreModel typed Block subclasses have no specs'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: 'Status: FIXED'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: 14 of 34 CoreModel classes lack dedicated spec files
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 14 of 34 CoreModel classes lack dedicated spec files
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Typed block subclasses define `semantic_type` but have no test coverage
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Typed block subclasses define '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: semantic_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " but have no test coverage"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     **Severity:** MEDIUM
     **Location:** `spec/core_model/`
   children:
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Severity:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " MEDIUM"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Location:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: spec/core_model/
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Missing Specs
-- attributes: []
+- model: Table
+  attributes: []
   headers:
   - Class
   - File
@@ -64,53 +83,73 @@ blocks:
   - "`SourceBlock` | `lib/ceradoc/core_model/source_block.rb`"
   - "`VerseBlock` | `lib/ceradoc/core_model/verse_block.rb`"
   - "`DefinitionItem` | `lib/ceradoc/core_model/definition_item.rb`"
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Fix
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Create a single spec file `spec/core_model/typed_blocks_spec.rb` covering
     all typed block subclasses. Each should test:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Create a single spec file '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: spec/core_model/typed_blocks_spec.rb
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " covering all typed block subclasses. Each should test:"
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Inherits from `Block`
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Inherits from '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: Block
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`semantic_type` returns the correct symbol"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: semantic_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " returns the correct symbol"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`element_type` returns the correct string"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: element_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " returns the correct string"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Can be instantiated with content/attributes
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Can be instantiated with content/attributes
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`comparable_attributes` works correctly"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: comparable_attributes
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " works correctly"
   start_number: 1

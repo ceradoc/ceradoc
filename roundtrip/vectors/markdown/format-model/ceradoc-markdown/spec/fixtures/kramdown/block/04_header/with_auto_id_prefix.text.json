@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"level":1,"text":"Header 1"},{"attributes":[],"level":1,"text":"123"}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"Heading","attributes":[],"level":1,"text":"Header 1"},{"model":"Heading","attributes":[],"level":1,"text":"123"}]}

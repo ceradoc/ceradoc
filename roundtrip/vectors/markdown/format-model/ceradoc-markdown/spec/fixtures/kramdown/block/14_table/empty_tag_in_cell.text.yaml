@@ -1,8 +1,11 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "| first line of cell<br>second line of cell | another cell |"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| first line of cell<br>second line of cell | another cell |"

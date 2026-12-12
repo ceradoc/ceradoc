@@ -1,18 +1,24 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     Para
     <div class="test">division</div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <div class="test">division</div>
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: |-
     Quote
     <div class="test">division</div>

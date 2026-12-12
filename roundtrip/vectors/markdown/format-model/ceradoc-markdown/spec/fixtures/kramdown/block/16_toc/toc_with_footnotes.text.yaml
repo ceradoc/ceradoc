@@ -1,25 +1,33 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       Here comes the table of content
       {:toc}
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Here comes the table of content
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "{:toc}"
   start_number: 1
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Header[^1] level 1
-- id: '1'
+- model: Footnote
+  id: '1'
   attributes: []
   content: Some footnote content here
   backlink: true

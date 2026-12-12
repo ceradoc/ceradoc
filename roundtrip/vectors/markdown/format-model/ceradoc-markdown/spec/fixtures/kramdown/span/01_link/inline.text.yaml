@@ -1,183 +1,253 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL]()
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: simple [URL]()
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL](something.html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL
     url: something.html
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL *with* formatting](something.html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL *with* formatting
     url: something.html
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL with single quoted title](something.html 'a t"itle')
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL with single quoted title
     url: something.html 'a t"itle'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL with double quoted title](something.html "a t'itle")
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL with double quoted title
     url: something.html "a t'itle"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL \[with \] escaped](something.html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: simple [URL [with ] escaped](something.html)
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL with \] escaped](something.html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: simple [URL with ] escaped](something.html)
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL [with] nested](something.html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: simple [URL [with] nested](something.html)
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL with [no](link.html) inside](something.html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL with [no
     url: link.html
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " inside](something.html)"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL with parens](/something/to(do))
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL with parens
     url: "/something/to(do"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ")"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL with parens](/something/to(do "doit")
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL with parens
     url: /something/to(do "doit"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     simple [URL broken
     on line](something.html
     "title")
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: simple [URL broken
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: on line](something.html
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"title")'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL with spaces](with spaces.html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL with spaces
     url: with spaces.html
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL with spaces](with spaces.html 'title')
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL with spaces
     url: with spaces.html 'title'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL with spaces](with (spaces).html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL with spaces
     url: with (spaces
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ".html)"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [leading/trailing spaces](  spaces.html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: leading/trailing spaces
     url: "  spaces.html"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [leading/trailing spaces](spaces.html  )
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: leading/trailing spaces
     url: 'spaces.html  '
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [leading/trailing spaces](  spaces.html  )
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'simple '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: leading/trailing spaces
     url: "  spaces.html  "
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: bad [URL [not](something.html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'bad '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL [not
     url: something.html
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: bad [URL with parens](something(new.html)
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'bad '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL with parens
     url: something(new.html
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: bad [URL with empty title](something.html '')
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'bad '
-  - attributes: []
+  - model: Link
+    attributes: []
     text: URL with empty title
     url: something.html ''
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: bad [URL](
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: bad [URL](
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: bad [URL](no
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: bad [URL](no

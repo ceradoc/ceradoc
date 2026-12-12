@@ -1,7 +1,9 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <figure><![CDATA[
     +-----------------------+
@@ -10,47 +12,68 @@ blocks:
     ]]>
     </figure>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<figure><![CDATA["
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "+-----------------------+"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| Use XML, be Happy :-) |"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: _______________________
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "]]>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</figure>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Inline <![CDATA[section <goes>]]> here.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Inline <![CDATA[section <goes>]]> here.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Inline <kbd>test *case* <![CDATA[*section* <goes>]]> here</kbd> end.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Inline <kbd>test '
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: case
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " <![CDATA["
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: section
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " <goes>]]> here</kbd> end."

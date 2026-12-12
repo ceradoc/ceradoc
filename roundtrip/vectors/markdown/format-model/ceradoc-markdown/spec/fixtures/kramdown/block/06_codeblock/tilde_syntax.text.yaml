@@ -1,9 +1,12 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: Here comes some code.
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: |-
     ~~~~~~~
     code with tildes

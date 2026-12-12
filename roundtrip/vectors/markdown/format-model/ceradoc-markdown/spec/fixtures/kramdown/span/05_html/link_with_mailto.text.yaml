@@ -1,8 +1,11 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Link: <a href="mailto:test@example.com">text</a>'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Link: <a href="mailto:test@example.com">text</a>'

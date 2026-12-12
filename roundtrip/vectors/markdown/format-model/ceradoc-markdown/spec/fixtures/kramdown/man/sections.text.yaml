@@ -1,23 +1,31 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: NAME
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: works
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: works
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: Sub section
-- attributes: []
+- model: Heading
+  attributes: []
   level: 4
   text: Ignored
-- attributes: []
+- model: Heading
+  attributes: []
   level: 5
   text: Ignored
-- attributes: []
+- model: Heading
+  attributes: []
   level: 6
   text: Ignored

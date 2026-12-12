@@ -1,132 +1,187 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '14: DOCX from_core_model still uses element_type string dispatch'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: 'Status: FIXED'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`from_core_model.rb` uses `case element.element_type` with string matching"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: from_core_model.rb
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " uses "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: case element.element_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " with string matching"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Should use class-based `case element; when DocumentElement` pattern
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Should use class-based '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: case element; when DocumentElement
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " pattern"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     **Severity:** MEDIUM
     **Location:** `ceradoc-docx/lib/ceradoc/docx/transform/from_core_model.rb`
   children:
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Severity:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " MEDIUM"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Location:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ceradoc-docx/lib/ceradoc/docx/transform/from_core_model.rb
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Evidence
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     Line 85-92: `case element.element_type` matching `'document'`, `'section'`
     Line 130-139: `case block.element_type` matching `'page_break'`, `'paragraph'`, `'comment'`
     Line 209-214: `case block.element_type` matching `'page_break'`
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Line 85-92: '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: case element.element_type
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " matching "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'document'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'section'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Line 130-139: '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: case block.element_type
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " matching "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'page_break'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'paragraph'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'comment'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Line 209-214: '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: case block.element_type
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " matching "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'page_break'"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: The ADOC and Markdown gems already use class-based dispatch. DOCX should follow
     the same pattern.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: The ADOC and Markdown gems already use class-based dispatch. DOCX should
       follow the same pattern.
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Fix
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Replace `case element.element_type` with `case element; when CoreModel::DocumentElement`
     etc. Replace `case block.element_type` with `case block; when CoreModel::ParagraphBlock`
     etc.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Replace '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: case element.element_type
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " with "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: case element; when CoreModel::DocumentElement
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " etc. Replace "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: case block.element_type
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " with "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: case block; when CoreModel::ParagraphBlock
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " etc."

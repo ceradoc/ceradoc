@@ -1,25 +1,34 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: paragraph
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: paragraph
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: |
     code block
 
     continued here
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: ended
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ended
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: next blank line has 4 spaces
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: paragraph
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: paragraph

@@ -1,12 +1,17 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: You can say `x = Class.new`{:.language-ruby}, for example.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'You can say '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: x = Class.new
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "{:.language-ruby}, for example."

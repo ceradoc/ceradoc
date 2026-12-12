@@ -1,17 +1,24 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: A normal blockquote.
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: A normal blockquote.
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: A normal blockquote.
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: A normal blockquote.
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "> A codeblock"
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: |-
     Blockquote
     with

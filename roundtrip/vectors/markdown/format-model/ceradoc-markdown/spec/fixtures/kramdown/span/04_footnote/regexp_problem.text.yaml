@@ -1,28 +1,38 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Something
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: something[^note1].
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: something[^note1].
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Footnotes
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     [^note1]:
     A note
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[^note1]:"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: A note
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Test

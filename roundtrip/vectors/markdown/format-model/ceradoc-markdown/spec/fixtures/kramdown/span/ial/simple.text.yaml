@@ -1,32 +1,45 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'This is a `span`{: .hund #dog}.'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is a '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: span
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "{: .hund #dog}."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'This is a `span`{: .hund #dog}{: .katz key=''val''}.'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is a '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: span
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "{: .hund #dog}{: .katz key='val'}."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is an{: .ignored} span ial.
     This is an\{: .escaped} span ial.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is an{: .ignored} span ial.'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is an{: .escaped} span ial.'

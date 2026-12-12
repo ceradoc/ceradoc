@@ -1,175 +1,239 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       not a para
         here
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: not a para
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "  here"
   start_number: 1
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "> blockquote"
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       and not
       here
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: and not
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: here
   start_number: 1
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: ">blockquote"
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: this is a para
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: this is a para
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "> blockquote"
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "> blockquote"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: this too
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: this too
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: A paragraph
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: A paragraph
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: followed not by ol
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: followed not by ol
   start_number: 1
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: followed not by ul
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: followed not by ul
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'A compact list:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'A compact list:'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: compact
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: compact
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: list
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: list
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: items
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: items
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'A normal list:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'A normal list:'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: not
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: not
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: compact
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: compact
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: but here
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: but here
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'List item without content:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'List item without content:'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "* "
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       a
       ^
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "^"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "* "
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: one
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: one
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: two
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: two
   start_number: 1

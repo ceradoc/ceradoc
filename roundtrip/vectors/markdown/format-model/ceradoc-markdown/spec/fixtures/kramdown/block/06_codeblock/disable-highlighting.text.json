@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"code":"x = Class.new"},{"attributes":[],"code":"<a>href</a>"},{"classes":[],"attributes":[{"name":"lang","value":"html"}]}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"CodeBlock","attributes":[],"code":"x = Class.new"},{"model":"CodeBlock","attributes":[],"code":"<a>href</a>"},{"model":"AttributeList","classes":[],"attributes":[{"model":"NamedValue","name":"lang","value":"html"}]}]}

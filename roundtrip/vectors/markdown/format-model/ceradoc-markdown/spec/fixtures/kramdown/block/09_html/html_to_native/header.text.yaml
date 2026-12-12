@@ -1,7 +1,9 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <h1>Some <em class='cls'>header</em>here!</h1>
     <h2 id="test">hallo</h2>
@@ -10,25 +12,36 @@ blocks:
     <h5>hallo</h5>
     <h6>hallo</h6>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<h1>Some <em class='cls'>header</em>here!</h1>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <h2 id="test">hallo</h2>
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<h3>hallo</h3>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<h4>hallo</h4>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<h5>hallo</h5>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<h6>hallo</h6>"

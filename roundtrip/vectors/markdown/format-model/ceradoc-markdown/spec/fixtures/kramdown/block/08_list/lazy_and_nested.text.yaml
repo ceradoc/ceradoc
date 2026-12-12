@@ -1,34 +1,45 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Root level
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Root level
   start_number: 1
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Second level
     sublist:
+      model: List
       attributes: []
       ordered: false
       items:
-      - attributes: []
+      - model: ListItem
+        attributes: []
         text: Third level
         children: []
       start_number: 1
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Second level
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Back to second level
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Back to second level
   start_number: 1

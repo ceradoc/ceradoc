@@ -1,13 +1,17 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: |-
     code block
 
     continued here
-- classes:
+- model: AttributeList
+  classes:
   - cls
   attributes: []
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: new block here

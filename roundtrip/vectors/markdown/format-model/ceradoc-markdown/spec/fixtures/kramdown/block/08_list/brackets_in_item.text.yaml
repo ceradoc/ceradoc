@@ -1,12 +1,16 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "\\[and\\] another"
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "[and] another"
   start_number: 1

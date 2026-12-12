@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"level":1,"text":"Ünïcødé"},{"attributes":[],"text":"Snowman ☃ and 日本語 and emoji 🙂.","children":[{"attributes":[],"content":"Snowman ☃ and 日本語 and emoji 🙂."}]}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"Heading","attributes":[],"level":1,"text":"Ünïcødé"},{"model":"Paragraph","attributes":[],"text":"Snowman ☃ and 日本語 and emoji 🙂.","children":[{"model":"Text","attributes":[],"content":"Snowman ☃ and 日本語 and emoji 🙂."}]}]}

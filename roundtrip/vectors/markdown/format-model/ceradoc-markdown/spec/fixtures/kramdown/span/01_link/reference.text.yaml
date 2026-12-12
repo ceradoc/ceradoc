@@ -1,162 +1,225 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     [isurl]: someurl.html
     [1]:     otherurl.html
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[isurl]: someurl.html"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[1]:     otherurl.html"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [URL][1] and [URL][isurl]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: simple [URL][1] and [URL][isurl]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     simple [URL] [1] and [URL]
     [isurl]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: simple [URL] [1] and [URL]
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[isurl]"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [1][] and [isurl][]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: simple [1][] and [isurl][]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: simple [1] and [isurl]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: simple [1] and [isurl]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: this is [a holy [isurl]]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: this is [a holy [isurl]]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: no [resolution][] here and [here]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: no [resolution][] here and [here]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     with a [break 	 in
     the text]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'with a [break 	 in'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: the text]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[break in the text]: url.html"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[break in the text]: url.html"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: this not \[isurl] and not [isurl\]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: this not [isurl] and not [isurl]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: a [Link with_BIG] letters
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: a [Link with
-  - attributes: []
+  - model: Text
+    attributes: []
     content: _
-  - attributes: []
+  - model: Text
+    attributes: []
     content: BIG] letters
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     [link WITH_big]: letters.html
     'This is the title'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[link WITH"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: _
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'big]: letters.html'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "'This is the title'"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: bad [no URL] d [isurl]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: bad [no URL] d [isurl]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     [no url] invalid.html
     [no url]:
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[no url] invalid.html"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[no url]:"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[URL but no title]: invalid.html"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[URL but no title]: invalid.html"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '"title"'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"title"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     test [url but no title]
     test [urldef]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test [url but no title]
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test [urldef]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '[urldef]: some.url ''title"'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '[urldef]: some.url ''title"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: some [with spaces]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: some [with spaces]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '[with spaces]: with spaces.html "title"'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '[with spaces]: with spaces.html "title"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: this [is a 'special' occasion for /all/ of us]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: this [is a 'special' occasion for /all/ of us]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[is a 'special' occasion for /all/ of us]: occasion.html"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[is a 'special' occasion for /all/ of us]: occasion.html"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: this is [predefined] for [URI]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: this is [predefined] for [URI]

@@ -1,153 +1,211 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Simple header
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Simple header
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     | cell1 | cell2
     |-----
     | cell3 | cell4
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell1 | cell2"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|-----"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell3 | cell4"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Full header
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Full header
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     | cell1 | cell2
     |-------|-------|
     | cell3 | cell4
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell1 | cell2"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|-------|-------|"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell3 | cell4"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: With alignment and superfluous alignment defs
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: With alignment and superfluous alignment defs
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     | default | left | center | right | default
     |-| :- |:-: | -: | - | :-: | :-
     | cell1 | cell2 | cell3 | cell4 | cell5
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| default | left | center | right | default"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|-| :- |:-: | -: | - | :-: | :-"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell1 | cell2 | cell3 | cell4 | cell5"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: With leading sep line
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: With leading sep line
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     |:-:|-:|
     | cell1 | cell2
     |-------|-------|
     | cell3 | cell4
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|:-:|-:|"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell1 | cell2"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|-------|-------|"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell3 | cell4"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Multiple bodies
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Multiple bodies
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "| cell1 | cell2"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell1 | cell2"
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       :-: |
       | cell3 | cell4
       |----|||
       | cell5 | cell6
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ":-: |"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "| cell3 | cell4"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "|----|||"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "| cell5 | cell6"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Sep line with tab
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Sep line with tab
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     right | center
     ---:  	|	:---:
     cell1 | cell2
     cell3 | cell4
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: right | center
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "---:  \t|\t:---:"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: cell1 | cell2
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: cell3 | cell4

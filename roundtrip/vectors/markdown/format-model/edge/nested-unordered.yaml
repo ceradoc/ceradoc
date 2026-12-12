@@ -1,31 +1,41 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: a
     sublist:
+      model: List
       attributes: []
       ordered: false
       items:
-      - attributes: []
+      - model: ListItem
+        attributes: []
         text: b
         children: []
       start_number: 1
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
   start_number: 1
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "    - c"
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: d
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: d
   start_number: 1

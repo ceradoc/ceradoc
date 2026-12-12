@@ -1,14 +1,19 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '[t](https://example.com "title") ![alt](x.png)'
   children:
-  - attributes: []
+  - model: Link
+    attributes: []
     text: t
     url: https://example.com "title"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Image
+    attributes: []
     alt: alt
     src: x.png

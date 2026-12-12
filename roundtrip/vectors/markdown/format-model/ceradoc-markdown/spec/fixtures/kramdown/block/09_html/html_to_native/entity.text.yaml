@@ -1,12 +1,17 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<p>This is *raw* HTML text containing &lt; entities!</p>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>This is "
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: raw
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '["<"]'

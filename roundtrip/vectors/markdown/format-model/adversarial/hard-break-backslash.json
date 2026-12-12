@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"text":"one\\\ntwo","children":[{"attributes":[],"content":"one\\"},{"attributes":[],"content":"\n"},{"attributes":[],"content":"two"}]}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"Paragraph","attributes":[],"text":"one\\\ntwo","children":[{"model":"Text","attributes":[],"content":"one\\"},{"model":"Text","attributes":[],"content":"\n"},{"model":"Text","attributes":[],"content":"two"}]}]}
