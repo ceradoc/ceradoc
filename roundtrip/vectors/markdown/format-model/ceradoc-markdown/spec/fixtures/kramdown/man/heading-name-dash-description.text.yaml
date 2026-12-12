@@ -1,6 +1,8 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: name -- description

@@ -1,96 +1,131 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "Das ist gewöhnlich *ein* [Über-Problem](http://example.org) mit manchen  \nSälen <http://example.org> und <span id='test'>anderen Dinge</span>. Siehe\n![Über mich](http://example.org)!"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Das ist gewöhnlich '
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: ein
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Link
+    attributes: []
     text: Über-Problem
     url: http://example.org
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " mit manchen  "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Sälen <http://example.org> und <span id='test'>anderen Dinge</span>.
       Siehe
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Image
+    attributes: []
     alt: Über mich
     src: http://example.org
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "!"
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: Vielleicht *höre*{:.red} ich nicht richtig?
-- classes:
+- model: AttributeList
+  classes:
   - test
   attributes: []
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Sollten wir uns das überl*egen*? *Verhöhne* mich nicht!
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Sollten wir uns das überl
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: egen
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "? "
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: Verhöhne
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " mich nicht!"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Ho ho höher! Sind \*wir\* da?
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Ho ho höher! Sind *wir* da?
   start_number: 1
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Titel sind urschön
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Manche mögens *ärmer*   {#hot}
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: |-
     öha
     was nun?
-- attributes: []
+- model: DefinitionList
+  attributes: []
   items:
-  - attributes: []
+  - model: DefinitionTerm
+    attributes: []
     text: Töne
     definitions:
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: Laute Geräusche
       inline_content: []
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: vielleicht noch was ä*hnliches*
       inline_content: []
     text_children: []
-- attributes: []
+- model: Table
+  attributes: []
   headers:
   - hoch
   - höher
   - am höchsten
   rows:
   - über | drüber | müde
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p markdown='1'>Das ist schön
     gemacht</p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p markdown='1'>Das ist schön"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: gemacht</p>

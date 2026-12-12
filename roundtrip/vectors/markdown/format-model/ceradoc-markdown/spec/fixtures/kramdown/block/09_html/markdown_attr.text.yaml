@@ -1,135 +1,185 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div markdown="block">
     *para*
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <div markdown="block">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div markdown="span">
     *para*
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <div markdown="span">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div markdown="1">
     *para*
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <div markdown="1">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div markdown="0">
     *para*
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <div markdown="0">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p markdown="block">
     *para*
     </p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <p markdown="block">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p markdown="span">
     *para*
     </p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <p markdown="span">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p markdown="1">
     *para*
     </p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <p markdown="1">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p markdown="0">
     *para*
     </p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <p markdown="0">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <dl>
     <dt markdown="1">*emphasize*</dt>
@@ -138,29 +188,42 @@ blocks:
     </dd>
     </dl>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<dl>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <dt markdown="1">
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: emphasize
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</dt>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <dd markdown="1">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</dd>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</dl>"

@@ -1,39 +1,52 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       Here comes the table of content
       {:toc}
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Here comes the table of content
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "{:toc}"
   start_number: 1
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Header level 1
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Header level 2
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: Header level 3
-- attributes: []
+- model: Heading
+  attributes: []
   level: 4
   text: Header level 4
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Other header level 1
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Other header level 2
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: Other header level 3

@@ -1,152 +1,215 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '02: Quadruple redundancy of block type information'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: 'Status: FIXED'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`BlockSemanticType` module removed entirely"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: BlockSemanticType
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " module removed entirely"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`element_type` attribute removed from `Block` (now a derived method via class hierarchy)"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: element_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " attribute removed from "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: Block
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " (now a derived method via class hierarchy)"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`block_semantic_type` retained only on generic `Block` instances for untyped blocks"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: block_semantic_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " retained only on generic "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: Block
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " instances for untyped blocks"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`resolve_semantic_type` simplified to check class hierarchy first, then fall back to `block_semantic_type`"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: resolve_semantic_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " simplified to check class hierarchy first, then fall back to "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: block_semantic_type
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/block.rb`, all typed block subclasses"
   children:
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Severity:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " HIGH  "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Location:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/block.rb
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", all typed block subclasses"
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Problem
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Block type identity is expressed in **five** independent ways — four within
     CoreModel, one in the class hierarchy. This creates confusion about which API
     to use and makes adding new block types error-prone.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Block type identity is expressed in '
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: five
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " independent ways — four within CoreModel, one in the class hierarchy. This creates confusion about which API to use and makes adding new block types error-prone."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'The five expressions of "this is a source code block":'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'The five expressions of "this is a source code block":'
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**Class:** `SourceBlock < Block` — the class IS the type"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: 'Class:'
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: SourceBlock < Block
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " — the class IS the type"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**`self.semantic_type`:** returns `:source_code` (symbol)"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: "`self.semantic_type`:"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " returns "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ":source_code"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " (symbol)"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**`block_semantic_type`:** defaults to `'source_code'` (string — inconsistent with symbol above)"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: "`block_semantic_type`:"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " defaults to "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: "'source_code'"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " (string — inconsistent with symbol above)"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**`element_type`:** sometimes set to string like `'paragraph'`"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: "`element_type`:"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " sometimes set to string like "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: "'paragraph'"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**`BlockSemanticType::SOURCE_CODE`:** constant `= :source_code`"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: "`BlockSemanticType::SOURCE_CODE`:"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " constant "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: "= :source_code"
   start_number: 1
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Evidence
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 2A. Every typed subclass repeats the same value twice
-- attributes: []
+- model: Table
+  attributes: []
   headers:
   - File
   - Line
@@ -163,33 +226,43 @@ blocks:
   - "`verse_block.rb` | 7, 9 | `:verse` | `'verse'`"
   - "`listing_block.rb` | 10, 12 | `:listing` | `'listing'`"
   - "`reviewer_block.rb` | 7, 9 | `:reviewer` | `'reviewer'`"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Example from `source_block.rb`:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Example from '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: source_block.rb
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     class SourceBlock < Block
       def self.semantic_type = :source_code
       attribute :block_semantic_type, :string, default: -> { 'source_code' }
     end
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 2B. Four-level fallback chain in `resolve_semantic_type`
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/block.rb:73-77`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/block.rb:73-77
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def resolve_semantic_type
@@ -198,17 +271,22 @@ blocks:
         resolve_semantic_from_element_type ||
         resolve_semantic_from_delimiter
     end
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 2C. `BlockSemanticType` module — a FIFTH expression
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/block.rb:10-32`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/block.rb:10-32
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     module BlockSemanticType
@@ -217,114 +295,161 @@ blocks:
       EXAMPLE = :example
       # ... 16 constants total
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Constants like `HORIZONTAL_RULE`, `VIDEO`, `AUDIO`, `COMMENT` have no corresponding
     subclasses.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Constants like '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: HORIZONTAL_RULE
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: VIDEO
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: AUDIO
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: COMMENT
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " have no corresponding subclasses."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 2D. `element_type` — a SIXTH expression on Block
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/block.rb:87`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/block.rb:87
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: attribute :element_type, :string
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Used for string-based dispatch in format gems instead of class checks.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Used for string-based dispatch in format gems instead of class checks.
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Fix
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Remove `block_semantic_type` attribute from typed subclasses — the class
       IS the type.
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Remove '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: block_semantic_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " attribute from typed subclasses — the class IS the type."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Remove `element_type` from `Block` — use the class hierarchy.
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Remove '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: element_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " from "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: Block
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " — use the class hierarchy."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Remove `BlockSemanticType` constants — derive from `self.semantic_type`
       on subclasses.
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Remove '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: BlockSemanticType
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " constants — derive from "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: self.semantic_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " on subclasses."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Simplify `resolve_semantic_type` to just `self.class.semantic_type`.
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Simplify '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: resolve_semantic_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " to just "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: self.class.semantic_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Keep `block_semantic_type` only on the generic `Block` class for truly generic
       instances.
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Keep '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: block_semantic_type
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " only on the generic "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: Block
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " class for truly generic instances."
   start_number: 1

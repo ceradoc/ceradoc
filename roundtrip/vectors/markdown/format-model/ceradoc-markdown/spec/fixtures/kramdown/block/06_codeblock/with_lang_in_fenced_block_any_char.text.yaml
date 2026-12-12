@@ -1,12 +1,16 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: asn.1
   code: text
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: asn#w1
   code: text
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: русский
   code: text

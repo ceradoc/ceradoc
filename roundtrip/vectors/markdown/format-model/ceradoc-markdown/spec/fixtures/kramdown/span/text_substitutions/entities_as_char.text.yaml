@@ -1,8 +1,11 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This "is" 'the' A&O. &copy; 2008 by me &#343; and &#x3bb;
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '["©", "ŗ", "λ"]'

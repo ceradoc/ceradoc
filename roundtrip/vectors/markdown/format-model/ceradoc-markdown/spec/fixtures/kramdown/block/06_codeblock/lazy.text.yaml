@@ -1,17 +1,24 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: This is some
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: code
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: code
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: This is some
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: other code
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: other code

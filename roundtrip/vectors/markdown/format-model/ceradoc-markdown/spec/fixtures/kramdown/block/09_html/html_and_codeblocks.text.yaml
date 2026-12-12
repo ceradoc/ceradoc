@@ -1,44 +1,61 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: codeblock
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     test
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "<p>codeblock</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     test
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"

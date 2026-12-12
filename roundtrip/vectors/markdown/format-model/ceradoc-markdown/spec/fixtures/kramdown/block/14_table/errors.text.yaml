@@ -1,46 +1,63 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: No table body
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: No table body
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "|-|-|-"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|-|-|-"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     [5]: test
     |no|table|here|
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[5]: test"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|no|table|here|"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     |no|table|here|
     paragraph
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|no|table|here|"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: paragraph
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     |-|-|
     |-|-|
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|-|-|"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|-|-|"

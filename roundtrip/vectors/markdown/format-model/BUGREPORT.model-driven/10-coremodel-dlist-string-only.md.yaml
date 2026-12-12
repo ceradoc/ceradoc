@@ -1,243 +1,344 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '10: CoreModel DefinitionItem stores only strings — cannot hold structured
     content'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: 'Status: FIXED'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`DefinitionItem` has `term_children` and `definition_children` for structured content (arrays of mixed `String` + `InlineElement`)"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: DefinitionItem
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " has "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: term_children
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " and "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: definition_children
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " for structured content (arrays of mixed "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: String
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " + "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: InlineElement
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ")"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`term_renderable` and `definition_renderable` methods provide mixed content access (following `Block#renderable_content` pattern)"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: term_renderable
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " and "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: definition_renderable
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " methods provide mixed content access (following "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: Block#renderable_content
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " pattern)"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`term` and `definitions` attributes remain `:string` for backward compatibility"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: term
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " and "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: definitions
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " attributes remain "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ":string"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " for backward compatibility"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: ToCoreModel transformer populates both flat string and structured children
       arrays
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ToCoreModel transformer populates both flat string and structured children
         arrays
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`term_children` and `definition_children` now included in `comparable_attributes` for equality checking"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: term_children
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " and "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: definition_children
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " now included in "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: comparable_attributes
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " for equality checking"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     **Severity:** HIGH
     **Location:** `lib/ceradoc/core_model/definition_item.rb`, `lib/ceradoc/core_model/definition_list.rb`
   children:
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Severity:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " HIGH"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Location:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/definition_item.rb
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/definition_list.rb
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Test file
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`/Users/mulgogi/src/chinese/cham-format/sections/03-terms.adoc` — definition list entries like `[[term-cham-file]]CHAM file:: A thing. See <<file-format>>.`"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "/Users/mulgogi/src/chinese/cham-format/sections/03-terms.adoc"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " — definition list entries like "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "[[term-cham-file]]CHAM file:: A thing. See <<file-format>>."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Problem
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`CoreModel::DefinitionItem` declares `term` as `:string` and `definitions` as `:string, collection: true`. These fields can only hold flat text — they cannot carry `InlineElement` children for anchors, cross-references, or monospace formatting. This is the same architectural gap that `Block` solved via the `ChildrenContent` module, but `DefinitionItem` does not include it."
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: CoreModel::DefinitionItem
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " declares "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: term
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " as "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ":string"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " and "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: definitions
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " as "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ":string, collection: true"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ". These fields can only hold flat text — they cannot carry "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: InlineElement
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " children for anchors, cross-references, or monospace formatting. This is the same architectural gap that "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: Block
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " solved via the "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ChildrenContent
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " module, but "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: DefinitionItem
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " does not include it."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Meanwhile, the ToCoreModel transformer actively discards inline structure
     by calling `extract_text_content` instead of `transform_inline_content`.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Meanwhile, the ToCoreModel transformer actively discards inline structure
       by calling '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: extract_text_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " instead of "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: transform_inline_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Evidence
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 10A. DefinitionItem has no children support
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/definition_item.rb:14-15`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/definition_item.rb:14-15
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     class DefinitionItem < Base
       attribute :term, :string
       attribute :definitions, :string, collection: true
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: No `include ChildrenContent`. No `children` array. The class inherits from
     `Base` directly.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'No '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: include ChildrenContent
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ". No "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: children
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " array. The class inherits from "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: Base
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " directly."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 10B. Block has children support — the pattern to follow
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/block.rb:58-59`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/block.rb:58-59
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     class Block < Base
       include ChildrenContent
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/children_content.rb:31-36`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/children_content.rb:31-36
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def renderable_content
@@ -245,50 +346,67 @@ blocks:
       return content if content && children.all?(String)
       children
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Block can carry both a `content` string (for simple text) and a `children`
     array (for mixed strings + InlineElements). `renderable_content` prefers children
     when they contain non-string objects.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Block can carry both a '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " string (for simple text) and a "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: children
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " array (for mixed strings + InlineElements). "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: renderable_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " prefers children when they contain non-string objects."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 10C. ToCoreModel collapses definition list structure to strings
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb:229-236`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb:229-236
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     Ceradoc::CoreModel::DefinitionItem.new(
       term: extract_text_content(term_content),
       definitions: [extract_text_content(def_content)]
     )
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`extract_text_content` (line 457) recursively flattens everything to a string. Compare with the regular list item path just below it (line 239-246):"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: extract_text_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " (line 457) recursively flattens everything to a string. Compare with the regular list item path just below it (line 239-246):"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     content_val = item.content
@@ -299,36 +417,49 @@ blocks:
       marker: item.marker
     )
     li.children = children
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Regular list items call both `extract_text_content` (for the flat text fallback)
     AND `transform_inline_content` (for structured children). Definition items only
     call `extract_text_content`.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Regular list items call both '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: extract_text_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " (for the flat text fallback) AND "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: transform_inline_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " (for structured children). Definition items only call "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: extract_text_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 10D. ToCoreModel collapses admonition content to string
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb:274-278`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb:274-278
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def transform_admonition(admonition)
@@ -337,212 +468,301 @@ blocks:
         content: extract_text_content(admonition.content)
       )
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Same pattern — `extract_text_content` instead of `transform_inline_content`.
     The resulting `AnnotationBlock` (which extends `Block` and therefore HAS `children`)
     gets a `content` string but empty `children`, so `renderable_content` returns
     the flat string. No inline elements survive.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Same pattern — '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: extract_text_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " instead of "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: transform_inline_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ". The resulting "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: AnnotationBlock
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " (which extends "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: Block
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " and therefore HAS "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: children
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ") gets a "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " string but empty "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: children
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", so "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: renderable_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " returns the flat string. No inline elements survive."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 10E. Confirmed CoreModel output
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Parsing `[[term-cham-file]]CHAM file:: A thing. See <<file-format>>.` produces:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Parsing '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "[[term-cham-file]]CHAM file:: A thing. See <<file-format>>."
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " produces:"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: 'DefinitionItem: term="[[term-cham-file]]CHAM file" defs=["A thing. See <<file-format>>."]'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Flat strings throughout. No `InlineElement` instances for the anchor or cross-reference.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Flat strings throughout. No '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: InlineElement
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " instances for the anchor or cross-reference."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Impact
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Even if the AsciiDoc parser (report 09) is fixed to produce structured model
     objects for definition list content, the CoreModel cannot store them. The `term`
     attribute rejects non-string values. The `definitions` attribute rejects non-string
     values.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Even if the AsciiDoc parser (report 09) is fixed to produce structured
       model objects for definition list content, the CoreModel cannot store them.
       The '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: term
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " attribute rejects non-string values. The "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: definitions
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " attribute rejects non-string values."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: For admonitions, the CoreModel (`AnnotationBlock < Block`) can technically
     hold children, but the ToCoreModel transformer never populates them — it only
     sets the flat `content` string.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: For admonitions, the CoreModel (
-  - attributes: []
+  - model: Code
+    attributes: []
     text: AnnotationBlock < Block
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ") can technically hold children, but the ToCoreModel transformer never populates them — it only sets the flat "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " string."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Fix
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**DefinitionItem**: Add `include ChildrenContent` or equivalent support for storing inline elements alongside the term text. Consider separate children arrays for term and definitions, since term and definitions are independent content areas."
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: DefinitionItem
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ": Add "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: include ChildrenContent
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " or equivalent support for storing inline elements alongside the term text. Consider separate children arrays for term and definitions, since term and definitions are independent content areas."
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'One approach: add `term_children` and `definition_children` attributes (arrays
     of mixed String + InlineElement), with a `term_renderable` method that follows
     the same pattern as `Block#renderable_content`.'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'One approach: add '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: term_children
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " and "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: definition_children
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " attributes (arrays of mixed String + InlineElement), with a "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: term_renderable
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " method that follows the same pattern as "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: Block#renderable_content
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Another approach: model the term as a `CoreModel::Term` object that itself
     has structured content, and store definition content similarly to how `Block`
     does.'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Another approach: model the term as a '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: CoreModel::Term
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " object that itself has structured content, and store definition content similarly to how "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: Block
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " does."
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**ToCoreModel transformer**: For definition items, call `transform_inline_content` on term content and definition content, and populate the children arrays. Follow the same pattern used for `ListItem` (line 239-246)."
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: ToCoreModel transformer
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ": For definition items, call "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: transform_inline_content
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " on term content and definition content, and populate the children arrays. Follow the same pattern used for "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ListItem
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " (line 239-246)."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**ToCoreModel transformer**: For admonitions, call `transform_inline_content` on admonition content and set the `children` array on the resulting `AnnotationBlock`. The `AnnotationBlock` already extends `Block` which includes `ChildrenContent`, so no model change is needed — only the transformer needs to populate `children`."
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: ToCoreModel transformer
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ": For admonitions, call "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: transform_inline_content
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " on admonition content and set the "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: children
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " array on the resulting "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: AnnotationBlock
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ". The "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: AnnotationBlock
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " already extends "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: Block
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " which includes "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ChildrenContent
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", so no model change is needed — only the transformer needs to populate "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: children
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "."
   start_number: 1

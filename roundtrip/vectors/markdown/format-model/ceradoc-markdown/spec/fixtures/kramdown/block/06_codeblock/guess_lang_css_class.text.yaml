@@ -1,14 +1,17 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: |-
     class Foo
       def bar
         puts 'Hello'
       end
     end
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: |-
     class Foo
       def bar

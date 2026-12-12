@@ -1,177 +1,249 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '11: CoreModel StructuralElement headings have no auto-generated IDs'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: 'Status: FIXED'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`IdGenerator` module added to `CoreModel` with format-neutral ID generation from title text"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: IdGenerator
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " module added to "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: CoreModel
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " with format-neutral ID generation from title text"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`ToCoreModel` transformer generates IDs from title when no explicit `[[anchor]]` is present"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ToCoreModel
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " transformer generates IDs from title when no explicit "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: "[[anchor]]"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " is present"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Explicit anchors take precedence over auto-generated IDs
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Explicit anchors take precedence over auto-generated IDs
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Redundant `add_heading_ids` Nokogiri post-processing removed from `ClassicRenderer`
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Redundant '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: add_heading_ids
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " Nokogiri post-processing removed from "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ClassicRenderer
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     **Severity:** MEDIUM
     **Location:** `lib/ceradoc/core_model/structural_element.rb`, `ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb`
   children:
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Severity:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " MEDIUM"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Location:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/structural_element.rb
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Test file
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`/Users/mulgogi/src/chinese/cham-format/cham-spec.adoc` — 137 headings, most without explicit `[[anchor]]` syntax. Build output at `/Users/mulgogi/src/chinese/cham-format/dist/index.html`."
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "/Users/mulgogi/src/chinese/cham-format/cham-spec.adoc"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " — 137 headings, most without explicit "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "[[anchor]]"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " syntax. Build output at "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "/Users/mulgogi/src/chinese/cham-format/dist/index.html"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Problem
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'The AsciiDoc spec declares `:sectanchors:` which should auto-generate `id`
     attributes on every section heading. But in the pipeline:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'The AsciiDoc spec declares '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ":sectanchors:"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " which should auto-generate "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: id
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " attributes on every section heading. But in the pipeline:"
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: The AsciiDoc parser only creates an `id` on a section when it sees explicit
       `[[anchor]]` syntax before the heading.
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'The AsciiDoc parser only creates an '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: id
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " on a section when it sees explicit "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: "[[anchor]]"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " syntax before the heading."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: The ToCoreModel transformer passes through whatever `id` the parser set
       (or didn't set).
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'The ToCoreModel transformer passes through whatever '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: id
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " the parser set (or didn't set)."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: The CoreModel `StructuralElement` has an `id` attribute but no logic to
       generate one from the title.
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'The CoreModel '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: StructuralElement
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " has an "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: id
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " attribute but no logic to generate one from the title."
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'The result: headings without explicit anchors have no `id` attribute. The
     TOC builder in the HTML renderer generates link targets from heading text, but
     those targets don''t exist in the page — the links are broken.'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'The result: headings without explicit anchors have no '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: id
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " attribute. The TOC builder in the HTML renderer generates link targets from heading text, but those targets don't exist in the page — the links are broken."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Evidence
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 11A. Parser only captures explicit anchors
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`ceradoc-adoc/lib/ceradoc/asciidoc/parser/content.rb:49-54`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ceradoc-adoc/lib/ceradoc/asciidoc/parser/content.rb:49-54
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def element_id
@@ -180,39 +252,54 @@ blocks:
            (str('[#') >> keyword.as(:id) >> str(']'))
         ) >> newline
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Only `[[id]]` or `[#id]` produce an `id`. No fallback generation from heading
     text.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Only '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "[[id]]"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " or "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "[#id]"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " produce an "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: id
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ". No fallback generation from heading text."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 11B. ToCoreModel passes through parser's id (or nil)
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb:125-135` (the `transform_section` method):"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb:125-135
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " (the "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: transform_section
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " method):"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def transform_section(section)
@@ -227,67 +314,93 @@ blocks:
       element.id = section.id if section.id
       element
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: When `section.id` is `nil` (no explicit `[[anchor]]`), the CoreModel element
     gets no `id`.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'When '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: section.id
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " is "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: nil
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " (no explicit "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "[[anchor]]"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "), the CoreModel element gets no "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: id
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 11C. HTML Section converter only sets id when model.id exists
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`ceradoc-html/lib/ceradoc/html/converters/section.rb:58-59`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ceradoc-html/lib/ceradoc/html/converters/section.rb:58-59
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     title_attrs = {}
     title_attrs[:id] = model.id if model.id
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Headings without explicit anchors render as `<h3>` with no `id` attribute.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Headings without explicit anchors render as '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "<h3>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " with no "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: id
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " attribute."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 11D. TOC builder generates IDs that don't exist
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`ceradoc-html/lib/ceradoc/html/theme/classic_renderer.rb:294-300`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: ceradoc-html/lib/ceradoc/html/theme/classic_renderer.rb:294-300
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def extract_section_id(section)
@@ -298,168 +411,236 @@ blocks:
         "_#{title.to_s.downcase.gsub(/[^a-z0-9]+/, '_').gsub(/^_+|_+$/, '')}"
       end
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: The TOC generates link targets like `#_design_principles` for headings that
     have no `id` in the page. The links point to nothing.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'The TOC generates link targets like '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "#_design_principles"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " for headings that have no "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: id
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " in the page. The links point to nothing."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: '11E. Confirmed output: 137 headings, most without IDs'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Building the CHAM spec produces:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Building the CHAM spec produces:'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: 17 h2 headings — all with explicit `id` (e.g., `id="introduction"`)
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '17 h2 headings — all with explicit '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: id
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " (e.g., "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: id="introduction"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ")"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: 72 h3 headings — most WITHOUT `id` until a post-processing workaround adds
       them
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '72 h3 headings — most WITHOUT '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: id
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " until a post-processing workaround adds them"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: 48 h4 headings — most WITHOUT `id` until post-processing
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '48 h4 headings — most WITHOUT '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: id
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " until post-processing"
   start_number: 1
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 11F. Current workaround
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: The ClassicRenderer runs `add_heading_ids` (Nokogiri post-processing) before
     section numbering to inject auto-generated IDs. This works but is a renderer-side
     patch over a CoreModel gap. If another format gem (DOCX, PDF) also needs heading
     IDs for cross-references, it must reimplement the same logic.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'The ClassicRenderer runs '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: add_heading_ids
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " (Nokogiri post-processing) before section numbering to inject auto-generated IDs. This works but is a renderer-side patch over a CoreModel gap. If another format gem (DOCX, PDF) also needs heading IDs for cross-references, it must reimplement the same logic."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Impact
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Cross-references from TOC and `<<xref>>` links fail when targeting headings
     without explicit anchors. Every format gem must independently implement ID generation.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Cross-references from TOC and '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "<<xref>>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " links fail when targeting headings without explicit anchors. Every format gem must independently implement ID generation."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Fix
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**ToCoreModel transformer**: After constructing a `StructuralElement` for a section, if `section.id` is nil, generate an `id` from the title text. The generation logic should live in one place (the transformer), not in each format gem's renderer."
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: ToCoreModel transformer
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ": After constructing a "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: StructuralElement
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " for a section, if "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: section.id
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " is nil, generate an "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: id
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " from the title text. The generation logic should live in one place (the transformer), not in each format gem's renderer."
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Example:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Example:'
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: element.id = section.id || generate_id_from_title(title)
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**Move ID generation to CoreModel or shared utility**: The `generate_id_from_title` method should be format-neutral: lowercase, strip non-alphanumeric characters, replace spaces with underscores, prefix with `_`. This is the same convention AsciiDoc uses and is applicable to HTML, PDF, and DOCX."
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: Move ID generation to CoreModel or shared utility
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ": The "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: generate_id_from_title
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " method should be format-neutral: lowercase, strip non-alphanumeric characters, replace spaces with underscores, prefix with "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: _
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ". This is the same convention AsciiDoc uses and is applicable to HTML, PDF, and DOCX."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**Remove the Nokogiri post-processing workaround**: Once the CoreModel carries auto-generated IDs, the `add_heading_ids` method in the ClassicRenderer becomes unnecessary and can be removed."
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: Remove the Nokogiri post-processing workaround
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ": Once the CoreModel carries auto-generated IDs, the "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: add_heading_ids
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " method in the ClassicRenderer becomes unnecessary and can be removed."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**Respect explicit anchors**: Explicit `[[anchor]]` values take precedence over auto-generated IDs. The current `element.id = section.id if section.id` pattern already handles this — the fix is adding the else branch."
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: Respect explicit anchors
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ": Explicit "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: "[[anchor]]"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " values take precedence over auto-generated IDs. The current "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: element.id = section.id if section.id
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " pattern already handles this — the fix is adding the else branch."
   start_number: 1

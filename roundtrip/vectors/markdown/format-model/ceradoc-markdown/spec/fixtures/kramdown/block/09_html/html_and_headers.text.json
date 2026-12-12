@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"level":1,"text":"header"},{"attributes":[],"level":1,"text":"<div>"},{"attributes":[],"text":"</div>","children":[{"attributes":[],"content":"</div>"}]}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"Heading","attributes":[],"level":1,"text":"header"},{"model":"Heading","attributes":[],"level":1,"text":"<div>"},{"model":"Paragraph","attributes":[],"text":"</div>","children":[{"model":"Text","attributes":[],"content":"</div>"}]}]}

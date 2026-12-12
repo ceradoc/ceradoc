@@ -1,68 +1,95 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`cell 1 | cell 2`"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: cell 1 | cell 2
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: cell 1 \| cell 2
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: cell 1 | cell 2
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: cell 1 | cell 2 \| continued
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: cell 1 | cell 2 | continued
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: cell 1 | cell `2`
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'cell 1 | cell '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: '2'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: cell 1 | `code | span`
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'cell 1 | '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: code | span
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: cell 1 `code | span`
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'cell 1 '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: code | span
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: cell 1 \| `code | span`
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'cell 1 | '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: code | span
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     cell 1 | cell `2 | cell 3
     cell 1` | cell 2 | cell 3
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: cell 1 | cell `2 | cell 3
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: cell 1` | cell 2 | cell 3
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     cell 1 \| cell `2 | cell 3
     cell 1` | cell 2 | cell 3
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: cell 1 | cell `2 | cell 3
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: cell 1` | cell 2 | cell 3

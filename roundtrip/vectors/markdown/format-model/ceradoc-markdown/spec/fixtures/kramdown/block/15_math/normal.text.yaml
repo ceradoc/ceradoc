@@ -1,120 +1,168 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is a para.
     $$ \text{LaTeX} \lambda_5 $$
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a para.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$ \\text{LaTeX} \\lambda"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: _
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 5 $$
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "$$\\lambda_5 = \\alpha + 4$$"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$\\lambda"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: _
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 5 = \alpha + 4$$
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     $$\lambda_\alpha > 5$$
     This is a para.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$\\lambda"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: _
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\\alpha > 5$$"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a para.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     $$\begin{align*}
     &=5 \\
     &=6 \\
     \end{align*}$$
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$\\begin{align"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "}"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "&=5 \\"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "&=6 \\"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\\end{align"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "}$$"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "$$5+5$$ "
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$ "
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "$$5+5$$\t"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$\t"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "$$5+5$$"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "$$5+5$$"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "$$5+5$$"
-- classes:
+- model: AttributeList
+  classes:
   - cls
   attributes: []
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     $$5+5$$
     ^
     $$5+5$$
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "^"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$5+5$$"
-- classes:
+- model: AttributeList
+  classes:
   - cls
   attributes: []
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "$$|x| = 5$$"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$|x| = 5$$"

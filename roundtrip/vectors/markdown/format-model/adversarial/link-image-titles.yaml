@@ -1,16 +1,22 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '[a](b "c") ![d](e "f") <https://auto.link>'
   children:
-  - attributes: []
+  - model: Link
+    attributes: []
     text: a
     url: b "c"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Image
+    attributes: []
     alt: d
     src: e "f"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " <https://auto.link>"

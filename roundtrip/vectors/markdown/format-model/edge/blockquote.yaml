@@ -1,7 +1,9 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: |-
     quoted
     more

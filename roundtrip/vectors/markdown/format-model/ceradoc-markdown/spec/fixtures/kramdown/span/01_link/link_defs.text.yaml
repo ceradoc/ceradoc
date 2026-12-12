@@ -1,18 +1,24 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is a para.
     [id]: http://www.example.com/
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a para.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[id]: http://www.example.com/"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     [otherid1]: http://wwww.example.com/ "title 1"
     [otherid2]: http://wwww.example.com/ 'title 2'
@@ -24,52 +30,74 @@ blocks:
     "title"
     [otherid8]:test.html#'test' 'title'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '[otherid1]: http://wwww.example.com/ "title 1"'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[otherid2]: http://wwww.example.com/ 'title 2'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[otherid3]: <some spaces.html>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[otherid4]: <some spaces.html> 'title'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[otherid5]: some spaces.html"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[otherid6]: some spaces.html 'title'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[otherid7]: some spaces"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"title"'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[otherid8]:test.html#'test' 'title'"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     [break]:	http://www.example.com/test/asdf.html
     'Another title'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[break]:\thttp://www.example.com/test/asdf.html"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "'Another title'"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     [1]: ignored.url
     [1]: one.url
@@ -77,44 +105,63 @@ blocks:
     [3]: three.url
     [4]: nourl
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[1]: ignored.url"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[1]: one.url"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[2]: two.url"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[3]: three.url"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[4]: nourl"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Points to [1] and [2] and [3] but not [4]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Points to [1] and [2] and [3] but not [4]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[_.:,;!?-]: http://example.com"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "["
-  - attributes: []
+  - model: Text
+    attributes: []
     content: _
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ".:,;!?-]: http://example.com"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Points to [_.:,;!?-] and [otherid8]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Points to [
-  - attributes: []
+  - model: Text
+    attributes: []
     content: _
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ".:,;!?-] and [otherid8]"

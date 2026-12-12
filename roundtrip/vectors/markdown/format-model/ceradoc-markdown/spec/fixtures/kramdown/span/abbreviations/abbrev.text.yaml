@@ -1,113 +1,154 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is some text.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is some text.
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: is some
   definition: Yes it is
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: OtHeR!
   definition: This & that
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: is some
   definition: It is, yes
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: empty
   definition: "[]"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: There *is some real* concern about OtHeR!
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'There '
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: is some real
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " concern about OtHeR!"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: is some Think empty about Oesterreich. CSS und CSS3
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: is some Think empty about Oesterreich. CSS und CSS3
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: no abbrev here because there is someone and kulis some
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: no abbrev here because there is someone and kulis some
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: Oesterreich
   definition: Very nice country
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: CSS
   definition: Cascading
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: CSS3
   definition: Cascading 3
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "(X)HTML test"
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "(X)HTML test "
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: line two
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: line two
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[(X)HTML](http://en.wikipedia.org/wiki/Xhtml)"
   children:
-  - attributes: []
+  - model: Link
+    attributes: []
     text: "(X)HTML"
     url: http://en.wikipedia.org/wiki/Xhtml
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: test (X)HTML
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: test (X)HTML
   start_number: 1
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: "(X)HTML"
   definition: "(eXtensible) HyperText Markup Language"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is awesome.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is awesome.
-- classes:
+- model: AttributeList
+  classes:
   - testit
   attributes: []
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: awesome
   definition: Some text here
-- classes:
+- model: AttributeList
+  classes:
   - test
   attributes: []
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: foo bar
   definition: baz
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: hello foo bar babble.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: hello foo bar babble.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     hello foo
     bar babble.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: hello foo
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: bar babble.

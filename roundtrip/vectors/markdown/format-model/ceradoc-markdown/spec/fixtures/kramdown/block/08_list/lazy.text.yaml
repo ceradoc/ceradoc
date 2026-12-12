@@ -1,127 +1,173 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       This is a simple
       list item
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: This is a simple
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: list item
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       Followed by another
       list item
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Followed by another
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: list item
   start_number: 1
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Followed by
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Followed by
   start_number: 1
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: a para list item
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: continued here
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: continued here
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: and a normal one
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: and a normal one
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: and
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: and
   start_number: 1
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: a para
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: continued here
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: continued here
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       multi line
       list item
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: multi line
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: list item
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       list item line1
        one line
         two lines
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: list item line1
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " one line"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "  two lines"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       list item line2
          one line
       two lines
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: list item line2
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "   one line"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: two lines
   start_number: 1

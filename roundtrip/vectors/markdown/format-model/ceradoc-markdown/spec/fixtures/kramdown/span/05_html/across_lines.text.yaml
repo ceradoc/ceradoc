@@ -1,14 +1,19 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     Link: <a href="test
     foo">test</a>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Link: <a href="test'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: foo">test</a>

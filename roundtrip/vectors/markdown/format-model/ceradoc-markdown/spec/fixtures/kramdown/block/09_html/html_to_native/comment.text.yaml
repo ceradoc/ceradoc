@@ -1,18 +1,24 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     <!--comment-->
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<!--comment-->"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <!--
     Blah
@@ -20,21 +26,30 @@ blocks:
     -->
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<!--"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Blah
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Blah
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "-->"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"

@@ -1,270 +1,384 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "***test test***"
     children:
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: ___test test___
     children:
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "*test **test***"
     children:
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**test *test***"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "***test* test**"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "***test** test*"
     children:
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "***test* test**"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**test *test***"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "*test **test***"
     children:
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: _test __test___
     children:
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: __test _test___
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: ___test_ test__
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: ___test__ test_
     children:
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: ___test_ test__
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: __test _test___
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: test test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       _test __test___
       ^
     children:
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: test test
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "^"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "*a*b"
     children:
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: b
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: a*b*
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: b
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: a*b*c
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: b
-    - attributes: []
+    - model: Text
+      attributes: []
       content: c
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**a**b"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: b
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: a**b**
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: b
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       a**b**c
       ^
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: b
-    - attributes: []
+    - model: Text
+      attributes: []
       content: c
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "^"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: _a_b
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: _
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: _
-    - attributes: []
+    - model: Text
+      attributes: []
       content: b
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: a_b_
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: _
-    - attributes: []
+    - model: Text
+      attributes: []
       content: b
-    - attributes: []
+    - model: Text
+      attributes: []
       content: _
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: a_b_c
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: _
-    - attributes: []
+    - model: Text
+      attributes: []
       content: b
-    - attributes: []
+    - model: Text
+      attributes: []
       content: _
-    - attributes: []
+    - model: Text
+      attributes: []
       content: c
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: __a__b
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: b
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: a__b__
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: b
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: a__b__c
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: b
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: c
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: a__2__c
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '2'
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: c
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: a__2__3
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '2'
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '3'
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       1__2__3
       ^
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '1'
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '2'
-    - attributes: []
+    - model: Text
+      attributes: []
       content: __
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '3'
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "^"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "*a _b_ c*"
     children:
-    - attributes: []
+    - model: Emphasis
+      attributes: []
       text: a b c
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "**a __b__ c**"
     children:
-    - attributes: []
+    - model: Strong
+      attributes: []
       text: a b c
   start_number: 1

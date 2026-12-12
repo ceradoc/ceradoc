@@ -1,10 +1,13 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: A header
-- id: myid
+- model: AttributeList
+  id: myid
   classes:
   - cls
   attributes: []

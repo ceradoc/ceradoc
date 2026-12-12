@@ -1,8 +1,11 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "$$ <script>alert('a')</script> <script>alert('b<')</script> $$"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "$$ <script>alert('a')</script> <script>alert('b<')</script> $$"

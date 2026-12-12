@@ -1,25 +1,34 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Some paragraph
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Some paragraph
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "{:id: ref1}"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "{:id: ref1}"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     {:id: .class2 .class3 ref2 #id-with key="value" key='value' key='dfsd\}' }
     {:test: k ey=value}
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '{:id: .class2 .class3 ref2 #id-with key="value" key=''value'' key=''dfsd}''
       }'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "{:test: k ey=value}"

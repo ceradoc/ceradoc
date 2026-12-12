@@ -1,54 +1,74 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Simple footer
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Simple footer
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     | cell1 | cell2
     |=
     | cell3 | cell4
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell1 | cell2"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|="
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell3 | cell4"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Full footer
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Full footer
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     | cell1 | cell2
     |=======|=======|
     | cell3 | cell4
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell1 | cell2"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|=======|=======|"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell3 | cell4"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Footer with separator lines
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Footer with separator lines
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     | cell1 | cell2
     |=======|=======|
@@ -57,41 +77,58 @@ blocks:
     | cell5 | cell6
     |---
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell1 | cell2"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|=======|=======|"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell3 | cell4"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|---"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell5 | cell6"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|---"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Empty footer
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Empty footer
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     | cell1 | cell2
     |=
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| cell1 | cell2"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "|="

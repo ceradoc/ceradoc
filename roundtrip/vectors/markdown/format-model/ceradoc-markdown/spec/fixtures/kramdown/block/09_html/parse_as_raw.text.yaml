@@ -1,104 +1,146 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<p>baz { |qux| quux }</p>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>baz { |qux| quux }</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is some para.
     <script type="javascript">
     This *text* must not be converted.
     </SCRIPT>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is some para.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <script type="javascript">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This '
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " must not be converted."
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</SCRIPT>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<script>Not *parsed* here</script>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<script>Not "
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: parsed
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " here</script>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <script>*not*</script><p>*parsed*
     This too
     </p>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<script>"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: not
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</script><p>"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: parsed
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This too
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <script>*not*<p>*parsed*
     This too
     </p></script>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<script>"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: not
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: parsed
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This too
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p></script>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<script>something<p>*not*</p></script>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<script>something<p>"
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: not
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p></script>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<script></script>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<script></script>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <script>
     This should be output
@@ -109,51 +151,74 @@ blocks:
     </p>
     </script>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<script>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This should be output
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p> "
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: as
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " is"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p> and nothing should be done"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: about it
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</not>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</p>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</script>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<http://example.com>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<http://example.com>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<style> body > * { background-color: Red; } </style>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<style> body > "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " { background-color: Red; } </style>"

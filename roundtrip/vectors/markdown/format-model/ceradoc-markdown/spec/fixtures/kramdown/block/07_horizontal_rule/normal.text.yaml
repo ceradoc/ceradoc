@@ -1,37 +1,53 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: d- -
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: d- -
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: para
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: text
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: text
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "- - -"
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- classes:
+- model: AttributeList
+  classes:
   - test
   attributes: []

@@ -1,101 +1,139 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "* \nThis is a code block."
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a code block.
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "> This is a blockquote."
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "> This is a blockquote."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       ## A header
       ^
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "## A header"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "^"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "* \nThis is a code block."
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a code block.
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       > This is a blockquote.
        continued by some para.
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "> This is a blockquote."
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " continued by some para."
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       A header
       =========
       a para
       ^
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: A header
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "========="
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: a para
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "^"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "* nested list"
     sublist:
+      model: List
       attributes: []
       ordered: false
       items:
-      - attributes: []
+      - model: ListItem
+        attributes: []
         text: other nested item
         children: []
       start_number: 1
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "*"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " nested list"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: item 2
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: item 2
   start_number: 1

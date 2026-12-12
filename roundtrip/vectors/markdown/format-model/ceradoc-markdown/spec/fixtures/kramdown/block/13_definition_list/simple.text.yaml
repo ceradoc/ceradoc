@@ -1,34 +1,46 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: DefinitionList
+  attributes: []
   items:
-  - attributes: []
+  - model: DefinitionTerm
+    attributes: []
     text: kram
     definitions:
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: down
       inline_content: []
     text_children: []
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: novalue
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: novalue
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: ": "
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ": "
-- attributes: []
+- model: DefinitionList
+  attributes: []
   items:
-  - attributes: []
+  - model: DefinitionTerm
+    attributes: []
     text: kram
     definitions:
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: downkram
       inline_content: []
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: down
       inline_content: []
     text_children: []

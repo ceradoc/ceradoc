@@ -1,13 +1,18 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: ": no definition"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ": no definition"

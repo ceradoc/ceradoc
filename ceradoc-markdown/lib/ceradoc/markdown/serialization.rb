@@ -15,8 +15,8 @@ module Ceradoc
     # it — the walker picks it up.
     module Serialization
       TYPE_TO_CLASS = {} # rubocop:disable Style/MutableConstant -- populated by the walker, frozen after
-      POLYMORPHIC = { attribute: 'type', class_map: TYPE_TO_CLASS }.freeze
-      TYPE_WIRE_KEY = 'type'
+      POLYMORPHIC = { attribute: 'model', class_map: TYPE_TO_CLASS }.freeze
+      TYPE_WIRE_KEY = 'model'
 
       class << self
         def demodulized_name(klass)
@@ -55,17 +55,16 @@ module Ceradoc
 
           TYPE_TO_CLASS[demodulized_name(klass)] = full_name
           attrs = klass.attributes
-          type_key = TYPE_WIRE_KEY
-          rules = attrs.except(:type).transform_values do |attr|
+          rules = attrs.except(:model_type).transform_values do |attr|
             options = { render_empty: true }
-            options[:polymorphic] = POLYMORPHIC if attr.polymorphic?
+            # Blocks-style collections declare the abstract Base without
+            # a list: the class-map dispatch is what makes their members
+            # round-trip (#1292 loader lane).
+            options[:polymorphic] = POLYMORPHIC if attr.polymorphic? || attr.options[:polymorphic] || attr.type == Markdown::Base
             options
           end
           klass.key_value do
-            # Only classes that own a `type` attribute map the
-            # discriminator explicitly; for the rest, heterogeneous
-            # collections' polymorphic config writes/reads it.
-            map type_key, to: :type, render_default: true if attrs.key?(:type)
+            map 'model', to: :model_type, render_default: true
             rules.each do |name, options|
               map name.to_s, to: name, **options
             end

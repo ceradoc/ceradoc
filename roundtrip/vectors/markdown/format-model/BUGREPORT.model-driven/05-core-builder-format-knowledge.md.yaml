@@ -1,116 +1,161 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '05: CoreModel Builder encodes format-specific parsing knowledge'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: 'Status: FIXED'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Builder methods now return typed CoreModel objects (ParagraphBlock, SectionElement,
       HeaderElement, CommentBlock, Table, BibliographyEntry, ElementAttribute) instead
       of raw Hashes
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Builder methods now return typed CoreModel objects (ParagraphBlock,
         SectionElement, HeaderElement, CommentBlock, Table, BibliographyEntry, ElementAttribute)
         instead of raw Hashes
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`group_document_elements` uses `is_a?` class checks instead of Hash `[:type]` discrimination"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: group_document_elements
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " uses "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: is_a?
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " class checks instead of Hash "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: "[:type]"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " discrimination"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`build_attributes` returns `ElementAttribute` typed objects"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: build_attributes
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " returns "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ElementAttribute
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " typed objects"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Detection logic (marker types, inline format detection) remains AsciiDoc-specific
       as it lives under `ceradoc-adoc/`
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Detection logic (marker types, inline format detection) remains AsciiDoc-specific
         as it lives under '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: ceradoc-adoc/
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`document_builder.rb` in core remains format-neutral"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: document_builder.rb
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " in core remains format-neutral"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/builder/` (all files)"
   children:
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Severity:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " HIGH  "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Location:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/builder/
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " (all files)"
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Problem
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: The `Builder` class lives under `lib/ceradoc/core_model/builder/` but contains
     AsciiDoc-specific parsing logic throughout. The Builder should be format-neutral
     — it is part of CoreModel.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'The '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: Builder
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " class lives under "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/builder/
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " but contains AsciiDoc-specific parsing logic throughout. The Builder should be format-neutral — it is part of CoreModel."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Evidence
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 5A. `detect_marker_type` maps AsciiDoc markers to names
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/builder/detection.rb:107-115`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/builder/detection.rb:107-115
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def detect_marker_type(ast)
@@ -121,46 +166,64 @@ blocks:
       return 'labeled' if marker&.end_with?('::')
       'asterisk'
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '`::` for labeled lists is purely AsciiDoc. The default `''asterisk''` is
     AsciiDoc''s default. Markdown uses `-`, `*`, `+` for unordered and `1.` for ordered
     — no "labeled" type.'
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "::"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " for labeled lists is purely AsciiDoc. The default "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "'asterisk'"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " is AsciiDoc's default. Markdown uses "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "-"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "+"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " for unordered and "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: '1.'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ' for ordered — no "labeled" type.'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 5B. `detect_marker_level` counts AsciiDoc marker repetition
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/builder/detection.rb:117-122`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/builder/detection.rb:117-122
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def detect_marker_level(ast)
@@ -168,31 +231,42 @@ blocks:
       return marker.length if marker&.match?(/^[*.]+$/)
       1
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Nesting level encoded by marker repetition (`*` = level 1, `**` = level 2)
     is AsciiDoc. Markdown encodes nesting via indentation.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Nesting level encoded by marker repetition (
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " = level 1, "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "**"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " = level 2) is AsciiDoc. Markdown encodes nesting via indentation."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 5C. `extract_level` decodes `=` prefixed levels
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/builder/detection.rb:157-165`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/builder/detection.rb:157-165
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def extract_level(ast)
@@ -203,47 +277,63 @@ blocks:
       end
       1
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Decoding heading level from `=` count (`==` = level 2) is AsciiDoc ATX-style
     heading syntax.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Decoding heading level from '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "="
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " count ("
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "=="
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " = level 2) is AsciiDoc ATX-style heading syntax."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 5D. `list_markers` hardcodes AsciiDoc markers
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/builder/detection.rb:172-175`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/builder/detection.rb:172-175
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def list_markers
       %w[* - . :: numbered]
     end
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 5E. `extract_annotation_type` checks AsciiDoc-specific AST
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/builder/detection.rb:67-87`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/builder/detection.rb:67-87
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def extract_annotation_type(ast)
@@ -256,32 +346,44 @@ blocks:
         return annotation.to_s.downcase if annotation
       end
       return ast[:admonition_type]&.to_s&.downcase if ast[:admonition_type]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`attribute_list[:positional]` for `[NOTE]` syntax and `admonition_type` are AsciiDoc AST concepts."
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: attribute_list[:positional]
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " for "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "[NOTE]"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " syntax and "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: admonition_type
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " are AsciiDoc AST concepts."
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: 5F. Builder methods return raw Hashes, not CoreModel objects
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/builder.rb:179-189`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/builder.rb:179-189
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     def build_paragraph(ast)
@@ -290,24 +392,31 @@ blocks:
         content: build_paragraph_content(para_ast[:lines]),
       }
     end
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Many builder methods return plain Hashes instead of typed CoreModel objects,
     undermining the purpose of having typed models.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Many builder methods return plain Hashes instead of typed CoreModel objects,
       undermining the purpose of having typed models.
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Fix
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Relocate the Builder from `core_model/builder/` to the format gems. Only format-neutral
     construction logic should remain in CoreModel. The AsciiDoc gem should own its
     own builder that knows about AsciiDoc AST structure.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Relocate the Builder from '
-  - attributes: []
+  - model: Code
+    attributes: []
     text: core_model/builder/
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " to the format gems. Only format-neutral construction logic should remain in CoreModel. The AsciiDoc gem should own its own builder that knows about AsciiDoc AST structure."

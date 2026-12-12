@@ -1,55 +1,77 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Link def with [attr] and [attr 2] and [attr 3] and [attr before]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Link def with [attr] and [attr 2] and [attr 3] and [attr before]
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[attr]: http://example.com 'title'"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[attr]: http://example.com 'title'"
-- classes:
+- model: AttributeList
+  classes:
   - test
   attributes:
-  - name: hreflang
+  - model: NamedValue
+    name: hreflang
     value: en
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[attr 2]: http://example.com 'title'"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[attr 2]: http://example.com 'title'"
-- classes: []
+- model: AttributeList
+  classes: []
   attributes:
-  - name: hreflang
+  - model: NamedValue
+    name: hreflang
     value: en
-- classes:
+- model: AttributeList
+  classes:
   - test
   attributes: []
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[attr 3]: http://example.com"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[attr 3]: http://example.com"
-- classes:
+- model: AttributeList
+  classes:
   - test
   attributes: []
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: test
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test
-- classes: []
+- model: AttributeList
+  classes: []
   attributes:
-  - name: hreflang
+  - model: NamedValue
+    name: hreflang
     value: en
-- classes:
+- model: AttributeList
+  classes:
   - test
   attributes: []
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[attr before]: http://example.com"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[attr before]: http://example.com"

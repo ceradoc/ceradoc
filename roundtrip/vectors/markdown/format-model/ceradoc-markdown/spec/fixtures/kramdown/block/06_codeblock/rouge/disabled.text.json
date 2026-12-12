@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"code":"x = Class.new"}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"CodeBlock","attributes":[],"code":"x = Class.new"}]}

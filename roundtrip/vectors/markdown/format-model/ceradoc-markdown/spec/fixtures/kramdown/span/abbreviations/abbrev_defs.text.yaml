@@ -1,17 +1,23 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: ABBR
   definition: Some abbreviations
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: one abbr
   definition: one abbrev
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: 2 and other
   definition: another
-- attributes: []
+- model: Abbreviation
+  attributes: []
   term: '3'
   definition: yet another
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "*[4]: noabbrev"

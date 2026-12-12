@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"content":"quoted\nmore"}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"Blockquote","attributes":[],"content":"quoted\nmore"}]}

@@ -1,15 +1,21 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: a
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: a
-- attributes: []
+- model: HorizontalRule
+  attributes: []
   style: "---"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: b
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: b

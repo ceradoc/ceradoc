@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"attributes":[],"language":"ruby","code":"puts \"Hello\""},{"attributes":[],"language":"ruby","code":"puts \"World\""},{"attributes":[],"language":"php?start_inline=1","code":"$foo = new Bar;"}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"CodeBlock","attributes":[],"language":"ruby","code":"puts \"Hello\""},{"model":"CodeBlock","attributes":[],"language":"ruby","code":"puts \"World\""},{"model":"CodeBlock","attributes":[],"language":"php?start_inline=1","code":"$foo = new Bar;"}]}

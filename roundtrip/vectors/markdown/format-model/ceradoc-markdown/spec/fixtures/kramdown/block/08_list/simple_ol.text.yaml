@@ -1,45 +1,62 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: This is a simple list item
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: This is a simple list item
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Followed by another
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Followed by another
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '10.	Followed by'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '10.	Followed by'
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: a para list item
-- attributes: []
+- model: List
+  attributes: []
   ordered: true
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: and a normal one
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: and a normal one
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: and
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: and
   start_number: 1
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: a para
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para

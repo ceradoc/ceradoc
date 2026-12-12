@@ -1,29 +1,40 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is the A&O. &copy; 2008 by me
     As well \& as this. Some &#343; other
     values may &#xAF; may also show but
     not st. like &#xYZ;.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '["©"]'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '["ŗ"]'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '["¯"]'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: not st. like &#xYZ;.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This &lt;span&gt; is BS&T; done!
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '["<", ">", "&T;"]'

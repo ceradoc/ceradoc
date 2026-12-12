@@ -1,11 +1,15 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: Ünïcødé
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Snowman ☃ and 日本語 and emoji 🙂.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Snowman ☃ and 日本語 and emoji 🙂.

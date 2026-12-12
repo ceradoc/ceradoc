@@ -1,24 +1,33 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     One paragraph
     over
     multiple lines.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: One paragraph
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: over
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: multiple lines.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Second one without newline.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Second one without newline.

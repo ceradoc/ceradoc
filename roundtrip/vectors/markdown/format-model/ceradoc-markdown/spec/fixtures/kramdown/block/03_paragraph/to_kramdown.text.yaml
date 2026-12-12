@@ -1,22 +1,30 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'aa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa
     : No definiion list'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'aa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa
       aaaa : No definiion list'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'a:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'a:'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "*a*:"
   children:
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: a
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"

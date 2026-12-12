@@ -1,35 +1,48 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is a <code>code span <b>with</b> &lt;entities&gt; that should be preserved</code>.
     This is a <code>simple code</code> span.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '["<", ">"]'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a <code>simple code</code> span.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<p>Some <code>&lt;</code></p>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '["<"]'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<pre>Some very important <b>&lt;</b> thing</pre>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '["<"]'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <pre><code>Some code<span>&lt;</span>&lt;
     </code></pre>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '["<", "<"]'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</code></pre>"

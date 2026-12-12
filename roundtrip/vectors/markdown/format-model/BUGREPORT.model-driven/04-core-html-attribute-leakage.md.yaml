@@ -1,118 +1,166 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: '04: HTML-specific attributes in CoreModel'
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: 'Status: FIXED'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`bgcolor`, `color`, `width`, `height` removed from `TableCell`"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: bgcolor
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: color
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: width
-    - attributes: []
+    - model: Text
+      attributes: []
       content: ", "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: height
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " removed from "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: TableCell
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`frame` removed from `Table`"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: frame
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " removed from "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: Table
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`caption` retained on `Image` (format-neutral concept, not HTML-specific)"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: caption
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " retained on "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: Image
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " (format-neutral concept, not HTML-specific)"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: "`width`/`height` retained on `Image` (used by both AsciiDoc and HTML output)"
     children:
-    - attributes: []
+    - model: Code
+      attributes: []
       text: width
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "/"
-    - attributes: []
+    - model: Code
+      attributes: []
       text: height
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " retained on "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: Image
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " (used by both AsciiDoc and HTML output)"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "**Severity:** MEDIUM  \n**Location:** `lib/ceradoc/core_model/table.rb`, `lib/ceradoc/core_model/image.rb`"
   children:
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Severity:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " MEDIUM  "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: 'Location:'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/table.rb
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ", "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/image.rb
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Problem
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: CoreModel carries CSS/HTML-specific attributes that the comments explicitly
     mark as "HTML converter only". These attributes are meaningless for AsciiDoc,
     Markdown, and DOCX formats.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: CoreModel carries CSS/HTML-specific attributes that the comments explicitly
       mark as "HTML converter only". These attributes are meaningless for AsciiDoc,
       Markdown, and DOCX formats.
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Evidence
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: '4A. TableCell: `bgcolor`, `color`, `width`, `height` — marked "HTML converter
     only"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/table.rb:53-71`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/table.rb:53-71
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     # @note Populated by HTML converter only
@@ -126,69 +174,93 @@ blocks:
 
     # @note Populated by HTML converter only
     attribute :height, :string
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: '4B. Table: `frame` — marked "HTML converter only"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/table.rb:149-152`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/table.rb:149-152
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     # @note Populated by HTML converter only
     attribute :frame, :string
-- attributes: []
+- model: Heading
+  attributes: []
   level: 3
   text: '4C. Image: `caption` — marked "HTML converter only"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "`lib/ceradoc/core_model/image.rb:34-36`:"
   children:
-  - attributes: []
+  - model: Code
+    attributes: []
     text: lib/ceradoc/core_model/image.rb:34-36
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ":"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   language: ruby
   code: |-
     # @note Populated by HTML converter only
     attribute :caption, :string
-- attributes: []
+- model: Heading
+  attributes: []
   level: 2
   text: Fix
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Move these to the HTML format gem''s model extensions. Either:'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Move these to the HTML format gem''s model extensions. Either:'
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Create `HtmlTableCell` that wraps CoreModel's `TableCell` with HTML-specific
       attributes, or
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Create '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: HtmlTableCell
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " that wraps CoreModel's "
-    - attributes: []
+    - model: Code
+      attributes: []
       text: TableCell
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " with HTML-specific attributes, or"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Use the existing `element_attributes` mechanism to carry format-specific
       key-value pairs.
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: 'Use the existing '
-    - attributes: []
+    - model: Code
+      attributes: []
       text: element_attributes
-    - attributes: []
+    - model: Text
+      attributes: []
       content: " mechanism to carry format-specific key-value pairs."
   start_number: 1

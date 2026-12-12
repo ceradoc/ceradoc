@@ -1,12 +1,16 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Some footnote here[^fn]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Some footnote here[^fn]
-- id: fn
+- model: Footnote
+  id: fn
   attributes: []
   content: Some text here
   backlink: true

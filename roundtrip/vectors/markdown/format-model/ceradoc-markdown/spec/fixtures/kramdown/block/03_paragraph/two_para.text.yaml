@@ -1,19 +1,26 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is just a normal paragraph.
     That goes on to the second line.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is just a normal paragraph.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: That goes on to the second line.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Another paragraph.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Another paragraph.

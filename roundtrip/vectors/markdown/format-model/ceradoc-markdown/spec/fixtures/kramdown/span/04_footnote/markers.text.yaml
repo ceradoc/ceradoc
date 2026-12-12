@@ -1,69 +1,93 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is some *ref.[^fn]
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is some '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ref.[^fn]
-- id: fn
+- model: Footnote
+  id: fn
   attributes: []
   content: Some foot note text
   backlink: true
-- classes:
+- model: AttributeList
+  classes:
   - class
   attributes: []
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: a blockquote [^3]
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: and a list item [^1]
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: and a list item [^1]
   start_number: 1
-- attributes: []
+- model: Heading
+  attributes: []
   level: 1
   text: And a header[^now]
-- id: '1'
+- model: Footnote
+  id: '1'
   attributes: []
   content: some *text*
   backlink: true
-- id: '3'
+- model: Footnote
+  id: '3'
   attributes: []
   content: |-
     other text
     with more lines
   backlink: true
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "> and a quote"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: A marker without a definition [^without].
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: A marker without a definition [^without].
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: A marker [^empty] used twice[^fn] and thrice[^fn].
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: A marker [^empty] used twice[^fn] and thrice[^fn].
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[^now]:"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[^now]:"
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: |-
     	code block
         continued here
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "[^empty]:"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "[^empty]:"

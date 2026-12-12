@@ -1,16 +1,21 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is a[^ab] footnote[^ab]. And another[^bc].
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a[^ab] footnote[^ab]. And another[^bc].
-- id: ab
+- model: Footnote
+  id: ab
   attributes: []
   content: Some text.
   backlink: true
-- id: bc
+- model: Footnote
+  id: bc
   attributes: []
   content: Some other text.
   backlink: true

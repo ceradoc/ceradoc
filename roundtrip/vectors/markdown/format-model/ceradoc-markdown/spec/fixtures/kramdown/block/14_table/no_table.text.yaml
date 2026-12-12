@@ -1,13 +1,18 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: No table
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: No table
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "\\| Some \\| thing \\| here"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "| Some | thing | here"

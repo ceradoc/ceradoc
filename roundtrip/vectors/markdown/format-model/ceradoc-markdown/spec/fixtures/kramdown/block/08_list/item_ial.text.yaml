@@ -1,50 +1,68 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       {:.cls} IAL at first
       continued
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "{:.cls} IAL at first"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: continued
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: another {:.cls}
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: another {:.cls}
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       {:.cls} IAL at last
         code
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "{:.cls} IAL at last"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "  code"
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       {::nomarkdown type="html"}X{:/nomarkdown}
       test
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '{::nomarkdown type="html"}X{:/nomarkdown}'
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: test
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: '{::nomarkdown type="html"}X{:/nomarkdown} OK'
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: '{::nomarkdown type="html"}X{:/nomarkdown} OK'
   start_number: 1

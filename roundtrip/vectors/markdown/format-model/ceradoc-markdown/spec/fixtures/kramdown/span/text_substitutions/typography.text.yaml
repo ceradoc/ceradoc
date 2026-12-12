@@ -1,17 +1,23 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is... something---this too--!
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is... something---this too--!
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This <<is>> some text, << this >> too!
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This <<is>> some text, << this >> too!
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     "Fancy quotes" are 'cool', even in the '80s!
     Je t' aime. You're a funny one! Thomas' name
@@ -19,126 +25,179 @@ blocks:
     "'Nested' quotes are 'possible'", too!
     '"Otherway" is "round"'!
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"Fancy quotes" are ''cool'', even in the ''80s!'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Je t' aime. You're a funny one! Thomas' name
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Mark's name. "...you"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"''Nested'' quotes are ''possible''", too!'
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '''"Otherway" is "round"''!'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "'Opening now!'"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "'Opening now!'"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "'80s are really cool."
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "'80s are really cool."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<em>Cluster</em>'s Last Stand."
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<em>Cluster</em>'s Last Stand."
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     Nam liber tempor
     "...At vero eos et accusam"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Nam liber tempor
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"...At vero eos et accusam"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '"_Single underscores_ should work."'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"'
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: Single underscores
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ' should work."'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '"*Single asterisks* should work."'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"'
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: Single asterisks
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ' should work."'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "'__Double underscores__ should work.'"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "'"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: Double underscores
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " should work.'"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "'**Double asterisks** should work.'"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "'"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: Double asterisks
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " should work.'"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '"_Hurrah!_"'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"'
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: Hurrah!
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "'__Absolutely__.'"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "'"
-  - attributes: []
+  - model: Strong
+    attributes: []
     text: Absolutely
-  - attributes: []
+  - model: Text
+    attributes: []
     content: ".'"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '"...some Text"'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"...some Text"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '"... some Text"'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"... some Text"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'This: "...some Text"'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This: "...some Text"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'This: "... some Text"'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This: "... some Text"'
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: '"\[foo]" "\[foo]" d "\[foo]"'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: '"[foo]" "[foo]" d "[foo]"'

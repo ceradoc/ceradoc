@@ -1,32 +1,43 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: |-
       footnotes will be placed here
       {:footnotes}
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: footnotes will be placed here
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "\n"
-    - attributes: []
+    - model: Text
+      attributes: []
       content: "{:footnotes}"
   start_number: 1
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: Some para with a[^1] footnote.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: Some para with a[^1] footnote.
-- id: '1'
+- model: Footnote
+  id: '1'
   attributes: []
   content: Footnote \\\` text
   backlink: true
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: And another para.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: And another para.

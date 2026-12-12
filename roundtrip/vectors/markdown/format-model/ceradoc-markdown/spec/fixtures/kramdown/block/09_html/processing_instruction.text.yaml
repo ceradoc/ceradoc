@@ -1,46 +1,64 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: <?xml version="1.0"?>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <?xml version="1.0"?>
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<?  test  ?> para"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<?  test  ?> para"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: other
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: other
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <?
     multiline *text*
     is allowed
     ?>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<?"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'multiline '
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: is allowed
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "?>"

@@ -1,8 +1,11 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: CodeBlock
+  attributes: []
   code: "This\tis some  \n    whitespace  "
-- classes:
+- model: AttributeList
+  classes:
   - show-whitespaces
   attributes: []

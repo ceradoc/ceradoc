@@ -1,8 +1,11 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Not emphasis: \*stars\* and \_under\_ stay literal.'
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Not emphasis: *stars* and _under_ stay literal.'

@@ -1,14 +1,19 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     one\
     two
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: one\
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: two

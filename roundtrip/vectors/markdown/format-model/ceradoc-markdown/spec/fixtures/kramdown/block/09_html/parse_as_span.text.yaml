@@ -1,56 +1,79 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p>This *text
     should* be parsed
     as span
     </P>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>This "
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: should
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "*"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " be parsed"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: as span
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</P>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<p>This produces `</p>` an unwanted result.</p>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>This produces "
-  - attributes: []
+  - model: Code
+    attributes: []
     text: "</p>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " an unwanted result.</p>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <p>This *text* too</p><p>
     some text
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<p>This "
-  - attributes: []
+  - model: Emphasis
+    attributes: []
     text: text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: " too</p><p>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: some text

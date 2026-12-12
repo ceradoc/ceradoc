@@ -1,39 +1,56 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "This is a line  \nwith a line break.  "
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is a line  '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'with a line break.  '
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "This is a line \nwithout a line break."
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'This is a line '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: without a line break.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "This is a line \\\\\nwith a line\\\\   \nbreak."
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a line \
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'with a line\   '
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: break.
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: 'Line break on last line.  '
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: 'Line break on last line.  '

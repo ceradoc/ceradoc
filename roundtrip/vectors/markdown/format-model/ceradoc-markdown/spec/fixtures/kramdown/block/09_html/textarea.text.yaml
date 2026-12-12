@@ -1,35 +1,48 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: This is a <textarea>inline</textarea>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a <textarea>inline</textarea>
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <textarea>This
     is
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<textarea>This"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: is
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     some
     text
     </textarea>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: some
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: text
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</textarea>"

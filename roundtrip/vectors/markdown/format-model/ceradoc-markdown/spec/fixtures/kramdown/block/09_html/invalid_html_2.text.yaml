@@ -1,18 +1,25 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: "<hr>"
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<hr>"
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: para
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: para

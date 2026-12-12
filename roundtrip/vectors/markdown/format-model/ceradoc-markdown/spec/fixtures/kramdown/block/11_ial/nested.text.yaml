@@ -1,55 +1,75 @@
 ---
+model: Document
 attributes: []
 blocks:
-- classes:
+- model: AttributeList
+  classes:
   - cls
   attributes: []
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div>
     test
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "<div>"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- id: id
+- model: AttributeList
+  id: id
   classes: []
   attributes: []
-- classes:
+- model: AttributeList
+  classes:
   - cls
   attributes: []
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     <div markdown="1">
     test
     </div>
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <div markdown="1">
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: test
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "</div>"
-- id: id
+- model: AttributeList
+  id: id
   classes: []
   attributes: []
-- classes:
+- model: AttributeList
+  classes:
   - cls
   attributes: []
-- attributes: []
+- model: Blockquote
+  attributes: []
   content: para
-- id: id
+- model: AttributeList
+  id: id
   classes: []
   attributes: []

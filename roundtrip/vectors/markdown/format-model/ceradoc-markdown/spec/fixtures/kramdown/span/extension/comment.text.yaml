@@ -1,7 +1,9 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: |-
     This is a {::comment}simple{:/} paragraph.
     This is a {::comment}simple{:/comment} paragraph.
@@ -10,25 +12,36 @@ blocks:
     This is a {:/comment} simple {:/} paragraph.
     This is a {::comment} paragraph.
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a {::comment}simple{:/} paragraph.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a {::comment}simple{:/comment} paragraph.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a {::comment}simple {:/other} paragraph{:/comment}.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a {::comment/} paragraph.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a {:/comment} simple {:/} paragraph.
-  - attributes: []
+  - model: Text
+    attributes: []
     content: "\n"
-  - attributes: []
+  - model: Text
+    attributes: []
     content: This is a {::comment} paragraph.

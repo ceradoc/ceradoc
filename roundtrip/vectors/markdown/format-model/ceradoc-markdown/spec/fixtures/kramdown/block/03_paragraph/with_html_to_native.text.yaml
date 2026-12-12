@@ -1,8 +1,11 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: Paragraph
+  attributes: []
   text: <p><img src="http://example.com/image.png" alt="" /></p> some text
   children:
-  - attributes: []
+  - model: Text
+    attributes: []
     content: <p><img src="http://example.com/image.png" alt="" /></p> some text

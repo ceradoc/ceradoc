@@ -1,1 +1,1 @@
-{"attributes":[],"blocks":[{"id":"math-id","classes":[],"attributes":[]},{"attributes":[],"text":"$$5+5$$","children":[{"attributes":[],"content":"$$5+5$$"}]}]}
+{"model":"Document","attributes":[],"blocks":[{"model":"AttributeList","id":"math-id","classes":[],"attributes":[]},{"model":"Paragraph","attributes":[],"text":"$$5+5$$","children":[{"model":"Text","attributes":[],"content":"$$5+5$$"}]}]}

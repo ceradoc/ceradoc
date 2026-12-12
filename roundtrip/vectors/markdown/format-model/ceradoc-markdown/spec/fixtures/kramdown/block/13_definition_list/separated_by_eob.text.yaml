@@ -1,15 +1,20 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: DefinitionList
+  attributes: []
   items:
-  - attributes: []
+  - model: DefinitionTerm
+    attributes: []
     text: kram
     definitions:
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: down^kram
       inline_content: []
-    - attributes: []
+    - model: DefinitionItem
+      attributes: []
       content: down
       inline_content: []
     text_children: []

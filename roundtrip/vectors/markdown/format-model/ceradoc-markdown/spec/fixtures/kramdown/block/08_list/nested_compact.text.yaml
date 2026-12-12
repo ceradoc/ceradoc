@@ -1,40 +1,54 @@
 ---
+model: Document
 attributes: []
 blocks:
-- attributes: []
+- model: List
+  attributes: []
   ordered: false
   items:
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: First item
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: First item
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Sub item 1
     sublist:
+      model: List
       attributes: []
       ordered: false
       items:
-      - attributes: []
+      - model: ListItem
+        attributes: []
         text: Sub sub item
         children: []
       start_number: 1
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Sub item 1
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Sub item 2
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Sub item 2
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Second item
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Second item
-  - attributes: []
+  - model: ListItem
+    attributes: []
     text: Sub item
     children:
-    - attributes: []
+    - model: Text
+      attributes: []
       content: Sub item
   start_number: 1
