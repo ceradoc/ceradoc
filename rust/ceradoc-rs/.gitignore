@@ -1,2 +1,3 @@
-rust/ceradoc-rs/pkg/
-rust/ceradoc-rs/dist/
+pkg/
+dist/
+target/
