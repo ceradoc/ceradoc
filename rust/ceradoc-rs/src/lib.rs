@@ -12,6 +12,10 @@
 
 pub mod artifact;
 pub mod bindings;
+#[cfg(feature = "wasm")]
+pub mod wasm;
+#[cfg(feature = "python")]
+pub mod python;
 
 pub use artifact::{load_artifact, ModelBindings};
 pub use bindings::{Binding, Inflater, Via};

@@ -22,16 +22,24 @@ def normalize(obj)
   end
 end
 
-INPUTS = {
+dir = File.expand_path(__dir__)
+vectors = File.expand_path('../..', __dir__) + '/../../roundtrip/vectors/asciidoc'
+
+# The full-vector parity set (#390): every sealed adoc vector input —
+# the handcrafted trio plus the whole hub and format-model corpus.
+inputs = {
   'simple-section' => "= Doc\n\n== Section\n\nbody text\n",
   'inline-markup' => "A *bold* and _italic_ line.\n",
   'list' => ". one\n. two\n"
-}.freeze
+}
+Dir[vectors + '/**/*.input'].sort.each do |path|
+  name = path.delete_prefix(vectors + '/').delete_suffix('.input').gsub('/', '__')
+  inputs[name] = File.read(path)
+end
 
-dir = File.expand_path(__dir__)
-INPUTS.each do |name, input|
+inputs.each do |name, input|
   raw = Ceradoc::AsciiDoc::Parser::GrammarBackend.parse(input)
   File.write(File.join(dir, "#{name}.input.adoc"), input)
   File.write(File.join(dir, "#{name}.raw.json"), JSON.pretty_generate(normalize(raw)))
 end
-puts "fixtures: #{INPUTS.size} written to #{dir}"
+puts "fixtures: #{inputs.size} written to #{dir}"

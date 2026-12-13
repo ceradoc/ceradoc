@@ -48,6 +48,40 @@ fn raw_tree_matches_ruby_for_list() {
     parity("list");
 }
 
+/// The full-vector parity lane (#390 deliverable 4): every sealed adoc
+/// vector input — the handcrafted trio plus the whole hub and
+/// format-model corpus — parses to the identical raw tree in Rust and
+/// Ruby. A failing fixture names itself; the set only grows.
+#[test]
+fn raw_tree_matches_ruby_for_every_sealed_vector() {
+    let artifact = artifact_text();
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
+    let mut checked = 0usize;
+    let mut failures = Vec::new();
+    for entry in fs::read_dir(&dir).expect("fixtures dir") {
+        let path = entry.expect("dir entry").path();
+        let name = match path.file_name().and_then(|n| n.to_str()) {
+            Some(n) if n.ends_with(".input.adoc") => n.trim_end_matches(".input.adoc").to_string(),
+            _ => continue,
+        };
+        let input = fs::read_to_string(&path).expect("input");
+        let expected_text = fs::read_to_string(dir.join(format!("{name}.raw.json"))).expect("raw");
+        let expected: serde_json::Value = serde_json::from_str(&expected_text).expect("raw json");
+        match ceradoc_rs::parse_shape(&artifact, "document", &input) {
+            Ok(actual) => {
+                let actual = normalize_terminals(&actual);
+                if actual != expected {
+                    failures.push(name);
+                }
+                checked += 1;
+            }
+            Err(e) => failures.push(format!("{name} (parse error: {e})")),
+        }
+    }
+    assert!(checked > 100, "expected the full vector set, checked {checked}");
+    assert!(failures.is_empty(), "{} divergent fixtures: {failures:?}", failures.len());
+}
+
 #[test]
 fn inflate_runs_on_corpus_inputs() {
     let artifact = artifact_text();
