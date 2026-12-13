@@ -17,6 +17,12 @@ module Ceradoc
         #   underline.to_adoc # => "[u]#Underlined#"
         #
         class Underline < Base
+          include AdocWrap
+
+          # Declared mapping (SSOT stage 4, #388): the generic Wrap
+          # strategy renders it; the per-element class retired.
+          adoc_wrap '[.underline]#', close: '#', field: :text
+
           attribute :text, :string
         end
       end

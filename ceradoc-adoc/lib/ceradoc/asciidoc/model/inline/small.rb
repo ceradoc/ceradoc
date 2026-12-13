@@ -17,6 +17,12 @@ module Ceradoc
         #   small.to_adoc # => "[.small]#Fine print#"
         #
         class Small < Base
+          include AdocWrap
+
+          # Declared mapping (SSOT stage 4, #388): the generic Wrap
+          # strategy renders it; the per-element class retired.
+          adoc_wrap '[.small]#', close: '#', field: :text
+
           attribute :text, :string
         end
       end
