@@ -17,6 +17,24 @@ module LegacyListRules
     end
   end
 
+  def self.coerce_nested(nested)
+    return nil if nested.is_a?(Array) && nested.empty?
+    return nested unless nested.is_a?(Array) && nested.any?
+
+    if nested.all?(Ceradoc::AsciiDoc::Model::List::Core)
+      nested.first
+    elsif nested.all?(Ceradoc::AsciiDoc::Model::List::Item)
+      first_marker = nested.first.marker
+      if first_marker.to_s.lstrip.start_with?('.', '1', 'a', 'A', 'i', 'I')
+        Ceradoc::AsciiDoc::Model::List::Ordered.new(items: nested)
+      else
+        Ceradoc::AsciiDoc::Model::List::Unordered.new(items: nested)
+      end
+    else
+      nested
+    end
+  end
+
   def self.apply(transformer_class)
     transformer_class.class_eval do
       # List item
@@ -30,24 +48,8 @@ module LegacyListRules
                     list_item[:text].to_s
                   end
         attached = list_item[:attached]
-        nested = list_item[:nested]
+        nested = LegacyListRules.coerce_nested(list_item[:nested])
         line_break = list_item[:line_break]
-
-        # Convert nested array to proper List object if needed
-        if nested.is_a?(Array) && nested.any?
-          nested = if nested.all?(Ceradoc::AsciiDoc::Model::List::Core)
-                     nested.first
-                   elsif nested.all?(Ceradoc::AsciiDoc::Model::List::Item)
-                     first_marker = nested.first.marker
-                     if first_marker.to_s.lstrip.start_with?('.', '1', 'a', 'A', 'i', 'I')
-                       Ceradoc::AsciiDoc::Model::List::Ordered.new(items: nested)
-                     else
-                       Ceradoc::AsciiDoc::Model::List::Unordered.new(items: nested)
-                     end
-                   else
-                     nested
-                   end
-        end
 
         Ceradoc::AsciiDoc::Model::List::Item.new(
           content: content, id:, marker:, attached:, nested:, line_break:

@@ -60,6 +60,7 @@ module Ceradoc
               options[:render_nil] = true
             else
               options[:render_empty] = true
+              options[:render_nil] = true if !attr.collection? && attr.options.key?(:default)
             end
             options[:polymorphic] = POLYMORPHIC if attr.polymorphic? || attr.options[:polymorphic]
             options

@@ -37,7 +37,12 @@ module Ceradoc
         include Ceradoc::AsciiDoc::Model::Anchorable
 
         attribute :id, :string
-        attribute :content, Ceradoc::AsciiDoc::Model::TextElement
+        attribute :content,
+                  Lutaml::Model::Serializable,
+                  polymorphic: [
+                    Lutaml::Model::Type::String,
+                    Ceradoc::AsciiDoc::Model::TextElement
+                  ]
         # attribute :level, :string
         attribute :level_int, :integer
         attribute :line_break, :string, default: -> { "\n" }

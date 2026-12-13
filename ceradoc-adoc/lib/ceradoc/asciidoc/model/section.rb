@@ -51,9 +51,26 @@ module Ceradoc
                   collection: true,
                   initialize_empty: true
         attribute :contents,
-                  Ceradoc::AsciiDoc::Model::Paragraph,
+                  Ceradoc::AsciiDoc::Model::Base,
                   collection: true,
-                  initialize_empty: true
+                  initialize_empty: true,
+                  polymorphic: [
+                    Ceradoc::AsciiDoc::Model::Admonition,
+                    Ceradoc::AsciiDoc::Model::Audio,
+                    Ceradoc::AsciiDoc::Model::BibliographyEntry,
+                    Ceradoc::AsciiDoc::Model::Block::Core,
+                    Ceradoc::AsciiDoc::Model::Image::BlockImage,
+                    Ceradoc::AsciiDoc::Model::CommentBlock,
+                    Ceradoc::AsciiDoc::Model::CommentLine,
+                    Ceradoc::AsciiDoc::Model::Embed,
+                    Ceradoc::AsciiDoc::Model::Include,
+                    Ceradoc::AsciiDoc::Model::LineBreak,
+                    Ceradoc::AsciiDoc::Model::List::Core,
+                    Ceradoc::AsciiDoc::Model::Paragraph,
+                    Ceradoc::AsciiDoc::Model::Table,
+                    Ceradoc::AsciiDoc::Model::Tag,
+                    Ceradoc::AsciiDoc::Model::Video
+                  ]
         attribute :sections,
                   Ceradoc::AsciiDoc::Model::Section,
                   collection: true,

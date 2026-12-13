@@ -40,7 +40,7 @@ module LegacyHeaderRules
         Ceradoc::AsciiDoc::Model::Paragraph.new(
           content: Ceradoc::AsciiDoc::Transformer.lines_to_text_elements(paragraph[:lines]),
           id: paragraph[:id],
-          attributes: paragraph[:attribute_list],
+          attributes: Ceradoc::AsciiDoc::Transformer::AttributeListNormalizer.coerce(paragraph[:attribute_list]),
           title: paragraph[:title]
         )
       end

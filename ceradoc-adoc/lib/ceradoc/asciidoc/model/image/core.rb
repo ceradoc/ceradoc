@@ -40,7 +40,8 @@ module Ceradoc
           attribute :height, :string
           attribute :link, :string
           attribute :attributes,
-                    Ceradoc::AsciiDoc::Model::Image::Core::AttributeList,
+                    Ceradoc::AsciiDoc::Model::AttributeList,
+                    polymorphic_class: true,
                     default: lambda {
                       ::Ceradoc::AsciiDoc::Model::AttributeList.new
                     }

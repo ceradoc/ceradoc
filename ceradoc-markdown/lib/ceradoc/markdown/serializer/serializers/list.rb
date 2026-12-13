@@ -20,15 +20,24 @@ module Ceradoc
 
           private
 
+          # Continuation lines of an item whose text spans source lines
+          # indent under the marker, or the re-parse reads them as lazy
+          # continuations with their leading whitespace stripped — the
+          # model would lose the line's indent every cycle.
           def render_item(item, marker, ctx)
             text = serialize_item_text(item, ctx)
-            if item.checked == true
-              "- [x] #{text.sub(/^- \[[ x]\] /, '')}"
-            elsif item.checked == false
-              "- [ ] #{text.sub(/^- \[[ x]\] /, '')}"
-            else
-              "#{marker} #{text}"
-            end
+            lines = text.split("\n", -1)
+            first = lines.shift.to_s
+            head = if item.checked == true
+                     "- [x] #{first.sub(/^- \[[ x]\] /, '')}"
+                   elsif item.checked == false
+                     "- [ ] #{first.sub(/^- \[[ x]\] /, '')}"
+                   else
+                     "#{marker} #{first}"
+                   end
+            return head if lines.empty?
+
+            ([head] + lines.map { |l| l.empty? ? '' : "    #{l}" }).join("\n")
           end
 
           def serialize_item_text(item, ctx)

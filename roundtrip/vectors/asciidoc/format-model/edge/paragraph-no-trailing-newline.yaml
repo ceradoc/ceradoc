@@ -12,3 +12,4 @@ sections:
     line_break: ''
   attributes:
   tdsinglepara: false
+  trailing_newlines:

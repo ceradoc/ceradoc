@@ -56,7 +56,7 @@ module Ceradoc
           {
             content: Transformer.lines_to_text_elements(raw[:lines]),
             id: raw[:id],
-            attributes: raw[:attribute_list],
+            attributes: Transformer::AttributeListNormalizer.coerce(raw[:attribute_list]),
             title: raw[:title]
           }
         end
@@ -74,6 +74,7 @@ module Ceradoc
         end
 
         def nest_list_items(nested)
+          return nil if nested.is_a?(Array) && nested.empty?
           return nested unless nested.is_a?(Array) && nested.any?
 
           if nested.all?(Model::List::Core)

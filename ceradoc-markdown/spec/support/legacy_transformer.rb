@@ -47,7 +47,7 @@ module Ceradoc
       rule(block_quote: subtree(:content)) do
         # Recursively transform block quote content
         transformed = content.is_a?(Array) ? content.map { |c| transform_element(c) } : [transform_element(content)]
-        text = transformed.map { |c| c.is_a?(Base) && c.class.attributes.key?(:text) ? c.text : c.to_s }.join("\n")
+        text = transformed.map { |c| LegacyTransformer.stringify_quote_child(c) }.join("\n\n")
         Blockquote.new(content: text)
       end
 
@@ -239,6 +239,16 @@ module Ceradoc
           )
         end
 
+        def stringify_quote_child(child)
+          if child.is_a?(Base) && child.class.attributes.key?(:text)
+            child.text
+          elsif child.is_a?(Base)
+            Serializer.call(child)
+          else
+            child.to_s
+          end
+        end
+
         # Try to transform using the defined rules
         def try_transform(element)
           return nil unless element.is_a?(Hash)
@@ -274,9 +284,7 @@ module Ceradoc
           if element.key?(:block_quote)
             content = element[:block_quote]
             transformed = content.is_a?(Array) ? content.map { |c| transform_element(c) } : [transform_element(content)]
-            text = transformed.compact.map do |c|
-              c.is_a?(Base) && c.class.attributes.key?(:text) ? c.text : c.to_s
-            end.join("\n")
+            text = transformed.compact.map { |c| stringify_quote_child(c) }.join("\n\n")
             blockquote = Blockquote.new(content: text)
             apply_ial_to_element(blockquote, element[:ial]) if element.key?(:ial)
             return blockquote
