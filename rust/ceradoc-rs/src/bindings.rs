@@ -243,9 +243,80 @@ fn apply_verb(
                 None => Err(format!("verb string: capture {capture} missing")),
             }
         }
-        // `promote` and hook composition land with the model structs —
-        // the shapes that need them are the stage-2 surface.
-        other => Err(format!("verb {other}: not yet implemented (stage 2)")),
+        // `promote`: build the result by copying fields out of a source
+        // (a child capture's mapping, or the node's own attrs when no
+        // source is named), each through a declared converter — the
+        // Ruby BindingVerbs.promote contract.
+        "promote" => {
+            let source = match config.get("source").and_then(Value::as_str) {
+                Some(source) => attrs
+                    .get(source)
+                    .and_then(Value::as_object)
+                    .ok_or_else(|| format!("verb promote: source {source} missing"))?
+                    .clone(),
+                None => attrs.clone(),
+            };
+            let specs = config
+                .get("attrs")
+                .and_then(Value::as_object)
+                .ok_or("verb promote: no attrs spec")?;
+            let mut out = Map::new();
+            for (attr, spec) in specs {
+                let spec = spec
+                    .as_object()
+                    .ok_or_else(|| format!("verb promote: spec {attr} not a mapping"))?;
+                let key = spec
+                    .get("key")
+                    .and_then(Value::as_str)
+                    .ok_or_else(|| format!("verb promote: spec {attr} missing key"))?;
+                let raw = source.get(key);
+                let mut converted = match spec.get("as").and_then(Value::as_str) {
+                    None | Some("copy") => raw.cloned().unwrap_or(Value::Null),
+                    Some("string") => Value::String(
+                        raw.map(value_to_string).unwrap_or_default(),
+                    ),
+                    Some("string_or_nil") => match raw {
+                        Some(value) if !value.is_null() => Value::String(value_to_string(value)),
+                        _ => Value::Null,
+                    },
+                    Some("joined") => Value::String(match raw {
+                        Some(Value::Array(items)) => {
+                            items.iter().map(value_to_string).collect::<Vec<_>>().join("")
+                        }
+                        Some(value) => value_to_string(value),
+                        None => String::new(),
+                    }),
+                    Some(other) => {
+                        return Err(format!("verb promote: spec {attr}: unknown converter {other}"));
+                    }
+                };
+                if spec
+                    .get("strip")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(false)
+                {
+                    if let Value::String(text) = &mut converted {
+                        *text = text.trim().to_string();
+                    }
+                }
+                // `wrap` mirrors the truthiness of the field itself: an
+                // absent field falls back, an empty string still wraps.
+                if let Some(wrap) = spec.get("wrap").and_then(Value::as_bool) {
+                    if wrap {
+                        converted = match raw {
+                            Some(value) if !value.is_null() => Value::Array(vec![converted]),
+                            _ => spec
+                                .get("default")
+                                .cloned()
+                                .unwrap_or_else(|| Value::Array(Vec::new())),
+                        };
+                    }
+                }
+                out.insert(attr.clone(), converted);
+            }
+            Ok(Value::Object(out))
+        }
+        other => Err(format!("verb {other}: not implemented")),
     }
 }
 
