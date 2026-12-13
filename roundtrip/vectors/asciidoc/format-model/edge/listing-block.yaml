@@ -4,6 +4,7 @@ source_line: 1
 sections:
 - model: Block::SourceCode
   source_line: 1
+  title:
   attributes:
     model: AttributeList
     source_line: 1

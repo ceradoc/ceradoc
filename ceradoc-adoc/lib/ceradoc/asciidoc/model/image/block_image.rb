@@ -13,11 +13,6 @@ module Ceradoc
           autoload :AttributeList, 'ceradoc/asciidoc/model/image/block_image/attribute_list'
 
           attribute :colons, :string, default: -> { '::' }
-          attribute :attributes,
-                    Ceradoc::AsciiDoc::Model::Image::BlockImage::AttributeList,
-                    default: lambda {
-                      ::Ceradoc::AsciiDoc::Model::AttributeList.new
-                    }
 
           # Block images support the legacy positional form
           # `image::target[alt, caption, role, ...]`, so the 2nd positional

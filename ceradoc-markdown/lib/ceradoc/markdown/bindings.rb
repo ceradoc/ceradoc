@@ -82,8 +82,14 @@ module Ceradoc
           content = attrs[:block_quote]
           nodes = content.is_a?(Array) ? content : [content]
           text = nodes.map { |node| Transformer.transform_element(node, scope) }.compact.map do |child|
-            child.is_a?(Base) && child.class.attributes.key?(:text) ? child.text : child.to_s
-          end.join("\n")
+            if child.is_a?(Base) && child.class.attributes.key?(:text)
+              child.text
+            elsif child.is_a?(Base)
+              Serializer.call(child)
+            else
+              child.to_s
+            end
+          end.join("\n\n")
           { content: text, **ial(attrs) }
         end
 

@@ -56,3 +56,4 @@ sections:
     line_break: "\n"
   attributes:
   tdsinglepara: false
+  trailing_newlines:

@@ -183,6 +183,27 @@ RSpec.describe Ceradoc::Markdown::Blockquote do
       expect(quote.content).to eq('Quoted text')
     end
   end
+
+  describe 'nested block children' do
+    it 'renders nested blockquotes deterministically without Ruby object dumps' do
+      input = "> foo\n>\n> > bar\n>\n> baz\n"
+      first = Ceradoc::Markdown.parse(input)
+      second = Ceradoc::Markdown.parse(input)
+
+      expect(first.to_json).to eq(second.to_json)
+      expect(first.blocks.first.content).not_to include('#<Ceradoc::Markdown::')
+      expect(first.blocks.first.content).to include('> bar')
+    end
+
+    it 'indents continuation lines of multi-line list items so nested lists round-trip' do
+      list = Ceradoc::Markdown::List.new(
+        ordered: true,
+        items: [Ceradoc::Markdown::ListItem.new(text: "can be\n  1. nested")]
+      )
+
+      expect(Ceradoc::Markdown::Serializer.call(list)).to eq("1. can be\n      1. nested")
+    end
+  end
 end
 
 RSpec.describe Ceradoc::Markdown::CodeBlock do

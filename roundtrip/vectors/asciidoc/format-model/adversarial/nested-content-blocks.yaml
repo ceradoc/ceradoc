@@ -4,10 +4,12 @@ source_line: 1
 sections:
 - model: Block::Example
   source_line: 1
+  title:
   attributes:
   lines:
   - model: Block::SourceCode
     source_line: 2
+    title:
     attributes:
       model: AttributeList
       source_line: 2

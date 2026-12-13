@@ -34,6 +34,7 @@ sections:
   delimiter: "::"
 - model: Block::Example
   source_line: 3
+  title:
   attributes:
   lines:
   - model: TextElement

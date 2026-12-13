@@ -45,8 +45,10 @@ module Ceradoc
 
           attribute :id, :string
           attribute :content,
-                    Ceradoc::AsciiDoc::Model::Base,
+                    Lutaml::Model::Serializable,
+                    collection: true,
                     polymorphic: [
+                      Lutaml::Model::Type::String,
                       Ceradoc::AsciiDoc::Model::TextElement,
                       Ceradoc::AsciiDoc::Model::Section
                     ]
@@ -64,7 +66,9 @@ module Ceradoc
                     collection: true,
                     initialize_empty: true
 
-          attribute :nested, Ceradoc::AsciiDoc::Model::List::Nestable
+          attribute :nested,
+                    Ceradoc::AsciiDoc::Model::List::Nestable,
+                    polymorphic_class: true
         end
       end
     end
