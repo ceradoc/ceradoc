@@ -24,6 +24,12 @@ module Ceradoc
         # @see Ceradoc::AsciiDoc::Model::Inline::Italic Italic text
         #
         class Monospace < Base
+          include AdocWrap
+
+          # Declared mapping (SSOT stage 4, #388): the generic Wrap
+          # strategy renders it; the per-element class retired.
+          adoc_wrap '`', escape: '`', unconstrained: '``'
+
           attribute :content,
                     Lutaml::Model::Serializable,
                     default: -> {},

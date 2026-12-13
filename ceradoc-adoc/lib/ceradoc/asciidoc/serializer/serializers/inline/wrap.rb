@@ -21,7 +21,7 @@ module Ceradoc
 
             def to_adoc(model, _options = {})
               spec = model.class.adoc_wrap_spec
-              content = serialize_content(model.content)
+              content = serialize_content(model.public_send(spec[:field] || :content))
               content = Ceradoc::Util::AsciiDoc.escape_characters(content, escape_chars: spec[:escape]) if spec[:escape].any?
 
               return '' if content.empty?

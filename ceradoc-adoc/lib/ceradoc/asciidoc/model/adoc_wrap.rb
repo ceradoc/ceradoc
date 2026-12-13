@@ -28,9 +28,12 @@ module Ceradoc
           # @param escape [Array<String>, nil] characters escaped inside
           # @param unconstrained [String, nil] the doubled form when the
           #   element is unconstrained
-          def adoc_wrap(open, close: open, escape: nil, unconstrained: nil)
+          # @param field [Symbol] the attribute the delimiters wrap
+          #   (default: :content)
+          def adoc_wrap(open, close: open, escape: nil, unconstrained: nil, field: nil)
             spec = { open: open, close: close,
-                     escape: Array(escape), unconstrained: unconstrained }.freeze
+                     escape: Array(escape), unconstrained: unconstrained,
+                     field: field }.freeze
             @adoc_wrap_spec = spec
 
             Serializer::Serializers::Inline::Wrap.register_model(self, spec)
