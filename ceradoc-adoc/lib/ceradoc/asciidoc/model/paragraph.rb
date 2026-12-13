@@ -31,6 +31,17 @@ module Ceradoc
       #
       class Paragraph < Attached
         include Ceradoc::AsciiDoc::Model::Anchorable
+        include AdocBlock
+
+        # Declared mapping (SSOT stage 4, #388): the generic Declared
+        # block strategy renders it; the per-element class retired. The
+        # trailing-newline contract is the :paragraph spacing policy.
+        adoc_block lines: [
+          { field: :title, format: '.%s', render: :child, when: :present },
+          { field: :anchor, render: :anchor, newline: false },
+          { field: :attributes, render: :adoc, when: :present, unless_single_line: true },
+          { field: :content, render: :content }
+        ], spacing: :paragraph, single_line: :tdsinglepara
 
         attribute :id, :string
         # NOTE: Content uses polymorphic collection supporting both String and TextElement

@@ -7,6 +7,7 @@ module Ceradoc
         # Autoload block serializers
         module Block
           autoload :Core, 'ceradoc/asciidoc/serializer/serializers/block/core'
+          autoload :Declared, 'ceradoc/asciidoc/serializer/serializers/block/declared'
           autoload :Example, 'ceradoc/asciidoc/serializer/serializers/block/example'
           autoload :Listing, 'ceradoc/asciidoc/serializer/serializers/block/listing'
           autoload :Literal, 'ceradoc/asciidoc/serializer/serializers/block/literal'
