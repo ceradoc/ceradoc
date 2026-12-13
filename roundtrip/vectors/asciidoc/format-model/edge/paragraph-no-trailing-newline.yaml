@@ -10,4 +10,5 @@ sections:
     content:
     - Just text
     line_break: ''
+  attributes:
   tdsinglepara: false
