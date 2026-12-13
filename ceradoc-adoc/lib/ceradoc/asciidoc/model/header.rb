@@ -28,6 +28,16 @@ module Ceradoc
       #
       class Header < Base
         include Ceradoc::AsciiDoc::Model::Anchorable
+        include AdocBlock
+
+        # Declared mapping (SSOT stage 4, #388): the generic Declared
+        # block strategy renders it; the per-element class retired.
+        adoc_block lines: [
+          { field: :id, format: '[[%s]]', when: :present },
+          { field: :title, format: '= %s' },
+          { field: :author, render: :adoc, newline: false },
+          { field: :revision, render: :adoc, newline: false }
+        ]
 
         attribute :title, Ceradoc::AsciiDoc::Model::Title
         attribute :author, Ceradoc::AsciiDoc::Model::Author
