@@ -114,3 +114,6 @@ TODO.bugs
 TODO.bugs/
 TODO.kotoshu
 TODO.kotoshu/
+
+# Rust core (#390)
+rust/target/
