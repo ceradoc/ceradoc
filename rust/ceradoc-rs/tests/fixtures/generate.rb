@@ -23,7 +23,7 @@ def normalize(obj)
 end
 
 dir = File.expand_path(__dir__)
-vectors = File.expand_path('../..', __dir__) + '/../../roundtrip/vectors/asciidoc'
+vectors = "#{File.expand_path('../..', __dir__)}/../../roundtrip/vectors/asciidoc"
 
 # The full-vector parity set (#390): every sealed adoc vector input —
 # the handcrafted trio plus the whole hub and format-model corpus.
@@ -32,8 +32,8 @@ inputs = {
   'inline-markup' => "A *bold* and _italic_ line.\n",
   'list' => ". one\n. two\n"
 }
-Dir[vectors + '/**/*.input'].sort.each do |path|
-  name = path.delete_prefix(vectors + '/').delete_suffix('.input').gsub('/', '__')
+Dir["#{vectors}/**/*.input"].each do |path|
+  name = path.delete_prefix("#{vectors}/").delete_suffix('.input').gsub('/', '__')
   inputs[name] = File.read(path)
 end
 
