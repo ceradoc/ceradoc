@@ -1,0 +1,269 @@
+//! The ceradoc model-bindings evaluator (#390 stage 1): the Rust twin
+//! of the Ruby `Ceradoc::BindingInflater`. A sealed PARG artifact embeds
+//! a `model_bindings` table (rules keyed by capture-name set); this
+//! module matches a parsed node's exact key set to a rule, assigns the
+//! declared captures, and applies the rule's verb (`unwrap`, `flatten`,
+//! `promote`, `string` — the same shapes the Ruby `BindingVerbs`
+//! interprets) or its declared hook name. Models are emitted as
+//! `{"model": <name>, ...attrs}` maps: the LML-generated model structs
+//! replace the maps in a later stage.
+
+use serde_json::{json, Map, Value};
+use std::collections::BTreeMap;
+
+use crate::artifact::ModelBindings;
+
+pub type BindError = String;
+
+/// One compiled rule: the node's exact capture-key set and its parts.
+#[derive(Debug, Clone)]
+pub struct Binding {
+    pub keys: Vec<String>,
+    pub model: Option<String>,
+    pub captures: BTreeMap<String, String>,
+    pub defaults: Map<String, Value>,
+    pub raw: BTreeMap<String, String>,
+    pub via: Option<Via>,
+    pub optional: Vec<String>,
+}
+
+#[derive(Debug, Clone)]
+pub enum Via {
+    Hook(String),
+    Verb { verb: String, config: Map<String, Value> },
+}
+
+/// Compile the artifact's `model_bindings.rules` section.
+///
+/// A rule keyed by `optional:` expands to one binding per
+/// present/absent combination, mirroring the Ruby inflater.
+pub fn compile(table: &ModelBindings) -> Result<Vec<Binding>, BindError> {
+    let mut out = Vec::new();
+    for (name, rule) in &table.rules {
+        let rule = rule
+            .as_object()
+            .ok_or_else(|| format!("rule {name}: not a mapping"))?;
+        let base_keys: Vec<String> = rule
+            .get("keys")
+            .and_then(Value::as_array)
+            .ok_or_else(|| format!("rule {name}: missing keys"))?
+            .iter()
+            .filter_map(|k| k.as_str().map(str::to_string))
+            .collect();
+        let optional: Vec<String> = rule
+            .get("optional")
+            .and_then(Value::as_array)
+            .map(|a| a.iter().filter_map(|k| k.as_str().map(str::to_string)).collect())
+            .unwrap_or_default();
+
+        let via = match rule.get("via") {
+            None => None,
+            Some(Value::String(hook)) => Some(Via::Hook(hook.clone())),
+            Some(Value::Object(map)) => {
+                let verb = map
+                    .get("verb")
+                    .and_then(Value::as_str)
+                    .ok_or_else(|| format!("rule {name}: via mapping without verb"))?
+                    .to_string();
+                let mut config = map.clone();
+                config.remove("verb");
+                Some(Via::Verb { verb, config })
+            }
+            Some(other) => {
+                return Err(format!("rule {name}: unsupported via shape {other}"));
+            }
+        };
+
+        let mut binding = Binding {
+            keys: base_keys.clone(),
+            model: rule.get("model").and_then(Value::as_str).map(str::to_string),
+            captures: capture_map(rule.get("captures"))?,
+            defaults: rule
+                .get("defaults")
+                .and_then(Value::as_object)
+                .cloned()
+                .unwrap_or_default(),
+            raw: capture_map(rule.get("raw"))?,
+            via,
+            optional: optional.clone(),
+        };
+
+        // Expand `optional:` into one binding per present/absent set.
+        for mask in 0..(1usize << optional.len()) {
+            let mut b = binding.clone();
+            for (i, key) in optional.iter().enumerate() {
+                if mask & (1 << i) == 0 {
+                    b.keys.retain(|k| k != key);
+                }
+            }
+            b.keys.sort();
+            out.push(b);
+        }
+        if optional.is_empty() {
+            binding.keys.sort();
+            out.push(binding);
+        }
+    }
+    Ok(out)
+}
+
+fn capture_map(value: Option<&Value>) -> Result<BTreeMap<String, String>, BindError> {
+    let mut map = BTreeMap::new();
+    if let Some(Value::Object(obj)) = value {
+        for (attr, capture) in obj {
+            match capture {
+                Value::String(capture) => {
+                    map.insert(attr.clone(), capture.clone());
+                }
+                other => return Err(format!("capture {attr}: unsupported shape {other}")),
+            }
+        }
+    }
+    Ok(map)
+}
+
+/// The compiled table + interpreter.
+pub struct Inflater {
+    pub bindings: Vec<Binding>,
+}
+
+impl Inflater {
+    pub fn new(table: &ModelBindings) -> Result<Self, BindError> {
+        Ok(Self { bindings: compile(table)? })
+    }
+
+    fn find(&self, node: &Map<String, Value>) -> Option<&Binding> {
+        let mut keys: Vec<&String> = node.keys().collect();
+        keys.sort();
+        self.bindings.iter().find(|b| b.keys.iter().eq(keys.iter().copied()))
+    }
+
+    /// Inflate one parsed node (a capture-keyed mapping). Unbound nodes
+    /// pass through untouched — the format's residual lane, exactly the
+    /// Ruby inflater's contract.
+    pub fn inflate(&self, node: &Value) -> Result<Value, BindError> {
+        match node {
+            Value::Array(items) => {
+                let mut out = Vec::with_capacity(items.len());
+                for item in items {
+                    out.push(self.inflate(item)?);
+                }
+                Ok(Value::Array(out))
+            }
+            Value::Object(map) => match self.find(map) {
+                None => {
+                    let mut out = Map::new();
+                    for (key, value) in map {
+                        out.insert(key.clone(), self.inflate(value)?);
+                    }
+                    Ok(Value::Object(out))
+                }
+                Some(binding) => self.apply(binding, map),
+            },
+            leaf => Ok(leaf.clone()),
+        }
+    }
+
+    fn apply(&self, binding: &Binding, node: &Map<String, Value>) -> Result<Value, BindError> {
+        // Assign the declared captures (inflated recursively); raw
+        // captures are assigned as captured.
+        let mut attrs: Map<String, Value> = Map::new();
+        for (attr, capture) in &binding.captures {
+            if let Some(value) = node.get(capture) {
+                attrs.insert(attr.clone(), self.inflate(value)?);
+            }
+        }
+        for (attr, capture) in &binding.raw {
+            if let Some(value) = node.get(capture) {
+                attrs.insert(attr.clone(), value.clone());
+            }
+        }
+        for (key, value) in &binding.defaults {
+            attrs.entry(key.clone()).or_insert_with(|| value.clone());
+        }
+
+        // The verb step: pure data operations over the assigned attrs.
+        if let Some(via) = &binding.via {
+            match via {
+                Via::Verb { verb, config } => apply_verb(verb, config, attrs, node),
+                Via::Hook(hook) => {
+                    // Hooks are format-owned semantics; stage 1 carries
+                    // the hook name on the wire instead of running it.
+                    attrs.insert("_hook".into(), json!(hook));
+                    Ok(Value::Object(attrs))
+                }
+            }
+        } else {
+            if let Some(model) = &binding.model {
+                attrs.insert("model".into(), json!(model));
+            }
+            Ok(Value::Object(attrs))
+        }
+    }
+}
+
+fn apply_verb(
+    verb: &str,
+    config: &Map<String, Value>,
+    mut attrs: Map<String, Value>,
+    _node: &Map<String, Value>,
+) -> Result<Value, BindError> {
+    match verb {
+        "unwrap" => {
+            let key = config
+                .get("key")
+                .and_then(Value::as_str)
+                .map(str::to_string)
+                .or_else(|| sole_capture(&attrs, "unwrap"))
+                .ok_or("verb unwrap: no key")?;
+            attrs
+                .remove(&key)
+                .ok_or_else(|| format!("verb unwrap: capture {key} missing"))
+        }
+        "flatten" => {
+            let key = config
+                .get("key")
+                .and_then(Value::as_str)
+                .map(str::to_string)
+                .or_else(|| sole_capture(&attrs, "flatten"))
+                .ok_or("verb flatten: no key")?;
+            match attrs.remove(&key) {
+                Some(Value::Object(child)) => Ok(Value::Object(child)),
+                Some(other) => Err(format!("verb flatten: capture {key} is not a mapping: {other}")),
+                None => Err(format!("verb flatten: capture {key} missing")),
+            }
+        }
+        "string" => {
+            let capture = config
+                .get("capture")
+                .and_then(Value::as_str)
+                .ok_or("verb string: no capture")?;
+            match attrs.get(capture) {
+                Some(value) => Ok(Value::String(value_to_string(value))),
+                None => Err(format!("verb string: capture {capture} missing")),
+            }
+        }
+        // `promote` and hook composition land with the model structs —
+        // the shapes that need them are the stage-2 surface.
+        other => Err(format!("verb {other}: not yet implemented (stage 2)")),
+    }
+}
+
+fn sole_capture(attrs: &Map<String, Value>, verb: &str) -> Option<String> {
+    let mut keys = attrs.keys();
+    let first = keys.next()?;
+    if keys.next().is_none() {
+        let _ = verb;
+        Some(first.clone())
+    } else {
+        None
+    }
+}
+
+fn value_to_string(value: &Value) -> String {
+    match value {
+        Value::String(s) => s.clone(),
+        Value::Null => String::new(),
+        other => other.to_string(),
+    }
+}
