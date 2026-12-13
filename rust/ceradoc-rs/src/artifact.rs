@@ -16,6 +16,18 @@ pub struct ModelBindings {
 
 impl ModelBindings {
     pub fn from_artifact(artifact: &Value) -> Result<Self, ArtifactError> {
+        Self::from_artifact_with_groups(artifact, None)
+    }
+
+    /// Load the table filtered by rule group: a rule tagged `group:` is
+    /// included only when its tag is listed; untagged rules (shared
+    /// between inflaters, or the whole of a single-inflater grammar)
+    /// are always included. `None` keeps every rule — the Ruby
+    /// `BindingInflater.from_table` groups contract.
+    pub fn from_artifact_with_groups(
+        artifact: &Value,
+        groups: Option<&[String]>,
+    ) -> Result<Self, ArtifactError> {
         let table = artifact
             .get("model_bindings")
             .ok_or("artifact carries no model_bindings table")?;
@@ -24,13 +36,17 @@ impl ModelBindings {
             .and_then(Value::as_str)
             .map(str::to_string);
         let hooks = table.get("hooks").cloned().unwrap_or(Value::Null);
-        let rules = table
+        let rules_obj = table
             .get("rules")
             .and_then(Value::as_object)
-            .ok_or("model_bindings: missing rules mapping")?
-            .iter()
-            .map(|(name, rule)| (name.clone(), rule.clone()))
-            .collect();
+            .ok_or("model_bindings: missing rules mapping")?;
+        let mut rules = Vec::new();
+        for (name, rule) in rules_obj {
+            match (groups, rule.get("group").and_then(Value::as_str)) {
+                (Some(groups), Some(tag)) if !groups.iter().any(|g| g == tag) => continue,
+                _ => rules.push((name.clone(), rule.clone())),
+            }
+        }
         Ok(Self { version, rules, hooks })
     }
 }
