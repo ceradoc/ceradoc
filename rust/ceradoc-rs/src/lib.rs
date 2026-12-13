@@ -34,6 +34,19 @@ pub fn parse(artifact_json: &str, entry: &str, input: &str) -> Result<Value, Err
     inflate(artifact_json, &raw)
 }
 
+
+/// Parse + inflate with a rule-group filter: a rule tagged `group:` is
+/// included only when its tag is listed; untagged rules always run.
+pub fn parse_with_groups(
+    artifact_json: &str,
+    entry: &str,
+    input: &str,
+    groups: &[String],
+) -> Result<Value, Error> {
+    let raw = parse_shape(artifact_json, entry, input)?;
+    inflate_with_groups(artifact_json, &raw, groups)
+}
+
 /// The raw capture tree (the Ruby `GrammarBackend.parse` surface).
 pub fn parse_shape(artifact_json: &str, entry: &str, input: &str) -> Result<Value, Error> {
     let parg =
@@ -43,8 +56,18 @@ pub fn parse_shape(artifact_json: &str, entry: &str, input: &str) -> Result<Valu
 
 /// Apply the embedded model-bindings table to a raw capture tree.
 pub fn inflate(artifact_json: &str, raw: &Value) -> Result<Value, Error> {
+    inflate_with_groups(artifact_json, raw, &[])
+}
+
+/// Apply the table with a rule-group filter (empty slice = every rule).
+pub fn inflate_with_groups(
+    artifact_json: &str,
+    raw: &Value,
+    groups: &[String],
+) -> Result<Value, Error> {
     let artifact = load_artifact(artifact_json)?;
-    let table = ModelBindings::from_artifact(&artifact)?;
+    let filter = if groups.is_empty() { None } else { Some(groups) };
+    let table = ModelBindings::from_artifact_with_groups(&artifact, filter)?;
     let inflater = Inflater::new(&table)?;
     inflater.inflate(raw)
 }
