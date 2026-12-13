@@ -23,4 +23,5 @@ sections:
       - " with ☃ and 「quotes」 — em—dash"
       line_break: ''
     line_break: "\n"
+  attributes:
   tdsinglepara: false

@@ -13,6 +13,8 @@ header:
       line_break: ''
     level_int: 0
     line_break: "\n"
+  author:
+  revision:
 sections:
 - model: Paragraph
   source_line: 3
@@ -22,4 +24,5 @@ sections:
     content:
     - Snowman ☃ and 日本語 and emoji 🙂.
     line_break: "\n"
+  attributes:
   tdsinglepara: false

@@ -54,4 +54,5 @@ sections:
       - " stay literal."
       line_break: ''
     line_break: "\n"
+  attributes:
   tdsinglepara: false

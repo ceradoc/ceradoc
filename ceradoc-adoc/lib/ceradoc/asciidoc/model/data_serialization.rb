@@ -49,7 +49,18 @@ module Ceradoc
           end
 
           def rule_options(attr)
-            options = { render_empty: true }
+            options = {}
+            # A single model-typed attribute (AttributeList et al.) puts
+            # nil ON the wire as an explicit null: omitting it lets the
+            # declaration's default manufacture an empty model where the
+            # source had none. Collections of models keep their empty
+            # array on the wire — the initialize_empty contract (#384).
+            model_typed = attr.type.is_a?(Class) && attr.type < Lutaml::Model::Serializable
+            if model_typed && !attr.collection?
+              options[:render_nil] = true
+            else
+              options[:render_empty] = true
+            end
             options[:polymorphic] = POLYMORPHIC if attr.polymorphic? || attr.options[:polymorphic]
             options
           end

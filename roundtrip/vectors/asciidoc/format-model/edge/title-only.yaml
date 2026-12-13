@@ -13,4 +13,6 @@ header:
       line_break: ''
     level_int: 0
     line_break: "\n"
+  author:
+  revision:
 sections: []

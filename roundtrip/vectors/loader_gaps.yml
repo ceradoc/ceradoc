@@ -2,30 +2,4 @@
 # Listed id => first failure detail. The vector spec fails when a
 # listed gap starts passing or an unlisted one starts failing, so
 # this list can only shrink. Never add an entry to make CI green.
----
-asciidoc:adversarial/dlist-attached-admonition@format-model:json: generated loader
-  diverges at $.sections[1].attributes
-asciidoc:adversarial/dlist-attached-admonition@format-model:yaml: generated loader
-  diverges at $.sections[1].attributes
-asciidoc:adversarial/inline-escapes@format-model:json: generated loader diverges at
-  $.sections[0].attributes
-asciidoc:adversarial/inline-escapes@format-model:yaml: generated loader diverges at
-  $.sections[0].attributes
-asciidoc:adversarial/nested-content-blocks@format-model:json: generated loader diverges
-  at $.sections[0].attributes
-asciidoc:adversarial/nested-content-blocks@format-model:yaml: generated loader diverges
-  at $.sections[0].attributes
-asciidoc:adversarial/unicode-punct@format-model:json: generated loader diverges at
-  $.sections[0].attributes
-asciidoc:adversarial/unicode-punct@format-model:yaml: generated loader diverges at
-  $.sections[0].attributes
-asciidoc:edge/inline-markup@format-model:json: generated loader diverges at $.sections[0].attributes
-asciidoc:edge/inline-markup@format-model:yaml: generated loader diverges at $.sections[0].attributes
-asciidoc:edge/link-and-xref@format-model:json: generated loader diverges at $.sections[0].attributes
-asciidoc:edge/link-and-xref@format-model:yaml: generated loader diverges at $.sections[0].attributes
-asciidoc:edge/paragraph-no-trailing-newline@format-model:json: generated loader diverges
-  at $.sections[0].attributes
-asciidoc:edge/paragraph-no-trailing-newline@format-model:yaml: generated loader diverges
-  at $.sections[0].attributes
-asciidoc:edge/unicode@format-model:json: generated loader diverges at $.sections[0].attributes
-asciidoc:edge/unicode@format-model:yaml: generated loader diverges at $.sections[0].attributes
+--- {}
