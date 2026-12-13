@@ -25,3 +25,49 @@ jobs:
         run: cargo test --manifest-path rust/ceradoc-rs/Cargo.toml
         env:
           CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+
+  parity-wasm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - uses: jetli/wasm-pack-action@v0.4.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the wasm32 projection
+        working-directory: rust/ceradoc-rs
+        run: wasm-pack build --target web --features wasm
+        env:
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      - name: Full-vector parity (WASM vs Ruby fixtures)
+        run: node rust/ceradoc-rs/examples/parity-node.mjs
+
+  parity-python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Build the Python wheel
+        working-directory: rust/ceradoc-rs
+        run: |
+          pip install maturin
+          maturin build --release --out dist
+          pip install --force-reinstall --no-deps dist/ceradoc_rs-*.whl
+        env:
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      - name: Full-vector parity (Python vs Ruby fixtures)
+        run: python3 rust/ceradoc-rs/tests/test_python_parity.py
