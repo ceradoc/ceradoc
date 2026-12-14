@@ -1106,7 +1106,7 @@ entries:
       yaml: asciidoc/hub/edge/table.yaml
     sha256:
       input: e81c711c2bc4198dc1bb3011c30cf2c7256d1870a394fedd016ac6e53151458c
-      json: cbb10fee57721d226260d167c53cb6684375565a7da2c344a0fb66d3522120da
+      json: 8bd304020428c3c1412cfac1cd61e17d4a538315219b458c1ee008c6a22e050f
       yaml: cd85d7ddfe8a6a60ef1308513032f2bfe96f45fcbde2d5244fd68ce05c2bb134
   asciidoc:edge/title-only@format-model:
     layer: format-model

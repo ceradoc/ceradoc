@@ -12,6 +12,7 @@
 
 pub mod artifact;
 pub mod bindings;
+pub mod models_gen;
 #[cfg(feature = "wasm")]
 pub mod wasm;
 #[cfg(feature = "python")]

@@ -46,12 +46,15 @@ module Ceradoc
           #   switches the model to single-line mode (table-cell
           #   paragraphs): suppresses `unless_single_line` lines and the
           #   spacing policy.
+          #
+          # Declaration only stores the spec: the Declared strategy
+          # registers every declaring model when the serializer side
+          # loads (after the model walk completes) — registering here
+          # would autoload the serializer chain mid-walk, the load-order
+          # defect class that #445 fixed for the ListItem reopen.
           def adoc_block(lines:, spacing: :none, single_line: nil)
-            spec = { lines: lines, spacing: spacing, single_line: single_line }.freeze
-            @adoc_block_spec = spec
-
-            Serializer::Serializers::Block::Declared.register_model(self, spec)
-            spec
+            @adoc_block_spec = { lines: lines, spacing: spacing,
+                                 single_line: single_line }.freeze
           end
 
           def adoc_block_spec

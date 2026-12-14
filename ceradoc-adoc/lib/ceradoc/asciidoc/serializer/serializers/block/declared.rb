@@ -13,13 +13,13 @@ module Ceradoc
           # element) is the one algorithmic residue and lives here as
           # the named :paragraph spacing policy.
           class Declared < Base
-            class << self
-              # Registration hook used by Model::AdocBlock's declaration:
-              # the model carries the mapping (adoc_block_spec), this
-              # class only renders it.
-              def register_model(model_class, _spec)
-                ElementRegistry.register(model_class, self)
-              end
+            # Registration is serializer-side at load time: every model
+            # that declared an adoc_block spec registers here, after the
+            # model walk completes (the model side only stores the spec —
+            # a declaration-time registration would autoload this chain
+            # mid-walk, the load-order defect class that #445 fixed).
+            Ceradoc::AsciiDoc::Model::DataSerialization::TYPE_TO_CLASS.each_value do |klass|
+              ElementRegistry.register(klass, self) if klass.include?(Ceradoc::AsciiDoc::Model::AdocBlock)
             end
 
             def to_adoc(model, options_or_context = {})
