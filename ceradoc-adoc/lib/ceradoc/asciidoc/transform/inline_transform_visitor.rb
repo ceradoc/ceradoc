@@ -30,7 +30,11 @@ module Ceradoc
             # the spelling on serialization (#376).
             [CoreModel::TermElement.new(content: content.term.to_s, format_type: content.type)]
           when String
-            content.empty? ? [] : [CoreModel::TextContent.new(text: content)]
+            # Downcast parser string artifacts (PositionedString) to a
+            # plain String: lutaml's JSON lane numeric-coerces String
+            # subclasses with numeric content, putting `1` on the wire
+            # where the model holds "1".
+            content.empty? ? [] : [CoreModel::TextContent.new(text: String.new(content))]
           when Model::Base
             [visit_model(content)]
           else
