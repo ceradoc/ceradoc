@@ -206,6 +206,51 @@ RSpec.describe Ceradoc::Docx::Transform::Rules::TableRule do
       expect(result.rows[0].cells[0].content).to eq('A')
       expect(result.rows[1].cells[1].content).to eq('D')
     end
+
+    it 'reads a w:gridSpan as the cell colspan' do
+      table = build_table([%w[A B]])
+      table.rows[0].cells[0].properties =
+        Uniword::Wordprocessingml::TableCellProperties.new(
+          grid_span: Uniword::Wordprocessingml::ValInt.new(value: 2)
+        )
+
+      result = rule.apply(table, context)
+      expect(result.rows[0].cells[0].colspan).to eq(2)
+      expect(result.rows[0].cells[1].colspan).to eq(1)
+    end
+
+    it 'grows a w:vMerge restart over its continuations and drops them' do
+      table = build_table([%w[Head Data], %w[covered more]])
+      table.rows[0].cells[0].properties =
+        Uniword::Wordprocessingml::TableCellProperties.new(
+          v_merge: Uniword::Wordprocessingml::VMerge.new(value: 'restart')
+        )
+      table.rows[1].cells[0].properties =
+        Uniword::Wordprocessingml::TableCellProperties.new(
+          v_merge: Uniword::Wordprocessingml::VMerge.new
+        )
+
+      result = rule.apply(table, context)
+      expect(result.rows[0].cells[0].rowspan).to eq(2)
+      expect(result.rows[1].cells.map(&:content)).to eq(['more'])
+    end
+
+    it 'keeps paragraph boundaries in a cell as hard line breaks' do
+      table = build_table([['A']])
+      cell = table.rows[0].cells[0]
+      second = Uniword::Wordprocessingml::Paragraph.new
+      run = Uniword::Wordprocessingml::Run.new
+      run.text = Uniword::Wordprocessingml::Text.new(content: 'B')
+      second.runs << run
+      cell.paragraphs << second
+
+      result = rule.apply(table, context)
+      breaks = result.rows[0].cells[0].children.count do |child|
+        child.is_a?(Ceradoc::CoreModel::InlineElement) &&
+          child.format_type == 'hard_line_break'
+      end
+      expect(breaks).to eq(1)
+    end
   end
 end
 

@@ -132,11 +132,15 @@ module Ceradoc
             rows = Array(table.rows).map do |row|
               columns = Array(row.cells).map do |cell|
                 Ceradoc::AsciiDoc::Model::TableCell.new(
-                  content: table_cell_content(cell)
+                  content: table_cell_content(cell),
+                  colspan: cell.colspan,
+                  rowspan: cell.rowspan,
+                  style: cell.header ? 'h' : nil
                 )
               end
               Ceradoc::AsciiDoc::Model::TableRow.new(
-                columns: columns
+                columns: columns,
+                header: row.header == true
               )
             end
 
