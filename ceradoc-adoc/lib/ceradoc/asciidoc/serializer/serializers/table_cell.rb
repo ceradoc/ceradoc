@@ -39,14 +39,19 @@ module Ceradoc
             # Rowspan (.digits)
             spec += ".#{@model.rowspan}" if @model.rowspan && @model.rowspan > 1
 
+            # A span spec terminates with + before any style follows
+            # ("2+h|", ".2+|"); without it the cell text is not
+            # recognized as a table row at all.
+            spec += '+' unless spec.empty?
+
             # Horizontal alignment (< ^ >)
             spec += @model.halign if @model.halign && %w[< ^ >].include?(@model.halign)
 
             # Vertical alignment (.< .^ .>)
             spec += ".#{@model.valign}" if @model.valign && %w[< ^ >].include?(@model.valign)
 
-            # Style (d s e m a l v)
-            spec += @model.style if @model.style && %w[d s e m a l v].include?(@model.style)
+            # Style (d s e m a l v h — h = header cell)
+            spec += @model.style if @model.style && %w[d s e m a l v h].include?(@model.style)
 
             # Repeat marker
             spec += '*' if @model.repeat

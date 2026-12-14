@@ -79,3 +79,44 @@ RSpec.describe Ceradoc::AsciiDoc::Model::TableCell do
     end
   end
 end
+
+# A table crossing the CoreModel hub keeps its grid geometry: the
+# FromCoreModel transformer carries colspan/rowspan/header onto the
+# AsciiDoc model, and the cell serializer terminates a span spec with
+# the + AsciiDoc requires ("2+h|", ".2+|").
+RSpec.describe 'table spans through the hub' do
+  def core_table
+    Ceradoc::CoreModel::Table.new(
+      rows: [
+        Ceradoc::CoreModel::TableRow.new(
+          cells: [
+            Ceradoc::CoreModel::TableCell.new(content: 'Head', colspan: 2,
+                                              rowspan: 2, header: true),
+            Ceradoc::CoreModel::TableCell.new(content: 'Top', header: true)
+          ],
+          header: true
+        ),
+        Ceradoc::CoreModel::TableRow.new(
+          cells: [Ceradoc::CoreModel::TableCell.new(content: 'Body')]
+        )
+      ]
+    )
+  end
+
+  it 'carries colspan, rowspan and the header flag onto the model' do
+    table = Ceradoc::AsciiDoc::Transform::FromCoreModel.transform(core_table)
+
+    expect(table.rows[0].columns[0].colspan).to eq(2)
+    expect(table.rows[0].columns[0].rowspan).to eq(2)
+    expect(table.rows[0].columns[0].style).to eq('h')
+    expect(table.rows[0].header).to be true
+  end
+
+  it 'serializes a span spec with its + terminator' do
+    table = Ceradoc::AsciiDoc::Transform::FromCoreModel.transform(core_table)
+    adoc = Ceradoc::AsciiDoc::Serializer::ElementRegistry.lookup(table.class)
+    text = adoc.new.to_adoc(table)
+
+    expect(text).to include('2.2+h|')
+  end
+end
