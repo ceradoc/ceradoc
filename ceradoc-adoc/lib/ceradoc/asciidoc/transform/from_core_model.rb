@@ -159,6 +159,8 @@ module Ceradoc
                   content: table_cell_content(cell),
                   colspan: cell.colspan,
                   rowspan: cell.rowspan,
+                  halign: HALIGN_CHARS[cell.alignment],
+                  valign: VALIGN_CHARS[cell.vertical_alignment],
                   style: cell.header ? 'h' : nil
                 )
               end
@@ -174,6 +176,11 @@ module Ceradoc
               rows: rows
             )
           end
+
+          # CoreModel alignment words → the AsciiDoc cell-spec characters
+          # (`^` center, etc.), the inverse of TableCell#horizontal_alignment.
+          HALIGN_CHARS = { 'left' => '<', 'center' => '^', 'right' => '>' }.freeze
+          VALIGN_CHARS = { 'top' => '<', 'middle' => '^', 'bottom' => '>' }.freeze
 
           # Lists nested inside list items carry depth markers so
           # AsciiDoc reads them as nested rather than sibling lists —

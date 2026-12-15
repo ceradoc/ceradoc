@@ -45,8 +45,6 @@ asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ab-annex-b.adoc: 'triaged: en
   `lines` partition itself is fixed by canonical lines)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ac-annex-c.adoc: 'triaged: shape-gap
   (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ad-annex-d.adoc: 'triaged: shape-gap
-  (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ae-annex-e.adoc: 'triaged: shape-gap
   (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/b0-bibliography.adoc: 'triaged:

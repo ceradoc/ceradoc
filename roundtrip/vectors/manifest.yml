@@ -2,11 +2,11 @@
 generated_by: rake roundtrip:vectors:seal
 schema: 1
 counts:
-  format-model/asciidoc: 88
+  format-model/asciidoc: 89
   format-model/markdown: 239
-  hub/asciidoc: 88
+  hub/asciidoc: 89
   hub/markdown: 239
-  total: 654
+  total: 656
 entries:
   asciidoc:README.Docker.adoc@format-model:
     layer: format-model
@@ -1746,6 +1746,28 @@ entries:
       input: f71938c533c442157763a1b047b593425c06cbfa96437610b2eab5c2000a5f7d
       json: c511f7eb9246f69f1a6705331308e52a7ba95a19f9ba49234af6d592b71d0fa8
       yaml: dd267ebbe75dfb23aa7f283763c0ca9140c0b15d8801e1e0f6fc02fd03af88b8
+  asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ad-annex-d.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-en/ad-annex-d.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-en/ad-annex-d.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-en/ad-annex-d.adoc.yaml
+    sha256:
+      input: ccbf0c8730dc430abba0cc19c7136652cde001000ebc2404501a1249c6489bc3
+      json: 9585c37be98c40fe75b582e9e797f448288cb7f4431f1783a6b700295ae398b6
+      yaml: d3dbbc5a33fe06258f6bf5c09bc0b645b069b83453508ff1cbd1c66eb673485a
+  asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ad-annex-d.adoc@hub:
+    layer: hub
+    format: asciidoc
+    input: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/ad-annex-d.adoc.input
+    sealed:
+      json: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/ad-annex-d.adoc.json
+      yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/ad-annex-d.adoc.yaml
+    sha256:
+      input: ccbf0c8730dc430abba0cc19c7136652cde001000ebc2404501a1249c6489bc3
+      json: 7d6c74333fe815f2ae4eef587d35679beccfeb8acb6164439e61a60468eec09f
+      yaml: 0de5e47de157c2e38a47c77c743a3da65e1d5e1d654d4a7115f36274135278e6
   asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/00-foreword.adoc@format-model:
     layer: format-model
     format: asciidoc
