@@ -108,11 +108,23 @@ module Ceradoc
           updated_content = node.content
         end
 
-        return node if updated_children == original_children && updated_content == node.content
+        # The `lines` snapshot mirrors the content a re-parse would
+        # produce (the #376 canonical-lines contract): resolving content
+        # without resolving lines leaves the pre-resolution spelling on
+        # the snapshot, diverging on the next parse.
+        line_bearing = node.class.attributes.key?(:lines)
+        original_lines = line_bearing ? Array(node.lines) : nil
+        updated_lines = original_lines&.map { |line| resolve_content(line) }
+
+        if updated_children == original_children && updated_content == node.content &&
+           updated_lines == original_lines
+          return node
+        end
 
         node.dup.tap do |copy|
           copy.children = updated_children
           copy.content = updated_content if inline_resolvable?(node)
+          copy.lines = updated_lines if line_bearing && updated_lines != original_lines
         end
       end
 

@@ -2,11 +2,11 @@
 generated_by: rake roundtrip:vectors:seal
 schema: 1
 counts:
-  format-model/asciidoc: 87
+  format-model/asciidoc: 88
   format-model/markdown: 239
-  hub/asciidoc: 87
+  hub/asciidoc: 88
   hub/markdown: 239
-  total: 652
+  total: 654
 entries:
   asciidoc:README.Docker.adoc@format-model:
     layer: format-model
@@ -866,6 +866,28 @@ entries:
       input: 0b386d51846194a20626216ee9ac45150528e8120b9298f8d98be6f5be0cc578
       json: 857b80c9159b7a3b508699bd95bb9cecba800053e2101cf77672de8f225ab0f6
       yaml: 10db504f9849ea7f84ef47b66e90384b16123f3bf9333dfa24642ad5a234e115
+  asciidoc:edge/attribute-entry@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/edge/attribute-entry.input
+    sealed:
+      json: asciidoc/format-model/edge/attribute-entry.json
+      yaml: asciidoc/format-model/edge/attribute-entry.yaml
+    sha256:
+      input: ea60a38eeded210b7852cef7591bf8522c7131daa94f737ed5555346748c48b4
+      json: b07afa5ed6157780afe9e8349c9ffbd36ef3191319dd8f06b102531f3e24d36c
+      yaml: 1e6a5f74219923c6eeba302280a4a2f84634e9ec92dec4d34d23162aae1335c5
+  asciidoc:edge/attribute-entry@hub:
+    layer: hub
+    format: asciidoc
+    input: asciidoc/hub/edge/attribute-entry.input
+    sealed:
+      json: asciidoc/hub/edge/attribute-entry.json
+      yaml: asciidoc/hub/edge/attribute-entry.yaml
+    sha256:
+      input: ea60a38eeded210b7852cef7591bf8522c7131daa94f737ed5555346748c48b4
+      json: dae77ba3aa74d0c5b01fe36335b6334b35ef68e1e4251383c5e7a16c0a5b42bc
+      yaml: d285c02ee97e864b8ee766d1deaceddcdea1b07dbcdafa225a8e136b16567765
   asciidoc:edge/blank-lines-only@format-model:
     layer: format-model
     format: asciidoc
