@@ -30,8 +30,6 @@ asciidoc:docs/_references/ruby-methods.adoc: 'triaged: shape-gap (model-shape: t
   structure differs after re-parse)'
 asciidoc:docs/_tutorials/html-conversion.adoc: 'triaged: shape-gap (text-partition:
   adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:edge/attribute-entry: 'triaged: shape-gap (text-partition: adjacent TextContent
-  split/join boundaries differ after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/body/body-fr.adoc: 'triaged: shape-gap (model-shape:
   children structure differs after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/04-specifications.adoc: 'triaged:
