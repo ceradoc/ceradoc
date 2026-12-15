@@ -13,14 +13,30 @@ module Ceradoc
           # element) is the one algorithmic residue and lives here as
           # the named :paragraph spacing policy.
           class Declared < Base
-            # Registration is serializer-side at load time: every model
-            # that declared an adoc_block spec registers here, after the
-            # model walk completes (the model side only stores the spec —
-            # a declaration-time registration would autoload this chain
-            # mid-walk, the load-order defect class that #445 fixed).
-            Ceradoc::AsciiDoc::Model::DataSerialization::TYPE_TO_CLASS.each_value do |klass|
-              ElementRegistry.register(klass, self) if klass.include?(Ceradoc::AsciiDoc::Model::AdocBlock)
+            class << self
+              # Registration is serializer-side and IDEMPOTENT: every
+              # model that declared an adoc_block spec registers here.
+              # The model side only stores the spec — a declaration-time
+              # registration would autoload this chain mid-walk (the
+              # #445 defect class). When this file loads mid-walk
+              # (AdocWrap declarations force the serializer chain from
+              # the Inline layer) the registry is partial: the partial
+              # set registers now, a pending flag is left for
+              # DataSerialization.walk!, and its end-of-walk call
+              # re-runs this at the only guaranteed-complete point.
+              def register_declaring_models!
+                Ceradoc::AsciiDoc::Model::DataSerialization::TYPE_TO_CLASS.each_value do |klass|
+                  ElementRegistry.register(klass, self) if klass.include?(Ceradoc::AsciiDoc::Model::AdocBlock)
+                end
+              end
             end
+
+            # A load mid-walk leaves the registry partial: flag
+            # DataSerialization.walk! to re-run the (idempotent)
+            # registration at the walk's end.
+            walk = Ceradoc::AsciiDoc::Model::DataSerialization
+            walk.serializer_registration_pending = true unless walk::TYPE_TO_CLASS.frozen?
+            register_declaring_models!
 
             def to_adoc(model, options_or_context = {})
               context = normalize_context(options_or_context)
