@@ -204,13 +204,18 @@ module Ceradoc
 
       # The footnote-reference Edge. The target anchors into the
       # document's footnote catalog; the node's id is both the fallback
-      # anchor and the source of the reference.
+      # anchor and the source of the reference. An anonymous footnote
+      # with neither declares no edge: an anchor address with an empty
+      # target is not a reference and does not survive serialization
+      # (`""` is dropped from the wire and reloads as nil).
       def derive_edge
+        anchor = target
+        anchor = id if anchor.nil? || anchor.empty?
+        return if anchor.nil? || anchor.empty?
+
         Ceradoc::Reference::Edge.build(
           kind: :footnote_ref,
-          address: Ceradoc::Reference::Address.parse(
-            target || id, hint: :anchor
-          ),
+          address: Ceradoc::Reference::Address.parse(anchor, hint: :anchor),
           source_id: id,
           options: { footnote_id: id }
         )

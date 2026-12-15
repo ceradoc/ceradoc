@@ -90,9 +90,13 @@ module Ceradoc
       end
 
       def edge_from_footnote(node)
+        anchor = node.target
+        anchor = node.id if anchor.nil? || anchor.empty?
+        return if anchor.nil? || anchor.empty?
+
         Edge.build(
           kind: :footnote_ref,
-          address: parse_address(node.target || node.id, hint: :anchor),
+          address: parse_address(anchor, hint: :anchor),
           source_id: node.id,
           options: { footnote_id: node.id }
         )

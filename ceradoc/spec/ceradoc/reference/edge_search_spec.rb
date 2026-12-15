@@ -100,6 +100,18 @@ RSpec.describe Ceradoc::Reference::EdgeSearch do
     end
   end
 
+  describe '.edges_for (footnotes)' do
+    it 'anchors the edge at the target, falling back to the id' do
+      node = Ceradoc::CoreModel::FootnoteElement.new(id: 'fn-1')
+      expect(edge_for(node).address.target).to eq('fn-1')
+    end
+
+    it 'extracts no edge for an anonymous footnote' do
+      node = Ceradoc::CoreModel::FootnoteElement.new(content: 'inline note')
+      expect(described_class.edges_for(node)).to eq([])
+    end
+  end
+
   describe '.each_edge' do
     it 'walks nested children once and yields parent and edge' do
       doc = Ceradoc::CoreModel::DocumentElement.new(

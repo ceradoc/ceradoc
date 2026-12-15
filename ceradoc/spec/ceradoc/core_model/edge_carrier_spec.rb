@@ -76,6 +76,19 @@ RSpec.describe Ceradoc::CoreModel::EdgeCarrier do
 
       expect(node.edge.address.target).to eq('fn-7')
     end
+
+    it 'declares no footnote edge when the footnote is anonymous' do
+      node = Ceradoc::CoreModel::FootnoteElement.new(content: 'inline note')
+
+      expect(node.edge).to be_nil
+      expect(node.edges).to eq([])
+    end
+
+    it 'declares no footnote edge for an empty target and id' do
+      node = Ceradoc::CoreModel::FootnoteElement.new(target: '', id: '')
+
+      expect(node.edge).to be_nil
+    end
   end
 
   describe 'edgeless carriers' do
