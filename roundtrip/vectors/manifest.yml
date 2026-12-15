@@ -2,11 +2,11 @@
 generated_by: rake roundtrip:vectors:seal
 schema: 1
 counts:
-  format-model/asciidoc: 83
+  format-model/asciidoc: 87
   format-model/markdown: 239
-  hub/asciidoc: 83
+  hub/asciidoc: 87
   hub/markdown: 239
-  total: 644
+  total: 652
 entries:
   asciidoc:README.Docker.adoc@format-model:
     layer: format-model
@@ -1570,6 +1570,28 @@ entries:
       input: a3c3f25f5440ce53dc74dcbb7af3e207b8959d285280bf8955592a9a883ee117
       json: 702c309aa5286e4ca3204dbdcb8ef550693354d27a6c0ffbe9a41dabe5c0a0d8
       yaml: ec9274906c07eb0759628d94720a4a5208986c1c1954d2d7f1d3640b883c3123
+  asciidoc:roundtrip/corpus/iso/rice2023/sections-en/02-normref.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-en/02-normref.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-en/02-normref.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-en/02-normref.adoc.yaml
+    sha256:
+      input: 50b58a210606d06937c8afca976feddf9cab08025bb4a337285bdf736859857a
+      json: 1119b3c941421af98f41714e47a3e46ce1e855e1f46c43d0aaf96504965ac06f
+      yaml: 52097f80884aa929c32f852f2dec30b07afdb8a8203a44096a1067787d53ad9f
+  asciidoc:roundtrip/corpus/iso/rice2023/sections-en/02-normref.adoc@hub:
+    layer: hub
+    format: asciidoc
+    input: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/02-normref.adoc.input
+    sealed:
+      json: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/02-normref.adoc.json
+      yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-en/02-normref.adoc.yaml
+    sha256:
+      input: 50b58a210606d06937c8afca976feddf9cab08025bb4a337285bdf736859857a
+      json: 7b52a02b6a37266b9c89fdd086096d0184e4d00ad7238054e03cd3e286ab206f
+      yaml: 269d5780ba93b93d3d634b7ab5b4228f101aed0038a22a3098e942100a374dfc
   asciidoc:roundtrip/corpus/iso/rice2023/sections-en/03-termdef.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -1724,6 +1746,72 @@ entries:
       input: d5b1dde64efd00470670901b14dd3e2f663974fb9fa11ac45d2cc0377dadd82e
       json: 902abc9585ce588ebabc4768de90b4910c1783c7784a9d55fde58f4c34cc2102
       yaml: 0f1f74d108c13530b014476386c3987cdd2c9c147d4d2185dc1f13bc12f02d25
+  asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/00-introduction.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-fr/00-introduction.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-fr/00-introduction.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-fr/00-introduction.adoc.yaml
+    sha256:
+      input: cbcfc7a327a13c719559c7e10209d8c813ee71a4fd230c074a759e7754a51b63
+      json: 9e13ebfcab9b6d1d37056658f296cadb4beace42c1510d21986a20a8063d85e9
+      yaml: e0921d54ad74c41ab78d2968747d136ab9bf476e027dd160cde6215469ff854a
+  asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/00-introduction.adoc@hub:
+    layer: hub
+    format: asciidoc
+    input: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/00-introduction.adoc.input
+    sealed:
+      json: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/00-introduction.adoc.json
+      yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/00-introduction.adoc.yaml
+    sha256:
+      input: cbcfc7a327a13c719559c7e10209d8c813ee71a4fd230c074a759e7754a51b63
+      json: e144c9061ede54ed082bce1a1cefd1dd2ee76206c6b997839844f0795bd9961a
+      yaml: '0492208bf805c8b93bd1821efa55c52d55a5810e434717c68f6ab0f063f25cb4'
+  asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/01-scope.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-fr/01-scope.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-fr/01-scope.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-fr/01-scope.adoc.yaml
+    sha256:
+      input: f54821e62de6da73390d6f65f4f76ffa7cc2ea461a138329ccdc40139114d917
+      json: ddcb40f4a55dbf2075402014132bd62a852705ea9a5885e0e4341a78faefe34f
+      yaml: 4a2f938c9d09a42835a1edc2970e51ad412da3f2c98316fdc0b3dee7245e8a94
+  asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/01-scope.adoc@hub:
+    layer: hub
+    format: asciidoc
+    input: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/01-scope.adoc.input
+    sealed:
+      json: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/01-scope.adoc.json
+      yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/01-scope.adoc.yaml
+    sha256:
+      input: f54821e62de6da73390d6f65f4f76ffa7cc2ea461a138329ccdc40139114d917
+      json: dd9e551ed0ae7952a43ee256c1d00f945f91cc121efee954647f23e1e4f07447
+      yaml: e85b4b72c4f47de7ded74cb1fd80215457da8a6e24454b8d3afdcbe8292d5b1c
+  asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/02-normref.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-fr/02-normref.adoc.input
+    sealed:
+      json: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-fr/02-normref.adoc.json
+      yaml: asciidoc/format-model/roundtrip/corpus/iso/rice2023/sections-fr/02-normref.adoc.yaml
+    sha256:
+      input: c61de18289bf52dc04e49109bd383ea1b733e15dead215a369739dfe36327ce8
+      json: 73d11335167f2e0a52426eedd6f2ce1bdd488d938b03b04dfbcdf2c5a56e9cce
+      yaml: 8016725edc9d358c1ad733f5a156956d922eaa32d1cfad11a291f5a22939cc0f
+  asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/02-normref.adoc@hub:
+    layer: hub
+    format: asciidoc
+    input: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/02-normref.adoc.input
+    sealed:
+      json: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/02-normref.adoc.json
+      yaml: asciidoc/hub/roundtrip/corpus/iso/rice2023/sections-fr/02-normref.adoc.yaml
+    sha256:
+      input: c61de18289bf52dc04e49109bd383ea1b733e15dead215a369739dfe36327ce8
+      json: a00d1dbd9914d329f39aa8cabe082d3ab906dfe25d1ccf0866fbacef7f8a5e23
+      yaml: 4e4a42eeb26fce0bcf2d8eae847258ef49796f94d65fe34cbb886d2822ce3952
   asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/05-sampling.adoc@format-model:
     layer: format-model
     format: asciidoc
