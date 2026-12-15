@@ -57,6 +57,7 @@ module Ceradoc
                 id: element.id,
                 level: element.level,
                 title: create_title(element.title, element.level),
+                attribute_list: section_attribute_list(element),
                 contents: flatten_children(element.children)
               )
             else
@@ -66,6 +67,29 @@ module Ceradoc
                 contents: flatten_children(element.children)
               )
             end
+          end
+
+          # Rebuilds the block-header attribute list from the CoreModel
+          # metadata: `style` as the first positional, then every other
+          # entry as a named attribute (in metadata order), plus the
+          # typed `lang` when present. Returns nil when the section
+          # carried no attribute list.
+          def section_attribute_list(element)
+            meta = element.attributes
+            entries = meta ? meta.entries.to_a : []
+            lang = element.lang
+            return nil if entries.empty? && lang.nil?
+
+            list = Ceradoc::AsciiDoc::Model::AttributeList.new
+            style = meta && meta['style']
+            list.add_positional(style) if style
+            entries.each do |entry|
+              next if entry.key == 'style'
+
+              list.add_named(entry.key, entry.value)
+            end
+            list.add_named('lang', lang) if lang
+            list
           end
 
           # Transforms each CoreModel child and flattens one level so a

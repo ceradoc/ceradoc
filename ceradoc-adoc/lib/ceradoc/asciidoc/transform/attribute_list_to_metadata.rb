@@ -27,8 +27,12 @@ module Ceradoc
           metadata = Ceradoc::CoreModel::Metadata.new
           first_positional = list.positional.first
           metadata['style'] = first_positional.value if first_positional
-          named_role = list.named.find { |n| n.name == 'role' }
-          metadata['role'] = named_role.value.first if named_role&.value&.any?
+          # Every named attribute rides the metadata (in source order) so
+          # the block-header attribute list can be reconstructed on the
+          # way back: `heading=Scope`, `role=...`, and friends.
+          list.named.each do |named|
+            metadata[named.name] = named.value.first.to_s if named.value&.any?
+          end
           metadata
         end
 

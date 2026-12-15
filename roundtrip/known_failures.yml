@@ -34,8 +34,6 @@ asciidoc:edge/attribute-entry: 'triaged: shape-gap (text-partition: adjacent Tex
   split/join boundaries differ after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/body/body-fr.adoc: 'triaged: shape-gap (model-shape:
   children structure differs after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-en/02-normref.adoc: 'triaged: shape-gap
-  (model-shape: attributes structure differs after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/04-specifications.adoc: 'triaged:
   shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
   re-parse)'
@@ -56,13 +54,6 @@ asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ae-annex-e.adoc: 'triaged: sh
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/b0-bibliography.adoc: 'triaged:
   shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
   re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/00-introduction.adoc: 'triaged:
-  shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
-  re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/01-scope.adoc: 'triaged: shape-gap
-  (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/02-normref.adoc: 'triaged: shape-gap
-  (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/03-termdef.adoc: 'triaged: shape-gap
   (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/04-specifications.adoc: 'triaged:

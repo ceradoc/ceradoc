@@ -12,6 +12,7 @@ module Ceradoc
             parts << "\n"
             parts << "#{serialize_child(model.anchor, context)}\n" if model.anchor
             parts << "#{model.attrs.map { |a| serialize_child(a, context) }.join(',')}\n" unless model.attrs.empty?
+            parts << "#{AdocSerializer.serialize(model.attribute_list, context)}\n" if model.attribute_list && !model.attribute_list.empty?
             parts << serialize_child(model.title, context) if model.title
 
             # Process contents — a block stream: blank-line runs at the
