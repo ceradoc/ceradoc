@@ -18,9 +18,24 @@ module Ceradoc
         POLYMORPHIC = { attribute: 'model', class_map: TYPE_TO_CLASS }.freeze
 
         class << self
+          # True once the walk finished; the Declared block strategy's
+          # load-time registration consults it to know whether the
+          # registry it iterates is complete.
+          attr_accessor :serializer_registration_pending
+
           def walk!
             walk_model_tree(Model, [])
             TYPE_TO_CLASS.freeze
+            # The serializer side may have loaded mid-walk (AdocWrap
+            # declarations force it from the Inline layer) and its
+            # load-time registration then saw a partial registry. The
+            # walk's end is the only guaranteed-complete point: resolve
+            # the pending registration only when one was left behind —
+            # a data-lane-only consumer that never touched serializers
+            # pays nothing.
+            return unless serializer_registration_pending
+
+            Serializer::Serializers::Block::Declared.register_declaring_models!
           end
 
           private
