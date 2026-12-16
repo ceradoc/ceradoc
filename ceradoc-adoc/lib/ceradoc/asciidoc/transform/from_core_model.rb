@@ -8,6 +8,7 @@ module Ceradoc
         extend Transform::ListBuilding
         extend Transform::ReviewerBuilding
         extend Transform::VerbatimBuilding
+        extend Transform::InlineBuilding
 
         @registered = false
 
@@ -161,7 +162,7 @@ module Ceradoc
                   rowspan: cell.rowspan,
                   halign: HALIGN_CHARS[cell.alignment],
                   valign: VALIGN_CHARS[cell.vertical_alignment],
-                  style: cell.header ? 'h' : nil
+                  style: cell.header ? 'h' : STYLE_CHARS[cell.style]
                 )
               end
               Ceradoc::AsciiDoc::Model::TableRow.new(
@@ -181,6 +182,15 @@ module Ceradoc
           # (`^` center, etc.), the inverse of TableCell#horizontal_alignment.
           HALIGN_CHARS = { 'left' => '<', 'center' => '^', 'right' => '>' }.freeze
           VALIGN_CHARS = { 'top' => '<', 'middle' => '^', 'bottom' => '>' }.freeze
+          # CoreModel style words (TableCell#style_name) → the AsciiDoc
+          # cell-style characters; `a` (asciidoc-content) cells must keep
+          # their style or the row's cells rejoin on one line and lose
+          # block structure.
+          STYLE_CHARS = {
+            'default' => 'd', 'strong' => 's', 'emphasis' => 'e',
+            'monospace' => 'm', 'asciidoc' => 'a', 'literal' => 'l',
+            'verse' => 'v'
+          }.freeze
 
           # Lists nested inside list items carry depth markers so
           # AsciiDoc reads them as nested rather than sibling lists —
@@ -203,10 +213,20 @@ module Ceradoc
           end
 
           def transform_annotation(annotation)
+            type = annotation.annotation_type.to_s.upcase
+            children = Array(annotation.children)
+            if children.size > 1 || children.any? { |child| !child.is_a?(CoreModel::ParagraphBlock) }
+              attrs = Ceradoc::AsciiDoc::Model::AttributeList.new.tap { |list| list.add_positional(type) }
+              return Ceradoc::AsciiDoc::Model::Block::Example.new(
+                id: annotation.id, title: annotation.title,
+                lines: container_block_lines(annotation), attributes: attrs
+              )
+            end
+
             # Consecutive single-line admonitions need a blank line or
             # the grammar glues them into one annotation (#376).
             Ceradoc::AsciiDoc::Model::Admonition.new(
-              type: annotation.annotation_type.to_s.upcase,
+              type: type,
               content: create_text_elements(annotation.renderable_content),
               line_break: "\n\n"
             )
@@ -410,6 +430,8 @@ module Ceradoc
               )
             when 'hard_line_break'
               Ceradoc::AsciiDoc::Model::Inline::HardLineBreak.new
+            when 'span'
+              span_model(inline, unconstrained: unconstrained)
             else
               # Unhandled format: fall back to text, but keep any
               # nested inline subtree as markup instead of dropping it
@@ -433,7 +455,8 @@ module Ceradoc
             {
               src: image.src, alt: image.alt, title: image.title,
               caption: image.caption, width: image.width, height: image.height,
-              link: image.link, role: image.role
+              link: image.link, role: image.role,
+              line_break: image.inline ? '' : "\n"
             }
           end
 
@@ -443,7 +466,7 @@ module Ceradoc
           # flat string.
           def table_cell_content(cell)
             rc = cell.renderable_content
-            if rc.is_a?(Array) && rc.any?(CoreModel::InlineElement)
+            if rc.is_a?(Array) && rc.any? { |item| !item.is_a?(CoreModel::TextContent) }
               create_text_elements(rc)
             else
               cell.flat_text

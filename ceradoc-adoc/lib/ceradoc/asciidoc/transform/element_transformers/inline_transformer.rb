@@ -23,6 +23,8 @@ module Ceradoc
         # `SystemStackError` naturally — that's Ruby's contract, not a
         # bespoke guard.
         class InlineTransformer
+          POSITIONAL_ATTRIBUTE = 'positional'
+
           class << self
             def transform_inline(inline, format_type)
               klass = Ceradoc::CoreModel::InlineElement.format_type_class(format_type)
@@ -79,10 +81,18 @@ module Ceradoc
             end
 
             def transform_inline_footnote(footnote)
-              parsed_content = ToCoreModel.parse_and_transform_inline(footnote.text.to_s)
+              parsed = ToCoreModel.parse_and_transform_inline(footnote.text.to_s)
+              if parsed.is_a?(Array)
+                content = ToCoreModel.extract_text_content(parsed)
+                children = parsed
+              else
+                content = parsed.to_s
+                children = []
+              end
               Ceradoc::CoreModel::FootnoteElement.new(
                 target: footnote.id,
-                content: parsed_content,
+                content: content,
+                children: children,
                 source_line: footnote.source_line
               )
             end
@@ -135,6 +145,42 @@ module Ceradoc
             # map them to <br>.
             def transform_hard_line_break(_hard_line_break)
               Ceradoc::CoreModel::HardLineBreakElement.new(content: '')
+            end
+
+            # Styled inline span (`[smallcap]#text#`): the attribute list
+            # rides on the CoreModel element's generic attribute bag —
+            # positional entries under the reserved name `positional`,
+            # named entries under their own names (one ElementAttribute per
+            # value so multi-value attributes survive). FromCoreModel
+            # rebuilds the AttributeList from that bag.
+            def transform_span(span)
+              kwargs = {
+                content: span.text.to_s,
+                source_line: span.source_line
+              }
+              constraint = recorded_constraint(span)
+              kwargs[:constraint] = constraint if constraint
+              entries = span_attribute_entries(span.attributes)
+              kwargs[:element_attributes] = entries unless entries.empty?
+              Ceradoc::CoreModel::SpanElement.new(**kwargs)
+            end
+
+            def span_attribute_entries(attributes)
+              return [] unless attributes
+
+              positional = Array(attributes.positional).map do |entry|
+                Ceradoc::CoreModel::ElementAttribute.new(
+                  name: POSITIONAL_ATTRIBUTE, value: entry.value.to_s
+                )
+              end
+              named = Array(attributes.named).flat_map do |entry|
+                Array(entry.value).map do |value|
+                  Ceradoc::CoreModel::ElementAttribute.new(
+                    name: entry.name.to_s, value: value.to_s
+                  )
+                end
+              end
+              positional + named
             end
           end
         end

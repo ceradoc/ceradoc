@@ -65,6 +65,16 @@ module Ceradoc
               title: block.title,
               lines: content_text.split("\n")
             )
+          when :stem
+            # The [stem] cast rides on a pass block (++++ delimiters); the
+            # attribute line is what turns the generic pass back into a
+            # StemBlock on re-parse.
+            Ceradoc::AsciiDoc::Model::Block::Pass.new(
+              id: block.id,
+              title: block.title,
+              lines: content_text.split("\n"),
+              attributes: stem_block_attributes(block)
+            )
           when :listing
             Ceradoc::AsciiDoc::Model::Block::Listing.new(
               id: block.id,
@@ -112,6 +122,13 @@ module Ceradoc
           return false if block.callouts.nil? || block.callouts.empty?
 
           true
+        end
+
+        def stem_block_attributes(block)
+          style = block.language.to_s == 'asciimath' ? 'asciimath' : 'stem'
+          list = Ceradoc::AsciiDoc::Model::AttributeList.new
+          list.add_positional(style)
+          list
         end
       end
     end
