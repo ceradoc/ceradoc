@@ -140,6 +140,9 @@ to_core_model:
   Inline::HardLineBreak:
     transformer: inline
     hook: transform_hard_line_break
+  Inline::Span:
+    transformer: inline
+    hook: transform_span
   Table:
     transformer: table
     hook: transform_table

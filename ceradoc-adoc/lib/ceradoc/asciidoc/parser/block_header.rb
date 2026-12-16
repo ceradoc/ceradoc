@@ -56,11 +56,13 @@ module Ceradoc
         # Section header rule. Asciidoctor does not permit `.Title` on
         # sections — the section heading itself is the title. Sections
         # still accept the same element_id and attribute_blocks slots
-        # that blocks do (`[[anchor]]`, `[appendix]`, `[role=x]`, etc.).
+        # that blocks do (`[[anchor]]`, `[appendix]`, `[role=x]`, etc.),
+        # in either order: the attribute list sometimes sits before the
+        # anchor (`[%inline-header]` then `[[id]]`).
         # @return [Parsanol::Atoms::Base]
         def section_header
-          element_id.maybe >>
-            attribute_blocks.maybe
+          ((element_id >> attribute_blocks.maybe) |
+            (attribute_blocks >> element_id.maybe)).maybe
         end
 
         # One or more consecutive attribute_list + newline sequences, captured

@@ -8,6 +8,8 @@ module Ceradoc
       # Replaces the 50-line transform_inline_content case/when in ToCoreModel.
       # Handles whitespace insertion between adjacent TextElements.
       class InlineTransformVisitor
+        ESCAPABLE_DELIMITERS = '!"#$%&\'()*+,-./:;=?@[]^_`{|}~'
+
         def initialize(to_core_model)
           @to_core_model = to_core_model
         end
@@ -70,7 +72,40 @@ module Ceradoc
             end
             previous = item
           end
-          result
+          merge_escaped_fragments(result)
+        end
+
+        # The parser splits an escaped delimiter into separate inline
+        # fragments (`foo\^bar` → "foo", "^", "bar"). Fold such a run back
+        # into one TextContent so the CoreModel partition matches the
+        # unescaped spelling after a round trip; runs carrying typographic
+        # quote characters stay split (their tokens are semantic quotes).
+        def merge_escaped_fragments(children)
+          groups = children.each_with_object([]) do |child, acc|
+            if child.is_a?(CoreModel::TextContent) && acc.last&.last.is_a?(CoreModel::TextContent)
+              acc.last << child
+            else
+              acc << [child]
+            end
+          end
+          groups.flat_map do |group|
+            if escaped_fragment_group?(group)
+              [CoreModel::TextContent.new(text: group.map(&:text).join)]
+            else
+              group
+            end
+          end
+        end
+
+        def escaped_fragment_group?(group)
+          return false if group.size < 2
+
+          texts = group.map { |child| child.text.to_s }
+          return false if texts.any? { |text| text.match?(/[“”‘’]/) }
+
+          texts.any? do |text|
+            text.length == 1 && ESCAPABLE_DELIMITERS.include?(text)
+          end
         end
 
         # Folds the synthesized soft-break space into the surrounding text

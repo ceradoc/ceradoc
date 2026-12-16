@@ -372,7 +372,7 @@ grammar CeradocAdoc version "0.2.0" {
 
   # ---- section.rb (levels 2..8) ----
   endline_r = ((newline as line_break) / ((!(any_char)) as line_break))
-  section_header = ([(element_id)] [(attribute_blocks)])
+  section_header = [(element_id [(attribute_blocks)] / attribute_blocks [(element_id)])]
 
   section_title_2 = ((((2*8("="))) as level) !("=") [*" "] (text as text) endline_r)
   section_title_3 = ((((3*8("="))) as level) !("=") [*" "] (text as text) endline_r)

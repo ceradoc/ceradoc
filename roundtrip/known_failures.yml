@@ -1,6 +1,4 @@
 ---
-asciidoc:README.adoc: 'triaged: shape-gap (model-shape: lines structure differs after
-  re-parse)'
 asciidoc:ceradoc-plugin-kotoshu/spec/fixtures/sample.adoc: 'triaged: engine-blocked
   (grammar-gap: `.Title` list-title rule missing — the dot line unparses and closes
   the section, and the dot is dropped pre-CoreModel so serialization cannot reproduce
@@ -30,44 +28,10 @@ asciidoc:docs/_references/ruby-methods.adoc: 'triaged: shape-gap (model-shape: t
   structure differs after re-parse)'
 asciidoc:docs/_tutorials/html-conversion.adoc: 'triaged: shape-gap (text-partition:
   adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/body/body-fr.adoc: 'triaged: shape-gap (model-shape:
-  children structure differs after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-en/04-specifications.adoc: 'triaged:
-  shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
-  re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-en/aa-annex-a.adoc: 'triaged: engine-blocked
-  (grammar-gap: a block attribute list before a heading unparses — `[` is dropped
-  and `%inline-header]` becomes a paragraph whose section placement flips; the soft-wrap
-  `lines` partition itself is fixed by canonical lines)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ab-annex-b.adoc: 'triaged: engine-blocked
-  (grammar-gap: a block attribute list before a heading unparses — `[` is dropped
-  and `%inline-header]` becomes a paragraph whose section placement flips; the soft-wrap
-  `lines` partition itself is fixed by canonical lines)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ac-annex-c.adoc: 'triaged: shape-gap
-  (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ae-annex-e.adoc: 'triaged: shape-gap
   (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-en/b0-bibliography.adoc: 'triaged:
-  shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
-  re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/03-termdef.adoc: 'triaged: shape-gap
-  (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/04-specifications.adoc: 'triaged:
-  shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
-  re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/aa-annex-a.adoc: 'triaged: shape-gap
-  (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/ab-annex-b.adoc: 'triaged: shape-gap
-  (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/ac-annex-c.adoc: 'triaged: shape-gap
-  (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/ad-annex-d.adoc: 'triaged: shape-gap
-  (model-shape: content structure differs after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/ae-annex-e.adoc: 'triaged: shape-gap
   (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/b0-bibliography.adoc: 'triaged:
-  shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
-  re-parse)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/04_header/setext_header.text: 'triaged:
   engine-blocked (quote-fold: lazy blockquote continuation lines fold into a top-level
   paragraph whose content keeps the >-stripped text with newlines; the quote provenance

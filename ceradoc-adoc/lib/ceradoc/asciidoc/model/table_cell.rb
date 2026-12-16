@@ -39,7 +39,13 @@ module Ceradoc
 
         # Core attributes
         attribute :id, :string
-        attribute :content, Ceradoc::AsciiDoc::Model::TextElement, collection: true, initialize_empty: true
+        # AsciiDoc-style (`a`) cells may hold blocks/lists alongside text;
+        # dispatch through the shared model-class map on the data lanes.
+        attribute :content,
+                  Ceradoc::AsciiDoc::Model::Base,
+                  collection: true,
+                  initialize_empty: true,
+                  polymorphic_class: true
 
         # Cell format specification attributes
         attribute :colspan, :integer
