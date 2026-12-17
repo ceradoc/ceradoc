@@ -39,11 +39,11 @@ module Ceradoc
 
           case list.marker_type
           when 'ordered'
-            Ceradoc::AsciiDoc::Model::List::Ordered.new(items: items)
+            Ceradoc::AsciiDoc::Model::List::Ordered.new(title: list.title, items: items)
           when 'definition'
-            Ceradoc::AsciiDoc::Model::List::Definition.new(items: items)
+            Ceradoc::AsciiDoc::Model::List::Definition.new(title: list.title, items: items)
           else
-            Ceradoc::AsciiDoc::Model::List::Unordered.new(items: items)
+            Ceradoc::AsciiDoc::Model::List::Unordered.new(title: list.title, items: items)
           end
         end
 

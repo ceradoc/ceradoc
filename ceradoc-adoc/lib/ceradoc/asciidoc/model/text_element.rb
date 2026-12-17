@@ -109,6 +109,7 @@ module Ceradoc
 
         def element_to_s(element)
           case element
+          when Ceradoc::AsciiDoc::Model::TextElement then element.to_s
           when Ceradoc::AsciiDoc::Model::Base then element.to_adoc
           when String then element
           when nil then ''

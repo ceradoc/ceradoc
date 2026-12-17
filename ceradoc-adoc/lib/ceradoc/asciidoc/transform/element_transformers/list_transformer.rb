@@ -17,11 +17,13 @@ module Ceradoc
 
               if marker_type == 'definition'
                 Ceradoc::CoreModel::DefinitionList.new(
+                  title: list.title,
                   items: items,
                   source_line: list.source_line
                 )
               else
                 Ceradoc::CoreModel::ListBlock.new(
+                  title: list.title,
                   marker_type: marker_type,
                   items: items,
                   source_line: list.source_line

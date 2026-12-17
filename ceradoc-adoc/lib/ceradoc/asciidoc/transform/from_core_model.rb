@@ -518,7 +518,7 @@ module Ceradoc
             items = Array(definition_list.items).map do |item|
               transform_definition_item(item, depth)
             end
-            list = Ceradoc::AsciiDoc::Model::List::Definition.new(items: items)
+            list = Ceradoc::AsciiDoc::Model::List::Definition.new(title: definition_list.title, items: items)
             list.delimiter = delimiter
             list
           end

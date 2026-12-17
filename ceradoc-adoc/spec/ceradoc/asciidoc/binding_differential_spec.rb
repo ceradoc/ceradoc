@@ -99,8 +99,16 @@ RSpec.describe 'AsciiDoc bound-vs-unbound differential (M3 binding seam)' do
                 .fetch('model_bindings')
     expect(table['version']).to eq('1.2')
     expect(table['rules'].size).to eq(63)
-    # One binding per table rule, matching its key set exactly.
-    expect(bindings.inflater.bindings.map(&:keys)).to match_array(table['rules'].values.map { |rule| rule.fetch('keys').map(&:to_sym) })
+    # One binding per table rule (optional captures expand the key sets).
+    expected_keys = table['rules'].values.flat_map do |rule|
+      keys = rule.fetch('keys').map(&:to_sym)
+      optional = Array(rule['optional']).map(&:to_sym)
+      required = keys - optional
+      (0..optional.size).flat_map do |n|
+        optional.combination(n).map { |picked| required + picked }
+      end
+    end
+    expect(bindings.inflater.bindings.map(&:keys)).to match_array(expected_keys)
     %i[HeaderRules ListRules InlineRules TextRules BlockRules StructuralRules MiscRules].each do |retired|
       expect(Ceradoc::AsciiDoc::Transformer.const_defined?(retired, false)).to be(false)
     end

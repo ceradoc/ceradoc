@@ -8,9 +8,10 @@ module Ceradoc
           class Definition < Base
             def to_adoc(model, _options = {})
               @model = model
+              _title = @model.title.to_s.empty? ? '' : ".#{@model.title}\n"
               _attrs = @model.attrs.to_adoc(show_empty: false).to_s
               prefix = _attrs.empty? ? '' : "#{_attrs}\n"
-              content = "\n#{prefix}"
+              content = "\n#{_title}#{prefix}"
               @model.items.each do |item|
                 # Pass delimiter to item serialization
                 serialized = serialize_child_with_options(item, delimiter: @model.delimiter)

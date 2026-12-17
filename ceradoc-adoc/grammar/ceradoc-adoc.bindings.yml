@@ -82,28 +82,38 @@ rules:
       key: list
   unordered_list:
     keys: [unordered]
+    optional: [title]
     model: List::Unordered
     children:
       items: unordered
+    captures:
+      title: title
   unordered_list_attrs:
     keys: [attribute_list, unordered]
+    optional: [title]
     model: List::Unordered
     children:
       items: unordered
     captures:
       attrs: attribute_list
+      title: title
   ordered_list:
     keys: [ordered]
+    optional: [title]
     model: List::Ordered
     children:
       items: ordered
+    captures:
+      title: title
   ordered_list_attrs:
     keys: [attribute_list, ordered]
+    optional: [title]
     model: List::Ordered
     children:
       items: ordered
     captures:
       attrs: attribute_list
+      title: title
   dlist_term:
     keys: [dlist_term, delimiter]
     model: null
@@ -119,17 +129,22 @@ rules:
     via: definition_list_item
   definition_list:
     keys: [definition_list]
+    optional: [title]
     model: null
     children:
       items: definition_list
+    captures:
+      title: title
     via: definition_list
   definition_list_attrs:
     keys: [attribute_list, definition_list]
+    optional: [title]
     model: null
     children:
       items: definition_list
     captures:
       attrs: attribute_list
+      title: title
     via: definition_list
   link:
     keys: [link]
