@@ -9,7 +9,6 @@ end
 require 'bundler/setup'
 require 'ceradoc'
 require 'ceradoc/markdown'
-require 'ceradoc/markdown/parser/ast_processor'
 
 # parsanol-ruby#570: after a markdown parse, the NEXT markdown parse in
 # the process loses captures (truncated text at typographic/entity
@@ -80,4 +79,17 @@ end
 
 RSpec.configure do |config|
   config.extend MarkdownExampleHelper
+end
+
+module Ceradoc
+  module Markdown
+    module SpecSupport
+      DSL_DIR = File.expand_path('support/markdown_dsl', __dir__)
+      autoload :AttributeLists, "#{DSL_DIR}/attribute_lists"
+      autoload :ParsanolAtoms, "#{DSL_DIR}/parsanol_atoms"
+      autoload :BlockParser, "#{DSL_DIR}/block_parser"
+      autoload :InlineParser, "#{DSL_DIR}/inline_parser"
+      autoload :MetanormaInlineParser, "#{DSL_DIR}/metanorma_inline_parser"
+    end
+  end
 end

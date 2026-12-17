@@ -163,7 +163,7 @@ grammar CeradocAdoc version "0.2.0" {
 
   # constrained/unstrained marks — content keeps Ruby's .as(:text).repeat(1,1)
   # array wrap (1*1) except where Ruby uses a bare .as
-  bold_constrained = ((!< WORD "*" !("*") (1*1(((1*(!("*" / "\n") any_char))) as text)) "*" !("*") !(WORD)) !("\n" "\n")) as bold_constrained
+  bold_constrained = ((!< WORD "*" !("*") (1*1(((1*(!("*" / "\n") any_char))) as text)) "*" !("*") !(WORD))) as bold_constrained
   bold_unconstrained = (("*" "*" (1*1(((1*(!("*") any_char))) as text)) "*" "*")) as bold_unconstrained
   span_constrained = (attribute_list "#" ((1*(!("#" / "\n") any_char))) as text "#" !("#") !(WORD)) as span_constrained
   span_unconstrained = (attribute_list "#" "#" ((1*(!("#" / "\n") any_char))) as text "#" "#") as span_unconstrained

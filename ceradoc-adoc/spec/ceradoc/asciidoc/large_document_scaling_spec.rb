@@ -29,7 +29,7 @@ RSpec.describe 'Large document scaling (#308)' do
   end
 
   describe 'table cell re-parse through the artifact' do
-    let(:dsl) { parser_module::Base.new }
+    let(:dsl) { parser_module::DslReference.new }
 
     def materialize(&)
       parser_module::TreeMaterializer.convert(yield)

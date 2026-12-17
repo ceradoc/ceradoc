@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-require 'ceradoc/markdown'
 require 'ceradoc'
-require 'ceradoc/markdown/metanorma_inline_parser'
 
 module Ceradoc
   module Markdown
@@ -79,7 +77,7 @@ module Ceradoc
         end
 
         def inline_nodes(text)
-          raw_inline_nodes(MetanormaInlineParser.new.parse(text.to_s))
+          raw_inline_nodes(Parser::Grammar.parse_metanorma_inline(text.to_s))
         end
 
         def raw_inline_nodes(nodes)

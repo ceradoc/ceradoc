@@ -116,11 +116,14 @@ children:
     - type: ParagraphBlock
       source_line: 22
       children:
-      - type: TextContent
-        text: "*Parameters:*"
-      content: "*Parameters:*"
+      - type: BoldElement
+        source_line: 22
+        children: []
+        content: 'Parameters:'
+        constraint: constrained
+      content: 'Parameters:'
       lines:
-      - "*Parameters:*"
+      - 'Parameters:'
       callouts: []
     - type: ListBlock
       source_line: 24
@@ -196,11 +199,14 @@ children:
     - type: ParagraphBlock
       source_line: 38
       children:
-      - type: TextContent
-        text: "*Parameters:*"
-      content: "*Parameters:*"
+      - type: BoldElement
+        source_line: 38
+        children: []
+        content: 'Parameters:'
+        constraint: constrained
+      content: 'Parameters:'
       lines:
-      - "*Parameters:*"
+      - 'Parameters:'
       callouts: []
     - type: ListBlock
       source_line: 40

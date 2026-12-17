@@ -2,6 +2,8 @@
 
 module Ceradoc
   module CoreModel
+    module BaseAttributes; end
+
     # Attributes on Base that reference Base's own subclasses.
     #
     # Declared here, in a reopen, instead of inside base.rb: the direct

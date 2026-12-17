@@ -2,6 +2,8 @@
 
 module Ceradoc
   module CoreModel
+    module Serialization; end
+
     # Polymorphic data-serialization registry (issue #384).
     #
     # CoreModel trees carry heterogeneous children (every `children`-style
@@ -28,8 +30,8 @@ module Ceradoc
     #
     # The tables and mappings are populated by the walker at the bottom of
     # this file, after every subclass constant is registered for autoload
-    # in ../core_model.rb (load-time side effect, hence require_relative
-    # there per repo convention). Adding a new CoreModel class = defining
+    # in ../core_model.rb (load-time side effect triggered through its
+    # autoload entry). Adding a new CoreModel class = defining
     # it (any file, autoloaded) — the walker picks it up with no edits
     # here (OCP), the same contract as ceradoc-mirror's Node registry.
     #

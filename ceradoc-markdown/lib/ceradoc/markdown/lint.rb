@@ -4,9 +4,9 @@ module Ceradoc
   module Markdown
     # Markdown lint rules (#165 follow-up): model-driven checks over
     # the Markdown model tree. Rules self-register into
-    # Ceradoc::Lint.registry when this file is required.
+    # Ceradoc::Lint.registry when this file is loaded.
     module Lint
-      require_relative 'lint/registrations'
+      autoload :Registrations, "#{__dir__}/lint/registrations"
 
       RULES = Registrations::RULES
 

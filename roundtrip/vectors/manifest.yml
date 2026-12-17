@@ -2,11 +2,11 @@
 generated_by: rake roundtrip:vectors:seal
 schema: 1
 counts:
-  format-model/asciidoc: 108
+  format-model/asciidoc: 109
   format-model/markdown: 239
-  hub/asciidoc: 108
+  hub/asciidoc: 109
   hub/markdown: 239
-  total: 694
+  total: 696
 entries:
   asciidoc:README.Docker.adoc@format-model:
     layer: format-model
@@ -479,8 +479,8 @@ entries:
       yaml: asciidoc/format-model/docs/_pages/parsing.adoc.yaml
     sha256:
       input: 89d5f57859e12ecd2b261c83a0f43d6c7350a3467abd05df760bcd6933d7bffa
-      json: 172e53815551142313ae1cfe7d8a26a62aa299c00e2ac6ee1896809953fa3c49
-      yaml: 42070b2ccb82b27a407ee7eda7e1f8b9ade37e3f60f94e536d5d1ad294c59ec6
+      json: 8d9cf25cdfa18119b4344cf717eef4dbbad8b86e93baf97b6ab3d58da7ff5006
+      yaml: ccb5d82dc3d0872461fcda9eb178aee822bdf67112597fa4f6034337120641f5
   asciidoc:docs/_pages/parsing.adoc@hub:
     layer: hub
     format: asciidoc
@@ -490,8 +490,8 @@ entries:
       yaml: asciidoc/hub/docs/_pages/parsing.adoc.yaml
     sha256:
       input: 89d5f57859e12ecd2b261c83a0f43d6c7350a3467abd05df760bcd6933d7bffa
-      json: fc2d869a64389b6581724eeb91884ecdea44fbb511fef53154cb11cfa7378205
-      yaml: d426c1c93a6fc998e1df38dd45d174e333abee84a5000b5a17272cf98b509720
+      json: 8da16d57d664f01a413738a59d13fc97ac0ed9fdd70b8926fa011515c42dccf8
+      yaml: 332804de0590a21757f37aaa09ebee325ca5a8a9a42f22927450333daaf9bf3d
   asciidoc:docs/_pages/serialization.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -501,8 +501,8 @@ entries:
       yaml: asciidoc/format-model/docs/_pages/serialization.adoc.yaml
     sha256:
       input: 285b09f9be44c5fdbd5ac72489e454cd26f8d7a4784a1ec3efae1651dddd5504
-      json: f4c78442024c552524d09a8817615faa555fc6a41002a151ae304eba7da1ab07
-      yaml: f455fc017cad8d183ef83572d483f460fff4a7bb794d34367618757de31c8b00
+      json: f2dc047272f998cbfe073fe6acc1d756ac67dcc4b31862c5b9d34ac0dbf5c249
+      yaml: abe2feb491c7f0cf5c29864621d6243aa132b2828d7b11691a77fbec570d35e3
   asciidoc:docs/_pages/serialization.adoc@hub:
     layer: hub
     format: asciidoc
@@ -512,8 +512,8 @@ entries:
       yaml: asciidoc/hub/docs/_pages/serialization.adoc.yaml
     sha256:
       input: 285b09f9be44c5fdbd5ac72489e454cd26f8d7a4784a1ec3efae1651dddd5504
-      json: 4b1a1e8a91f3fc1958664e55bea4071addc8ce4a44faba64fc3092b98e5117ca
-      yaml: d39a53e0ef7730bcc409e968a5b77c707fb16d8f7831b6dc80e7b80e587559fb
+      json: 0021ff366ff2d136cf5288d9cc2284f36223459a062978767622e7e75ec1a85d
+      yaml: 4252e46c85348ce068f38de7a3ea1f4b595742adc6704f88058ac5a948f44deb
   asciidoc:docs/_pages/transformation.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -545,8 +545,8 @@ entries:
       yaml: asciidoc/format-model/docs/_references/api-reference.adoc.yaml
     sha256:
       input: b2af4b2f4a8781fc951e664e59d609fd239b5fed07a9afe74fecc1cff0995d98
-      json: 75c044adde172ab8d5467bd2bd89934440be3199afb24f5ef5d0a97b42ecebb6
-      yaml: a4059aa964a03e27877478d829e9f8745a1e61bf8cf9d5a5499a7487abd934d2
+      json: 95ec7993e8d73e632bed312ff5fd5d992130da186d22d2128e01c2c5a104d3d8
+      yaml: 321a4f265ee8e640b26679380807e6e9eb0999ba1f07ff0536dd01da5c8b030d
   asciidoc:docs/_references/api-reference.adoc@hub:
     layer: hub
     format: asciidoc
@@ -556,8 +556,8 @@ entries:
       yaml: asciidoc/hub/docs/_references/api-reference.adoc.yaml
     sha256:
       input: b2af4b2f4a8781fc951e664e59d609fd239b5fed07a9afe74fecc1cff0995d98
-      json: cc2fc5839b206b0bc7f6f59dd8e51568570a33b68e4aa36d7030dd49bdf0835d
-      yaml: 925c75ba763256f9e59946fb5b924e5a4ae16b9bb1ab28b90e6d374c30e956aa
+      json: 436a145e06d1e01ced3ef03fcccb8116349e72fd9949f38958bb86aced31a1c2
+      yaml: 39af3bd3d02ebbe61bf6124b7dd814329f7afe00515ef700961b80ea76232c6d
   asciidoc:docs/_references/bindings-hooks-contract.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -734,6 +734,28 @@ entries:
       input: 48fb59a31904cc8475fb55d1494ffe2655dcd509205a50d3dacff9d9ee2a4964
       json: 16a698d1fca01ca26836b420be2f246dbac31fedc11fd16079a892d6ed932075
       yaml: '082e83342389fbf97c74490c37b3dc82fa127e72c8a470f198732a18344c3404'
+  asciidoc:docs/_references/model-classes.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/docs/_references/model-classes.adoc.input
+    sealed:
+      json: asciidoc/format-model/docs/_references/model-classes.adoc.json
+      yaml: asciidoc/format-model/docs/_references/model-classes.adoc.yaml
+    sha256:
+      input: 48325812903d805754701f69aaccfd7018bc3b74da3092c70f35a73d94c59ce9
+      json: 311c42c24a5bcc0e8901d73d12b958627b5644bef598ca0991c17117f7f41a11
+      yaml: ee119f8efc2eec386582f405a1de5965a2fcb035a6d5161694b2904dfac635a3
+  asciidoc:docs/_references/model-classes.adoc@hub:
+    layer: hub
+    format: asciidoc
+    input: asciidoc/hub/docs/_references/model-classes.adoc.input
+    sealed:
+      json: asciidoc/hub/docs/_references/model-classes.adoc.json
+      yaml: asciidoc/hub/docs/_references/model-classes.adoc.yaml
+    sha256:
+      input: 48325812903d805754701f69aaccfd7018bc3b74da3092c70f35a73d94c59ce9
+      json: 4d631c8699c2579633d3be6981f1b82a7a70b859387dfdfc383e9e2bd59c0169
+      yaml: f98586b9f22bc617cdbc6fc2dad1556110f5bf9ae0f1ea816225e14e7110585d
   asciidoc:docs/_references/output-formats.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -743,8 +765,8 @@ entries:
       yaml: asciidoc/format-model/docs/_references/output-formats.adoc.yaml
     sha256:
       input: 53fc6f3d8404a13833c58a03cbdfb8b4e27081d224ec95ee8cbbbffde83d1496
-      json: d01fe2a2ff5bb9a4e8e52523651c22faad655ed9b5eb3e31bcb72beb5e0e9497
-      yaml: cc3482b0a4cc2df23fdc748639a8f94d4e66f83e83aa1550817355786e976fea
+      json: fa96220059ca552f7d373a768c31bbab9c99e53368a001aacc1f7f4bc73ee86b
+      yaml: 15ef3ae6c6176a617d981880ab4d16f37a1bf7a8c7ba12981cf5ad30129f0669
   asciidoc:docs/_references/output-formats.adoc@hub:
     layer: hub
     format: asciidoc
@@ -754,8 +776,8 @@ entries:
       yaml: asciidoc/hub/docs/_references/output-formats.adoc.yaml
     sha256:
       input: 53fc6f3d8404a13833c58a03cbdfb8b4e27081d224ec95ee8cbbbffde83d1496
-      json: e1e02a88848f15d5e38645ee2542ca7fc907feb22d9ef166f11ebb4d120b1856
-      yaml: 9d3af5dcb9d9c0abc8e60a2ff39863253edad5368e7e670b036f46e6f7a672e6
+      json: 522a5524140406ffb720e87ebfd0bdfb5f28acc73ee29ec3c6538f2265dbd666
+      yaml: 349766088e5c8bb5bee0f49f177233be8a594ec12127e35339b764a715cec66f
   asciidoc:docs/_references/ruby-methods.adoc@format-model:
     layer: format-model
     format: asciidoc

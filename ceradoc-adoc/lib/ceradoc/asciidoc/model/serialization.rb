@@ -13,12 +13,11 @@ module Ceradoc
       # to ensure the format is registered early.
       #
       module Serialization
-        # Load all serialization components eagerly (they're small and interdependent)
-        require_relative 'serialization/errors'
-        require_relative 'serialization/asciidoc_adapter'
-        require_relative 'serialization/asciidoc_mapping_rule'
-        require_relative 'serialization/asciidoc_mapping'
-        require_relative 'serialization/asciidoc_transform'
+        autoload :Errors, "#{__dir__}/serialization/errors"
+        autoload :AsciidocAdapter, "#{__dir__}/serialization/asciidoc_adapter"
+        autoload :AsciidocMappingRule, "#{__dir__}/serialization/asciidoc_mapping_rule"
+        autoload :AsciidocMapping, "#{__dir__}/serialization/asciidoc_mapping"
+        autoload :AsciidocTransform, "#{__dir__}/serialization/asciidoc_transform"
 
         # Register the asciidoc format with Lutaml::Model
         # This enables the `asciidoc do ... end` DSL in model classes

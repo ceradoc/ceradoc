@@ -17,12 +17,15 @@ module Ceradoc
     autoload :InputConfig, 'ceradoc/html/input_config'
     autoload :Cleaner, 'ceradoc/html/cleaner'
     autoload :Errors, 'ceradoc/html/errors'
+    autoload :VERSION, 'ceradoc/html/version'
     autoload :Plugin, 'ceradoc/html/plugin'
     autoload :Postprocessor, 'ceradoc/html/postprocessor'
     autoload :Converters, 'ceradoc/html/converters'
     autoload :HtmlConverter, 'ceradoc/html/html_converter'
     # Registration side effect: loading registers rules into Ceradoc::Lint.registry.
     autoload :Lint, 'ceradoc/html/lint'
+    # Registration side effect: loading registers reference materializers.
+    autoload :ReferenceMaterializers, 'ceradoc/html/reference_materializers'
 
     def self.input_config
       @input_config ||= InputConfig.new
@@ -56,7 +59,8 @@ module Ceradoc
     autoload :TitleText, 'ceradoc/html/title_text'
 
     # Drop layer — self-registering drops loaded via parent namespace file
-    require_relative 'html/drop'
+    autoload :Drop, 'ceradoc/html/drop'
+    const_get(:Drop)
 
     # FrontmatterBlock -> <meta> tag mapping (HTML-specific concern)
     autoload :FrontmatterMeta, 'ceradoc/html/frontmatter_meta'
@@ -72,7 +76,8 @@ module Ceradoc
     autoload :TemplateLocator, 'ceradoc/html/template_locator'
     autoload :TemplateConfig, 'ceradoc/html/template_config'
     # Side-effect: registers Liquid filters on load
-    require_relative 'html/template_helpers'
+    autoload :TemplateFilters, 'ceradoc/html/template_helpers'
+    const_get(:TemplateFilters)
     autoload :Renderer, 'ceradoc/html/renderer'
     autoload :LayoutRenderer, 'ceradoc/html/layout_renderer'
     autoload :Builder, 'ceradoc/html/builder'
@@ -241,6 +246,5 @@ Ceradoc.register_format(:html, Ceradoc::Html,
                         aliases: %w[html htm],
                         extensions: %w[.html .htm])
 
-# Reference materializers for format: :html. Required (not autoloaded)
-# because registration is a load-time side effect, like register_format.
-require 'ceradoc/html/reference_materializers'
+# Trigger the reference-materializer registration side effect.
+Ceradoc::Html.const_get(:ReferenceMaterializers)

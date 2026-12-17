@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'ceradoc/asciidoc'
-
 module Ceradoc
   module AsciiDoc
     # Distinguishes authored section anchors from generic frontend-generated IDs.

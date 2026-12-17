@@ -1,11 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'base'
-require_relative 'github'
-require_relative 'gfm_alert'
-require_relative 'container'
-require_relative 'html'
-
 module Ceradoc
   module Markdown
     class Serializer

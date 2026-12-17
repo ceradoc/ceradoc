@@ -4,7 +4,7 @@ require 'spec_helper'
 require 'ceradoc/asciidoc/parser/base'
 
 RSpec.describe Ceradoc::AsciiDoc::Parser::RuleDispatcher do
-  let(:parser_class) { Ceradoc::AsciiDoc::Parser::Base }
+  let(:parser_class) { Ceradoc::AsciiDoc::Parser::DslReference }
 
   describe '.apply' do
     it 'is idempotent — re-applying does not double-wrap' do

@@ -8,12 +8,7 @@ module Ceradoc
     module Parser
       # The compiled PARG artifact for the block grammar
       # (grammar/ceradoc-markdown.parg is the single source of truth).
-      # The Ruby-DSL BlockParser stays as the parity reference.
       module Grammar
-        # Load-time side effect (sanctioned require_relative exception):
-        # the artifact resolves its custom atoms by constant name.
-        require_relative 'grammar_runtime'
-
         GRAMMAR_DIR = File.expand_path('../../../../grammar', __dir__)
         SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-markdown.parg')
         ARTIFACT_PATH = File.join(GRAMMAR_DIR, 'ceradoc-markdown.artifact.json')
@@ -21,6 +16,7 @@ module Ceradoc
 
         class << self
           def artifact
+            Parser.const_get(:Nesting)
             @artifact ||= Parsanol::PARG::Artifact.load(ARTIFACT_PATH)
           end
 
@@ -28,6 +24,22 @@ module Ceradoc
           # produces (slices intact).
           def parse(input, **)
             artifact.parse('document', input, **)
+          end
+
+          # Parse inline markdown through the PARG inline entry, then run
+          # the AST-phase inline normalisation (entity/code capture decoding
+          # and CommonMark emphasis resolution).
+          def parse_inline(input, **)
+            postprocess_inline(artifact.parse('inline', input, **))
+          end
+
+          # Parse Metanorma-flavoured inline markdown (semantic links/images).
+          def parse_metanorma_inline(input, **)
+            postprocess_inline(artifact.parse('metanorma_inline', input, **))
+          end
+
+          def postprocess_inline(raw)
+            InlinePostProcessor.process(raw)
           end
 
           # A named rule's atom, for the custom atoms that apply

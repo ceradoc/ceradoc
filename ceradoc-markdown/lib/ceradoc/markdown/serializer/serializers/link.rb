@@ -1,8 +1,5 @@
 # frozen_string_literal: true
 
-require_relative '../element_serializer'
-require_relative '../strategies/autolink/registry'
-
 module Ceradoc
   module Markdown
     class Serializer

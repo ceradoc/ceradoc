@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'base'
-
 module Ceradoc
   module Markdown
     # Hard line break — forces a line break within a paragraph, distinct

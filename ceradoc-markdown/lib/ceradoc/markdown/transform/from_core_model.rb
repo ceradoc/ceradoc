@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'correspondence'
-
 require 'cgi'
 
 module Ceradoc

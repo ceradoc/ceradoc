@@ -39,8 +39,8 @@ RSpec.describe 'Markdown ruby-vs-native block-engine differential' do
 
   corpus.each do |name, input|
     it "parses '#{name}' to identical trees on both engines" do
-      ruby_tree = Ceradoc::Markdown::Parser::BlockParser.new.parse(input, mode: :ruby)
-      native_tree = Ceradoc::Markdown::Parser::BlockParser.new.parse(input, mode: :native)
+      ruby_tree = Ceradoc::Markdown::SpecSupport::BlockParser.new.parse(input, mode: :ruby)
+      native_tree = Ceradoc::Markdown::SpecSupport::BlockParser.new.parse(input, mode: :native)
       expect(native_tree).to eq(ruby_tree)
     end
   end

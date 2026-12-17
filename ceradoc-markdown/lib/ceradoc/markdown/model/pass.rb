@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'base'
-
 module Ceradoc
   module Markdown
     # Pass block — raw content passed through verbatim, never rendered as

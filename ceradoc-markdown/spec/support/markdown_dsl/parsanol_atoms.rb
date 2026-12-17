@@ -4,7 +4,7 @@ require 'parsanol'
 
 module Ceradoc
   module Markdown
-    module Parser
+    module SpecSupport
       # DSL surface for the Markdown parser. The custom atoms this
       # module once carried (Output, DynamicOutput, Lookbehind) are
       # retired: fixed-yield sites use Atoms::Constant, callable

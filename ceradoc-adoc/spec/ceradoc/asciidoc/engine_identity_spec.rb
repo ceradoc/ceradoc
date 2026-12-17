@@ -10,7 +10,7 @@ RSpec.describe 'AsciiDoc engine identity' do
   it 'parses through the Parsanol surface' do
     parser = Ceradoc::AsciiDoc::Parser::Base.new
     expect(parser).to respond_to(:parse)
-    expect(parser).to be_native_expressible
+    expect(parser.parse('== H', mode: :native)).to include(:document)
   end
 
   it 'has the native engine available (fails under REQUIRE_NATIVE=1)' do

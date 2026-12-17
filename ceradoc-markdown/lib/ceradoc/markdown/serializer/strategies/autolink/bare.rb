@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'angle'
-
 module Ceradoc
   module Markdown
     class Serializer

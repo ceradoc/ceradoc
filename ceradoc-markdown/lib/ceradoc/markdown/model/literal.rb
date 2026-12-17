@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'base'
-
 module Ceradoc
   module Markdown
     # Literal block — preformatted text with no syntax highlighting and

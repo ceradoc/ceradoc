@@ -1,5 +1,5 @@
 require 'spec_helper'
-require 'ceradoc/asciidoc/parser/block_assembler'
+require_relative '../../../support/adoc_legacy/block_assembler'
 
 RSpec.describe Ceradoc::AsciiDoc::Parser::BlockAssembler do
   describe '.assemble' do

@@ -3,8 +3,6 @@
 module Ceradoc
   module Markdown
     module Parser
-      autoload :InlineParser, "#{__dir__}/inline_parser"
-
       # Post-processes the AST produced by BlockParser.
       #
       # This processor handles:

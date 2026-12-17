@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 require 'ceradoc'
-require_relative 'correspondence'
-
 module Ceradoc
   module Markdown
     module Transform

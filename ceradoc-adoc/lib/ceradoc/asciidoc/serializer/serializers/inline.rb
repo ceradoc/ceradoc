@@ -18,7 +18,6 @@ module Ceradoc
           autoload :Span, 'ceradoc/asciidoc/serializer/serializers/inline/span'
           autoload :Stem, 'ceradoc/asciidoc/serializer/serializers/inline/stem'
           autoload :Strikethrough, 'ceradoc/asciidoc/serializer/serializers/inline/strikethrough'
-          autoload :Underline, 'ceradoc/asciidoc/serializer/serializers/inline/underline'
         end
       end
     end

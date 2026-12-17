@@ -206,7 +206,15 @@ sections:
       - model: TextElement
         source_line: 40
         content:
-        - "*Parameters:*"
+        - model: Inline::Bold
+          source_line: 40
+          content:
+          - model: TextElement
+            source_line: 40
+            content:
+            - 'Parameters:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false
@@ -486,7 +494,15 @@ sections:
       - model: TextElement
         source_line: 52
         content:
-        - "*Examples:*"
+        - model: Inline::Bold
+          source_line: 52
+          content:
+          - model: TextElement
+            source_line: 52
+            content:
+            - 'Examples:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false
@@ -628,7 +644,15 @@ sections:
       - model: TextElement
         source_line: 82
         content:
-        - "*Parameters:*"
+        - model: Inline::Bold
+          source_line: 82
+          content:
+          - model: TextElement
+            source_line: 82
+            content:
+            - 'Parameters:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false
@@ -927,7 +951,15 @@ sections:
       - model: TextElement
         source_line: 96
         content:
-        - "*Examples:*"
+        - model: Inline::Bold
+          source_line: 96
+          content:
+          - model: TextElement
+            source_line: 96
+            content:
+            - 'Examples:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false
@@ -1036,7 +1068,15 @@ sections:
       - model: TextElement
         source_line: 119
         content:
-        - "*Parameters:*"
+        - model: Inline::Bold
+          source_line: 119
+          content:
+          - model: TextElement
+            source_line: 119
+            content:
+            - 'Parameters:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false
@@ -1298,7 +1338,15 @@ sections:
       - model: TextElement
         source_line: 131
         content:
-        - "*Examples:*"
+        - model: Inline::Bold
+          source_line: 131
+          content:
+          - model: TextElement
+            source_line: 131
+            content:
+            - 'Examples:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false
@@ -3108,7 +3156,15 @@ sections:
       - model: TextElement
         source_line: 416
         content:
-        - "*Parameters:*"
+        - model: Inline::Bold
+          source_line: 416
+          content:
+          - model: TextElement
+            source_line: 416
+            content:
+            - 'Parameters:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false
@@ -3185,7 +3241,15 @@ sections:
       - model: TextElement
         source_line: 422
         content:
-        - "*Examples:*"
+        - model: Inline::Bold
+          source_line: 422
+          content:
+          - model: TextElement
+            source_line: 422
+            content:
+            - 'Examples:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false

@@ -16,10 +16,9 @@ module Ceradoc
 end
 
 # Autoload version and parse error
-require_relative 'asciidoc/version'
-
 module Ceradoc
   module AsciiDoc
+    autoload :VERSION, "#{__dir__}/asciidoc/version"
     autoload :ParseError, "#{__dir__}/asciidoc/parse_error"
   end
 end
@@ -39,6 +38,9 @@ module Ceradoc
     autoload :Serializer, "#{__dir__}/asciidoc/serializer"
     autoload :Transform, "#{__dir__}/asciidoc/transform"
     autoload :Builder, "#{__dir__}/asciidoc/builder"
+    autoload :MetanormaInput, "#{__dir__}/asciidoc/metanorma_input"
+    # Registration is a load-time side effect.
+    autoload :ReferenceMaterializers, "#{__dir__}/asciidoc/reference_materializers"
   end
 end
 
@@ -173,6 +175,5 @@ Ceradoc.register_format(:asciidoc, Ceradoc::AsciiDoc,
 # This alias is provided for legacy code that hasn't been updated
 Ceradoc::Model = Ceradoc::AsciiDoc::Model unless defined?(Ceradoc::Model)
 
-# Reference materializers for format: :asciidoc. Required (not autoloaded)
-# because registration is a load-time side effect, like register_format.
-require 'ceradoc/asciidoc/reference_materializers'
+# Trigger the reference-materializer registration side effect.
+Ceradoc::AsciiDoc.const_get(:ReferenceMaterializers)

@@ -138,7 +138,15 @@ sections:
       - model: TextElement
         source_line: 22
         content:
-        - "*Parameters:*"
+        - model: Inline::Bold
+          source_line: 22
+          content:
+          - model: TextElement
+            source_line: 22
+            content:
+            - 'Parameters:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false
@@ -285,7 +293,15 @@ sections:
       - model: TextElement
         source_line: 38
         content:
-        - "*Parameters:*"
+        - model: Inline::Bold
+          source_line: 38
+          content:
+          - model: TextElement
+            source_line: 38
+            content:
+            - 'Parameters:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false

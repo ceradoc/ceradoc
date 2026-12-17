@@ -24,7 +24,7 @@ RSpec.describe 'ceradoc-markdown.parg artifact parity with the Ruby DSL block gr
 
   # The reference is the DSL grammar under the Ruby engine.
   def dsl(input)
-    Ceradoc::Markdown::Parser::BlockParser.new.parse(input, mode: :ruby)
+    Ceradoc::Markdown::SpecSupport::BlockParser.new.parse(input, mode: :ruby)
   end
 
   def self.fixture_paths
@@ -69,13 +69,13 @@ RSpec.describe 'ceradoc-markdown.parg artifact parity with the Ruby DSL block gr
       "  ```\n  a\n    b\n  ```\n"
     ].each do |input|
       it "keeps fenced content indentation for #{input.inspect}" do
-        native = Ceradoc::Markdown::Parser::BlockParser.new.parse(input, mode: :native)
+        native = Ceradoc::Markdown::SpecSupport::BlockParser.new.parse(input, mode: :native)
         expect(normalize(native)).to eq(normalize(grammar.parse(input)))
       end
     end
 
     it 'keeps content indentation in an unindented fenced block' do
-      tree = normalize(Ceradoc::Markdown::Parser::BlockParser.new.parse("~~~\na\n  b\n~~~\n", mode: :native))
+      tree = normalize(Ceradoc::Markdown::SpecSupport::BlockParser.new.parse("~~~\na\n  b\n~~~\n", mode: :native))
       expect(tree).to eq([{ code_block: [{ ln: 'a' }, { ln: '  b' }] }])
     end
   end

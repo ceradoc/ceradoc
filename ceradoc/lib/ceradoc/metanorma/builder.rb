@@ -22,7 +22,7 @@ module Ceradoc
         'xref' => ['xref', C::Inline::XrefElement]
       }.freeze
 
-      require_relative 'block_builder'
+      autoload :BlockBuilder, "#{__dir__}/block_builder"
       include BlockBuilder
 
       def self.build(document, root_class: ::Metanorma::Standoc::Document::Root)
@@ -56,7 +56,6 @@ module Ceradoc
         iso_root = defined?(::Metanorma::Iso::Document::Root) && root_class <= ::Metanorma::Iso::Document::Root
         return self unless iso_root || (iso && sections_type(root_class) == iso)
 
-        require_relative 'iso_builder'
         IsoBuilder
       end
 
@@ -73,10 +72,8 @@ module Ceradoc
                    end
         parsed = frontend.parse(source)
         core = if format.to_sym == :markdown
-                 require 'ceradoc/markdown/metanorma_input'
                  Ceradoc::Markdown::MetanormaInput.transform(parsed)
                else
-                 require 'ceradoc/asciidoc/metanorma_input'
                  Ceradoc::AsciiDoc::MetanormaInput.transform(parsed)
                end
         if parsed.frontmatter && !parsed.frontmatter.strip.empty?

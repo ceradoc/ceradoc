@@ -51,7 +51,8 @@ module Ceradoc
   # @see Ceradoc::TransformationError Model transformation errors
   # @see Ceradoc::UnsupportedFormatError Unsupported format errors
 
-  class << self
+  # Facade module extended onto Ceradoc by lib/ceradoc.rb.
+  module Facade
     # ---- Format registry (delegates to FormatCatalog) ----
 
     def registry = FormatCatalog.registry
@@ -134,32 +135,6 @@ module Ceradoc
       end
     end
   end
-
-  autoload :Error, "#{__dir__}/errors"
-  autoload :UnsupportedFormatError, "#{__dir__}/errors"
-  autoload :Version, "#{__dir__}/version"
-  autoload :Logger, "#{__dir__}/logger"
-  autoload :Hooks, "#{__dir__}/hooks"
-  autoload :Query, "#{__dir__}/query"
-  autoload :Validation, "#{__dir__}/validation"
-  autoload :Configurable, "#{__dir__}/configurable"
-  autoload :FormatModule, "#{__dir__}/format_module"
-  autoload :CoreModel, "#{__dir__}/core_model"
-  autoload :Registry, "#{__dir__}/registry"
-  autoload :Visitor, "#{__dir__}/visitor"
-  autoload :PerformanceRegression, "#{__dir__}/performance_regression"
-  autoload :IncludeResolver, "#{__dir__}/include_resolver"
-  autoload :IncludeSelectors, "#{__dir__}/include_selectors"
-  autoload :ResolveIncludes, "#{__dir__}/resolve_includes"
-  autoload :ResolveEmbeds, "#{__dir__}/resolve_embeds"
-  autoload :SourceGraph, "#{__dir__}/source_graph"
-  autoload :Incremental, "#{__dir__}/incremental"
-  autoload :Lint, "#{__dir__}/lint"
-  autoload :Pipeline, "#{__dir__}/pipeline"
-  autoload :FormatCatalog, "#{__dir__}/format_catalog"
-  autoload :Introspection, "#{__dir__}/introspection"
-  autoload :Dispatch, "#{__dir__}/dispatch"
-  autoload :Reference, "#{__dir__}/reference"
 end
 
 # Format gems self-register via Ceradoc.register_format when they are required.

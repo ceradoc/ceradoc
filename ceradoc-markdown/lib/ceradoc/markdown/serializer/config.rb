@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'flavor'
-
 module Ceradoc
   module Markdown
     class Serializer

@@ -33,8 +33,9 @@ module Ceradoc
     autoload :MarkReverseBuilder, "#{__dir__}/mirror/mark_reverse_builder"
     autoload :HandlerRegistry, "#{__dir__}/mirror/handler_registry"
     autoload :Handlers, "#{__dir__}/mirror/handlers"
-    # MirrorJsonFormat and MirrorYamlFormat are loaded via require in
-    # ceradoc-mirror.rb (side-effect: register_format calls).
+    # Registration side effect: loading registers the format with Ceradoc.
+    autoload :MirrorJsonFormat, "#{__dir__}/mirror/mirror_json_format"
+    autoload :MirrorYamlFormat, "#{__dir__}/mirror/mirror_yaml_format"
 
     # Build the default handler registry with all built-in handlers.
     #
