@@ -7,8 +7,8 @@ module Ceradoc
         # Match a single style name case-insensitively. Each character
         # class `[Xx]` lets the same alternation accept +note+, +Note+,
         # and +NOTE+ without three separate str() branches per style.
-        def case_insensitive_str(s)
-          s.chars.reduce(nil) do |acc, ch|
+        def case_insensitive_str(string)
+          string.chars.reduce(nil) do |acc, ch|
             node = match("[#{ch.upcase}#{ch.downcase}]")
             acc.nil? ? node : (acc >> node)
           end

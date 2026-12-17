@@ -12,8 +12,8 @@ module Ceradoc
         rule(:unicode_whitespace) { match["\\p{Zs}\t\r\n\f"] | any.absent? }
         rule(:unicode_punctuation) { match['\\p{P}\\p{S}'] }
 
-        def unicode_codepoint(base, s)
-          i = s.to_s.to_i(base)
+        def unicode_codepoint(base, string)
+          i = string.to_s.to_i(base)
           return "\uFFFD" if i.zero?
 
           i.chr(Encoding::UTF_8)
@@ -21,24 +21,24 @@ module Ceradoc
           "\uFFFD"
         end
 
-        def unicode_dec(s)
-          unicode_codepoint(10, s)
+        def unicode_dec(string)
+          unicode_codepoint(10, string)
         end
 
-        def unicode_hex(s)
-          unicode_codepoint(16, s)
+        def unicode_hex(string)
+          unicode_codepoint(16, string)
         end
 
-        def lookup_entity(s)
-          Ceradoc::Markdown::Parser::HTML_ENTITIES[s.to_s] || "&#{s};"
+        def lookup_entity(string)
+          Ceradoc::Markdown::Parser::HTML_ENTITIES[string.to_s] || "&#{string};"
         end
 
-        def process_code(s)
-          s = s.to_s
-          s.tr!("\n", ' ')
-          return s.slice(1, s.length - 2) if s.length > 2 && s.start_with?(' ') && s.end_with?(' ')
+        def process_code(string)
+          string = string.to_s
+          string.tr!("\n", ' ')
+          return string.slice(1, string.length - 2) if string.length > 2 && string.start_with?(' ') && string.end_with?(' ')
 
-          s
+          string
         end
 
         rule(:escape) { str('\\').ignore >> match["!\"#$%&'\\(\\)*+,\\-./:;<=>?@\\[\\\\\\]\\^_`\\{\\|\\}~"] }

@@ -112,8 +112,8 @@ module Ceradoc
             line_ending_or_eof
         end
 
-        def thematic_break_char(c)
-          (str(c) >> whitespace.repeat).repeat(3)
+        def thematic_break_char(char)
+          (str(char) >> whitespace.repeat).repeat(3)
         end
 
         rule(:thematic_break) do
