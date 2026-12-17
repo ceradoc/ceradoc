@@ -58,7 +58,8 @@ module Ceradoc
 
     # Load-order side effect: reopens Base for subclass-typed attributes
     # (see core_model/base_attributes.rb).
-    require_relative 'core_model/base_attributes'
+    autoload :BaseAttributes, "#{__dir__}/core_model/base_attributes"
+    const_get(:BaseAttributes)
     autoload :FrontmatterBlock, "#{__dir__}/core_model/frontmatter"
     autoload :Footnote, "#{__dir__}/core_model/footnote"
     autoload :FootnoteReference, "#{__dir__}/core_model/footnote"
@@ -100,9 +101,9 @@ module Ceradoc
     # Data-serialization registry + generated mappings (issue #384).
     # Load-time side effect (populates CoreModel::TYPE_TO_CLASS /
     # POLYMORPHIC and declares key_value/xml mappings for every Base
-    # subclass above), so require_relative per repo convention — it must
-    # run after every autoload entry above is registered, because the
-    # walker const_gets each model constant.
-    require_relative 'core_model/serialization'
+    # subclass above) — it must run after every autoload entry above is
+    # registered, because the walker const_gets each model constant.
+    autoload :Serialization, "#{__dir__}/core_model/serialization"
+    const_get(:Serialization)
   end
 end

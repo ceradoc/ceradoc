@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'base'
-
 module Ceradoc
   module Markdown
     # Sidebar block — a tangential aside, visually distinct from main flow.

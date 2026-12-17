@@ -8,6 +8,8 @@ module Ceradoc
       autoload :ElementRegistry, "#{__dir__}/serializer/element_registry"
       autoload :FallbackSerializer, "#{__dir__}/serializer/fallback_serializer"
       autoload :Formatter, "#{__dir__}/serializer/formatter"
+      autoload :SerializationContext, "#{__dir__}/serializer/serialization_context"
+      autoload :Registrations, "#{__dir__}/serializer/registrations"
       autoload :SpacingStrategy, "#{__dir__}/serializer/spacing_strategy"
 
       class << self
@@ -43,6 +45,7 @@ module Ceradoc
         autoload :CommentLine, 'ceradoc/asciidoc/serializer/serializers/comment_line'
         autoload :Document, 'ceradoc/asciidoc/serializer/serializers/document'
         autoload :DocumentAttributes, 'ceradoc/asciidoc/serializer/serializers/document_attributes'
+        autoload :Embed, 'ceradoc/asciidoc/serializer/serializers/embed'
         autoload :Highlight, 'ceradoc/asciidoc/serializer/serializers/highlight'
         autoload :Include, 'ceradoc/asciidoc/serializer/serializers/include'
         autoload :LineBreak, 'ceradoc/asciidoc/serializer/serializers/line_break'
@@ -70,4 +73,4 @@ module Ceradoc
 end
 
 # Load registrations last (triggers autoload of all serializers)
-require_relative 'serializer/registrations'
+Ceradoc::AsciiDoc::Serializer.const_get(:Registrations)

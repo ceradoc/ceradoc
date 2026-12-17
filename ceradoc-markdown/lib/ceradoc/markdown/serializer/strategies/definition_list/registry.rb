@@ -1,9 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'base'
-require_relative 'flat'
-require_relative 'nested_html'
-
 module Ceradoc
   module Markdown
     class Serializer

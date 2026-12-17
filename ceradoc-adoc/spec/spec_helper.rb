@@ -23,3 +23,6 @@ RSpec.configure do |config|
   config.filter_run :focus
   config.run_all_when_everything_filtered = true
 end
+
+Ceradoc::AsciiDoc::Parser.autoload(:DslReference, File.expand_path('support/adoc_dsl_parser', __dir__))
+Ceradoc::AsciiDoc::Parser::DslReference

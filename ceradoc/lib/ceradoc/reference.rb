@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'ceradoc/errors'
-
 module Ceradoc
   # Unified content-graph reference resolution.
   #

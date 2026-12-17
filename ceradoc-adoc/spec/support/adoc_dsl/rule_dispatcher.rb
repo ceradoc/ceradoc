@@ -60,9 +60,13 @@ module Ceradoc
           # @return [Hash{Symbol => Array<Module>}]
           def collect_rule_names
             parser_constants = Parser.constants - %i[Base Cache FixFiles RuleDispatcher
-                                                     PositionedString TreeMaterializer]
+                                                     PositionedString TreeMaterializer
+                                                     DslReference]
             parser_constants.each_with_object({}) do |const, acc|
-              Parser.const_get(const).instance_methods(false).each do |name|
+              parser_module = Parser.const_get(const)
+              next unless parser_module.is_a?(Module)
+
+              parser_module.instance_methods(false).each do |name|
                 acc[name] ||= []
                 acc[name] << const
               end

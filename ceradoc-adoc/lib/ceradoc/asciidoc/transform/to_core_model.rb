@@ -108,25 +108,18 @@ module Ceradoc
             DelimiterMapping::CHAR_TO_SEMANTIC[char] || :open
           end
 
-          # Reused parser/transformer for inline re-parsing: Parsanol's
-          # VM program cache is keyed by atom identity, so a fresh parser
-          # per call recompiled the grammar every time (see also
-          # Transformer::TableCellBuilder).
-          def inline_reparse
-            @inline_reparse ||= [
-              Ceradoc::AsciiDoc::Parser::Base.new,
-              Ceradoc::AsciiDoc::Transformer.new
-            ]
+          # Reused transformer for inline re-parsing (the grammar itself is
+          # parsed by the PARG artifact through GrammarBackend).
+          def inline_transformer
+            @inline_transformer ||= Ceradoc::AsciiDoc::Transformer.new
           end
 
           def parse_inline_text(raw_text)
             return [] if raw_text.nil? || raw_text.to_s.strip.empty?
 
             text = raw_text.to_s
-            parser, transformer = inline_reparse
-
-            parsed = parser.text_any.parse(text)
-            result = transformer.apply({ text: parsed })
+            parsed = Ceradoc::AsciiDoc::Parser::GrammarBackend.parse_entry('text_any', text)
+            result = inline_transformer.apply({ text: parsed })
 
             case result
             when Ceradoc::AsciiDoc::Model::TextElement

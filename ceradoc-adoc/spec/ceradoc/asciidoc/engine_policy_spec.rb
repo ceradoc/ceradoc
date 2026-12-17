@@ -5,12 +5,9 @@ require 'spec_helper'
 RSpec.describe 'AsciiDoc engine policy' do
   it 'parses on the native engine by default' do
     parser = Ceradoc::AsciiDoc::Parser::Base.new
-    expect(parser).to be_native_expressible
-    # Flipped with parsanol >= 1.3.73 (crate 0.13.2): tree parity is
-    # complete (engine_differential_spec, incl. tables) and the table
-    # grammar's catastrophic native backtracking is fixed
-    # (parsanol-rs#174). The Ruby engine stays available via
-    # mode: :ruby and remains the parity reference.
+    # The runtime parser is the PARG artifact (native by default); the
+    # Ruby engine stays available via mode: :ruby and remains the parity
+    # reference (engine_differential_spec, incl. tables).
     tree = parser.parse('== H')
     expect(tree).to include(:document)
   end

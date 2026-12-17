@@ -49,6 +49,24 @@ grammar CeradocMarkdown version "0.1.0" {
   custom bq_scope = "Ceradoc::Markdown::Parser::Nesting::BlockQuoteScope"
   custom p_scope = "Ceradoc::Markdown::Parser::Nesting::ParagraphScope"
 
+  # ---- inline grammar atoms (inline_parser.rb PARG port) ----
+  custom u_ws_char = "Ceradoc::Markdown::Parser::Inline::UnicodeWSChar"
+  custom u_punct_char = "Ceradoc::Markdown::Parser::Inline::UnicodePunctChar"
+  custom lb_any = "Ceradoc::Markdown::Parser::Inline::LBAny"
+  custom lb_any_neg = "Ceradoc::Markdown::Parser::Inline::LBAnyNeg"
+  custom lb_ws = "Ceradoc::Markdown::Parser::Inline::LBUnicodeWS"
+  custom lb_ws_neg = "Ceradoc::Markdown::Parser::Inline::LBUnicodeWSNeg"
+  custom lb_punct = "Ceradoc::Markdown::Parser::Inline::LBUnicodePunct"
+  custom lb_punct_neg = "Ceradoc::Markdown::Parser::Inline::LBUnicodePunctNeg"
+  custom lb_wspunct = "Ceradoc::Markdown::Parser::Inline::LBUnicodeWSPunct"
+  custom nul_byte = "Ceradoc::Markdown::Parser::Inline::NulByte"
+  custom code_span_atom = "Ceradoc::Markdown::Parser::Inline::CodeSpan"
+  custom ign_backslash = "Ceradoc::Markdown::Parser::Inline::IgnBackslash"
+  custom ign_amp_hash = "Ceradoc::Markdown::Parser::Inline::IgnAmpHash"
+  custom ign_amp = "Ceradoc::Markdown::Parser::Inline::IgnAmp"
+  custom ign_semi = "Ceradoc::Markdown::Parser::Inline::IgnSemi"
+  custom ign_x = "Ceradoc::Markdown::Parser::Inline::IgnX"
+
   # ---- ATX heading / thematic break ----
   atx_ending_seq = (1*whitespace *"#" *whitespace !line_char)
   escaped_hash = ("\\" "#")
@@ -154,6 +172,43 @@ grammar CeradocMarkdown version "0.1.0" {
   abbreviation_definition = (non_indent_space abbreviation_term ":" *whitespace ((*line_char) as abbr_def) line_ending_or_eof)
   eob_marker = (*whitespace "^" *whitespace line_ending_or_eof)
 
+  # ---- inline grammar (inline_parser.rb PARG port) ----
+  unicode_whitespace = (u_ws_char / !any_char)
+  unicode_punctuation = u_punct_char
+  escape = (ign_backslash (%x21-2F / %x3A-40 / %x5B-60 / %x7B-7E))
+  dec_entity = (ign_amp_hash ((1*7DIGIT) as dec_entity) ign_semi)
+  hex_entity = (ign_amp_hash ign_x ((1*6HEXDIG) as hex_entity) ign_semi)
+  entity = (ign_amp ((1*(ALPHA / DIGIT)) as entity_name) ign_semi)
+  special_char = (escape / dec_entity / hex_entity / entity / nul_byte)
+  text = ((1*(special_char / (!element any_char))) as text)
+  code_span = code_span_atom
+  delimiter_run = (1*"*" / 1*"_")
+  link_body = ("[" ((1*(!"]" any_char)) as link_text) "]" "(" ((1*(!")" any_char)) as link_url) ")")
+  link = (link_body as link)
+  image = (("!" link_body) as image)
+  both_flanking_delimiter_run = (lb_any lb_ws_neg ( (lb_punct ((delimiter_run) as bfdr) &unicode_punctuation) / (lb_punct_neg ((delimiter_run) as bfdr) !unicode_punctuation) ) !unicode_whitespace)
+  left_flanking_delimiter_run = ( ( ((delimiter_run) as lfdr !unicode_punctuation) / ((lb_wspunct / lb_any_neg) ((delimiter_run) as lfdr)) ) !unicode_whitespace)
+  right_flanking_delimiter_run = (lb_any lb_ws_neg ( (lb_punct ((delimiter_run) as rfdr) (&unicode_whitespace / &unicode_punctuation)) / (lb_punct_neg ((delimiter_run) as rfdr)) ))
+  non_flanking_delimiter_run = (!left_flanking_delimiter_run !left_flanking_delimiter_run ((delimiter_run) as nfdr))
+  flanking_delimiter_run = (both_flanking_delimiter_run / left_flanking_delimiter_run / right_flanking_delimiter_run / non_flanking_delimiter_run)
+  run_surrounded_by_punctuation = ((lb_punct flanking_delimiter_run &unicode_punctuation) as rsp)
+  run_preceded_by_punctuation = ((lb_punct flanking_delimiter_run) as rpp)
+  run_followed_by_punctuation = ((flanking_delimiter_run &unicode_punctuation) as rfp)
+  checked_delimiter_run = (run_surrounded_by_punctuation / run_preceded_by_punctuation / run_followed_by_punctuation / flanking_delimiter_run)
+  element = (code_span / image / link / checked_delimiter_run)
+  inline = (*(text / element))
+
+  # ---- metanorma inline grammar (MetanormaInlineParser) ----
+  semantic_label = *(!"]" any_char)
+  semantic_destination = 1*(!(space_char / "(" / ")") any_char)
+  semantic_image = ("![" (semantic_label as semantic_alt) "](" (semantic_destination as semantic_src) ")")
+  semantic_link = ("[" (semantic_label as semantic_label) "](" (semantic_destination as semantic_target) ")")
+  metanorma_element = (semantic_image / semantic_link / code_span / checked_delimiter_run)
+  metanorma_text = ((1*(special_char / (!metanorma_element any_char))) as text)
+  metanorma_inline = (*(metanorma_text / metanorma_element))
+
   document = *block
   entry document: document
+  entry inline: inline
+  entry metanorma_inline: metanorma_inline
 }

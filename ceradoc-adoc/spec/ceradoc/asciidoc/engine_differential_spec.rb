@@ -45,8 +45,8 @@ RSpec.describe 'AsciiDoc ruby-vs-native engine differential' do
       # differentiates the Ruby-DSL grammar's own engines, so reach
       # the shadowed Parsanol parse (artifact ruby/native parity is
       # covered by parg_parity_spec).
-      parser = Ceradoc::AsciiDoc::Parser::Base.new
-      dsl_parse = parser.method(:parse).super_method
+      parser = Ceradoc::AsciiDoc::Parser::DslReference.new
+      dsl_parse = parser.method(:parse)
       ruby_tree = dsl_parse.call(input, mode: :ruby)
       native_tree = dsl_parse.call(input, mode: :native)
       expect(native_tree).to eq(ruby_tree)

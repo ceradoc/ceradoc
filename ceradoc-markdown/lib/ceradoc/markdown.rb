@@ -28,6 +28,7 @@ module Ceradoc
   module Markdown
     # Error classes
     autoload :Errors, 'ceradoc/markdown/errors'
+    autoload :VERSION, 'ceradoc/markdown/version'
 
     # Autoload model classes
     autoload :Base, 'ceradoc/markdown/model/base'
@@ -88,8 +89,13 @@ module Ceradoc
     # Transformer (AST to Model)
     autoload :Transformer, 'ceradoc/markdown/transformer'
 
+    autoload :MetanormaInlineParser, 'ceradoc/markdown/metanorma_inline_parser'
+    autoload :MetanormaInput, 'ceradoc/markdown/metanorma_input'
+    autoload :Serialization, 'ceradoc/markdown/serialization'
+
     # CoreModel transformers
     module Transform
+      autoload :Correspondence, 'ceradoc/markdown/transform/correspondence'
       autoload :TextExtraction, 'ceradoc/markdown/transform/text_extraction'
       autoload :ToCoreModel, 'ceradoc/markdown/transform/to_core_model'
       autoload :FromCoreModel, 'ceradoc/markdown/transform/from_core_model'
@@ -97,14 +103,18 @@ module Ceradoc
 
     # Parser module namespace
     module Parser
-      autoload :AttributeLists, 'ceradoc/markdown/parser/attribute_lists'
       autoload :BlockParser, 'ceradoc/markdown/parser/block_parser'
       autoload :InlineParser, 'ceradoc/markdown/parser/inline_parser'
-      autoload :ParsanolAtoms, 'ceradoc/markdown/parser/parsanol_atoms'
+      autoload :InlinePostProcessor, 'ceradoc/markdown/parser/inline_post_processor'
       autoload :HTML_ENTITIES, 'ceradoc/markdown/parser/html_entities'
       autoload :AstProcessor, 'ceradoc/markdown/parser/ast_processor'
       autoload :FrontmatterParser, 'ceradoc/markdown/parser/frontmatter_parser'
       autoload :Grammar, 'ceradoc/markdown/parser/grammar'
+      autoload :GrammarAtom, 'ceradoc/markdown/parser/grammar_runtime'
+      autoload :Ign, 'ceradoc/markdown/parser/grammar_runtime'
+      autoload :Const, 'ceradoc/markdown/parser/grammar_runtime'
+      autoload :Nesting, 'ceradoc/markdown/parser/grammar_runtime'
+      autoload :Inline, 'ceradoc/markdown/parser/grammar_runtime'
     end
 
     # Shared parser utilities
@@ -122,7 +132,7 @@ module Ceradoc
       # @return [Ceradoc::Markdown::Document] The parsed document model
       def parse(content, options = {})
         split = Parser::FrontmatterParser.call(content)
-        ast = Parser::BlockParser.new.parse(split.body)
+        ast = Parser::Grammar.parse(split.body)
         doc = Transformer.with_bindings(options[:bindings]) { Transformer.transform_document(ast) }
         doc.frontmatter = split.frontmatter if split.frontmatter?
         doc
@@ -133,7 +143,7 @@ module Ceradoc
       # @param content [String] The Markdown content to parse
       # @return [Array] The raw AST
       def parse_ast(content)
-        Parser::BlockParser.new.parse(content)
+        Parser::Grammar.parse(content)
       end
 
       # Parse Markdown from a file
@@ -151,7 +161,7 @@ module Ceradoc
       # @param content [String] The inline Markdown content to parse
       # @return [Array] The parsed inline elements
       def parse_inline(content)
-        Parser::InlineParser.new.parse(content)
+        Parser::Grammar.parse_inline(content)
       end
 
       # Serialize a document model to Markdown string
@@ -213,9 +223,9 @@ module Ceradoc
 
   # Data-serialization registry + generated mappings (#389): the
   # markdown mirror of CoreModel::Serialization. Load-time side effect
-  # (the walker const_gets every model constant), so require_relative
-  # after all model autoloads above are registered.
-  require_relative 'markdown/serialization'
+  # (the walker const_gets every model constant), triggered after all
+  # model autoloads above are registered.
+  Markdown.const_get(:Serialization)
 
   # Register the Markdown format with Ceradoc
   register_format(:markdown, Markdown,

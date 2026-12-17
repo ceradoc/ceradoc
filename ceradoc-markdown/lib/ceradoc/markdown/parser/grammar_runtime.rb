@@ -159,6 +159,123 @@ module Ceradoc
           end
         end
       end
+
+      # Inline grammar atoms: CommonMark flanking lookbehinds, Unicode
+      # character classes, and the context-sensitive backtick code span.
+      module Inline
+        class RegexChar < GrammarAtom
+          def try_match(source, context, _consume_all)
+            ok, value = self.class::ATOM.apply(source, context, false)
+            ok ? [true, value] : [false, nil]
+          end
+        end
+
+        class IgnoreLiteral < GrammarAtom
+          def try_match(source, context, _consume_all)
+            ok, = self.class::ATOM.apply(source, context, false)
+            ok ? [true, nil] : [false, nil]
+          end
+        end
+
+        class IgnBackslash < IgnoreLiteral
+          ATOM = Parsanol::Atoms::Str.new('\\')
+        end
+
+        class IgnAmpHash < IgnoreLiteral
+          ATOM = Parsanol::Atoms::Str.new('&#')
+        end
+
+        class IgnAmp < IgnoreLiteral
+          ATOM = Parsanol::Atoms::Str.new('&')
+        end
+
+        class IgnSemi < IgnoreLiteral
+          ATOM = Parsanol::Atoms::Str.new(';')
+        end
+
+        class IgnX < IgnoreLiteral
+          ATOM = Parsanol::Atoms::Re.new('[xX]')
+        end
+
+        class UnicodeWSChar < RegexChar
+          ATOM = Parsanol::Atoms::Re.new('[\\p{Zs}\\t\\r\\n\\f]')
+        end
+
+        class UnicodePunctChar < RegexChar
+          ATOM = Parsanol::Atoms::Re.new('[\\p{P}\\p{S}]')
+        end
+
+        class LookbehindAtom < GrammarAtom
+          def try_match(source, context, _consume_all)
+            ok, = self.class::ATOM.apply(source, context, false)
+            ok ? [true, nil] : [false, nil]
+          end
+        end
+
+        class LBAny < LookbehindAtom
+          ATOM = Parsanol::Atoms::Lookbehind.regex('[\\s\\S]')
+        end
+
+        class LBAnyNeg < LookbehindAtom
+          ATOM = Parsanol::Atoms::Lookbehind.regex('[\\s\\S]', positive: false)
+        end
+
+        class LBUnicodeWS < LookbehindAtom
+          ATOM = Parsanol::Atoms::Lookbehind.regex('[\\p{Zs}\\t\\r\\n\\f]')
+        end
+
+        class LBUnicodeWSNeg < LookbehindAtom
+          ATOM = Parsanol::Atoms::Lookbehind.regex('[\\p{Zs}\\t\\r\\n\\f]', positive: false)
+        end
+
+        class LBUnicodePunct < LookbehindAtom
+          ATOM = Parsanol::Atoms::Lookbehind.regex('[\\p{P}\\p{S}]')
+        end
+
+        class LBUnicodePunctNeg < LookbehindAtom
+          ATOM = Parsanol::Atoms::Lookbehind.regex('[\\p{P}\\p{S}]', positive: false)
+        end
+
+        class LBUnicodeWSPunct < LookbehindAtom
+          ATOM = Parsanol::Atoms::Lookbehind.regex('[\\p{Zs}\\t\\r\\n\\f\\p{P}\\p{S}]')
+        end
+
+        # NUL byte → replacement character (the DSL rule's `.output`).
+        class NulByte < GrammarAtom
+          ATOM = Parsanol::Atoms::Str.new("\0")
+
+          def try_match(source, context, _consume_all)
+            ok, = ATOM.apply(source, context, false)
+            ok ? [true, "\uFFFD"] : [false, nil]
+          end
+        end
+
+        # Backtick code span: opener length captured, matching closer
+        # built from the captured run, content captured as code_raw.
+        class CodeSpan < GrammarAtom
+          def try_match(source, context, consume_all)
+            code_span_atom.apply(source, context, consume_all)
+          end
+
+          private
+
+          def code_span_atom
+            @code_span_atom ||= begin
+              open_guard = Parsanol::Atoms::Lookbehind.new(1, '`', positive: false)
+              opener = Parsanol::Atoms::Str.new('`').repeat(1).capture(:code_opener).ignore
+              dynamic = Parsanol::Atoms::Dynamic.new(proc do |_src, ctx|
+                closer = Parsanol::Atoms::Lookbehind.new(1, '`', positive: false) >>
+                         Parsanol::Atoms::Str.new(ctx.captures[:code_opener].to_s).ignore >>
+                         Parsanol::Atoms::Str.new('`').absent?
+                any = Parsanol::Atoms::Re.new('.')
+                content = (closer.absent? >> any).repeat(1).as(:code_raw)
+                content >> closer
+              end)
+              open_guard >> opener >> dynamic
+            end
+          end
+        end
+      end
     end
   end
 end

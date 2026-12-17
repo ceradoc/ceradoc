@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'base'
-
 module Ceradoc
   module Markdown
     # Admonition block — a callout like NOTE, WARNING, TIP, etc.

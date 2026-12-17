@@ -125,11 +125,14 @@ children:
     - type: ParagraphBlock
       source_line: 40
       children:
-      - type: TextContent
-        text: "*Parameters:*"
-      content: "*Parameters:*"
+      - type: BoldElement
+        source_line: 40
+        children: []
+        content: 'Parameters:'
+        constraint: constrained
+      content: 'Parameters:'
       lines:
-      - "*Parameters:*"
+      - 'Parameters:'
       callouts: []
     - type: ListBlock
       source_line: 42
@@ -273,11 +276,14 @@ children:
     - type: ParagraphBlock
       source_line: 52
       children:
-      - type: TextContent
-        text: "*Examples:*"
-      content: "*Examples:*"
+      - type: BoldElement
+        source_line: 52
+        children: []
+        content: 'Examples:'
+        constraint: constrained
+      content: 'Examples:'
       lines:
-      - "*Examples:*"
+      - 'Examples:'
       callouts: []
     - type: SourceBlock
       source_line: 54
@@ -336,11 +342,14 @@ children:
     - type: ParagraphBlock
       source_line: 82
       children:
-      - type: TextContent
-        text: "*Parameters:*"
-      content: "*Parameters:*"
+      - type: BoldElement
+        source_line: 82
+        children: []
+        content: 'Parameters:'
+        constraint: constrained
+      content: 'Parameters:'
       lines:
-      - "*Parameters:*"
+      - 'Parameters:'
       callouts: []
     - type: ListBlock
       source_line: 84
@@ -489,11 +498,14 @@ children:
     - type: ParagraphBlock
       source_line: 96
       children:
-      - type: TextContent
-        text: "*Examples:*"
-      content: "*Examples:*"
+      - type: BoldElement
+        source_line: 96
+        children: []
+        content: 'Examples:'
+        constraint: constrained
+      content: 'Examples:'
       lines:
-      - "*Examples:*"
+      - 'Examples:'
       callouts: []
     - type: SourceBlock
       source_line: 98
@@ -540,11 +552,14 @@ children:
     - type: ParagraphBlock
       source_line: 119
       children:
-      - type: TextContent
-        text: "*Parameters:*"
-      content: "*Parameters:*"
+      - type: BoldElement
+        source_line: 119
+        children: []
+        content: 'Parameters:'
+        constraint: constrained
+      content: 'Parameters:'
       lines:
-      - "*Parameters:*"
+      - 'Parameters:'
       callouts: []
     - type: ListBlock
       source_line: 121
@@ -677,11 +692,14 @@ children:
     - type: ParagraphBlock
       source_line: 131
       children:
-      - type: TextContent
-        text: "*Examples:*"
-      content: "*Examples:*"
+      - type: BoldElement
+        source_line: 131
+        children: []
+        content: 'Examples:'
+        constraint: constrained
+      content: 'Examples:'
       lines:
-      - "*Examples:*"
+      - 'Examples:'
       callouts: []
     - type: SourceBlock
       source_line: 133
@@ -1605,11 +1623,14 @@ children:
     - type: ParagraphBlock
       source_line: 416
       children:
-      - type: TextContent
-        text: "*Parameters:*"
-      content: "*Parameters:*"
+      - type: BoldElement
+        source_line: 416
+        children: []
+        content: 'Parameters:'
+        constraint: constrained
+      content: 'Parameters:'
       lines:
-      - "*Parameters:*"
+      - 'Parameters:'
       callouts: []
     - type: ListBlock
       source_line: 418
@@ -1650,11 +1671,14 @@ children:
     - type: ParagraphBlock
       source_line: 422
       children:
-      - type: TextContent
-        text: "*Examples:*"
-      content: "*Examples:*"
+      - type: BoldElement
+        source_line: 422
+        children: []
+        content: 'Examples:'
+        constraint: constrained
+      content: 'Examples:'
       lines:
-      - "*Examples:*"
+      - 'Examples:'
       callouts: []
     - type: SourceBlock
       source_line: 424

@@ -71,7 +71,7 @@ module Ceradoc
         end
 
         def bold_constrained
-          constrained_mark('*', reject_paragraph_break: true).as(:bold_constrained)
+          constrained_mark('*').as(:bold_constrained)
         end
 
         def bold_unconstrained

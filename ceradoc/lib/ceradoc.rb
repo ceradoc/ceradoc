@@ -29,15 +29,42 @@
 #   end
 #   Ceradoc.serialize(doc, to: :html)
 
-require_relative 'ceradoc/ceradoc'
-
 module Ceradoc
-  autoload :VERSION, 'ceradoc/version'
-  autoload :CLI, 'ceradoc/cli'
-  autoload :Visitor, 'ceradoc/visitor'
-  autoload :BindingInflater, 'ceradoc/binding_inflater'
-  autoload :BindingVerbs, 'ceradoc/binding_verbs'
-  autoload :LinkRewriter, 'ceradoc/link_rewriter'
-  autoload :RelativePath, 'ceradoc/relative_path'
-  autoload :I18n, 'ceradoc/i18n'
+  autoload :Facade, "#{__dir__}/ceradoc/ceradoc"
+
+  autoload :VERSION, "#{__dir__}/ceradoc/version"
+  autoload :CLI, "#{__dir__}/ceradoc/cli"
+  autoload :Visitor, "#{__dir__}/ceradoc/visitor"
+  autoload :BindingInflater, "#{__dir__}/ceradoc/binding_inflater"
+  autoload :BindingVerbs, "#{__dir__}/ceradoc/binding_verbs"
+  autoload :LinkRewriter, "#{__dir__}/ceradoc/link_rewriter"
+  autoload :RelativePath, "#{__dir__}/ceradoc/relative_path"
+  autoload :I18n, "#{__dir__}/ceradoc/i18n"
+
+  autoload :Error, "#{__dir__}/ceradoc/errors"
+  autoload :UnsupportedFormatError, "#{__dir__}/ceradoc/errors"
+  autoload :Logger, "#{__dir__}/ceradoc/logger"
+  autoload :Hooks, "#{__dir__}/ceradoc/hooks"
+  autoload :Query, "#{__dir__}/ceradoc/query"
+  autoload :Validation, "#{__dir__}/ceradoc/validation"
+  autoload :Configurable, "#{__dir__}/ceradoc/configurable"
+  autoload :FormatModule, "#{__dir__}/ceradoc/format_module"
+  autoload :CoreModel, "#{__dir__}/ceradoc/core_model"
+  autoload :Registry, "#{__dir__}/ceradoc/registry"
+  autoload :PerformanceRegression, "#{__dir__}/ceradoc/performance_regression"
+  autoload :IncludeResolver, "#{__dir__}/ceradoc/include_resolver"
+  autoload :IncludeSelectors, "#{__dir__}/ceradoc/include_selectors"
+  autoload :ResolveIncludes, "#{__dir__}/ceradoc/resolve_includes"
+  autoload :ResolveEmbeds, "#{__dir__}/ceradoc/resolve_embeds"
+  autoload :SourceGraph, "#{__dir__}/ceradoc/source_graph"
+  autoload :Incremental, "#{__dir__}/ceradoc/incremental"
+  autoload :Lint, "#{__dir__}/ceradoc/lint"
+  autoload :Pipeline, "#{__dir__}/ceradoc/pipeline"
+  autoload :FormatCatalog, "#{__dir__}/ceradoc/format_catalog"
+  autoload :Introspection, "#{__dir__}/ceradoc/introspection"
+  autoload :Dispatch, "#{__dir__}/ceradoc/dispatch"
+  autoload :Reference, "#{__dir__}/ceradoc/reference"
+  autoload :Metanorma, "#{__dir__}/ceradoc/metanorma"
+
+  extend Facade
 end

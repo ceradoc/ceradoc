@@ -2,7 +2,7 @@
 
 module Ceradoc
   module Markdown
-    module Parser
+    module SpecSupport
       # Kramdown attribute-list rules shared by block and inline
       # elements: IAL ({:.class #id key="value"}) and ALD
       # ({:name: #id .class key="value"}).

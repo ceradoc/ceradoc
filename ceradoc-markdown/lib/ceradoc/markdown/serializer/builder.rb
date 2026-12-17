@@ -1,11 +1,5 @@
 # frozen_string_literal: true
 
-require_relative 'config'
-require_relative 'context'
-require_relative 'registry'
-require_relative 'registrations'
-require_relative 'runner'
-
 module Ceradoc
   module Markdown
     class Serializer

@@ -11,9 +11,6 @@ asciidoc:docs/_references/markdown-serialization-spec.adoc: 'triaged: flip-block
   (constraint-roundtrip: constrained/unconstrained flips on re-parse)'
 asciidoc:docs/_references/markdown-syntax.adoc: 'triaged: shape-gap (text-partition:
   adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:docs/_references/model-classes.adoc: 'triaged: engine-blocked (bold-guard:
-  bold_constrained `!("\n" "\n")` guard flips constrained bold at a paragraph end
-  followed by a blank line)'
 asciidoc:docs/_tutorials/html-conversion.adoc: 'triaged: shape-gap (text-partition:
   adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ae-annex-e.adoc: 'triaged: shape-gap

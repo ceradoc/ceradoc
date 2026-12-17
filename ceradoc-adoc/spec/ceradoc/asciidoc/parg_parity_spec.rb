@@ -30,10 +30,10 @@ RSpec.describe 'PARG artifact parity with the Ruby DSL' do
   end
 
   artifact = Parsanol::PARG::Artifact.load(artifact_path)
-  dsl = Ceradoc::AsciiDoc::Parser::Base.new
+  dsl = Ceradoc::AsciiDoc::Parser::DslReference.new
   # Base#parse routes to the compiled artifact (GrammarBackend);
   # reach the Ruby-DSL grammar this spec is the parity reference for.
-  dsl_parse = ->(input) { dsl.method(:parse).super_method.call(input, mode: :native) }
+  dsl_parse = ->(input) { dsl.parse(input, mode: :native) }
   corpus = JSON.parse(File.read(corpus_path))
 
   corpus.each_with_index do |input, i|

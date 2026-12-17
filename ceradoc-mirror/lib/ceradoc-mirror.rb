@@ -1,12 +1,18 @@
 # frozen_string_literal: true
 
 require 'ceradoc'
-require_relative 'ceradoc/mirror'
+
+module Ceradoc
+  module Mirror
+    # autoload target: loading mirror.rb populates the Mirror namespace.
+    autoload :Error, "#{__dir__}/ceradoc/mirror"
+  end
+end
 
 # Side-effect: registers format modules with Ceradoc registry.
-# These must use require (not autoload) because they have load-time side effects.
-require_relative 'ceradoc/mirror/mirror_json_format'
-require_relative 'ceradoc/mirror/mirror_yaml_format'
+Ceradoc::Mirror.const_get(:Error)
+Ceradoc::Mirror.const_get(:MirrorJsonFormat)
+Ceradoc::Mirror.const_get(:MirrorYamlFormat)
 
 # Ensure Ceradoc error classes are loaded (autoloaded via Ceradoc::Error).
 Ceradoc::Error

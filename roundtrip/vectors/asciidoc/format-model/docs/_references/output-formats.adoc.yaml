@@ -1396,7 +1396,15 @@ sections:
       - model: TextElement
         source_line: 155
         content:
-        - "*Parameters:*"
+        - model: Inline::Bold
+          source_line: 155
+          content:
+          - model: TextElement
+            source_line: 155
+            content:
+            - 'Parameters:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false
@@ -1653,7 +1661,15 @@ sections:
       - model: TextElement
         source_line: 174
         content:
-        - "*Parameters:*"
+        - model: Inline::Bold
+          source_line: 174
+          content:
+          - model: TextElement
+            source_line: 174
+            content:
+            - 'Parameters:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false
@@ -1816,7 +1832,15 @@ sections:
       - model: TextElement
         source_line: 191
         content:
-        - "*Parameters:*"
+        - model: Inline::Bold
+          source_line: 191
+          content:
+          - model: TextElement
+            source_line: 191
+            content:
+            - 'Parameters:'
+            line_break: ''
+          unconstrained: false
         line_break: "\n"
       attributes:
       tdsinglepara: false

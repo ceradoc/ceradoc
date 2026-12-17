@@ -1,13 +1,12 @@
 # frozen_string_literal: true
 
-# IMPORTANT: Load Serialization module eagerly — it registers the asciidoc
-# format with Lutaml::Model, which is needed before any model class can
-# use the asciidoc DSL.
-require_relative 'model/serialization'
-
 module Ceradoc
   module AsciiDoc
     module Model
+      # Serialization module registers the asciidoc format with
+      # Lutaml::Model before any model class uses the asciidoc DSL.
+      autoload :Serialization, "#{__dir__}/model/serialization"
+
       # Base class for all AsciiDoc model classes (no side effects)
       autoload :Base, "#{__dir__}/model/base"
 
@@ -76,7 +75,8 @@ module Ceradoc
 
       # Data-serialization walker (load-time side effect, #1292 loader
       # lane): generated key_value mappings + the model discriminator.
-      require_relative 'model/data_serialization'
+      autoload :DataSerialization, "#{__dir__}/model/data_serialization"
+      const_get(:Serialization)
       DataSerialization.walk!
     end
   end

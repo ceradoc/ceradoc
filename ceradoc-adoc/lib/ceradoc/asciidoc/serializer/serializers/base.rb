@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative '../serialization_context'
-
 module Ceradoc
   module AsciiDoc
     module Serializer
