@@ -63,19 +63,19 @@ module Ceradoc
         end
 
         def ordered_list(nesting_level = 1)
-          attrs = (attribute_list >> newline).maybe
+          attrs = block_title.maybe >> (attribute_list >> newline).maybe
           r = olist_item(nesting_level)
           attrs >> (list_item_separator >> r).repeat(1).as(:ordered)
         end
 
         def unordered_list(nesting_level = 1)
-          attrs = (attribute_list >> newline).maybe
+          attrs = block_title.maybe >> (attribute_list >> newline).maybe
           r = ulist_item(nesting_level)
           attrs >> (list_item_separator >> r).repeat(1).as(:unordered)
         end
 
         def definition_list(_delimiter = nil)
-          (attribute_list >> newline).maybe >>
+          (block_title.maybe >> (attribute_list >> newline).maybe) >>
             (list_item_separator >> dlist_item).repeat(1).as(:definition_list) >>
             dlist_item.absent?
         end

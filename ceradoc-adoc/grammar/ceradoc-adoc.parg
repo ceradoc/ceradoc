@@ -56,7 +56,7 @@ grammar CeradocAdoc version "0.2.0" {
   # ---- block.rb: delimiters + title ----
   block_delim_run = 4*(("*" / "=" / "_" / "+" / "." / "-"))
   block_delimiter = ((block_delim_run / (2"-") / (3*"`")) newline)
-  block_title = (!(block_delimiter) "." !(space) (text) as title newline)
+  block_title = (!(block_delimiter) "." !(space / ".") (text) as title newline)
 
   block_header = [(block_title)] [(element_id)] [(attribute_blocks)]
 
@@ -267,26 +267,26 @@ grammar CeradocAdoc version "0.2.0" {
   olist_item_4 = (&(olist_marker_4) (((olist_marker_4 as marker) !("\n") space ((list_body_text_line list_item_continuation_lines) as lines) [list_item_attached] ((*(&(list_marker_5) list_5)) as nested)) as list_item))
   ulist_item_5 = (&(ulist_marker_5) (((ulist_marker_5 as marker) !(" [[[") !("\n") space ((list_body_text_line list_item_continuation_lines) as lines) [list_item_attached] ) as list_item))
   olist_item_5 = (&(olist_marker_5) (((olist_marker_5 as marker) !("\n") space ((list_body_text_line list_item_continuation_lines) as lines) [list_item_attached] ) as list_item))
-  unordered_list_1 = ([(attribute_list line_ending)] ((1*(list_item_separator ulist_item_1)) as unordered))
-  ordered_list_1 = ([(attribute_list line_ending)] ((1*(list_item_separator olist_item_1)) as ordered))
+  unordered_list_1 = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator ulist_item_1)) as unordered))
+  ordered_list_1 = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator olist_item_1)) as ordered))
   list_1 = ((unordered_list_1 / ordered_list_1 / definition_list)) as list
-  unordered_list_2 = ([(attribute_list line_ending)] ((1*(list_item_separator ulist_item_2)) as unordered))
-  ordered_list_2 = ([(attribute_list line_ending)] ((1*(list_item_separator olist_item_2)) as ordered))
+  unordered_list_2 = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator ulist_item_2)) as unordered))
+  ordered_list_2 = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator olist_item_2)) as ordered))
   list_2 = ((unordered_list_2 / ordered_list_2 / definition_list)) as list
-  unordered_list_3 = ([(attribute_list line_ending)] ((1*(list_item_separator ulist_item_3)) as unordered))
-  ordered_list_3 = ([(attribute_list line_ending)] ((1*(list_item_separator olist_item_3)) as ordered))
+  unordered_list_3 = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator ulist_item_3)) as unordered))
+  ordered_list_3 = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator olist_item_3)) as ordered))
   list_3 = ((unordered_list_3 / ordered_list_3 / definition_list)) as list
-  unordered_list_4 = ([(attribute_list line_ending)] ((1*(list_item_separator ulist_item_4)) as unordered))
-  ordered_list_4 = ([(attribute_list line_ending)] ((1*(list_item_separator olist_item_4)) as ordered))
+  unordered_list_4 = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator ulist_item_4)) as unordered))
+  ordered_list_4 = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator olist_item_4)) as ordered))
   list_4 = ((unordered_list_4 / ordered_list_4 / definition_list)) as list
-  unordered_list_5 = ([(attribute_list line_ending)] ((1*(list_item_separator ulist_item_5)) as unordered))
-  ordered_list_5 = ([(attribute_list line_ending)] ((1*(list_item_separator olist_item_5)) as ordered))
+  unordered_list_5 = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator ulist_item_5)) as unordered))
+  ordered_list_5 = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator olist_item_5)) as ordered))
   list_5 = ((unordered_list_5 / ordered_list_5 / definition_list)) as list
   dlist_delimiter = (((":::::" !(":")) / ("::::" !(":")) / (":::" !(":")) / ("::" !(":")) / ";;") as delimiter)
   dlist_term = ((([element_id_inline] ((1*(1*(%x01-09 / %x0B-39 / %x3C-10FFFF) / (!(dlist_delimiter) !("\n") any_char))) as text)) as dlist_term) dlist_delimiter)
   dlist_definition = ((line_not_text *((" " / "\t")) ((list_body_text_line list_item_continuation_lines) as lines)) (*empty_line))
   dlist_item = ((((((1*dlist_term) as terms) line_ending (*empty_line) [dlist_definition]) / (((1*dlist_term) as terms) space dlist_definition)) [list_item_attached] (*(list_continuation &(dlist_item)))) as definition_list_item)
-  definition_list = ([(attribute_list line_ending)] ((1*(list_item_separator dlist_item)) as definition_list) !(dlist_item))
+  definition_list = ([(block_title)] [(attribute_list line_ending)] ((1*(list_item_separator dlist_item)) as definition_list) !(dlist_item))
 
   # Success-only heads of the list rules, for line_not_text. A list rule
   # matches at a position iff its first item matches, and an item matches

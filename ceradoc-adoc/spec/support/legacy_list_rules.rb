@@ -35,6 +35,7 @@ module LegacyListRules
     end
   end
 
+  # rubocop:disable Metrics/AbcSize -- frozen legacy mirror of the retired rules
   def self.apply(transformer_class)
     transformer_class.class_eval do
       # List item
@@ -68,6 +69,10 @@ module LegacyListRules
         )
       end
 
+      rule(title: simple(:title), unordered: sequence(:list_items)) do
+        Ceradoc::AsciiDoc::Model::List::Unordered.new(title: title.to_s, items: list_items)
+      end
+
       rule(
         attribute_list: simple(:attribute_list),
         unordered: sequence(:list_items)
@@ -78,11 +83,24 @@ module LegacyListRules
         )
       end
 
+      rule(
+        title: simple(:title), attribute_list: simple(:attribute_list),
+        unordered: sequence(:list_items)
+      ) do
+        Ceradoc::AsciiDoc::Model::List::Unordered.new(
+          title: title.to_s, items: list_items, attrs: attribute_list
+        )
+      end
+
       # Ordered list
       rule(ordered: sequence(:list_items)) do
         Ceradoc::AsciiDoc::Model::List::Ordered.new(
           items: list_items
         )
+      end
+
+      rule(title: simple(:title), ordered: sequence(:list_items)) do
+        Ceradoc::AsciiDoc::Model::List::Ordered.new(title: title.to_s, items: list_items)
       end
 
       rule(
@@ -92,6 +110,15 @@ module LegacyListRules
         Ceradoc::AsciiDoc::Model::List::Ordered.new(
           items: list_items,
           attrs: attribute_list
+        )
+      end
+
+      rule(
+        title: simple(:title), attribute_list: simple(:attribute_list),
+        ordered: sequence(:list_items)
+      ) do
+        Ceradoc::AsciiDoc::Model::List::Ordered.new(
+          title: title.to_s, items: list_items, attrs: attribute_list
         )
       end
 
@@ -158,6 +185,12 @@ module LegacyListRules
         Ceradoc::AsciiDoc::Bindings::DefinitionListTree.build_dlist_tree(list_items)
       end
 
+      rule(title: simple(:title), definition_list: sequence(:list_items)) do
+        tree = Ceradoc::AsciiDoc::Bindings::DefinitionListTree.build_dlist_tree(list_items)
+        tree.title = title.to_s
+        tree
+      end
+
       # Definition list with attribute_list (e.g., [%key])
       rule(
         attribute_list: simple(:attribute_list),
@@ -167,6 +200,18 @@ module LegacyListRules
         tree.attrs = attribute_list if attribute_list
         tree
       end
+
+      rule(
+        title: simple(:title),
+        attribute_list: simple(:attribute_list),
+        definition_list: sequence(:list_items)
+      ) do
+        tree = Ceradoc::AsciiDoc::Bindings::DefinitionListTree.build_dlist_tree(list_items)
+        tree.attrs = attribute_list if attribute_list
+        tree.title = title.to_s
+        tree
+      end
     end
   end
+  # rubocop:enable Metrics/AbcSize
 end

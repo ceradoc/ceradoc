@@ -95,7 +95,7 @@ module Ceradoc
 
         def block_title
           (line_start? >> block_delimiter.absent?) >>
-            str('.') >> space.absent? >> text.as(:title) >> newline
+            str('.') >> (space | str('.')).absent? >> text.as(:title) >> newline
         end
 
         def block_type(type)

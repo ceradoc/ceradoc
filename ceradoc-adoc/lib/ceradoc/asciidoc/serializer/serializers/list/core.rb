@@ -8,6 +8,7 @@ module Ceradoc
           class Core < Base
             def to_adoc(model, _options = {})
               @model = model
+              _title = @model.title.to_s.empty? ? '' : ".#{@model.title}\n"
               _anchor = @model.anchor.nil? ? '' : serialize_child(@model.anchor).to_s
               _attrs = @model.attrs.to_adoc(show_empty: false).to_s
               content = +"\n"
@@ -32,7 +33,7 @@ module Ceradoc
               # the next block's first line re-parses as a continuation
               # line of the last item. Item-embedded nested lists strip
               # this back to a single newline (see List::Item).
-              "#{_anchor}#{_attrs}#{content}\n"
+              "#{_title}#{_anchor}#{_attrs}#{content}\n"
             end
 
             private

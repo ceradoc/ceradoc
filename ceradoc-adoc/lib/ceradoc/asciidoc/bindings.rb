@@ -133,6 +133,7 @@ module Ceradoc
         def definition_list(attributes)
           tree = DefinitionListTree.build_dlist_tree(attributes.fetch(:items))
           tree.attrs = attributes[:attrs] if attributes[:attrs]
+          tree.title = attributes[:title].to_s unless attributes[:title].to_s.empty?
           tree
         end
 

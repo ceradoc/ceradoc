@@ -22,6 +22,7 @@ module Ceradoc
         class Base < Ceradoc::AsciiDoc::Model::Base
           include Ceradoc::AsciiDoc::Model::Anchorable
 
+          attribute :title, :string
           attribute :attrs,
                     Ceradoc::AsciiDoc::Model::AttributeList,
                     default: -> { Ceradoc::AsciiDoc::Model::AttributeList.new }
