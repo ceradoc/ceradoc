@@ -102,7 +102,7 @@ module Ceradoc
 
             parser_class.class_eval do
               alias_method alias_name, rule_name
-              define_method(guard_name) {}
+              define_method(guard_name) { nil }
               rule(rule_name) do
                 public_send(alias_name)
               end
@@ -116,7 +116,7 @@ module Ceradoc
 
             parser_class.class_eval do
               alias_method alias_name, rule_name
-              define_method(guard_name) {}
+              define_method(guard_name) { nil }
               define_method(rule_name) do |*args, **kwargs|
                 RuleDispatcher.dispatch(self, alias_name, *args, **kwargs)
               end

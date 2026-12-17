@@ -79,7 +79,7 @@ module Ceradoc
 
           char = str[0]
           return false unless ['-', '*', '=', '_', '+'].include?(char)
-          return false unless str.chars.all? { |c| c == char }
+          return false unless str.chars.all?(char)
 
           (char == '-' && str.length == 2) || str.length >= 4
         end

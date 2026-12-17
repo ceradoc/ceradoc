@@ -22,7 +22,7 @@ module Ceradoc
 
         # Text
         # :zero :one :many
-        def text_line(many_breaks = false, unguarded: false, verbatim: false)
+        def text_line(many_breaks: false, unguarded: false, verbatim: false)
           tl = if verbatim
                  raw_verbatim_line.as(:text)
                elsif unguarded

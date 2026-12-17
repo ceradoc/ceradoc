@@ -5,6 +5,13 @@ require 'metanorma/document'
 require 'metanorma/standoc/document'
 
 module Ceradoc
+  # Core constants needed when this optional file is required directly
+  # (builder_spec runs with --options /dev/null, without spec_helper).
+  autoload :CoreModel, "#{__dir__}/core_model"
+  autoload :Error, "#{__dir__}/errors"
+  autoload :Logger, "#{__dir__}/logger"
+  autoload :Reference, "#{__dir__}/reference"
+
   module Metanorma
     autoload :Builder, "#{__dir__}/metanorma/builder"
     autoload :IsoBuilder, "#{__dir__}/metanorma/iso_builder"

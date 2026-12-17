@@ -79,7 +79,7 @@ module Ceradoc
             c.captures[capture_key].to_s.strip
             closing_pattern = closing_fence >> space? >> newline
 
-            content = text_line(false, unguarded: true, verbatim: true) |
+            content = text_line(unguarded: true, verbatim: true) |
                       empty_line.as(:line_break)
 
             (closing_pattern.absent? >> content).repeat(1)
@@ -120,7 +120,7 @@ module Ceradoc
           c |= block_image
           c |= block(n_deep - 1) if n_deep.positive?
           c |= list
-          c |= text_line(false, unguarded: true)
+          c |= text_line(unguarded: true)
           c |= empty_line.as(:line_break)
           c
         end
@@ -164,7 +164,7 @@ module Ceradoc
             # shorter inner delimiters (e.g. `----` inside `------`) and
             # strip the original structure when serializing back.
             content = if verbatim
-                        text_line(false, unguarded: true, verbatim: true) |
+                        text_line(unguarded: true, verbatim: true) |
                           empty_line.as(:line_break)
                       else
                         block_container_content(n_deep)
@@ -217,7 +217,7 @@ module Ceradoc
             closing_pattern = str(delim_str) >> newline
 
             content = if verbatim_cast.call(raw_header)
-                        text_line(false, unguarded: true, verbatim: true) |
+                        text_line(unguarded: true, verbatim: true) |
                           empty_line.as(:line_break)
                       else
                         block_container_content(n_deep)
