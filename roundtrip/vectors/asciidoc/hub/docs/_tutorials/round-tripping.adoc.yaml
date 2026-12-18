@@ -755,7 +755,7 @@ children:
     - type: HighlightElement
       source_line: 271
       children: []
-      content: |+2
+      content: |2+
          What Gets Preserved
 
         * Semantic structure (sections, blocks, lists)
@@ -830,7 +830,7 @@ children:
     - type: HighlightElement
       source_line: 286
       children: []
-      content: |+2
+      content: |2+
          What May Not Round-trip
 
         * Unrecognized features
@@ -910,7 +910,7 @@ children:
     - type: HighlightElement
       source_line: 319
       children: []
-      content: |+2
+      content: |2+
          Summary
 
         In this tutorial you learned:
@@ -923,7 +923,7 @@ children:
       constraint: unconstrained
     - type: TextContent
       text: " Exercises"
-    content: |-2
+    content: |2-
        Summary
 
       In this tutorial you learned:
@@ -935,7 +935,7 @@ children:
 
        Exercises
     lines:
-    - |-2
+    - |2-
        Summary
 
       In this tutorial you learned:
@@ -995,7 +995,7 @@ children:
     - type: HighlightElement
       source_line: 337
       children: []
-      content: |+2
+      content: |2+
          Next Steps
 
         * link:html-conversion[HTML Conversion Tutorial] - Converting other formats
@@ -1005,7 +1005,7 @@ children:
       constraint: unconstrained
     - type: TextContent
       text: " Bibliography"
-    content: |-2
+    content: |2-
        Next Steps
 
       * link:html-conversion[HTML Conversion Tutorial] - Converting other formats
@@ -1014,7 +1014,7 @@ children:
 
        Bibliography
     lines:
-    - |-2
+    - |2-
        Next Steps
 
       * link:html-conversion[HTML Conversion Tutorial] - Converting other formats

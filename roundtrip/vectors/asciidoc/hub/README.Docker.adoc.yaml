@@ -104,7 +104,8 @@ children:
       content: Makefile
       constraint: constrained
     - type: TextContent
-      text: " contains two target for tests, and you can run the tests using any of the following commands:"
+      text: " contains two target for tests, and you can run the tests using any of
+        the following commands:"
     content: 'The Makefile contains two target for tests, and you can run the tests
       using any of the following commands:'
     lines:

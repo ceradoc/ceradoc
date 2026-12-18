@@ -68,7 +68,7 @@ children:
   - type: SourceBlock
     source_line: 11
     children: []
-    content: |-2
+    content: |2-
                        ┌─────────────┐
                        │   Input     │
                        │ (adoc/md/   │
@@ -281,7 +281,9 @@ children:
         content: rule registry
         constraint: unconstrained
       - type: TextContent
-        text: " with priority-based dispatch. Each OOXML element type has a dedicated rule class that produces a typed CoreModel node. Style-based semantic detection (headings, lists, quotes) is handled by "
+        text: " with priority-based dispatch. Each OOXML element type has a dedicated
+          rule class that produces a typed CoreModel node. Style-based semantic detection
+          (headings, lists, quotes) is handled by "
       - type: MonospaceElement
         source_line: 81
         children: []
@@ -522,7 +524,7 @@ children:
   - type: SourceBlock
     source_line: 119
     children: []
-    content: |-2
+    content: |2-
                           ┌─────────────────────────┐
                           │     Ceradoc::Model::Base    │
                           │     (All Model classes     │

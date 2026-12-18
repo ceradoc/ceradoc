@@ -42,7 +42,8 @@ children:
     - type: TextContent
       text: " discrimination"
     marker: "*"
-    content: "`group_document_elements` uses `is_a?` class checks instead of Hash `[:type]` discrimination"
+    content: "`group_document_elements` uses `is_a?` class checks instead of Hash
+      `[:type]` discrimination"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -96,7 +97,8 @@ children:
     content: lib/ceradoc/core_model/builder/
   - type: TextContent
     text: " (all files)"
-  content: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/builder/` (all files)"
+  content: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/builder/`
+    (all files)"
   callouts: []
 - type: SectionElement
   title: Problem
@@ -115,7 +117,8 @@ children:
     children: []
     content: lib/ceradoc/core_model/builder/
   - type: TextContent
-    text: " but contains AsciiDoc-specific parsing logic throughout. The Builder should be format-neutral — it is part of CoreModel."
+    text: " but contains AsciiDoc-specific parsing logic throughout. The Builder should
+      be format-neutral — it is part of CoreModel."
   content: The `Builder` class lives under `lib/ceradoc/core_model/builder/` but contains
     AsciiDoc-specific parsing logic throughout. The Builder should be format-neutral
     — it is part of CoreModel.
@@ -335,7 +338,8 @@ children:
     content: admonition_type
   - type: TextContent
     text: " are AsciiDoc AST concepts."
-  content: "`attribute_list[:positional]` for `[NOTE]` syntax and `admonition_type` are AsciiDoc AST concepts."
+  content: "`attribute_list[:positional]` for `[NOTE]` syntax and `admonition_type`
+    are AsciiDoc AST concepts."
   callouts: []
 - type: SectionElement
   title: 5F. Builder methods return raw Hashes, not CoreModel objects
@@ -381,7 +385,9 @@ children:
     children: []
     content: core_model/builder/
   - type: TextContent
-    text: " to the format gems. Only format-neutral construction logic should remain in CoreModel. The AsciiDoc gem should own its own builder that knows about AsciiDoc AST structure."
+    text: " to the format gems. Only format-neutral construction logic should remain
+      in CoreModel. The AsciiDoc gem should own its own builder that knows about AsciiDoc
+      AST structure."
   content: Relocate the Builder from `core_model/builder/` to the format gems. Only
     format-neutral construction logic should remain in CoreModel. The AsciiDoc gem
     should own its own builder that knows about AsciiDoc AST structure.

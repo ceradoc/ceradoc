@@ -177,7 +177,7 @@ children:
     - type: HighlightElement
       source_line: 46
       children: []
-      content: |+2
+      content: |2+
          Block Class Definition
 
         [source,ruby]
@@ -411,18 +411,16 @@ children:
     - type: HighlightElement
       source_line: 109
       children: []
-      content: |+2
-         Custom Inline Elements
-
+      content: " Custom Inline Elements\n\n"
       constraint: unconstrained
     - type: TextContent
       text: "# Inline Class Definition"
-    content: |-2
+    content: |2-
        Custom Inline Elements
 
       # Inline Class Definition
     lines:
-    - |-2
+    - |2-
        Custom Inline Elements
 
       # Inline Class Definition
@@ -514,18 +512,16 @@ children:
     - type: HighlightElement
       source_line: 153
       children: []
-      content: |+2
-         Custom Serializers
-
+      content: " Custom Serializers\n\n"
       constraint: unconstrained
     - type: TextContent
       text: "# Serializer Interface"
-    content: |-2
+    content: |2-
        Custom Serializers
 
       # Serializer Interface
     lines:
-    - |-2
+    - |2-
        Custom Serializers
 
       # Serializer Interface
@@ -596,18 +592,16 @@ children:
     - type: HighlightElement
       source_line: 186
       children: []
-      content: |+2
-         Custom Schemas
-
+      content: " Custom Schemas\n\n"
       constraint: unconstrained
     - type: TextContent
       text: "# Schema Class Definition"
-    content: |-2
+    content: |2-
        Custom Schemas
 
       # Schema Class Definition
     lines:
-    - |-2
+    - |2-
        Custom Schemas
 
       # Schema Class Definition
@@ -683,7 +677,7 @@ children:
     - type: HighlightElement
       source_line: 226
       children: []
-      content: |+2
+      content: |2+
          Schema Methods
 
         **Required:**
@@ -752,18 +746,16 @@ children:
     - type: HighlightElement
       source_line: 248
       children: []
-      content: |+2
-         Parser Extensions
-
+      content: " Parser Extensions\n\n"
       constraint: unconstrained
     - type: TextContent
       text: "# Parser Rule Definition"
-    content: |-2
+    content: |2-
        Parser Extensions
 
       # Parser Rule Definition
     lines:
-    - |-2
+    - |2-
        Parser Extensions
 
       # Parser Rule Definition
@@ -805,7 +797,7 @@ children:
     - type: HighlightElement
       source_line: 267
       children: []
-      content: |+2
+      content: |2+
          Transformer Rule Definition
 
         [source,ruby]
@@ -890,18 +882,16 @@ children:
     - type: HighlightElement
       source_line: 295
       children: []
-      content: |+2
-         Plugin System
-
+      content: " Plugin System\n\n"
       constraint: unconstrained
     - type: TextContent
       text: "# Creating Plugins"
-    content: |-2
+    content: |2-
        Plugin System
 
       # Creating Plugins
     lines:
-    - |-2
+    - |2-
        Plugin System
 
       # Creating Plugins
@@ -1048,18 +1038,16 @@ children:
       - type: HighlightElement
         source_line: 366
         children: []
-        content: |+2
-           Extension Best Practices
-
+        content: " Extension Best Practices\n\n"
         constraint: unconstrained
       - type: TextContent
         text: "# 1. Namespace Your Extensions"
-      content: |-2
+      content: |2-
          Extension Best Practices
 
         # 1. Namespace Your Extensions
       lines:
-      - |-2
+      - |2-
          Extension Best Practices
 
         # 1. Namespace Your Extensions
@@ -1203,18 +1191,16 @@ children:
       - type: HighlightElement
         source_line: 436
         children: []
-        content: |+2
-           Extension Testing
-
+        content: " Extension Testing\n\n"
         constraint: unconstrained
       - type: TextContent
         text: "# Test Custom Elements"
-      content: |-2
+      content: |2-
          Extension Testing
 
         # Test Custom Elements
       lines:
-      - |-2
+      - |2-
          Extension Testing
 
         # Test Custom Elements
@@ -1250,18 +1236,16 @@ children:
       - type: HighlightElement
         source_line: 455
         children: []
-        content: |+2
-           Extension Distribution
-
+        content: " Extension Distribution\n\n"
         constraint: unconstrained
       - type: TextContent
         text: "# Gem Structure"
-      content: |-2
+      content: |2-
          Extension Distribution
 
         # Gem Structure
       lines:
-      - |-2
+      - |2-
          Extension Distribution
 
         # Gem Structure
@@ -1349,7 +1333,7 @@ children:
       - type: HighlightElement
         source_line: 498
         children: []
-        content: |+2
+        content: |2+
            Related Documentation
 
           * link:/ceradoc/guides/custom-blocks[Custom Blocks Guide] - Creating custom blocks
@@ -1360,7 +1344,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: " Bibliography"
-      content: |-2
+      content: |2-
          Related Documentation
 
         * link:/ceradoc/guides/custom-blocks[Custom Blocks Guide] - Creating custom blocks
@@ -1370,7 +1354,7 @@ children:
 
          Bibliography
       lines:
-      - |-2
+      - |2-
          Related Documentation
 
         * link:/ceradoc/guides/custom-blocks[Custom Blocks Guide] - Creating custom blocks

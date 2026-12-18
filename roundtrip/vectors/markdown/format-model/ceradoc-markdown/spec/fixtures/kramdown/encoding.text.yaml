@@ -4,7 +4,8 @@ attributes: []
 blocks:
 - model: Paragraph
   attributes: []
-  text: "Das ist gewöhnlich *ein* [Über-Problem](http://example.org) mit manchen  \nSälen <http://example.org> und <span id='test'>anderen Dinge</span>. Siehe\n![Über mich](http://example.org)!"
+  text: "Das ist gewöhnlich *ein* [Über-Problem](http://example.org) mit manchen  \nSälen
+    <http://example.org> und <span id='test'>anderen Dinge</span>. Siehe\n![Über mich](http://example.org)!"
   children:
   - model: Text
     attributes: []

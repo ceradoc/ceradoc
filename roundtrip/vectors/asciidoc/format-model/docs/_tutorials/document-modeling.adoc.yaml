@@ -379,7 +379,8 @@ sections:
       - model: TextElement
         source_line: 55
         content:
-        - "  subsections = section1.sections.select { |s| s.is_a?(Ceradoc::Model::Section) }"
+        - "  subsections = section1.sections.select { |s| s.is_a?(Ceradoc::Model::Section)
+          }"
         line_break: "\n"
       - model: TextElement
         source_line: 56
@@ -632,7 +633,8 @@ sections:
       - model: TextElement
         source_line: 99
         content:
-        - "  paragraphs = doc.sections.select { |s| s.is_a?(Ceradoc::Model::Paragraph) }"
+        - "  paragraphs = doc.sections.select { |s| s.is_a?(Ceradoc::Model::Paragraph)
+          }"
         line_break: "\n"
       - model: TextElement
         source_line: 100
@@ -1009,7 +1011,8 @@ sections:
       - model: TextElement
         source_line: 168
         content:
-        - "  lists = doc.sections.select { |s| s.is_a?(Ceradoc::Model::List::Core) }"
+        - "  lists = doc.sections.select { |s| s.is_a?(Ceradoc::Model::List::Core)
+          }"
         line_break: "\n"
       - model: TextElement
         source_line: 169
@@ -1019,7 +1022,8 @@ sections:
       - model: TextElement
         source_line: 170
         content:
-        - "  lists = section.blocks.select { |b| b.is_a?(Ceradoc::Model::List::Core) }"
+        - "  lists = section.blocks.select { |b| b.is_a?(Ceradoc::Model::List::Core)
+          }"
         line_break: "\n"
       - model: TextElement
         source_line: 171
@@ -1689,7 +1693,8 @@ sections:
       - model: TextElement
         source_line: 292
         content:
-        - "  paragraph = doc.sections.find { |s| s.is_a?(Ceradoc::Model::Paragraph) }"
+        - "  paragraph = doc.sections.find { |s| s.is_a?(Ceradoc::Model::Paragraph)
+          }"
         line_break: "\n"
       - model: TextElement
         source_line: 293

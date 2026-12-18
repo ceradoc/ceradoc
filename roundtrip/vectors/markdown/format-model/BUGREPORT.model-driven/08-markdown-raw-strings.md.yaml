@@ -27,7 +27,8 @@ blocks:
       text: FromCoreModel#transform_inline
     - model: Text
       attributes: []
-      content: " now returns model instances for all inline element types (subscript, superscript, underline, xref)"
+      content: " now returns model instances for all inline element types (subscript,
+        superscript, underline, xref)"
   - model: ListItem
     attributes: []
     text: Proper Markdown model classes handle string representation via the serializer
@@ -78,7 +79,9 @@ blocks:
     text: FromCoreModel#transform_inline
   - model: Text
     attributes: []
-    content: " method returns raw HTML/Markdown strings for four inline element types instead of proper Markdown model instances. This bypasses the serializer layer and breaks the model pipeline."
+    content: " method returns raw HTML/Markdown strings for four inline element types
+      instead of proper Markdown model instances. This bypasses the serializer layer
+      and breaks the model pipeline."
 - model: Heading
   attributes: []
   level: 2
@@ -156,4 +159,6 @@ blocks:
     text: Xref
   - model: Text
     attributes: []
-    content: " (or add these types to existing inline model classes). Return model instances from the FromCoreModel transformer and let the serializer handle the string representation."
+    content: " (or add these types to existing inline model classes). Return model
+      instances from the FromCoreModel transformer and let the serializer handle the
+      string representation."

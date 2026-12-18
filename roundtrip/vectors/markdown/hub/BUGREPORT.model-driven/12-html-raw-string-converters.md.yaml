@@ -75,7 +75,9 @@ children:
     children: []
     content: NO RAW HTML STRINGS
   - type: TextContent
-    text: " convention in CLAUDE.md mandates that all HTML construction must use NodeBuilder or Nokogiri. However, 23 converter files still construct HTML via string interpolation ("
+    text: " convention in CLAUDE.md mandates that all HTML construction must use NodeBuilder
+      or Nokogiri. However, 23 converter files still construct HTML via string interpolation
+      ("
   - type: MonospaceElement
     children: []
     content: "%()"
@@ -394,7 +396,8 @@ children:
     - type: TextContent
       text: document — array join of raw HTML strings)
     marker: "*"
-    content: "`classic_renderer.rb` (build_html5_document — array join of raw HTML strings)"
+    content: "`classic_renderer.rb` (build_html5_document — array join of raw HTML
+      strings)"
   - type: ListItem
     children:
     - type: MonospaceElement

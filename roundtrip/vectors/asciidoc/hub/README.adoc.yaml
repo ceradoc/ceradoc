@@ -94,7 +94,8 @@ children:
       content: cera
       constraint: constrained
     - type: TextContent
-      text: ", wax — the sealing wax pressed into documents to mark them authentic) + "
+      text: ", wax — the sealing wax pressed into documents to mark them authentic)
+        + "
     - type: BoldElement
       source_line: 12
       children: []
@@ -211,7 +212,8 @@ children:
       content: coridoc*
       constraint: constrained
     - type: TextContent
-      text: " gems on RubyGems.org are frozen and will not receive further releases. Module namespace: "
+      text: " gems on RubyGems.org are frozen and will not receive further releases.
+        Module namespace: "
     - type: MonospaceElement
       source_line: 21
       children: []
@@ -486,7 +488,7 @@ children:
     - type: LiteralBlock
       source_line: 49
       children: []
-      content: |-2
+      content: |2-
                             ┌─────────────────────────────────────┐
                             │           Source Formats            │
                             │                                     │
@@ -1005,7 +1007,8 @@ children:
         content: Metanorma::Standoc::Document::Root
         constraint: constrained
       - type: TextContent
-        text: " directly from the shared CoreModel. It accepts AsciiDoc and Markdown through their normal frontends:"
+        text: " directly from the shared CoreModel. It accepts AsciiDoc and Markdown
+          through their normal frontends:"
       content: 'The optional Metanorma integration builds a native Metanorma::Standoc::Document::Root
         directly from the shared CoreModel. It accepts AsciiDoc and Markdown through
         their normal frontends:'
@@ -1050,7 +1053,8 @@ children:
         content: Scope
         constraint: constrained
       - type: TextContent
-        text: " as the native scope clause. A nested heading with that name remains an ordinary clause."
+        text: " as the native scope clause. A nested heading with that name remains
+          an ordinary clause."
       content: ISO output classifies a top-level heading named Scope as the native
         scope clause. A nested heading with that name remains an ordinary clause.
       lines:
@@ -1083,7 +1087,8 @@ children:
         content: "[](#method)"
         constraint: constrained
       - type: TextContent
-        text: " leaves the display label to the downstream presenter. Other block attributes fail explicitly when the native model cannot represent them."
+        text: " leaves the display label to the downstream presenter. Other block
+          attributes fail explicitly when the native model cannot represent them."
       content: 'In Markdown, an authored block ID uses a following Kramdown IAL such
         as {: #method}. Internal links such as [label](#method) produce semantic cross
         references; [](#method) leaves the display label to the downstream presenter.
@@ -1106,7 +1111,8 @@ children:
         content: gemfiles/metanorma.gemfile
         constraint: constrained
       - type: TextContent
-        text: ". This separate bundle pins the accepted SDK revision until its model changes are released; generic Ceradoc users do not load or install the SDK."
+        text: ". This separate bundle pins the accepted SDK revision until its model
+          changes are released; generic Ceradoc users do not load or install the SDK."
       content: Install the optional SDK dependencies through gemfiles/metanorma.gemfile.
         This separate bundle pins the accepted SDK revision until its model changes
         are released; generic Ceradoc users do not load or install the SDK.

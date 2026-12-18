@@ -751,18 +751,16 @@ children:
       - type: HighlightElement
         source_line: 255
         children: []
-        content: |+2
-           Caveats
-
+        content: " Caveats\n\n"
         constraint: unconstrained
       - type: TextContent
         text: "# Parser Integration"
-      content: |-2
+      content: |2-
          Caveats
 
         # Parser Integration
       lines:
-      - |-2
+      - |2-
          Caveats
 
         # Parser Integration
@@ -813,7 +811,7 @@ children:
       - type: HighlightElement
         source_line: 265
         children: []
-        content: |+2
+        content: |2+
            Serialization Order
 
           The ElementRegistry processes serializers in LIFO order. If your custom block isn't being serialized:
@@ -882,7 +880,7 @@ children:
       - type: HighlightElement
         source_line: 284
         children: []
-        content: |+2
+        content: |2+
            Troubleshooting
 
           **Problem:** My block isn't being recognized during parsing.
@@ -900,7 +898,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: " Summary"
-      content: |-2
+      content: |2-
          Troubleshooting
 
         **Problem:** My block isn't being recognized during parsing.
@@ -917,7 +915,7 @@ children:
 
          Summary
       lines:
-      - |-2
+      - |2-
          Troubleshooting
 
         **Problem:** My block isn't being recognized during parsing.
@@ -989,7 +987,7 @@ children:
       - type: HighlightElement
         source_line: 308
         children: []
-        content: |+2
+        content: |2+
            Related Documentation
 
           * link:custom-inline[Custom Inline Guide] - Create inline elements
@@ -1000,7 +998,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: " Bibliography"
-      content: |-2
+      content: |2-
          Related Documentation
 
         * link:custom-inline[Custom Inline Guide] - Create inline elements
@@ -1010,7 +1008,7 @@ children:
 
          Bibliography
       lines:
-      - |-2
+      - |2-
          Related Documentation
 
         * link:custom-inline[Custom Inline Guide] - Create inline elements

@@ -421,7 +421,8 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: ") jusqu'à ce que les grains soient complètement immergés dans la solution. Laisser les grains tremper pendant 30 s."
+          text: ") jusqu'à ce que les grains soient complètement immergés dans la
+            solution. Laisser les grains tremper pendant 30 s."
         content: Ajouter suffisamment de solution de travail iodée (annexB-3-3) pour
           immerger les grains et remuer (annexB-2-5) jusqu'à ce que les grains soient
           complètement immergés dans la solution. Laisser les grains tremper pendant
@@ -456,7 +457,8 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: ") et secouer légèrement le panier afin d'égoutter la solution. Placer ensuite le panier sur un morceau de papier absorbant ("
+          text: ") et secouer légèrement le panier afin d'égoutter la solution. Placer
+            ensuite le panier sur un morceau de papier absorbant ("
         - type: CrossReferenceElement
           source_line: 96
           children: []
@@ -522,7 +524,8 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: "), séparer les grains brun rougeâtre de riz gluant et les grains bleu foncé de riz non gluant."
+          text: "), séparer les grains brun rougeâtre de riz gluant et les grains
+            bleu foncé de riz non gluant."
         content: Verser les grains colorés dans une coupelle (annexB-2-3). Au moyen
           des brucelles ou des pincettes (annexB-2-6), séparer les grains brun rougeâtre
           de riz gluant et les grains bleu foncé de riz non gluant.

@@ -937,14 +937,17 @@ children:
       source_line: 384
       children:
       - type: TextContent
-        text: "| Error | Cause | Solution | |-------|-------|----------| | Unclosed table | Missing "
+        text: "| Error | Cause | Solution | |-------|-------|----------| | Unclosed
+          table | Missing "
       - type: MonospaceElement
         source_line: 386
         children: []
         content: "\\|==="
         constraint: constrained
       - type: TextContent
-        text: " | Add closing delimiter | | Invalid cell format | Wrong format spec | Check colspan/rowspan syntax | | Missing delimiter | No cell separator | Add "
+        text: " | Add closing delimiter | | Invalid cell format | Wrong format spec
+          | Check colspan/rowspan syntax | | Missing delimiter | No cell separator
+          | Add "
       - type: MonospaceElement
         source_line: 388
         children: []
@@ -952,9 +955,15 @@ children:
         constraint: constrained
       - type: TextContent
         text: " between cells |"
-      content: "| Error | Cause | Solution | |-------|-------|----------| | Unclosed table | Missing \\|=== | Add closing delimiter | | Invalid cell format | Wrong format spec | Check colspan/rowspan syntax | | Missing delimiter | No cell separator | Add \\| between cells |"
+      content: "| Error | Cause | Solution | |-------|-------|----------| | Unclosed
+        table | Missing \\|=== | Add closing delimiter | | Invalid cell format | Wrong
+        format spec | Check colspan/rowspan syntax | | Missing delimiter | No cell
+        separator | Add \\| between cells |"
       lines:
-      - "| Error | Cause | Solution | |-------|-------|----------| | Unclosed table | Missing \\|=== | Add closing delimiter | | Invalid cell format | Wrong format spec | Check colspan/rowspan syntax | | Missing delimiter | No cell separator | Add \\| between cells |"
+      - "| Error | Cause | Solution | |-------|-------|----------| | Unclosed table
+        | Missing \\|=== | Add closing delimiter | | Invalid cell format | Wrong format
+        spec | Check colspan/rowspan syntax | | Missing delimiter | No cell separator
+        | Add \\| between cells |"
       callouts: []
   - type: SectionElement
     id: _common_error_scenarios_list_parsing_errors
@@ -966,17 +975,26 @@ children:
       source_line: 392
       children:
       - type: TextContent
-        text: "| Error | Cause | Solution | |-------|-------|----------| | Invalid nesting | Wrong indentation | Check list level markers | | Unclosed continuation | Missing content | Add content after "
+        text: "| Error | Cause | Solution | |-------|-------|----------| | Invalid
+          nesting | Wrong indentation | Check list level markers | | Unclosed continuation
+          | Missing content | Add content after "
       - type: MonospaceElement
         source_line: 395
         children: []
         content: "+"
         constraint: constrained
       - type: TextContent
-        text: " | | Mixed markers | Inconsistent markers | Use consistent list markers |"
-      content: "| Error | Cause | Solution | |-------|-------|----------| | Invalid nesting | Wrong indentation | Check list level markers | | Unclosed continuation | Missing content | Add content after + | | Mixed markers | Inconsistent markers | Use consistent list markers |"
+        text: " | | Mixed markers | Inconsistent markers | Use consistent list markers
+          |"
+      content: "| Error | Cause | Solution | |-------|-------|----------| | Invalid
+        nesting | Wrong indentation | Check list level markers | | Unclosed continuation
+        | Missing content | Add content after + | | Mixed markers | Inconsistent markers
+        | Use consistent list markers |"
       lines:
-      - "| Error | Cause | Solution | |-------|-------|----------| | Invalid nesting | Wrong indentation | Check list level markers | | Unclosed continuation | Missing content | Add content after + | | Mixed markers | Inconsistent markers | Use consistent list markers |"
+      - "| Error | Cause | Solution | |-------|-------|----------| | Invalid nesting
+        | Wrong indentation | Check list level markers | | Unclosed continuation |
+        Missing content | Add content after + | | Mixed markers | Inconsistent markers
+        | Use consistent list markers |"
       callouts: []
   - type: SectionElement
     id: _common_error_scenarios_inline_formatting_errors
@@ -988,7 +1006,8 @@ children:
       source_line: 400
       children:
       - type: TextContent
-        text: "| Error | Cause | Solution | |-------|-------|----------| | Unclosed emphasis | Missing closing marker | Add closing "
+        text: "| Error | Cause | Solution | |-------|-------|----------| | Unclosed
+          emphasis | Missing closing marker | Add closing "
       - type: MonospaceElement
         source_line: 402
         children: []
@@ -1016,10 +1035,17 @@ children:
         content: "()"
         constraint: constrained
       - type: TextContent
-        text: " | | Nested formatting | Conflicting markers | Check nesting rules |"
-      content: "| Error | Cause | Solution | |-------|-------|----------| | Unclosed emphasis | Missing closing marker | Add closing _ or * | | Invalid link | Missing URL | Add URL in [] or () | | Nested formatting | Conflicting markers | Check nesting rules |"
+        text: " | | Nested formatting | Conflicting markers | Check nesting rules
+          |"
+      content: "| Error | Cause | Solution | |-------|-------|----------| | Unclosed
+        emphasis | Missing closing marker | Add closing _ or * | | Invalid link |
+        Missing URL | Add URL in [] or () | | Nested formatting | Conflicting markers
+        | Check nesting rules |"
       lines:
-      - "| Error | Cause | Solution | |-------|-------|----------| | Unclosed emphasis | Missing closing marker | Add closing _ or * | | Invalid link | Missing URL | Add URL in [] or () | | Nested formatting | Conflicting markers | Check nesting rules |"
+      - "| Error | Cause | Solution | |-------|-------|----------| | Unclosed emphasis
+        | Missing closing marker | Add closing _ or * | | Invalid link | Missing URL
+        | Add URL in [] or () | | Nested formatting | Conflicting markers | Check
+        nesting rules |"
       callouts: []
 - type: SectionElement
   id: _exit_codes_cli
@@ -1031,10 +1057,25 @@ children:
     source_line: 408
     children:
     - type: TextContent
-      text: "| Code | Meaning | Recovery | |------|---------|----------| | 0 | Success | - | | 1 | General error | Check error message | | 2 | Parse error | Fix input syntax | | 3 | Validation error | Fix validation issues | | 4 | Unsupported format | Use supported format | | 5 | File not found | Check file path | | 6 | Configuration error | Check config file | | 7 | Permission denied | Check file permissions |"
-    content: "| Code | Meaning | Recovery | |------|---------|----------| | 0 | Success | - | | 1 | General error | Check error message | | 2 | Parse error | Fix input syntax | | 3 | Validation error | Fix validation issues | | 4 | Unsupported format | Use supported format | | 5 | File not found | Check file path | | 6 | Configuration error | Check config file | | 7 | Permission denied | Check file permissions |"
+      text: "| Code | Meaning | Recovery | |------|---------|----------| | 0 | Success
+        | - | | 1 | General error | Check error message | | 2 | Parse error | Fix
+        input syntax | | 3 | Validation error | Fix validation issues | | 4 | Unsupported
+        format | Use supported format | | 5 | File not found | Check file path | |
+        6 | Configuration error | Check config file | | 7 | Permission denied | Check
+        file permissions |"
+    content: "| Code | Meaning | Recovery | |------|---------|----------| | 0 | Success
+      | - | | 1 | General error | Check error message | | 2 | Parse error | Fix input
+      syntax | | 3 | Validation error | Fix validation issues | | 4 | Unsupported
+      format | Use supported format | | 5 | File not found | Check file path | | 6
+      | Configuration error | Check config file | | 7 | Permission denied | Check
+      file permissions |"
     lines:
-    - "| Code | Meaning | Recovery | |------|---------|----------| | 0 | Success | - | | 1 | General error | Check error message | | 2 | Parse error | Fix input syntax | | 3 | Validation error | Fix validation issues | | 4 | Unsupported format | Use supported format | | 5 | File not found | Check file path | | 6 | Configuration error | Check config file | | 7 | Permission denied | Check file permissions |"
+    - "| Code | Meaning | Recovery | |------|---------|----------| | 0 | Success |
+      - | | 1 | General error | Check error message | | 2 | Parse error | Fix input
+      syntax | | 3 | Validation error | Fix validation issues | | 4 | Unsupported
+      format | Use supported format | | 5 | File not found | Check file path | | 6
+      | Configuration error | Check config file | | 7 | Permission denied | Check
+      file permissions |"
     callouts: []
 - type: SectionElement
   id: _reporting_errors

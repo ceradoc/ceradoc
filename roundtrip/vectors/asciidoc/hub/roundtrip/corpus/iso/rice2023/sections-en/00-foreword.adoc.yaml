@@ -93,7 +93,8 @@ children:
       options:
         type: LinkOptions
   - type: TextContent
-    text: ". ISO shall not be held responsible for identifying any or all such patent rights."
+    text: ". ISO shall not be held responsible for identifying any or all such patent
+      rights."
   content: ISO draws attention to the possibility that the implementation of this
     document may involve the use of (a) patent(s). ISO takes no position concerning
     the evidence, validity or applicability of any claimed patent rights in respect

@@ -13,6 +13,15 @@ module Ceradoc
       module TableCellBuilder
         module_function
 
+        def plain_strings(value)
+          case value
+          when String then String.new(value)
+          when Array then value.map { |v| plain_strings(v) }
+          when Hash then value.transform_values { |v| plain_strings(v) }
+          else value
+          end
+        end
+
         # @param format [Hash, String, Object, nil] Cell format from parser
         # @param content [Object] Cell content
         # @return [Model::TableCell]
@@ -67,7 +76,7 @@ module Ceradoc
 
           begin
             ast = Parser::GrammarBackend.parse_entry('text_any', text.to_s)
-            transformed = Transformer.new.apply(ast)
+            transformed = plain_strings(Transformer.new.apply(ast))
             content_array = transformed.is_a?(Array) ? transformed : [transformed]
             [Model::TextElement.new(content: content_array)]
           rescue Parsanol::ParseFailed
@@ -89,14 +98,14 @@ module Ceradoc
               list_text = list_match[1] + list_match[2]
               begin
                 ast = Parser::GrammarBackend.parse_entry('list', list_text)
-                transformed = Transformer.new.apply(ast)
+                transformed = plain_strings(Transformer.new.apply(ast))
 
                 before_list = text_str[0, list_match.begin(1) - 1].strip
                 before_elements = []
                 unless before_list.empty?
                   begin
                     before_ast = Parser::GrammarBackend.parse_entry('text_any', before_list)
-                    before_transformed = Transformer.new.apply(before_ast)
+                    before_transformed = plain_strings(Transformer.new.apply(before_ast))
                     before_array = before_transformed.is_a?(Array) ? before_transformed : [before_transformed]
                     before_elements = [Model::TextElement.new(content: before_array)]
                   rescue Parsanol::ParseFailed
@@ -113,7 +122,7 @@ module Ceradoc
 
           begin
             ast = Parser::GrammarBackend.parse_entry('text_any', text_str)
-            transformed = Transformer.new.apply(ast)
+            transformed = plain_strings(Transformer.new.apply(ast))
             content_array = transformed.is_a?(Array) ? transformed : [transformed]
             [Model::TextElement.new(content: content_array)]
           rescue Parsanol::ParseFailed

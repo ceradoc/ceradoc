@@ -68,7 +68,8 @@ children:
       content: syntax
       constraint: constrained
     - type: TextContent
-      text: " of AsciiDoc, the Transformer converts this into Model objects representing the "
+      text: " of AsciiDoc, the Transformer converts this into Model objects representing
+        the "
     - type: BoldElement
       source_line: 9
       children: []
@@ -868,18 +869,16 @@ children:
     - type: HighlightElement
       source_line: 236
       children: []
-      content: |+2
-         Transformation Rules
-
+      content: " Transformation Rules\n\n"
       constraint: unconstrained
     - type: TextContent
       text: "# Preserving Semantics"
-    content: |-2
+    content: |2-
        Transformation Rules
 
       # Preserving Semantics
     lines:
-    - |-2
+    - |2-
        Transformation Rules
 
       # Preserving Semantics
@@ -934,7 +933,7 @@ children:
     - type: HighlightElement
       source_line: 245
       children: []
-      content: |+2
+      content: |2+
          Handling Ambiguity
 
         When AST structure is ambiguous, the transformer:
@@ -976,7 +975,7 @@ children:
     - type: HighlightElement
       source_line: 255
       children: []
-      content: |+2
+      content: |2+
          Inspect AST
 
         To see what the parser produces:
@@ -1054,18 +1053,16 @@ children:
     - type: HighlightElement
       source_line: 279
       children: []
-      content: |+2
-         Common Transformation Issues
-
+      content: " Common Transformation Issues\n\n"
       constraint: unconstrained
     - type: TextContent
       text: "# Missing Transformer"
-    content: |-2
+    content: |2-
        Common Transformation Issues
 
       # Missing Transformer
     lines:
-    - |-2
+    - |2-
        Common Transformation Issues
 
       # Missing Transformer
@@ -1111,7 +1108,7 @@ children:
     - type: HighlightElement
       source_line: 287
       children: []
-      content: |+2
+      content: |2+
          Invalid AST Structure
 
         *Error:* `Invalid AST node structure for :section`

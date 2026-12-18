@@ -90,7 +90,9 @@ blocks:
     text: NO RAW HTML STRINGS
   - model: Text
     attributes: []
-    content: " convention in CLAUDE.md mandates that all HTML construction must use NodeBuilder or Nokogiri. However, 23 converter files still construct HTML via string interpolation ("
+    content: " convention in CLAUDE.md mandates that all HTML construction must use
+      NodeBuilder or Nokogiri. However, 23 converter files still construct HTML via
+      string interpolation ("
   - model: Code
     attributes: []
     text: "%()"

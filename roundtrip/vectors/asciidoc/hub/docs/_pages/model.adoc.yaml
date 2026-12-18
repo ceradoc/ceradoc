@@ -329,7 +329,7 @@ children:
     - type: HighlightElement
       source_line: 118
       children: []
-      content: |+2
+      content: |2+
          Block::Core
 
         Base class for all delimited blocks.
@@ -483,7 +483,7 @@ children:
     - type: HighlightElement
       source_line: 152
       children: []
-      content: |+2
+      content: |2+
          List::Core
 
         Base class for all list types.
@@ -702,7 +702,7 @@ children:
     - type: HighlightElement
       source_line: 222
       children: []
-      content: |+2
+      content: |2+
          Inline::Base
 
         Base class for all inline elements.
@@ -888,7 +888,7 @@ children:
     - type: HighlightElement
       source_line: 252
       children: []
-      content: |+2
+      content: |2+
          TextElement
 
         Plain text content.
@@ -984,18 +984,16 @@ children:
     - type: HighlightElement
       source_line: 283
       children: []
-      content: |+2
-         Working with the Model
-
+      content: " Working with the Model\n\n"
       constraint: unconstrained
     - type: TextContent
       text: "# Navigation"
-    content: |-2
+    content: |2-
        Working with the Model
 
       # Navigation
     lines:
-    - |-2
+    - |2-
        Working with the Model
 
       # Navigation
@@ -1063,7 +1061,7 @@ children:
     - type: HighlightElement
       source_line: 318
       children: []
-      content: |+2
+      content: |2+
          Related Documentation
 
         * link:architecture[Architecture] - Model hierarchy diagrams
@@ -1074,7 +1072,7 @@ children:
       constraint: unconstrained
     - type: TextContent
       text: " Bibliography"
-    content: |-2
+    content: |2-
        Related Documentation
 
       * link:architecture[Architecture] - Model hierarchy diagrams
@@ -1084,7 +1082,7 @@ children:
 
        Bibliography
     lines:
-    - |-2
+    - |2-
        Related Documentation
 
       * link:architecture[Architecture] - Model hierarchy diagrams

@@ -75,7 +75,8 @@ sections:
       - model: TextElement
         source_line: 9
         content:
-        - " of AsciiDoc, the Transformer converts this into Model objects representing the "
+        - " of AsciiDoc, the Transformer converts this into Model objects representing
+          the "
         line_break: ''
       - model: Inline::Bold
         source_line: 9
@@ -1673,9 +1674,7 @@ sections:
         - model: TextElement
           source_line: 236
           content:
-          - |+2
-             Transformation Rules
-
+          - " Transformation Rules\n\n"
           line_break: ''
         unconstrained: true
       - model: TextElement
@@ -1783,7 +1782,7 @@ sections:
         - model: TextElement
           source_line: 245
           content:
-          - |+2
+          - |2+
              Handling Ambiguity
 
             When AST structure is ambiguous, the transformer:
@@ -1820,7 +1819,7 @@ sections:
         - model: TextElement
           source_line: 255
           content:
-          - |+2
+          - |2+
              Inspect AST
 
             To see what the parser produces:
@@ -1896,9 +1895,7 @@ sections:
         - model: TextElement
           source_line: 279
           content:
-          - |+2
-             Common Transformation Issues
-
+          - " Common Transformation Issues\n\n"
           line_break: ''
         unconstrained: true
       - model: TextElement
@@ -1984,7 +1981,7 @@ sections:
         - model: TextElement
           source_line: 287
           content:
-          - |+2
+          - |2+
              Invalid AST Structure
 
             *Error:* `Invalid AST node structure for :section`

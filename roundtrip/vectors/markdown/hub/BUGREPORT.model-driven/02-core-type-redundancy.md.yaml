@@ -36,7 +36,8 @@ children:
     - type: TextContent
       text: " (now a derived method via class hierarchy)"
     marker: "*"
-    content: "`element_type` attribute removed from `Block` (now a derived method via class hierarchy)"
+    content: "`element_type` attribute removed from `Block` (now a derived method
+      via class hierarchy)"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -50,7 +51,8 @@ children:
     - type: TextContent
       text: " instances for untyped blocks"
     marker: "*"
-    content: "`block_semantic_type` retained only on generic `Block` instances for untyped blocks"
+    content: "`block_semantic_type` retained only on generic `Block` instances for
+      untyped blocks"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -62,7 +64,8 @@ children:
       children: []
       content: block_semantic_type
     marker: "*"
-    content: "`resolve_semantic_type` simplified to check class hierarchy first, then fall back to `block_semantic_type`"
+    content: "`resolve_semantic_type` simplified to check class hierarchy first, then
+      fall back to `block_semantic_type`"
 - type: ParagraphBlock
   children:
   - type: BoldElement
@@ -82,7 +85,8 @@ children:
     content: lib/ceradoc/core_model/block.rb
   - type: TextContent
     text: ", all typed block subclasses"
-  content: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/block.rb`, all typed block subclasses"
+  content: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/block.rb`,
+    all typed block subclasses"
   callouts: []
 - type: SectionElement
   title: Problem
@@ -96,7 +100,9 @@ children:
     children: []
     content: five
   - type: TextContent
-    text: " independent ways — four within CoreModel, one in the class hierarchy. This creates confusion about which API to use and makes adding new block types error-prone."
+    text: " independent ways — four within CoreModel, one in the class hierarchy.
+      This creates confusion about which API to use and makes adding new block types
+      error-prone."
   content: Block type identity is expressed in **five** independent ways — four within
     CoreModel, one in the class hierarchy. This creates confusion about which API
     to use and makes adding new block types error-prone.
@@ -152,7 +158,8 @@ children:
     - type: TextContent
       text: " (string — inconsistent with symbol above)"
     marker: '1.'
-    content: "**`block_semantic_type`:** defaults to `'source_code'` (string — inconsistent with symbol above)"
+    content: "**`block_semantic_type`:** defaults to `'source_code'` (string — inconsistent
+      with symbol above)"
   - type: ListItem
     children:
     - type: BoldElement

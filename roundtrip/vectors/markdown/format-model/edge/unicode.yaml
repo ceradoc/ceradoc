@@ -8,8 +8,8 @@ blocks:
   text: Ünïcødé
 - model: Paragraph
   attributes: []
-  text: Snowman ☃ and 日本語 and emoji 🙂.
+  text: "Snowman ☃ and 日本語 and emoji \U0001F642."
   children:
   - model: Text
     attributes: []
-    content: Snowman ☃ and 日本語 and emoji 🙂.
+    content: "Snowman ☃ and 日本語 and emoji \U0001F642."

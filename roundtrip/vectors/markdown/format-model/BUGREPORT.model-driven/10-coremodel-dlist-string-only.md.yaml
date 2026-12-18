@@ -17,7 +17,8 @@ blocks:
   items:
   - model: ListItem
     attributes: []
-    text: "`DefinitionItem` has `term_children` and `definition_children` for structured content (arrays of mixed `String` + `InlineElement`)"
+    text: "`DefinitionItem` has `term_children` and `definition_children` for structured
+      content (arrays of mixed `String` + `InlineElement`)"
     children:
     - model: Code
       attributes: []
@@ -51,7 +52,8 @@ blocks:
       content: ")"
   - model: ListItem
     attributes: []
-    text: "`term_renderable` and `definition_renderable` methods provide mixed content access (following `Block#renderable_content` pattern)"
+    text: "`term_renderable` and `definition_renderable` methods provide mixed content
+      access (following `Block#renderable_content` pattern)"
     children:
     - model: Code
       attributes: []
@@ -104,7 +106,8 @@ blocks:
         arrays
   - model: ListItem
     attributes: []
-    text: "`term_children` and `definition_children` now included in `comparable_attributes` for equality checking"
+    text: "`term_children` and `definition_children` now included in `comparable_attributes`
+      for equality checking"
     children:
     - model: Code
       attributes: []
@@ -161,7 +164,8 @@ blocks:
   text: Test file
 - model: Paragraph
   attributes: []
-  text: "`/Users/mulgogi/src/chinese/cham-format/sections/03-terms.adoc` — definition list entries like `[[term-cham-file]]CHAM file:: A thing. See <<file-format>>.`"
+  text: "`/Users/mulgogi/src/chinese/cham-format/sections/03-terms.adoc` — definition
+    list entries like `[[term-cham-file]]CHAM file:: A thing. See <<file-format>>.`"
   children:
   - model: Code
     attributes: []
@@ -178,7 +182,11 @@ blocks:
   text: Problem
 - model: Paragraph
   attributes: []
-  text: "`CoreModel::DefinitionItem` declares `term` as `:string` and `definitions` as `:string, collection: true`. These fields can only hold flat text — they cannot carry `InlineElement` children for anchors, cross-references, or monospace formatting. This is the same architectural gap that `Block` solved via the `ChildrenContent` module, but `DefinitionItem` does not include it."
+  text: "`CoreModel::DefinitionItem` declares `term` as `:string` and `definitions`
+    as `:string, collection: true`. These fields can only hold flat text — they cannot
+    carry `InlineElement` children for anchors, cross-references, or monospace formatting.
+    This is the same architectural gap that `Block` solved via the `ChildrenContent`
+    module, but `DefinitionItem` does not include it."
   children:
   - model: Code
     attributes: []
@@ -215,7 +223,8 @@ blocks:
     text: InlineElement
   - model: Text
     attributes: []
-    content: " children for anchors, cross-references, or monospace formatting. This is the same architectural gap that "
+    content: " children for anchors, cross-references, or monospace formatting. This
+      is the same architectural gap that "
   - model: Code
     attributes: []
     text: Block
@@ -397,14 +406,16 @@ blocks:
     )
 - model: Paragraph
   attributes: []
-  text: "`extract_text_content` (line 457) recursively flattens everything to a string. Compare with the regular list item path just below it (line 239-246):"
+  text: "`extract_text_content` (line 457) recursively flattens everything to a string.
+    Compare with the regular list item path just below it (line 239-246):"
   children:
   - model: Code
     attributes: []
     text: extract_text_content
   - model: Text
     attributes: []
-    content: " (line 457) recursively flattens everything to a string. Compare with the regular list item path just below it (line 239-246):"
+    content: " (line 457) recursively flattens everything to a string. Compare with
+      the regular list item path just below it (line 239-246):"
 - model: CodeBlock
   attributes: []
   language: ruby
@@ -601,7 +612,8 @@ blocks:
     text: AnnotationBlock < Block
   - model: Text
     attributes: []
-    content: ") can technically hold children, but the ToCoreModel transformer never populates them — it only sets the flat "
+    content: ") can technically hold children, but the ToCoreModel transformer never
+      populates them — it only sets the flat "
   - model: Code
     attributes: []
     text: content
@@ -618,7 +630,10 @@ blocks:
   items:
   - model: ListItem
     attributes: []
-    text: "**DefinitionItem**: Add `include ChildrenContent` or equivalent support for storing inline elements alongside the term text. Consider separate children arrays for term and definitions, since term and definitions are independent content areas."
+    text: "**DefinitionItem**: Add `include ChildrenContent` or equivalent support
+      for storing inline elements alongside the term text. Consider separate children
+      arrays for term and definitions, since term and definitions are independent
+      content areas."
     children:
     - model: Strong
       attributes: []
@@ -631,7 +646,9 @@ blocks:
       text: include ChildrenContent
     - model: Text
       attributes: []
-      content: " or equivalent support for storing inline elements alongside the term text. Consider separate children arrays for term and definitions, since term and definitions are independent content areas."
+      content: " or equivalent support for storing inline elements alongside the term
+        text. Consider separate children arrays for term and definitions, since term
+        and definitions are independent content areas."
   start_number: 1
 - model: Paragraph
   attributes: []
@@ -680,7 +697,8 @@ blocks:
     text: CoreModel::Term
   - model: Text
     attributes: []
-    content: " object that itself has structured content, and store definition content similarly to how "
+    content: " object that itself has structured content, and store definition content
+      similarly to how "
   - model: Code
     attributes: []
     text: Block
@@ -693,7 +711,9 @@ blocks:
   items:
   - model: ListItem
     attributes: []
-    text: "**ToCoreModel transformer**: For definition items, call `transform_inline_content` on term content and definition content, and populate the children arrays. Follow the same pattern used for `ListItem` (line 239-246)."
+    text: "**ToCoreModel transformer**: For definition items, call `transform_inline_content`
+      on term content and definition content, and populate the children arrays. Follow
+      the same pattern used for `ListItem` (line 239-246)."
     children:
     - model: Strong
       attributes: []
@@ -706,7 +726,8 @@ blocks:
       text: transform_inline_content
     - model: Text
       attributes: []
-      content: " on term content and definition content, and populate the children arrays. Follow the same pattern used for "
+      content: " on term content and definition content, and populate the children
+        arrays. Follow the same pattern used for "
     - model: Code
       attributes: []
       text: ListItem
@@ -715,7 +736,10 @@ blocks:
       content: " (line 239-246)."
   - model: ListItem
     attributes: []
-    text: "**ToCoreModel transformer**: For admonitions, call `transform_inline_content` on admonition content and set the `children` array on the resulting `AnnotationBlock`. The `AnnotationBlock` already extends `Block` which includes `ChildrenContent`, so no model change is needed — only the transformer needs to populate `children`."
+    text: "**ToCoreModel transformer**: For admonitions, call `transform_inline_content`
+      on admonition content and set the `children` array on the resulting `AnnotationBlock`.
+      The `AnnotationBlock` already extends `Block` which includes `ChildrenContent`,
+      so no model change is needed — only the transformer needs to populate `children`."
     children:
     - model: Strong
       attributes: []

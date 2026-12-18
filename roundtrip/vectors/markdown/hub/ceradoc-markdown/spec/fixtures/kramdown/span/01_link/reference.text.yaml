@@ -58,14 +58,12 @@ children:
 - type: ParagraphBlock
   children:
   - type: TextContent
-    text: 'with a [break 	 in'
+    text: "with a [break \t in"
   - type: TextContent
     text: "\n"
   - type: TextContent
     text: the text]
-  content: |-
-    with a [break 	 in
-    the text]
+  content: "with a [break \t in\nthe text]"
   callouts: []
 - type: ParagraphBlock
   children:

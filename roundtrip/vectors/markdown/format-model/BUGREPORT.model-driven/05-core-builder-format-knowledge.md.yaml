@@ -27,7 +27,8 @@ blocks:
         instead of raw Hashes
   - model: ListItem
     attributes: []
-    text: "`group_document_elements` uses `is_a?` class checks instead of Hash `[:type]` discrimination"
+    text: "`group_document_elements` uses `is_a?` class checks instead of Hash `[:type]`
+      discrimination"
     children:
     - model: Code
       attributes: []
@@ -88,7 +89,8 @@ blocks:
   start_number: 1
 - model: Paragraph
   attributes: []
-  text: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/builder/` (all files)"
+  text: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/builder/` (all
+    files)"
   children:
   - model: Strong
     attributes: []
@@ -135,7 +137,8 @@ blocks:
     text: lib/ceradoc/core_model/builder/
   - model: Text
     attributes: []
-    content: " but contains AsciiDoc-specific parsing logic throughout. The Builder should be format-neutral — it is part of CoreModel."
+    content: " but contains AsciiDoc-specific parsing logic throughout. The Builder
+      should be format-neutral — it is part of CoreModel."
 - model: Heading
   attributes: []
   level: 2
@@ -348,7 +351,8 @@ blocks:
       return ast[:admonition_type]&.to_s&.downcase if ast[:admonition_type]
 - model: Paragraph
   attributes: []
-  text: "`attribute_list[:positional]` for `[NOTE]` syntax and `admonition_type` are AsciiDoc AST concepts."
+  text: "`attribute_list[:positional]` for `[NOTE]` syntax and `admonition_type` are
+    AsciiDoc AST concepts."
   children:
   - model: Code
     attributes: []
@@ -419,4 +423,6 @@ blocks:
     text: core_model/builder/
   - model: Text
     attributes: []
-    content: " to the format gems. Only format-neutral construction logic should remain in CoreModel. The AsciiDoc gem should own its own builder that knows about AsciiDoc AST structure."
+    content: " to the format gems. Only format-neutral construction logic should remain
+      in CoreModel. The AsciiDoc gem should own its own builder that knows about AsciiDoc
+      AST structure."

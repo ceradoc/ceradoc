@@ -2006,7 +2006,8 @@ sections:
       - model: TextElement
         source_line: 387
         content:
-        - "| Invalid cell format | Wrong format spec | Check colspan/rowspan syntax |"
+        - "| Invalid cell format | Wrong format spec | Check colspan/rowspan syntax
+          |"
         line_break: "\n"
       - model: TextElement
         source_line: 388

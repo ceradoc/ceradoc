@@ -11,7 +11,8 @@ blocks:
   attributes: []
 - model: CodeBlock
   attributes: []
-  code: "<a>this is a reaally, reaally, reaally, reaally, reaally, reaally, reaally, reaally, reaally, reaally, reaally, long link</a>"
+  code: "<a>this is a reaally, reaally, reaally, reaally, reaally, reaally, reaally,
+    reaally, reaally, reaally, reaally, long link</a>"
 - model: AttributeList
   classes:
   - language-html

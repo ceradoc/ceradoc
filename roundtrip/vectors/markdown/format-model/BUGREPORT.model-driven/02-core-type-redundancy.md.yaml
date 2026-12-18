@@ -26,7 +26,8 @@ blocks:
       content: " module removed entirely"
   - model: ListItem
     attributes: []
-    text: "`element_type` attribute removed from `Block` (now a derived method via class hierarchy)"
+    text: "`element_type` attribute removed from `Block` (now a derived method via
+      class hierarchy)"
     children:
     - model: Code
       attributes: []
@@ -42,7 +43,8 @@ blocks:
       content: " (now a derived method via class hierarchy)"
   - model: ListItem
     attributes: []
-    text: "`block_semantic_type` retained only on generic `Block` instances for untyped blocks"
+    text: "`block_semantic_type` retained only on generic `Block` instances for untyped
+      blocks"
     children:
     - model: Code
       attributes: []
@@ -58,7 +60,8 @@ blocks:
       content: " instances for untyped blocks"
   - model: ListItem
     attributes: []
-    text: "`resolve_semantic_type` simplified to check class hierarchy first, then fall back to `block_semantic_type`"
+    text: "`resolve_semantic_type` simplified to check class hierarchy first, then
+      fall back to `block_semantic_type`"
     children:
     - model: Code
       attributes: []
@@ -72,7 +75,8 @@ blocks:
   start_number: 1
 - model: Paragraph
   attributes: []
-  text: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/block.rb`, all typed block subclasses"
+  text: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/block.rb`, all
+    typed block subclasses"
   children:
   - model: Strong
     attributes: []
@@ -113,7 +117,9 @@ blocks:
     text: five
   - model: Text
     attributes: []
-    content: " independent ways — four within CoreModel, one in the class hierarchy. This creates confusion about which API to use and makes adding new block types error-prone."
+    content: " independent ways — four within CoreModel, one in the class hierarchy.
+      This creates confusion about which API to use and makes adding new block types
+      error-prone."
 - model: Paragraph
   attributes: []
   text: 'The five expressions of "this is a source code block":'
@@ -159,7 +165,8 @@ blocks:
       content: " (symbol)"
   - model: ListItem
     attributes: []
-    text: "**`block_semantic_type`:** defaults to `'source_code'` (string — inconsistent with symbol above)"
+    text: "**`block_semantic_type`:** defaults to `'source_code'` (string — inconsistent
+      with symbol above)"
     children:
     - model: Strong
       attributes: []

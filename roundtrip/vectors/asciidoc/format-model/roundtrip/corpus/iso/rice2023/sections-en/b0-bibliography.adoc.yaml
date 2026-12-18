@@ -168,7 +168,8 @@ sections:
       - model: TextElement
         source_line: 23
         content:
-        - "* [[[ref11,10]]], Nitrogen-ammonia-protein modified Kjeldahl method -- Titanium oxide and copper sulfate catalyst. "
+        - "* [[[ref11,10]]], Nitrogen-ammonia-protein modified Kjeldahl method --
+          Titanium oxide and copper sulfate catalyst. "
         line_break: ''
       - model: Inline::Italic
         source_line: 23
@@ -182,7 +183,8 @@ sections:
       - model: TextElement
         source_line: 23
         content:
-        - " (ed. Firestone, D.E.), AOCS Official Method Ba Ai 4-91, 1997, AOCS Press, Champaign, IL"
+        - " (ed. Firestone, D.E.), AOCS Official Method Ba Ai 4-91, 1997, AOCS Press,
+          Champaign, IL"
         line_break: ''
       line_break: "\n"
     attributes:
@@ -215,7 +217,9 @@ sections:
       - model: TextElement
         source_line: 25
         content:
-        - ", Protein nitrogen combustion method collaborative study I. Comparison with Smalley total Kjeldahl nitrogen and combustion results. J. Am. Oil Chem. Soc. 1994, "
+        - ", Protein nitrogen combustion method collaborative study I. Comparison
+          with Smalley total Kjeldahl nitrogen and combustion results. J. Am. Oil
+          Chem. Soc. 1994, "
         line_break: ''
       - model: Inline::Bold
         source_line: 25
@@ -262,7 +266,9 @@ sections:
       - model: TextElement
         source_line: 27
         content:
-        - ", Determination of total nitrogen in barley, malt and beer by Kjeldahl procedures and the Dumas combustion method -- Collaborative trial. J. Inst. Brew. 1994, "
+        - ", Determination of total nitrogen in barley, malt and beer by Kjeldahl
+          procedures and the Dumas combustion method -- Collaborative trial. J. Inst.
+          Brew. 1994, "
         line_break: ''
       - model: Inline::Bold
         source_line: 27
@@ -324,7 +330,8 @@ sections:
       - model: TextElement
         source_line: 29
         content:
-        - ". AOAC International, Europe Section 4th International Symposium, Nyon, Switzerland, 1994, 33 pp"
+        - ". AOAC International, Europe Section 4th International Symposium, Nyon,
+          Switzerland, 1994, 33 pp"
         line_break: ''
       line_break: "\n"
     attributes:
@@ -357,7 +364,8 @@ sections:
       - model: TextElement
         source_line: 31
         content:
-        - ", Evaluation of rice resistance to cooking, based on the gelatinization time of kernels. Il Riso. 1966, "
+        - ", Evaluation of rice resistance to cooking, based on the gelatinization
+          time of kernels. Il Riso. 1966, "
         line_break: ''
       - model: Inline::Bold
         source_line: 31
@@ -404,7 +412,8 @@ sections:
       - model: TextElement
         source_line: 33
         content:
-        - ", Nitrogen-to-protein conversion factors for cereals and oilseed meals. Cereal Chem. 1969, "
+        - ", Nitrogen-to-protein conversion factors for cereals and oilseed meals.
+          Cereal Chem. 1969, "
         line_break: ''
       - model: Inline::Bold
         source_line: 33

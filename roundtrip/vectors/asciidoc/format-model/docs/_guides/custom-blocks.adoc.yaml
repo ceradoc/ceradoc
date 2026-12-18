@@ -1538,9 +1538,7 @@ sections:
           - model: TextElement
             source_line: 255
             content:
-            - |+2
-               Caveats
-
+            - " Caveats\n\n"
             line_break: ''
           unconstrained: true
         - model: TextElement
@@ -1637,7 +1635,7 @@ sections:
           - model: TextElement
             source_line: 265
             content:
-            - |+2
+            - |2+
                Serialization Order
 
               The ElementRegistry processes serializers in LIFO order. If your custom block isn't being serialized:
@@ -1730,7 +1728,7 @@ sections:
           - model: TextElement
             source_line: 284
             content:
-            - |+2
+            - |2+
                Troubleshooting
 
               **Problem:** My block isn't being recognized during parsing.
@@ -1867,7 +1865,7 @@ sections:
           - model: TextElement
             source_line: 308
             content:
-            - |+2
+            - |2+
                Related Documentation
 
               * link:custom-inline[Custom Inline Guide] - Create inline elements

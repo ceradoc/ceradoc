@@ -25,10 +25,7 @@ blocks:
       content: some item
   - model: ListItem
     attributes: []
-    text: |-
-      last item
-      ^
-      *	some text
+    text: "last item\n^\n*\tsome text"
     children:
     - model: Text
       attributes: []

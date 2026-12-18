@@ -85,7 +85,8 @@ children:
     - type: TextContent
       text: " (used by both AsciiDoc and HTML output)"
     marker: "*"
-    content: "`width`/`height` retained on `Image` (used by both AsciiDoc and HTML output)"
+    content: "`width`/`height` retained on `Image` (used by both AsciiDoc and HTML
+      output)"
 - type: ParagraphBlock
   children:
   - type: BoldElement
@@ -108,7 +109,8 @@ children:
   - type: MonospaceElement
     children: []
     content: lib/ceradoc/core_model/image.rb
-  content: "**Severity:** MEDIUM  \n**Location:** `lib/ceradoc/core_model/table.rb`, `lib/ceradoc/core_model/image.rb`"
+  content: "**Severity:** MEDIUM  \n**Location:** `lib/ceradoc/core_model/table.rb`,
+    `lib/ceradoc/core_model/image.rb`"
   callouts: []
 - type: SectionElement
   title: Problem

@@ -188,7 +188,8 @@ children:
         options:
           type: LinkOptions
     - type: TextContent
-      text: " for model definition, providing a robust foundation for AsciiDoc document processing."
+      text: " for model definition, providing a robust foundation for AsciiDoc document
+        processing."
     content: Ceradoc uses Parsanol for parsing and lutaml-model for model definition,
       providing a robust foundation for AsciiDoc document processing.
     lines:

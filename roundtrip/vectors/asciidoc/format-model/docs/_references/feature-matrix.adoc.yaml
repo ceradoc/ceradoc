@@ -111,7 +111,8 @@ sections:
     - model: TextElement
       source_line: 20
       content:
-      - "| Author metadata | ✓ | Partial | ✓ | - | AsciiDoc has full author support |"
+      - "| Author metadata | ✓ | Partial | ✓ | - | AsciiDoc has full author support
+        |"
       line_break: "\n"
     - model: TextElement
       source_line: 21
@@ -1153,7 +1154,8 @@ sections:
           - model: TextElement
             source_line: 151
             content:
-            - " - Page size, margins, headers/footers as page regions are discarded (CoreModel is semantic, not print layout)"
+            - " - Page size, margins, headers/footers as page regions are discarded
+              (CoreModel is semantic, not print layout)"
             line_break: ''
           line_break: "\n"
         marker: '2.'

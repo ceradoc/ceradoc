@@ -146,6 +146,7 @@ module Ceradoc
           transformed = text_array.map do |item|
             item.is_a?(Hash) ? new.apply(item) : item
           end
+          transformed = transformed.map { |item| item.is_a?(String) ? String.new(item) : item }
 
           Model::TextElement.new(
             content: transformed,

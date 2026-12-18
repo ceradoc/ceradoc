@@ -75,7 +75,8 @@ children:
         options:
           type: LinkOptions
     - type: TextContent
-      text: " parsing expression grammar library. The parser converts text into an Abstract Syntax Tree (AST), which is then transformed into Model objects."
+      text: " parsing expression grammar library. The parser converts text into an
+        Abstract Syntax Tree (AST), which is then transformed into Model objects."
     content: Ceradoc parses AsciiDoc documents into a rich object model using the
       Parslet parsing expression grammar library. The parser converts text into an
       Abstract Syntax Tree (AST), which is then transformed into Model objects.

@@ -331,7 +331,9 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: "), les différents défauts. Lorsqu'un grain présente plusieurs défauts, le classer dans la catégorie où la valeur maximale permise est la plus faible (voir "
+          text: "), les différents défauts. Lorsqu'un grain présente plusieurs défauts,
+            le classer dans la catégorie où la valeur maximale permise est la plus
+            faible (voir "
         - type: CrossReferenceElement
           source_line: 73
           children: []

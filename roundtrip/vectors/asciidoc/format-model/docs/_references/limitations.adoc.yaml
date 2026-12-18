@@ -1762,7 +1762,8 @@ sections:
         - model: TextElement
           source_line: 186
           content:
-          - ", complex documents may output Ruby object representations instead of proper HTML elements. This affects table cells and some nested structures."
+          - ", complex documents may output Ruby object representations instead of
+            proper HTML elements. This affects table cells and some nested structures."
           line_break: ''
         line_break: "\n"
       delimiter_char: "="

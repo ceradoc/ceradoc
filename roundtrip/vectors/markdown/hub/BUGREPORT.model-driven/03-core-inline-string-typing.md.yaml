@@ -99,7 +99,8 @@ children:
     - type: TextContent
       text: " hash added for string-to-class lookup (backward compatibility)"
     marker: "*"
-    content: "`FORMAT_TYPE_CLASS_MAP` hash added for string-to-class lookup (backward compatibility)"
+    content: "`FORMAT_TYPE_CLASS_MAP` hash added for string-to-class lookup (backward
+      compatibility)"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -113,7 +114,8 @@ children:
     - type: TextContent
       text: " (AsciiDoc-only concept)"
     marker: "*"
-    content: "`constrained` attribute removed from `InlineElement` (AsciiDoc-only concept)"
+    content: "`constrained` attribute removed from `InlineElement` (AsciiDoc-only
+      concept)"
   - type: ListItem
     children:
     - type: TextContent
@@ -146,7 +148,8 @@ children:
   - type: MonospaceElement
     children: []
     content: lib/ceradoc/core_model/builder/detection.rb
-  content: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/inline_element.rb`, `lib/ceradoc/core_model/builder/detection.rb`"
+  content: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/inline_element.rb`,
+    `lib/ceradoc/core_model/builder/detection.rb`"
   callouts: []
 - type: SectionElement
   title: Problem
@@ -199,7 +202,11 @@ children:
     content: case format_type
   - type: TextContent
     text: " instead of polymorphic dispatch."
-  content: "`CoreModel::InlineElement` uses a `format_type` string attribute (`'bold'`, `'italic'`, `'monospace'`) to distinguish inline types, while `Block` correctly uses typed subclasses (`SourceBlock < Block`, `QuoteBlock < Block`). This architectural inconsistency forces every consumer to use `case format_type` instead of polymorphic dispatch."
+  content: "`CoreModel::InlineElement` uses a `format_type` string attribute (`'bold'`,
+    `'italic'`, `'monospace'`) to distinguish inline types, while `Block` correctly
+    uses typed subclasses (`SourceBlock < Block`, `QuoteBlock < Block`). This architectural
+    inconsistency forces every consumer to use `case format_type` instead of polymorphic
+    dispatch."
   callouts: []
 - type: ParagraphBlock
   children:
@@ -320,7 +327,8 @@ children:
       children: []
       content: hard_line_break
     marker: "*"
-    content: "`FORMAT_TYPES` has: `underline`, `strikethrough`, `xref`, `stem`, `footnote`, `hard_line_break`"
+    content: "`FORMAT_TYPES` has: `underline`, `strikethrough`, `xref`, `stem`, `footnote`,
+      `hard_line_break`"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -347,7 +355,8 @@ children:
       children: []
       content: "*_unconstrained"
     marker: "*"
-    content: "`inline_format_types` has: `span`, `cross_reference`, `*_constrained`, `*_unconstrained`"
+    content: "`inline_format_types` has: `span`, `cross_reference`, `*_constrained`,
+      `*_unconstrained`"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -384,7 +393,8 @@ children:
     - type: TextContent
       text: " — 20-case chain"
     marker: "*"
-    content: "`ceradoc-html/lib/ceradoc/html/converters/base.rb:109-152` — 20-case chain"
+    content: "`ceradoc-html/lib/ceradoc/html/converters/base.rb:109-152` — 20-case
+      chain"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -393,7 +403,8 @@ children:
     - type: TextContent
       text: " — 15-case chain"
     marker: "*"
-    content: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/from_core_model.rb:225-260` — 15-case chain"
+    content: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/from_core_model.rb:225-260`
+      — 15-case chain"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -402,7 +413,8 @@ children:
     - type: TextContent
       text: " — 15-case chain"
     marker: "*"
-    content: "`ceradoc-markdown/lib/ceradoc/markdown/transform/from_core_model.rb:172-206` — 15-case chain"
+    content: "`ceradoc-markdown/lib/ceradoc/markdown/transform/from_core_model.rb:172-206`
+      — 15-case chain"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -411,7 +423,8 @@ children:
     - type: TextContent
       text: " — catches all InlineElement then re-dispatches"
     marker: "*"
-    content: "`ceradoc-docx/lib/ceradoc/docx/transform/from_core_model.rb:43-57` — catches all InlineElement then re-dispatches"
+    content: "`ceradoc-docx/lib/ceradoc/docx/transform/from_core_model.rb:43-57` —
+      catches all InlineElement then re-dispatches"
 - type: SectionElement
   title: 3C. `constrained` attribute — AsciiDoc-only concept
   level: 3

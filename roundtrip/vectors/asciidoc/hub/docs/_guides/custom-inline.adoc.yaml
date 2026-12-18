@@ -617,7 +617,7 @@ children:
       - type: HighlightElement
         source_line: 222
         children: []
-        content: |+2
+        content: |2+
            Using Custom Inline Elements
 
           === In Paragraphs
@@ -652,7 +652,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: " Common Patterns"
-      content: |-2
+      content: |2-
          Using Custom Inline Elements
 
         === In Paragraphs
@@ -686,7 +686,7 @@ children:
 
          Common Patterns
       lines:
-      - |-2
+      - |2-
          Using Custom Inline Elements
 
         === In Paragraphs
@@ -836,18 +836,16 @@ children:
       - type: HighlightElement
         source_line: 310
         children: []
-        content: |+2
-           Caveats
-
+        content: " Caveats\n\n"
         constraint: unconstrained
       - type: TextContent
         text: "# Parser Integration"
-      content: |-2
+      content: |2-
          Caveats
 
         # Parser Integration
       lines:
-      - |-2
+      - |2-
          Caveats
 
         # Parser Integration
@@ -872,7 +870,7 @@ children:
       - type: HighlightElement
         source_line: 316
         children: []
-        content: |-2
+        content: |2-
            Delimiter Conflicts
 
           Choose delimiters that don't conflict with existing AsciiDoc markup:
@@ -918,7 +916,7 @@ children:
       - type: HighlightElement
         source_line: 323
         children: []
-        content: |+2
+        content: |2+
            Character Encoding
 
           Ensure special characters are properly escaped:
@@ -1088,7 +1086,7 @@ children:
       - type: HighlightElement
         source_line: 401
         children: []
-        content: |-2
+        content: |2-
            Troubleshooting
 
           **Problem:** My inline element isn't being serialized.
@@ -1101,7 +1099,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: "`."
-      content: |-2
+      content: |2-
          Troubleshooting
 
         **Problem:** My inline element isn't being serialized.
@@ -1112,7 +1110,7 @@ children:
 
         **Solution:** Choose unique delimiter characters or sequences. Consider using double characters like ``.
       lines:
-      - |-2
+      - |2-
          Troubleshooting
 
         **Problem:** My inline element isn't being serialized.
@@ -1158,7 +1156,7 @@ children:
       - type: HighlightElement
         source_line: 415
         children: []
-        content: |+2
+        content: |2+
            Summary
 
           In this guide you learned:
@@ -1173,7 +1171,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: " Related Documentation"
-      content: |-2
+      content: |2-
          Summary
 
         In this guide you learned:
@@ -1187,7 +1185,7 @@ children:
 
          Related Documentation
       lines:
-      - |-2
+      - |2-
          Summary
 
         In this guide you learned:

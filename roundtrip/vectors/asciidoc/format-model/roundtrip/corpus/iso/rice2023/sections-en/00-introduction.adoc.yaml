@@ -142,7 +142,8 @@ sections:
     - model: TextElement
       source_line: 27
       content:
-      - "%, especially in regions with climates favourable to the rapid development of"
+      - "%, especially in regions with climates favourable to the rapid development
+        of"
       line_break: "\n"
     - model: TextElement
       source_line: 28

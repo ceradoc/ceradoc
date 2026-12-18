@@ -89,7 +89,8 @@ sections:
       - model: TextElement
         source_line: 7
         content:
-        - ") are the single source of truth. The hand-written per-rule Ruby bindings are retired."
+        - ") are the single source of truth. The hand-written per-rule Ruby bindings
+          are retired."
         line_break: ''
       line_break: "\n"
     attributes:
@@ -945,7 +946,8 @@ sections:
         - model: TextElement
           source_line: 94
           content:
-          - ", or a callable resolving a name to one. Required when any rule names a "
+          - ", or a callable resolving a name to one. Required when any rule names
+            a "
           line_break: ''
         - model: Inline::Monospace
           source_line: 94
@@ -1055,7 +1057,8 @@ sections:
       - model: TextElement
         source_line: 97
         content:
-        - "). parsanol's own sidecar loader pins the v1 shape, so the gems embed their tables through the core loader and leave the checksum sealing to parsanol's "
+        - "). parsanol's own sidecar loader pins the v1 shape, so the gems embed their
+          tables through the core loader and leave the checksum sealing to parsanol's "
         line_break: ''
       - model: Inline::Monospace
         source_line: 97
@@ -1133,7 +1136,9 @@ sections:
         - model: TextElement
           source_line: 105
           content:
-          - " on an unsupported table version, a rule naming a hook the table does not declare, a hook the provided registry cannot resolve, or a sidecar rule with unknown fields or missing keys."
+          - " on an unsupported table version, a rule naming a hook the table does
+            not declare, a hook the provided registry cannot resolve, or a sidecar
+            rule with unknown fields or missing keys."
           line_break: ''
         line_break: "\n"
       marker: "*"

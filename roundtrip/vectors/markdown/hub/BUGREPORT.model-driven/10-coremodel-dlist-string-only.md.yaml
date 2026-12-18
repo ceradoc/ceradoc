@@ -44,7 +44,8 @@ children:
     - type: TextContent
       text: ")"
     marker: "*"
-    content: "`DefinitionItem` has `term_children` and `definition_children` for structured content (arrays of mixed `String` + `InlineElement`)"
+    content: "`DefinitionItem` has `term_children` and `definition_children` for structured
+      content (arrays of mixed `String` + `InlineElement`)"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -63,7 +64,8 @@ children:
     - type: TextContent
       text: " pattern)"
     marker: "*"
-    content: "`term_renderable` and `definition_renderable` methods provide mixed content access (following `Block#renderable_content` pattern)"
+    content: "`term_renderable` and `definition_renderable` methods provide mixed
+      content access (following `Block#renderable_content` pattern)"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -109,7 +111,8 @@ children:
     - type: TextContent
       text: " for equality checking"
     marker: "*"
-    content: "`term_children` and `definition_children` now included in `comparable_attributes` for equality checking"
+    content: "`term_children` and `definition_children` now included in `comparable_attributes`
+      for equality checking"
 - type: ParagraphBlock
   children:
   - type: BoldElement
@@ -150,7 +153,8 @@ children:
   - type: MonospaceElement
     children: []
     content: "[[term-cham-file]]CHAM file:: A thing. See <<file-format>>."
-  content: "`/Users/mulgogi/src/chinese/cham-format/sections/03-terms.adoc` — definition list entries like `[[term-cham-file]]CHAM file:: A thing. See <<file-format>>.`"
+  content: "`/Users/mulgogi/src/chinese/cham-format/sections/03-terms.adoc` — definition
+    list entries like `[[term-cham-file]]CHAM file:: A thing. See <<file-format>>.`"
   callouts: []
 - type: SectionElement
   title: Problem
@@ -187,7 +191,8 @@ children:
     children: []
     content: InlineElement
   - type: TextContent
-    text: " children for anchors, cross-references, or monospace formatting. This is the same architectural gap that "
+    text: " children for anchors, cross-references, or monospace formatting. This
+      is the same architectural gap that "
   - type: MonospaceElement
     children: []
     content: Block
@@ -203,7 +208,11 @@ children:
     content: DefinitionItem
   - type: TextContent
     text: " does not include it."
-  content: "`CoreModel::DefinitionItem` declares `term` as `:string` and `definitions` as `:string, collection: true`. These fields can only hold flat text — they cannot carry `InlineElement` children for anchors, cross-references, or monospace formatting. This is the same architectural gap that `Block` solved via the `ChildrenContent` module, but `DefinitionItem` does not include it."
+  content: "`CoreModel::DefinitionItem` declares `term` as `:string` and `definitions`
+    as `:string, collection: true`. These fields can only hold flat text — they cannot
+    carry `InlineElement` children for anchors, cross-references, or monospace formatting.
+    This is the same architectural gap that `Block` solved via the `ChildrenContent`
+    module, but `DefinitionItem` does not include it."
   callouts: []
 - type: ParagraphBlock
   children:
@@ -361,8 +370,10 @@ children:
     children: []
     content: extract_text_content
   - type: TextContent
-    text: " (line 457) recursively flattens everything to a string. Compare with the regular list item path just below it (line 239-246):"
-  content: "`extract_text_content` (line 457) recursively flattens everything to a string. Compare with the regular list item path just below it (line 239-246):"
+    text: " (line 457) recursively flattens everything to a string. Compare with the
+      regular list item path just below it (line 239-246):"
+  content: "`extract_text_content` (line 457) recursively flattens everything to a
+    string. Compare with the regular list item path just below it (line 239-246):"
   callouts: []
 - type: SourceBlock
   children: []
@@ -539,7 +550,8 @@ children:
     children: []
     content: AnnotationBlock < Block
   - type: TextContent
-    text: ") can technically hold children, but the ToCoreModel transformer never populates them — it only sets the flat "
+    text: ") can technically hold children, but the ToCoreModel transformer never
+      populates them — it only sets the flat "
   - type: MonospaceElement
     children: []
     content: content
@@ -568,9 +580,14 @@ children:
       children: []
       content: include ChildrenContent
     - type: TextContent
-      text: " or equivalent support for storing inline elements alongside the term text. Consider separate children arrays for term and definitions, since term and definitions are independent content areas."
+      text: " or equivalent support for storing inline elements alongside the term
+        text. Consider separate children arrays for term and definitions, since term
+        and definitions are independent content areas."
     marker: '1.'
-    content: "**DefinitionItem**: Add `include ChildrenContent` or equivalent support for storing inline elements alongside the term text. Consider separate children arrays for term and definitions, since term and definitions are independent content areas."
+    content: "**DefinitionItem**: Add `include ChildrenContent` or equivalent support
+      for storing inline elements alongside the term text. Consider separate children
+      arrays for term and definitions, since term and definitions are independent
+      content areas."
 - type: ParagraphBlock
   children:
   - type: TextContent
@@ -607,7 +624,8 @@ children:
     children: []
     content: CoreModel::Term
   - type: TextContent
-    text: " object that itself has structured content, and store definition content similarly to how "
+    text: " object that itself has structured content, and store definition content
+      similarly to how "
   - type: MonospaceElement
     children: []
     content: Block
@@ -632,14 +650,17 @@ children:
       children: []
       content: transform_inline_content
     - type: TextContent
-      text: " on term content and definition content, and populate the children arrays. Follow the same pattern used for "
+      text: " on term content and definition content, and populate the children arrays.
+        Follow the same pattern used for "
     - type: MonospaceElement
       children: []
       content: ListItem
     - type: TextContent
       text: " (line 239-246)."
     marker: '1.'
-    content: "**ToCoreModel transformer**: For definition items, call `transform_inline_content` on term content and definition content, and populate the children arrays. Follow the same pattern used for `ListItem` (line 239-246)."
+    content: "**ToCoreModel transformer**: For definition items, call `transform_inline_content`
+      on term content and definition content, and populate the children arrays. Follow
+      the same pattern used for `ListItem` (line 239-246)."
   - type: ListItem
     children:
     - type: BoldElement
@@ -683,4 +704,7 @@ children:
     - type: TextContent
       text: "."
     marker: '1.'
-    content: "**ToCoreModel transformer**: For admonitions, call `transform_inline_content` on admonition content and set the `children` array on the resulting `AnnotationBlock`. The `AnnotationBlock` already extends `Block` which includes `ChildrenContent`, so no model change is needed — only the transformer needs to populate `children`."
+    content: "**ToCoreModel transformer**: For admonitions, call `transform_inline_content`
+      on admonition content and set the `children` array on the resulting `AnnotationBlock`.
+      The `AnnotationBlock` already extends `Block` which includes `ChildrenContent`,
+      so no model change is needed — only the transformer needs to populate `children`."

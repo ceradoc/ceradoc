@@ -367,7 +367,8 @@ children:
       source_line: 81
       children:
       - type: TextContent
-        text: "| AsciiDoc Element | HTML Element | |-----------------|--------------| | Document | "
+        text: "| AsciiDoc Element | HTML Element | |-----------------|--------------|
+          | Document | "
       - type: MonospaceElement
         source_line: 83
         children: []
@@ -445,9 +446,17 @@ children:
         constraint: constrained
       - type: TextContent
         text: " |"
-      content: "| AsciiDoc Element | HTML Element | |-----------------|--------------| | Document | <html><body>...</body></html> | | Section (level 1) | <h1> | | Section (level 2) | <h2> | | Paragraph | <p> | | Bold | <strong> | | Italic | <em> | | Monospace | <code> | | Link | <a> | | Unordered List | <ul><li> | | Ordered List | <ol><li> | | Table | <table> |"
+      content: "| AsciiDoc Element | HTML Element | |-----------------|--------------|
+        | Document | <html><body>...</body></html> | | Section (level 1) | <h1> |
+        | Section (level 2) | <h2> | | Paragraph | <p> | | Bold | <strong> | | Italic
+        | <em> | | Monospace | <code> | | Link | <a> | | Unordered List | <ul><li>
+        | | Ordered List | <ol><li> | | Table | <table> |"
       lines:
-      - "| AsciiDoc Element | HTML Element | |-----------------|--------------| | Document | <html><body>...</body></html> | | Section (level 1) | <h1> | | Section (level 2) | <h2> | | Paragraph | <p> | | Bold | <strong> | | Italic | <em> | | Monospace | <code> | | Link | <a> | | Unordered List | <ul><li> | | Ordered List | <ol><li> | | Table | <table> |"
+      - "| AsciiDoc Element | HTML Element | |-----------------|--------------| |
+        Document | <html><body>...</body></html> | | Section (level 1) | <h1> | |
+        Section (level 2) | <h2> | | Paragraph | <p> | | Bold | <strong> | | Italic
+        | <em> | | Monospace | <code> | | Link | <a> | | Unordered List | <ul><li>
+        | | Ordered List | <ol><li> | | Table | <table> |"
       callouts: []
   - type: SectionElement
     id: _supported_formats_docx_docx
@@ -567,10 +576,28 @@ children:
       source_line: 123
       children:
       - type: TextContent
-        text: "| OOXML Element | CoreModel Target | |---------------|------------------| | Heading styles | StructuralElement (section) | | Numbered paragraphs | ListBlock + ListItem | | Quote style | Block (quote) | | Code style | Block (source/listing) | | Plain paragraphs | Block (paragraph) | | Bold runs | InlineElement (bold) | | Italic runs | InlineElement (italic) | | Hyperlinks | InlineElement (link) | | Tables | Table | | Drawings | Image | | Math (OMML) | Block/InlineElement (stem) | | Footnotes | FootnoteReference |"
-      content: "| OOXML Element | CoreModel Target | |---------------|------------------| | Heading styles | StructuralElement (section) | | Numbered paragraphs | ListBlock + ListItem | | Quote style | Block (quote) | | Code style | Block (source/listing) | | Plain paragraphs | Block (paragraph) | | Bold runs | InlineElement (bold) | | Italic runs | InlineElement (italic) | | Hyperlinks | InlineElement (link) | | Tables | Table | | Drawings | Image | | Math (OMML) | Block/InlineElement (stem) | | Footnotes | FootnoteReference |"
+        text: "| OOXML Element | CoreModel Target | |---------------|------------------|
+          | Heading styles | StructuralElement (section) | | Numbered paragraphs |
+          ListBlock + ListItem | | Quote style | Block (quote) | | Code style | Block
+          (source/listing) | | Plain paragraphs | Block (paragraph) | | Bold runs
+          | InlineElement (bold) | | Italic runs | InlineElement (italic) | | Hyperlinks
+          | InlineElement (link) | | Tables | Table | | Drawings | Image | | Math
+          (OMML) | Block/InlineElement (stem) | | Footnotes | FootnoteReference |"
+      content: "| OOXML Element | CoreModel Target | |---------------|------------------|
+        | Heading styles | StructuralElement (section) | | Numbered paragraphs | ListBlock
+        + ListItem | | Quote style | Block (quote) | | Code style | Block (source/listing)
+        | | Plain paragraphs | Block (paragraph) | | Bold runs | InlineElement (bold)
+        | | Italic runs | InlineElement (italic) | | Hyperlinks | InlineElement (link)
+        | | Tables | Table | | Drawings | Image | | Math (OMML) | Block/InlineElement
+        (stem) | | Footnotes | FootnoteReference |"
       lines:
-      - "| OOXML Element | CoreModel Target | |---------------|------------------| | Heading styles | StructuralElement (section) | | Numbered paragraphs | ListBlock + ListItem | | Quote style | Block (quote) | | Code style | Block (source/listing) | | Plain paragraphs | Block (paragraph) | | Bold runs | InlineElement (bold) | | Italic runs | InlineElement (italic) | | Hyperlinks | InlineElement (link) | | Tables | Table | | Drawings | Image | | Math (OMML) | Block/InlineElement (stem) | | Footnotes | FootnoteReference |"
+      - "| OOXML Element | CoreModel Target | |---------------|------------------|
+        | Heading styles | StructuralElement (section) | | Numbered paragraphs | ListBlock
+        + ListItem | | Quote style | Block (quote) | | Code style | Block (source/listing)
+        | | Plain paragraphs | Block (paragraph) | | Bold runs | InlineElement (bold)
+        | | Italic runs | InlineElement (italic) | | Hyperlinks | InlineElement (link)
+        | | Tables | Table | | Drawings | Image | | Math (OMML) | Block/InlineElement
+        (stem) | | Footnotes | FootnoteReference |"
       callouts: []
     - type: ParagraphBlock
       source_line: 138
@@ -1107,18 +1134,16 @@ children:
       - type: HighlightElement
         source_line: 283
         children: []
-        content: |+2
-           Output Quality
-
+        content: " Output Quality\n\n"
         constraint: unconstrained
       - type: TextContent
         text: "# AsciiDoc Output"
-      content: |-2
+      content: |2-
          Output Quality
 
         # AsciiDoc Output
       lines:
-      - |-2
+      - |2-
          Output Quality
 
         # AsciiDoc Output
@@ -1193,7 +1218,7 @@ children:
       - type: HighlightElement
         source_line: 294
         children: []
-        content: |+2
+        content: |2+
            HTML Output
 
           The HTML output is:
@@ -1328,7 +1353,7 @@ children:
       - type: HighlightElement
         source_line: 354
         children: []
-        content: |+2
+        content: |2+
            Format Selection Guide
 
           | Use Case | Recommended Format |
@@ -1343,7 +1368,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: " Related Documentation"
-      content: |-2
+      content: |2-
          Format Selection Guide
 
         | Use Case | Recommended Format |
@@ -1357,7 +1382,7 @@ children:
 
          Related Documentation
       lines:
-      - |-2
+      - |2-
          Format Selection Guide
 
         | Use Case | Recommended Format |

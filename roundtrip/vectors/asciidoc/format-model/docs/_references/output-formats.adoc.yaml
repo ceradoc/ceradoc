@@ -2344,9 +2344,7 @@ sections:
           - model: TextElement
             source_line: 283
             content:
-            - |+2
-               Output Quality
-
+            - " Output Quality\n\n"
             line_break: ''
           unconstrained: true
         - model: TextElement
@@ -2494,7 +2492,7 @@ sections:
           - model: TextElement
             source_line: 294
             content:
-            - |+2
+            - |2+
                HTML Output
 
               The HTML output is:
@@ -2756,7 +2754,7 @@ sections:
           - model: TextElement
             source_line: 354
             content:
-            - |+2
+            - |2+
                Format Selection Guide
 
               | Use Case | Recommended Format |

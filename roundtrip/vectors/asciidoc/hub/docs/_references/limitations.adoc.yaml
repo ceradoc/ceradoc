@@ -245,10 +245,19 @@ children:
       source_line: 43
       children:
       - type: TextContent
-        text: "| From | To | Status | |------|----|--------| | AsciiDoc | HTML | Works | | Markdown | HTML | Works | | HTML | AsciiDoc | Works | | HTML | Markdown | Works | | AsciiDoc | Markdown | Works | | Markdown | AsciiDoc | Works | | DOCX | AsciiDoc | Works | | DOCX | Markdown | Works |"
-      content: "| From | To | Status | |------|----|--------| | AsciiDoc | HTML | Works | | Markdown | HTML | Works | | HTML | AsciiDoc | Works | | HTML | Markdown | Works | | AsciiDoc | Markdown | Works | | Markdown | AsciiDoc | Works | | DOCX | AsciiDoc | Works | | DOCX | Markdown | Works |"
+        text: "| From | To | Status | |------|----|--------| | AsciiDoc | HTML | Works
+          | | Markdown | HTML | Works | | HTML | AsciiDoc | Works | | HTML | Markdown
+          | Works | | AsciiDoc | Markdown | Works | | Markdown | AsciiDoc | Works
+          | | DOCX | AsciiDoc | Works | | DOCX | Markdown | Works |"
+      content: "| From | To | Status | |------|----|--------| | AsciiDoc | HTML |
+        Works | | Markdown | HTML | Works | | HTML | AsciiDoc | Works | | HTML | Markdown
+        | Works | | AsciiDoc | Markdown | Works | | Markdown | AsciiDoc | Works |
+        | DOCX | AsciiDoc | Works | | DOCX | Markdown | Works |"
       lines:
-      - "| From | To | Status | |------|----|--------| | AsciiDoc | HTML | Works | | Markdown | HTML | Works | | HTML | AsciiDoc | Works | | HTML | Markdown | Works | | AsciiDoc | Markdown | Works | | Markdown | AsciiDoc | Works | | DOCX | AsciiDoc | Works | | DOCX | Markdown | Works |"
+      - "| From | To | Status | |------|----|--------| | AsciiDoc | HTML | Works |
+        | Markdown | HTML | Works | | HTML | AsciiDoc | Works | | HTML | Markdown
+        | Works | | AsciiDoc | Markdown | Works | | Markdown | AsciiDoc | Works |
+        | DOCX | AsciiDoc | Works | | DOCX | Markdown | Works |"
       callouts: []
     - type: AnnotationBlock
       source_line: 54
@@ -876,7 +885,8 @@ children:
           content: Ceradoc::Html.serialize_static()
           constraint: constrained
         - type: TextContent
-          text: ", complex documents may output Ruby object representations instead of proper HTML elements. This affects table cells and some nested structures."
+          text: ", complex documents may output Ruby object representations instead
+            of proper HTML elements. This affects table cells and some nested structures."
         content: When using Ceradoc::Html.serialize_static(), complex documents may
           output Ruby object representations instead of proper HTML elements. This
           affects table cells and some nested structures.

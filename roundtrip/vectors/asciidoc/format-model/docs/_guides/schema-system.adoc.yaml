@@ -907,7 +907,7 @@ sections:
           - model: TextElement
             source_line: 145
             content:
-            - |+2
+            - |2+
                Schema Attributes
 
               Schemas can define custom document attributes:
@@ -1009,7 +1009,8 @@ sections:
       - model: TextElement
         source_line: 182
         content:
-        - "        missing = required_sections - doc.sections.map { |s| s.title.content.first.to_s.downcase }"
+        - "        missing = required_sections - doc.sections.map { |s| s.title.content.first.to_s.downcase
+          }"
         line_break: "\n"
       - model: TextElement
         source_line: 183
@@ -1359,7 +1360,7 @@ sections:
           - model: TextElement
             source_line: 256
             content:
-            - |+2
+            - |2+
                Schema Use Cases
 
               === Standards Documents (ISO, IEC, IEEE)
@@ -1858,7 +1859,7 @@ sections:
           - model: TextElement
             source_line: 385
             content:
-            - |+2
+            - |2+
                Troubleshooting
 
               **Problem:** Schema isn't being applied.
@@ -2011,7 +2012,7 @@ sections:
           - model: TextElement
             source_line: 410
             content:
-            - |+2
+            - |2+
                Related Documentation
 
               * link:/ceradoc/pages/architecture[Architecture] - Schema layer in architecture

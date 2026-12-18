@@ -186,7 +186,8 @@ children:
         format_type: term
         content: husked rice
       - type: TextContent
-        text: " from which some or all of the bran and embryo have been removed by mechanical milling"
+        text: " from which some or all of the bran and embryo have been removed by
+          mechanical milling"
       content: husked rice from which some or all of the bran and embryo have been
         removed by mechanical milling
       lines:
@@ -727,7 +728,8 @@ children:
         format_type: term
         content: gelatinization
       - type: TextContent
-        text: ", when the kernel is fully transparent and absolutely free from whitish and opaque granules after being pressed between two glass sheets"
+        text: ", when the kernel is fully transparent and absolutely free from whitish
+          and opaque granules after being pressed between two glass sheets"
       content: condition reached as a consequence of gelatinization, when the kernel
         is fully transparent and absolutely free from whitish and opaque granules
         after being pressed between two glass sheets

@@ -94,7 +94,7 @@ blocks:
   children:
   - model: Text
     attributes: []
-    content: '"'
+    content: "\""
   - model: Emphasis
     attributes: []
     text: Single underscores
@@ -107,7 +107,7 @@ blocks:
   children:
   - model: Text
     attributes: []
-    content: '"'
+    content: "\""
   - model: Emphasis
     attributes: []
     text: Single asterisks
@@ -146,13 +146,13 @@ blocks:
   children:
   - model: Text
     attributes: []
-    content: '"'
+    content: "\""
   - model: Emphasis
     attributes: []
     text: Hurrah!
   - model: Text
     attributes: []
-    content: '"'
+    content: "\""
 - model: Paragraph
   attributes: []
   text: "'__Absolutely__.'"

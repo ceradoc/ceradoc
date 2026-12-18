@@ -16,7 +16,8 @@ blocks:
   items:
   - model: ListItem
     attributes: []
-    text: "`StructuralElement` subclasses created: `DocumentElement`, `SectionElement`, `PreambleElement`, `HeaderElement`"
+    text: "`StructuralElement` subclasses created: `DocumentElement`, `SectionElement`,
+      `PreambleElement`, `HeaderElement`"
     children:
     - model: Code
       attributes: []
@@ -47,7 +48,8 @@ blocks:
       text: HeaderElement
   - model: ListItem
     attributes: []
-    text: "`element_type` removed from `StructuralElement` (now a derived method via class hierarchy)"
+    text: "`element_type` removed from `StructuralElement` (now a derived method via
+      class hierarchy)"
     children:
     - model: Code
       attributes: []
@@ -73,7 +75,8 @@ blocks:
       content: " duplicate definition resolved"
   - model: ListItem
     attributes: []
-    text: "`marker_type` uses semantic terms (`unordered`, `ordered`, `definition`) instead of AsciiDoc vocabulary"
+    text: "`marker_type` uses semantic terms (`unordered`, `ordered`, `definition`)
+      instead of AsciiDoc vocabulary"
     children:
     - model: Code
       attributes: []
@@ -243,7 +246,9 @@ blocks:
     # values: 'asterisk', 'dash', 'numbered', 'labeled'
 - model: Paragraph
   attributes: []
-  text: "`'asterisk'` and `'labeled'` are AsciiDoc vocabulary. Format-neutral terms should be `'unordered'`, `'ordered'`, `'definition'`. The specific marker character is a rendering detail."
+  text: "`'asterisk'` and `'labeled'` are AsciiDoc vocabulary. Format-neutral terms
+    should be `'unordered'`, `'ordered'`, `'definition'`. The specific marker character
+    is a rendering detail."
   children:
   - model: Code
     attributes: []
@@ -324,7 +329,9 @@ blocks:
   text: 6D. No `Paragraph` class
 - model: Paragraph
   attributes: []
-  text: "`BlockSemanticType::PARAGRAPH = :paragraph` exists but there is no `ParagraphBlock` subclass. Paragraphs are represented as `Block` with `block_semantic_type: 'paragraph'` — string-based."
+  text: "`BlockSemanticType::PARAGRAPH = :paragraph` exists but there is no `ParagraphBlock`
+    subclass. Paragraphs are represented as `Block` with `block_semantic_type: 'paragraph'`
+    — string-based."
   children:
   - model: Code
     attributes: []
@@ -384,7 +391,8 @@ blocks:
   text: 6G. Duplicate `ListBlock` definitions
 - model: Paragraph
   attributes: []
-  text: "`lib/ceradoc/core_model/list_block.rb` and `lib/ceradoc/core_model/list_item.rb` both define `ListBlock` with different attributes:"
+  text: "`lib/ceradoc/core_model/list_block.rb` and `lib/ceradoc/core_model/list_item.rb`
+    both define `ListBlock` with different attributes:"
   children:
   - model: Code
     attributes: []

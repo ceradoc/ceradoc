@@ -312,7 +312,7 @@ sections:
         - model: TextElement
           source_line: 46
           content:
-          - |+2
+          - |2+
              Block Class Definition
 
             [source,ruby]
@@ -662,9 +662,7 @@ sections:
         - model: TextElement
           source_line: 109
           content:
-          - |+2
-             Custom Inline Elements
-
+          - " Custom Inline Elements\n\n"
           line_break: ''
         unconstrained: true
       - model: TextElement
@@ -881,9 +879,7 @@ sections:
         - model: TextElement
           source_line: 153
           content:
-          - |+2
-             Custom Serializers
-
+          - " Custom Serializers\n\n"
           line_break: ''
         unconstrained: true
       - model: TextElement
@@ -1042,9 +1038,7 @@ sections:
         - model: TextElement
           source_line: 186
           content:
-          - |+2
-             Custom Schemas
-
+          - " Custom Schemas\n\n"
           line_break: ''
         unconstrained: true
       - model: TextElement
@@ -1242,7 +1236,7 @@ sections:
         - model: TextElement
           source_line: 226
           content:
-          - |+2
+          - |2+
              Schema Methods
 
             **Required:**
@@ -1303,9 +1297,7 @@ sections:
         - model: TextElement
           source_line: 248
           content:
-          - |+2
-             Parser Extensions
-
+          - " Parser Extensions\n\n"
           line_break: ''
         unconstrained: true
       - model: TextElement
@@ -1406,7 +1398,7 @@ sections:
         - model: TextElement
           source_line: 267
           content:
-          - |+2
+          - |2+
              Transformer Rule Definition
 
             [source,ruby]
@@ -1485,9 +1477,7 @@ sections:
         - model: TextElement
           source_line: 295
           content:
-          - |+2
-             Plugin System
-
+          - " Plugin System\n\n"
           line_break: ''
         unconstrained: true
       - model: TextElement
@@ -1833,9 +1823,7 @@ sections:
           - model: TextElement
             source_line: 366
             content:
-            - |+2
-               Extension Best Practices
-
+            - " Extension Best Practices\n\n"
             line_break: ''
           unconstrained: true
         - model: TextElement
@@ -2170,9 +2158,7 @@ sections:
           - model: TextElement
             source_line: 436
             content:
-            - |+2
-               Extension Testing
-
+            - " Extension Testing\n\n"
             line_break: ''
           unconstrained: true
         - model: TextElement
@@ -2264,9 +2250,7 @@ sections:
           - model: TextElement
             source_line: 455
             content:
-            - |+2
-               Extension Distribution
-
+            - " Extension Distribution\n\n"
             line_break: ''
           unconstrained: true
         - model: TextElement
@@ -2476,7 +2460,7 @@ sections:
           - model: TextElement
             source_line: 498
             content:
-            - |+2
+            - |2+
                Related Documentation
 
               * link:/ceradoc/guides/custom-blocks[Custom Blocks Guide] - Creating custom blocks
