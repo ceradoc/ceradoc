@@ -8,7 +8,7 @@ require 'spec_helper'
 # quadratically. The quoted-string form ("^") is matched in place. Ranges
 # (%x41-5A) are unaffected.
 RSpec.describe 'ceradoc-adoc grammar scaling' do
-  grammar = File.read(File.expand_path('../../../grammar/ceradoc-adoc.parg', __dir__))
+  grammar = File.read(File.expand_path('../../../../ceradoc/grammar/ceradoc-adoc.parg', __dir__))
 
   it 'writes no single-byte terminal as %xNN (use a quoted string)' do
     offenders = grammar.each_line.with_index(1).filter_map do |line, number|

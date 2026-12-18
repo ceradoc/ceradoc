@@ -406,7 +406,7 @@ GEM
       nokogiri
       thor
     logger (1.7.0)
-    lutaml (0.12.15)
+    lutaml (0.12.17)
       base64 (>= 0.1.1)
       bigdecimal
       canon
@@ -675,7 +675,7 @@ GEM
       io-console (~> 0.5)
     reverse_markdown (2.1.1)
       nokogiri
-    rexml (3.4.5)
+    rexml (3.4.8)
     rfcxml (0.4.5)
       lutaml-model (~> 0.8.0)
       nokogiri
@@ -959,7 +959,7 @@ CHECKSUMS
   liquid (5.14.1) sha256=b75119f149a67a667593587119cd6ec19926a198ef714bd49d859768d505d42c
   loc_mods (0.3.0) sha256=b261f560891119815ce735b6ff0f54607d2e6b13721708a3f01789c2f46dc106
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
-  lutaml (0.12.15) sha256=f2c093881ba908ae3053ae766a1b16fe96499f7d28b874817c3a046d7d361701
+  lutaml (0.12.17) sha256=dde1b29de9eceb905fd9031a91852cb7e867ec70f09ea2b37ba81b1128c8d03d
   lutaml-hal (0.2.9) sha256=a685015d43ff7fa17e486991d8bd6d965186c2c36bd67c2c79946b0c0338f5db
   lutaml-jsonschema (0.1.29) sha256=96bbc8cc11dbe385f3df7fb250d51392e582e7abced8e98de44315331d9ce1c3
   lutaml-lml (0.3.9) sha256=8d918f592abf17dc96234a73bdeaa434b38ebae077e897e5131ec44ab670afe5
@@ -1036,7 +1036,7 @@ CHECKSUMS
   relaton-iev (2.0.2) sha256=ec77f5ad4700c8856aaacf9655eaf026c4a87acdfb17eca9af53520e8bf5b638
   reline (0.7.0) sha256=5b012d8e55dbf9d450f12bde2cf7d15ff546ae80b3f8f3b30e570d431815583d
   reverse_markdown (2.1.1) sha256=b2206466b682ac1177b6b8ec321d00a84fca02d096c5d676a7a0cc5838dc0701
-  rexml (3.4.5) sha256=65533089925a7cdfd416ba865d44f5bb1d13e106a3d7f2551de678e7bcd3be24
+  rexml (3.4.8) sha256=bea035564803d2b68ec88d389c0adfc04f425ce1367b10e50b6eda70622ad5ee
   rfcxml (0.4.5) sha256=64e116de26cb5447bcd9132c4324844a55ce30dd033fd1e35ca08a9693c4ce02
   roman-numerals (0.3.0) sha256=76f3d7c4b4da10e2352764d3b7d0da27af60eff1fd4c0b02d2415db82908ca24
   rouge (4.7.0) sha256=dba5896715c0325c362e895460a6d350803dbf6427454f49a47500f3193ea739

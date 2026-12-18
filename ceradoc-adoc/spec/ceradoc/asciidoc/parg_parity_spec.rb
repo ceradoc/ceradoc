@@ -11,7 +11,7 @@ RSpec.describe 'PARG artifact parity with the Ruby DSL' do
   # positions are not part of the contract. Regenerate the artifact
   # with `parsanol-parg compile ceradoc-adoc/grammar/ceradoc-adoc.parg`
   # after editing the grammar.
-  artifact_path = File.expand_path('../../../grammar/ceradoc-adoc.artifact.json', __dir__)
+  artifact_path = File.expand_path('../../../../ceradoc/grammar/ceradoc-adoc.artifact.json', __dir__)
   corpus_path = File.expand_path('../../fixtures/parg_corpus.json', __dir__)
 
   def normalize(obj)
