@@ -55,8 +55,8 @@ Layout/IndentationConsistency:
 # SupportedStyles: aligned, indented
 Layout/LineEndStringConcatenationIndentation:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/registry.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/runner.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/registry.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/runner.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
@@ -69,7 +69,7 @@ Layout/TrailingWhitespace:
 # This cop supports safe autocorrection (--autocorrect).
 Lint/AmbiguousOperatorPrecedence:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/parser/block_parser.rb'
+    - 'ceradoc/lib/ceradoc/markdown/parser/block_parser.rb'
 
 # Offense count: 1
 # Configuration parameters: AllowedMethods.
@@ -87,7 +87,7 @@ Lint/DuplicateMethods:
 # Configuration parameters: AllowComments, AllowEmptyLambdas.
 Lint/EmptyBlock:
   Exclude:
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/parser/rule_dispatcher.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/parser/rule_dispatcher.rb'
     - 'ceradoc/spec/format_module_spec.rb'
 
 # Offense count: 1
@@ -95,13 +95,13 @@ Lint/EmptyBlock:
 # Configuration parameters: AutoCorrect, AllowComments.
 Lint/EmptyConditionalBody:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/parser/ast_processor.rb'
+    - 'ceradoc/lib/ceradoc/markdown/parser/ast_processor.rb'
 
 # Offense count: 2
 # Configuration parameters: AllowComments.
 Lint/EmptyWhen:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/parser/ast_processor.rb'
+    - 'ceradoc/lib/ceradoc/markdown/parser/ast_processor.rb'
 
 # Offense count: 7
 # Configuration parameters: AllowedParentClasses.
@@ -129,7 +129,7 @@ Lint/NonAtomicFileOperation:
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Lint/RedundantDirGlobSort:
   Exclude:
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/serializer/registrations.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/serializer/registrations.rb'
     - 'ceradoc-markdown/spec/kramdown_test_suite_spec.rb'
 
 # Offense count: 6
@@ -147,7 +147,7 @@ Lint/UnderscorePrefixedVariableName:
 # Offense count: 1
 Lint/UnreachableCode:
   Exclude:
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/serializer/adoc_serializer.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/serializer/adoc_serializer.rb'
 
 # Offense count: 5
 # This cop supports safe autocorrection (--autocorrect).
@@ -162,7 +162,7 @@ Lint/UnusedBlockArgument:
 # NotImplementedExceptions: NotImplementedError
 Lint/UnusedMethodArgument:
   Exclude:
-    - 'ceradoc-mirror/lib/ceradoc/mirror/handlers/include.rb'
+    - 'ceradoc/lib/ceradoc/mirror/handlers/include.rb'
     - 'ceradoc/lib/ceradoc/include_resolver/filesystem.rb'
     - 'ceradoc/lib/ceradoc/query.rb'
     - 'ceradoc/spec/ceradoc/include_directives_spec.rb'
@@ -170,16 +170,16 @@ Lint/UnusedMethodArgument:
 # Offense count: 3
 Lint/UselessConstantScoping:
   Exclude:
-    - 'ceradoc-docx/lib/ceradoc/docx/transform/rules/image_rule.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/parser/ast_processor.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/transform/from_core_model.rb'
+    - 'ceradoc/lib/ceradoc/docx/transform/rules/image_rule.rb'
+    - 'ceradoc/lib/ceradoc/markdown/parser/ast_processor.rb'
+    - 'ceradoc/lib/ceradoc/markdown/transform/from_core_model.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
 # Configuration parameters: AutoCorrect.
 Lint/UselessMethodDefinition:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/model/hard_line_break.rb'
+    - 'ceradoc/lib/ceradoc/markdown/model/hard_line_break.rb'
 
 # Offense count: 221
 # Configuration parameters: AllowedMethods, AllowedPatterns, CountRepeatedAttributes.
@@ -206,7 +206,7 @@ Metrics/ClassLength:
 # Configuration parameters: LengthThreshold.
 Metrics/CollectionLiteralLength:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/parser/html_entities.rb'
+    - 'ceradoc/lib/ceradoc/markdown/parser/html_entities.rb'
 
 # Offense count: 158
 # Configuration parameters: AllowedMethods, AllowedPatterns.
@@ -251,24 +251,24 @@ Naming/HeredocDelimiterNaming:
 # SupportedStylesForLeadingUnderscores: disallowed, required, optional
 Naming/MemoizedInstanceVariableName:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/registrations.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/registrations.rb'
 
 # Offense count: 23
 # Configuration parameters: MinNameLength, AllowNamesEndingInNumbers, AllowedNames, ForbiddenNames.
 # AllowedNames: as, at, by, cc, db, id, if, in, io, ip, of, on, os, pp, to
 Naming/MethodParameterName:
   Exclude:
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/parser/admonition.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/parser/admonition.rb'
     - 'ceradoc-adoc/spec/ceradoc/asciidoc/integration_pipeline_spec.rb'
-    - 'ceradoc-docx/lib/ceradoc/docx/transform/from_core_model.rb'
-    - 'ceradoc-docx/lib/ceradoc/docx/transform/rules/run_rule.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/parser/block_parser.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/parser/inline_parser.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/transform/from_core_model.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/transform/inline_transformer.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/transform/list_transformer.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/transform/to_core_model.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/transformer.rb'
+    - 'ceradoc/lib/ceradoc/docx/transform/from_core_model.rb'
+    - 'ceradoc/lib/ceradoc/docx/transform/rules/run_rule.rb'
+    - 'ceradoc/lib/ceradoc/markdown/parser/block_parser.rb'
+    - 'ceradoc/lib/ceradoc/markdown/parser/inline_parser.rb'
+    - 'ceradoc/lib/ceradoc/markdown/transform/from_core_model.rb'
+    - 'ceradoc/lib/ceradoc/markdown/transform/inline_transformer.rb'
+    - 'ceradoc/lib/ceradoc/markdown/transform/list_transformer.rb'
+    - 'ceradoc/lib/ceradoc/markdown/transform/to_core_model.rb'
+    - 'ceradoc/lib/ceradoc/markdown/transformer.rb'
     - 'ceradoc-markdown/spec/conformance/cross_format_round_trip_spec.rb'
     - 'ceradoc/lib/ceradoc/include_selectors/lines.rb'
 
@@ -276,16 +276,16 @@ Naming/MethodParameterName:
 # This cop supports safe autocorrection (--autocorrect).
 Performance/ConstantRegexp:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/parser/ast_processor.rb'
+    - 'ceradoc/lib/ceradoc/markdown/parser/ast_processor.rb'
 
 # Offense count: 11
 # This cop supports unsafe autocorrection (--autocorrect-all).
 # Configuration parameters: AllowRegexpMatch.
 Performance/RedundantEqualityComparisonBlock:
   Exclude:
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/model/content_list.rb'
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/parser/block_assembler.rb'
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/transform/element_transformers/inline_transformer.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/model/content_list.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/parser/block_assembler.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/transform/element_transformers/inline_transformer.rb'
     - 'ceradoc-adoc/spec/ceradoc/asciidoc/integration_pipeline_spec.rb'
     - 'ceradoc-adoc/spec/ceradoc/asciidoc/parser/document_title_in_body_spec.rb'
     - 'ceradoc-markdown/spec/conformance/round_trip_spec.rb'
@@ -470,7 +470,7 @@ Rake/Desc:
 # RedundantBlockArgumentNames: blk, block, proc
 Style/ArgumentsForwarding:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown.rb'
+    - 'ceradoc/lib/ceradoc/markdown.rb'
     - 'ceradoc/lib/ceradoc/validation.rb'
 
 # Offense count: 20
@@ -478,8 +478,8 @@ Style/ArgumentsForwarding:
 # Configuration parameters: AllowOnConstant, AllowOnSelfClass.
 Style/CaseEquality:
   Exclude:
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/model/attribute_list.rb'
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/model/attribute_list/matchers.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/model/attribute_list.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/model/attribute_list/matchers.rb'
     - 'ceradoc-adoc/spec/ceradoc/asciidoc/model/attribute_list/matchers_spec.rb'
 
 # Offense count: 1
@@ -492,7 +492,7 @@ Style/CombinableLoops:
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/ComparableBetween:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/toc_generator.rb'
+    - 'ceradoc/lib/ceradoc/markdown/toc_generator.rb'
     - 'ceradoc/lib/ceradoc/core_model/toc_generator.rb'
 
 # Offense count: 561
@@ -535,35 +535,35 @@ Style/HashEachMethods:
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/HashTransformKeys:
   Exclude:
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/transform/frontmatter_attribute_map.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/config.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/transform/frontmatter_attribute_map.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/config.rb'
 
 # Offense count: 3
 # This cop supports safe autocorrection (--autocorrect).
 Style/IfUnlessModifier:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/config.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/config.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
 Style/KeywordArgumentsMerging:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/config.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/config.rb'
 
 # Offense count: 5
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/MapIntoArray:
   Exclude:
     - 'ceradoc-adoc/spec/ceradoc/asciidoc/model/content_list_spec.rb'
-    - 'ceradoc-docx/lib/ceradoc/docx/transform/ordered_content.rb'
-    - 'ceradoc-docx/lib/ceradoc/docx/transform/rules/structured_document_tag_rule.rb'
+    - 'ceradoc/lib/ceradoc/docx/transform/ordered_content.rb'
+    - 'ceradoc/lib/ceradoc/docx/transform/rules/structured_document_tag_rule.rb'
     - 'ceradoc/spec/query_spec.rb'
     - 'ceradoc/spec/registry_spec.rb'
 
 # Offense count: 2
 Style/MultilineBlockChain:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/transform/from_core_model.rb'
+    - 'ceradoc/lib/ceradoc/markdown/transform/from_core_model.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
@@ -577,9 +577,9 @@ Style/MultilineIfModifier:
 # SupportedStyles: literals, strict
 Style/MutableConstant:
   Exclude:
-    - 'ceradoc-mirror/lib/ceradoc/mirror/mark_reverse_builder.rb'
-    - 'ceradoc-mirror/lib/ceradoc/mirror/node.rb'
-    - 'ceradoc-mirror/lib/ceradoc/mirror/reverse_builder.rb'
+    - 'ceradoc/lib/ceradoc/mirror/mark_reverse_builder.rb'
+    - 'ceradoc/lib/ceradoc/mirror/node.rb'
+    - 'ceradoc/lib/ceradoc/mirror/reverse_builder.rb'
 
 # Offense count: 3
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -597,19 +597,19 @@ Style/NumericPredicate:
 # AllowedMethods: respond_to_missing?
 Style/OptionalBooleanParameter:
   Exclude:
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/parser/content.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/parser/content.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/RedundantEach:
   Exclude:
-    - 'ceradoc-mirror/lib/ceradoc/mirror/reverse_builder.rb'
+    - 'ceradoc/lib/ceradoc/mirror/reverse_builder.rb'
 
 # Offense count: 2
 # This cop supports safe autocorrection (--autocorrect).
 Style/RedundantRegexpArgument:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/parser_util.rb'
+    - 'ceradoc/lib/ceradoc/markdown/parser_util.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -624,14 +624,14 @@ Style/ReturnNilInPredicateMethodDefinition:
 # AllowedMethods: present?, blank?, presence, try, try!
 Style/SafeNavigation:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/serializers/open_block.rb'
-    - 'ceradoc-mirror/lib/ceradoc/mirror/handlers/definition_list.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/serializers/open_block.rb'
+    - 'ceradoc/lib/ceradoc/mirror/handlers/definition_list.rb'
 
 # Offense count: 1
 # Configuration parameters: Max.
 Style/SafeNavigationChainLength:
   Exclude:
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/model/attribute_list.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/model/attribute_list.rb'
 
 # Offense count: 2
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -645,9 +645,9 @@ Style/SendWithLiteralMethodName:
 # Configuration parameters: Mode.
 Style/StringConcatenation:
   Exclude:
-    - 'ceradoc-adoc/lib/ceradoc/asciidoc/serializer/serializers/document_attributes.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/serializer/serializers/document_attributes.rb'
     - 'ceradoc-adoc/spec/ceradoc/asciidoc/parser/nested_inline_marks_spec.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/serializers/literal.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/serializers/literal.rb'
     - 'ceradoc/lib/ceradoc/include_selectors/indent.rb'
     - 'ceradoc/spec/integration/all_remaining_gaps_spec.rb'
     - 'ceradoc/spec/integration/final_5_remaining_gaps_spec.rb'
@@ -657,13 +657,13 @@ Style/StringConcatenation:
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/StructInheritance:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/registry.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/registry.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
 Style/SuperArguments:
   Exclude:
-    - 'ceradoc-markdown/lib/ceradoc/markdown/parser/inline_parser.rb'
+    - 'ceradoc/lib/ceradoc/markdown/parser/inline_parser.rb'
 
 # Offense count: 3
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -672,8 +672,8 @@ Style/SuperArguments:
 Style/SymbolProc:
   Exclude:
     - 'ceradoc-adoc/spec/ceradoc/asciidoc/integration_pipeline_spec.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/strategies/definition_list/flat.rb'
-    - 'ceradoc-markdown/lib/ceradoc/markdown/serializer/strategies/definition_list/nested_html.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/strategies/definition_list/flat.rb'
+    - 'ceradoc/lib/ceradoc/markdown/serializer/strategies/definition_list/nested_html.rb'
 
 # Offense count: 53
 # This cop supports safe autocorrection (--autocorrect).

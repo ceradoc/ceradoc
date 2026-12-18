@@ -11,6 +11,8 @@ module Ceradoc
   autoload :Error, "#{__dir__}/errors"
   autoload :Logger, "#{__dir__}/logger"
   autoload :Reference, "#{__dir__}/reference"
+  autoload :AsciiDoc, "#{__dir__}/asciidoc"
+  autoload :Markdown, "#{__dir__}/markdown"
 
   module Metanorma
     autoload :Builder, "#{__dir__}/metanorma/builder"

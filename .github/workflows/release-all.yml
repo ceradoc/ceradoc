@@ -35,7 +35,7 @@ jobs:
     steps:
       - id: plan
         run: |
-          ALL='[{"gem":"ceradoc","version_file":""},{"gem":"ceradoc-adoc","version_file":"lib/ceradoc/asciidoc/version.rb"},{"gem":"ceradoc-html","version_file":"lib/ceradoc/html/version.rb"},{"gem":"ceradoc-markdown","version_file":"lib/ceradoc/markdown/version.rb"},{"gem":"ceradoc-docx","version_file":"lib/ceradoc/docx/version.rb"},{"gem":"ceradoc-mirror","version_file":"lib/ceradoc/mirror/version.rb"}]'
+          ALL='[{"gem":"ceradoc","version_file":""},{"gem":"ceradoc-adoc","version_file":"../ceradoc/lib/ceradoc/asciidoc/version.rb"},{"gem":"ceradoc-html","version_file":"lib/ceradoc/html/version.rb"},{"gem":"ceradoc-markdown","version_file":"../ceradoc/lib/ceradoc/markdown/version.rb"},{"gem":"ceradoc-docx","version_file":"../ceradoc/lib/ceradoc/docx/version.rb"},{"gem":"ceradoc-mirror","version_file":"../ceradoc/lib/ceradoc/mirror/version.rb"}]'
           INPUT="${{ inputs.gems }}"
           if [ -z "$INPUT" ]; then
             echo "matrix=$ALL" >> "$GITHUB_OUTPUT"

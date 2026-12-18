@@ -6,7 +6,7 @@
 //!
 //! ```no_run
 //! use std::fs;
-//! let text = fs::read_to_string("ceradoc-adoc/grammar/ceradoc-adoc.artifact.json").unwrap();
+//! let text = fs::read_to_string("ceradoc/grammar/ceradoc-adoc.artifact.json").unwrap();
 //! let inflated = ceradoc_rs::parse(&text, "document", "= T\n\ntext\n").unwrap();
 //! ```
 

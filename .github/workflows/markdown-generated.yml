@@ -1,5 +1,5 @@
 # Run the ceradoc-markdown specs against the classes generated from
-# ceradoc-markdown/schemas/*.yml instead of the hand-written models.
+# ceradoc/schemas/*.yml instead of the hand-written models.
 name: markdown-generated
 
 on:
@@ -7,7 +7,7 @@ on:
     branches: [main, master]
   pull_request:
     paths:
-      - 'ceradoc-markdown/**'
+      - 'ceradoc/**'
       - 'Gemfile'
       - '.github/workflows/markdown-generated.yml'
 

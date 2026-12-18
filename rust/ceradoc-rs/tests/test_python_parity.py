@@ -14,7 +14,7 @@ import ceradoc_rs
 CRATE_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES_DIR = CRATE_ROOT / "tests" / "fixtures"
 ARTIFACT_PATH = (
-    CRATE_ROOT.parent.parent / "ceradoc-adoc" / "grammar" / "ceradoc-adoc.artifact.json"
+    CRATE_ROOT.parent.parent / "ceradoc" / "grammar" / "ceradoc-adoc.artifact.json"
 )
 TERMINAL_KEYS = frozenset({"value", "line", "column", "offset", "length"})
 

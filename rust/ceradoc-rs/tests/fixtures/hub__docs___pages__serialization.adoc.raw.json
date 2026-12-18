@@ -452,7 +452,15 @@
             "paragraph": {
               "lines": [
                 {
-                  "text": "*Parameters:*",
+                  "text": [
+                    {
+                      "bold_constrained": [
+                        {
+                          "text": "Parameters:"
+                        }
+                      ]
+                    }
+                  ],
                   "line_break": "\n"
                 }
               ]

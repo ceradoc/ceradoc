@@ -1,120 +1,51 @@
 # frozen_string_literal: true
 
-# Generates the cross-runtime model structures from the model
-# definitions (#390): walks the three lutaml-model registries
-# (CoreModel, AsciiDoc::Model, Markdown) through public introspection
-# and emits typed serde structs for the Rust core plus TS interfaces,
-# so every runtime carries the SAME generated model layer as Ruby.
+# Generates the cross-runtime model structures from the shared
+# runtime-neutral schema (schema/model_schema.json, extracted from the
+# Ruby model definitions by extract_model_schema.rb). No Ruby runtime
+# object introspection is needed here: Ruby, Rust, TS all consume the
+# same exported schema.
 #
 # Run from the repository root:
-#   bundle exec ruby rust/ceradoc-rs/codegen/generate_models.rb
-#
-# Generated files are committed (like the sealed vectors); the Rust
-# round-trip test asserts them against every sealed vector.
+#   ruby rust/ceradoc-rs/codegen/generate_models.rb
+#   ruby rust/ceradoc-rs/codegen/generate_models.rb --check
 
 require 'json'
-require 'erb'
 require 'fileutils'
 
-$LOAD_PATH.unshift 'ceradoc/lib'
-$LOAD_PATH.unshift 'ceradoc-adoc/lib'
-$LOAD_PATH.unshift 'ceradoc-markdown/lib'
-require 'ceradoc'
-require 'ceradoc/asciidoc'
-require 'ceradoc/markdown'
-
 CRATE_ROOT = File.expand_path('..', __dir__)
+SCHEMA_PATH = File.expand_path('../schema/model_schema.json', __dir__)
 OUT_DIR = "#{CRATE_ROOT}/src/models_gen".freeze
 TS_OUT = "#{CRATE_ROOT}/ts/models_gen.d.ts".freeze
 
-SCALARS = {
-  'Lutaml::Model::Type::String' => 'string',
-  'Lutaml::Model::Type::Integer' => 'integer',
-  'Lutaml::Model::Type::Boolean' => 'boolean',
-  'Lutaml::Model::Type::Date' => 'string'
-}.freeze
-
-# A recognized attr type record.
-#
-# kind: :scalar | :model | :poly (discriminated any-of-layer)
-#       | :poly_scalar (tag+scalar members, untagged wrapper)
-#       | :passthrough (the :array pseudo-member — opaque JSON)
 Attr = Struct.new(:name, :kind, :scalar, :model_wire, :collection, keyword_init: true)
 
-LAYERS = [
-  {
-    id: 'core',
-    wire_key: 'type',
-    discriminator_attr: :type,
-    registry: Ceradoc::CoreModel::TYPE_TO_CLASS.transform_values { |n| Object.const_get(n) },
-    prefix: 'Core',
-    root: 'DocumentElement',
-    poly_marker: ->(attr, _klass) { attr.polymorphic? }
-  },
-  {
-    id: 'adoc',
-    wire_key: 'model',
-    discriminator_attr: :model_type,
-    registry: Ceradoc::AsciiDoc::Model::DataSerialization::TYPE_TO_CLASS,
-    prefix: 'Adoc',
-    root: 'Document',
-    poly_marker: lambda { |attr, _klass|
-      attr.polymorphic? || attr.options[:polymorphic].is_a?(Array)
+def load_layers
+  schema = JSON.parse(File.read(SCHEMA_PATH))
+  schema.fetch('layers').map do |layer|
+    {
+      id: layer.fetch('id'),
+      wire_key: layer.fetch('wire_key'),
+      prefix: layer.fetch('prefix'),
+      root: layer.fetch('root'),
+      classes: layer.fetch('classes').transform_values do |attrs|
+        attrs.map do |a|
+          Attr.new(
+            name: a.fetch('name').to_sym,
+            kind: a.fetch('kind').to_sym,
+            scalar: a['scalar'],
+            model_wire: a['model_wire'],
+            collection: a.fetch('collection')
+          )
+        end
+      end
     }
-  },
-  {
-    id: 'md',
-    wire_key: 'model',
-    discriminator_attr: :model_type,
-    registry: Ceradoc::Markdown::Serialization::TYPE_TO_CLASS.transform_values do |n|
-      Object.const_get(n)
-    end,
-    prefix: 'Md',
-    root: 'Document',
-    poly_marker: lambda { |attr, _klass|
-      attr.polymorphic? || attr.options[:polymorphic].is_a?(Array) ||
-        attr.type == Ceradoc::Markdown::Base
-    }
-  }
-].freeze
+  end
+end
 
+LAYERS = load_layers.freeze
 def rust_struct_name(layer, wire)
   layer[:prefix] + wire.gsub('::', '').gsub(/([a-z\d])([A-Z])/, '\1_\2').split('_').map(&:capitalize).join
-end
-
-def attr_record(attr, layer, known_wires)
-  collection = attr.collection?
-  poly_list = attr.options[:polymorphic]
-  poly = layer[:poly_marker].call(attr, nil)
-
-  return Attr.new(name: attr.name, kind: :passthrough, collection: collection) if poly && poly_list.is_a?(Array) && poly_list.any?(Symbol)
-  return Attr.new(name: attr.name, kind: :poly_scalar, collection: collection) if poly && poly_list.is_a?(Array) && poly_list.any? { |m| SCALARS.key?(m.name.to_s) }
-  return Attr.new(name: attr.name, kind: :poly, collection: collection) if poly
-
-  type = attr.type
-  type_name = type.is_a?(Class) ? type.name : type.to_s
-  return Attr.new(name: attr.name, kind: :scalar, scalar: SCALARS[type_name], collection: collection) if SCALARS.key?(type_name)
-
-  if type.is_a?(Class) && type < Lutaml::Model::Serializable
-    wire = type_name.delete_prefix('Ceradoc::CoreModel::')
-                    .delete_prefix('Ceradoc::AsciiDoc::Model::')
-                    .delete_prefix('Ceradoc::Markdown::')
-    return Attr.new(name: attr.name, kind: :model, model_wire: wire, collection: collection) if known_wires.include?(wire)
-  end
-
-  Attr.new(name: attr.name, kind: :passthrough, collection: collection)
-end
-
-def collect_layer(layer)
-  known_wires = layer[:registry].keys.reject { |w| w == 'Base' }
-  classes = {}
-  layer[:registry].each do |wire, klass|
-    next if wire == 'Base'
-
-    attrs = klass.attributes.keys.reject { |a| a == layer[:discriminator_attr] }
-    classes[wire] = attrs.map { |a| attr_record(klass.attributes[a], layer, known_wires) }
-  end
-  classes
 end
 
 # ---------- Rust emission ----------
@@ -226,29 +157,41 @@ def emit_ts_layer(layer, classes)
   out
 end
 
-FileUtils.mkdir_p(OUT_DIR)
-FileUtils.rm_f(Dir["#{OUT_DIR}/*.rs"])
+def generated_artifacts
+  files = {}
+  rust_mods = []
+  ts_all = +"// @generated by rust/ceradoc-rs/codegen/generate_models.rb — do not edit.\n"
 
-rust_mods = []
-ts_all = +"// @generated by rust/ceradoc-rs/codegen/generate_models.rb — do not edit.\n"
+  LAYERS.each do |layer|
+    classes = layer[:classes]
+    rust_mods << layer[:id]
+    files[File.join(OUT_DIR, "#{layer[:id]}.rs")] = emit_rust_layer(layer, classes)
+    ts_all << "\n" << emit_ts_layer(layer, classes)
+  end
 
-LAYERS.each do |layer|
-  classes = collect_layer(layer)
-  rust_mods << layer[:id]
-  File.write(File.join(OUT_DIR, "#{layer[:id]}.rs"), emit_rust_layer(layer, classes))
-  ts_all << "\n" << emit_ts_layer(layer, classes)
+  files[File.join(OUT_DIR, 'mod.rs')] = <<~RUST
+    // @generated by rust/ceradoc-rs/codegen/generate_models.rb — do not edit.
+    //! Typed model structures generated from the shared model schema (#390):
+    //! one module per model layer, each a serde representation of the wire.
+
+    #![allow(clippy::module_inception)]
+
+    #{rust_mods.map { |m| "pub mod #{m};" }.join("\n")}
+  RUST
+  files[TS_OUT] = ts_all
+  files
 end
 
-File.write(File.join(OUT_DIR, 'mod.rs'), <<~RUST)
-  // @generated by rust/ceradoc-rs/codegen/generate_models.rb — do not edit.
-  //! Typed model structures generated from the model definitions (#390):
-  //! one module per model layer, each a serde representation of the wire.
+if ARGV.include?('--check')
+  failures = generated_artifacts.filter_map do |path, text|
+    path unless File.exist?(path) && File.read(path) == text
+  end
+  abort("generated model artifacts out of date: #{failures.join(', ')}") unless failures.empty?
 
-  #![allow(clippy::module_inception)]
-
-  #{rust_mods.map { |m| "pub mod #{m};" }.join("\n")}
-RUST
-File.write(TS_OUT, ts_all)
-
-total = LAYERS.sum { |l| collect_layer(l).size }
-puts "generated #{LAYERS.size} layers / #{total} classes -> #{OUT_DIR}, #{TS_OUT}"
+  puts "generated model artifacts up to date (#{LAYERS.size} layers / #{LAYERS.sum { |l| l[:classes].size }} classes)"
+else
+  FileUtils.mkdir_p(OUT_DIR)
+  Dir["#{OUT_DIR}/*.rs"].each { |path| FileUtils.rm_f(path) }
+  generated_artifacts.each { |path, text| File.write(path, text) }
+  puts "generated #{LAYERS.size} layers / #{LAYERS.sum { |l| l[:classes].size }} classes -> #{OUT_DIR}, #{TS_OUT}"
+end

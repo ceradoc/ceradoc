@@ -9,10 +9,7 @@ on:
     # Only run on PRs that might affect performance
     paths:
       - 'ceradoc/lib/**'
-      - 'ceradoc-adoc/lib/**'
       - 'ceradoc-html/lib/**'
-      - 'ceradoc-markdown/lib/**'
-      - 'ceradoc-docx/lib/**'
       - 'ceradoc/spec/**'
       - '.github/workflows/performance.yml'
 

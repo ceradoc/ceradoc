@@ -2,6 +2,7 @@
 
 # The SDK is an optional output dependency, absent from generic frontend CI.
 if ENV['CERADOC_METANORMA_TEST'] == '1'
+  require 'ceradoc'
   require 'ceradoc/metanorma'
   require 'metanorma/iso/document'
   require 'ceradoc/asciidoc'

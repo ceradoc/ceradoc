@@ -958,6 +958,8 @@ pub struct AdocListBase {
     #[serde(default)]
     pub anchor: Option<String>,
     #[serde(default)]
+    pub title: Option<String>,
+    #[serde(default)]
     pub attrs: Option<Box<AdocAttributeList>>,
 }
 
@@ -970,6 +972,8 @@ pub struct AdocListCore {
     pub source_line: Option<i64>,
     #[serde(default)]
     pub anchor: Option<String>,
+    #[serde(default)]
+    pub title: Option<String>,
     #[serde(default)]
     pub attrs: Option<Box<AdocAttributeList>>,
     #[serde(default)]
@@ -991,6 +995,8 @@ pub struct AdocListDefinition {
     pub source_line: Option<i64>,
     #[serde(default)]
     pub anchor: Option<String>,
+    #[serde(default)]
+    pub title: Option<String>,
     #[serde(default)]
     pub attrs: Option<Box<AdocAttributeList>>,
     #[serde(default)]
@@ -1053,6 +1059,8 @@ pub struct AdocListNestable {
     #[serde(default)]
     pub anchor: Option<String>,
     #[serde(default)]
+    pub title: Option<String>,
+    #[serde(default)]
     pub attrs: Option<Box<AdocAttributeList>>,
 }
 
@@ -1065,6 +1073,8 @@ pub struct AdocListOrdered {
     pub source_line: Option<i64>,
     #[serde(default)]
     pub anchor: Option<String>,
+    #[serde(default)]
+    pub title: Option<String>,
     #[serde(default)]
     pub attrs: Option<Box<AdocAttributeList>>,
     #[serde(default)]
@@ -1086,6 +1096,8 @@ pub struct AdocListUnordered {
     pub source_line: Option<i64>,
     #[serde(default)]
     pub anchor: Option<String>,
+    #[serde(default)]
+    pub title: Option<String>,
     #[serde(default)]
     pub attrs: Option<Box<AdocAttributeList>>,
     #[serde(default)]
@@ -1231,7 +1243,7 @@ pub struct AdocTableCell {
     #[serde(default)]
     pub anchor: Option<String>,
     #[serde(default)]
-    pub content: Option<Vec<AdocTextElement>>,
+    pub content: Option<Vec<AdocModel>>,
     #[serde(default)]
     pub colspan: Option<i64>,
     #[serde(default)]

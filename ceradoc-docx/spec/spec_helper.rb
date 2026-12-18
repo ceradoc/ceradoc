@@ -5,6 +5,7 @@
 # DocumentRoot#save fails with `nil.to_sym`. Load the preferred adapter
 # before the document stack (order-dependent suite flake, #322).
 require 'leptris'
+require 'ceradoc'
 require 'ceradoc/docx'
 require 'ceradoc/asciidoc'
 

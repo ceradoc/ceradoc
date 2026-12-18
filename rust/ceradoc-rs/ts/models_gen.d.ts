@@ -1690,6 +1690,7 @@ export interface AdocListBase {
   id?: string | null;
   source_line?: number | null;
   anchor?: string | null;
+  title?: string | null;
   attrs?: AttributeList | null;
 }
 
@@ -1698,6 +1699,7 @@ export interface AdocListCore {
   id?: string | null;
   source_line?: number | null;
   anchor?: string | null;
+  title?: string | null;
   attrs?: AttributeList | null;
   prefix?: string | null;
   items: ListItem[] | null;
@@ -1710,6 +1712,7 @@ export interface AdocListDefinition {
   id?: string | null;
   source_line?: number | null;
   anchor?: string | null;
+  title?: string | null;
   attrs?: AttributeList | null;
   items: AdocModel[] | null;
   delimiter?: string | null;
@@ -1745,6 +1748,7 @@ export interface AdocListNestable {
   id?: string | null;
   source_line?: number | null;
   anchor?: string | null;
+  title?: string | null;
   attrs?: AttributeList | null;
 }
 
@@ -1753,6 +1757,7 @@ export interface AdocListOrdered {
   id?: string | null;
   source_line?: number | null;
   anchor?: string | null;
+  title?: string | null;
   attrs?: AttributeList | null;
   prefix?: string | null;
   items: ListItem[] | null;
@@ -1765,6 +1770,7 @@ export interface AdocListUnordered {
   id?: string | null;
   source_line?: number | null;
   anchor?: string | null;
+  title?: string | null;
   attrs?: AttributeList | null;
   prefix?: string | null;
   items: ListItem[] | null;
@@ -1849,7 +1855,7 @@ export interface AdocTableCell {
   id?: string | null;
   source_line?: number | null;
   anchor?: string | null;
-  content: TextElement[] | null;
+  content: AdocModel[] | null;
   colspan?: number | null;
   rowspan?: number | null;
   halign?: string | null;

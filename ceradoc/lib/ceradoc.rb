@@ -65,6 +65,10 @@ module Ceradoc
   autoload :Dispatch, "#{__dir__}/ceradoc/dispatch"
   autoload :Reference, "#{__dir__}/ceradoc/reference"
   autoload :Metanorma, "#{__dir__}/ceradoc/metanorma"
+  autoload :AsciiDoc, "#{__dir__}/ceradoc/asciidoc"
+  autoload :Markdown, "#{__dir__}/ceradoc/markdown"
+  autoload :Docx, "#{__dir__}/ceradoc/docx"
+  autoload :Mirror, "#{__dir__}/ceradoc/mirror"
 
   extend Facade
 end

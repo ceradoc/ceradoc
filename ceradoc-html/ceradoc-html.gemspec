@@ -32,7 +32,6 @@ Gem::Specification.new do |spec|
 
   # Dependencies
   spec.add_dependency 'ceradoc', '~> 3.0'
-  spec.add_dependency 'ceradoc-adoc', '~> 2.0'
   spec.add_dependency 'leptris', '~> 1.10.1'
   spec.add_dependency 'marcel', '~> 2.1.0'
   spec.add_dependency 'plurimath', '~> 0.12'
