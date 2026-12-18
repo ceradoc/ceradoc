@@ -621,7 +621,7 @@ sections:
         - model: TextElement
           source_line: 118
           content:
-          - |+2
+          - |2+
              Block::Core
 
             Base class for all delimited blocks.
@@ -861,7 +861,7 @@ sections:
         - model: TextElement
           source_line: 152
           content:
-          - |+2
+          - |2+
              List::Core
 
             Base class for all list types.
@@ -1282,7 +1282,7 @@ sections:
         - model: TextElement
           source_line: 222
           content:
-          - |+2
+          - |2+
              Inline::Base
 
             Base class for all inline elements.
@@ -1603,7 +1603,7 @@ sections:
         - model: TextElement
           source_line: 252
           content:
-          - |+2
+          - |2+
              TextElement
 
             Plain text content.
@@ -1733,9 +1733,7 @@ sections:
         - model: TextElement
           source_line: 283
           content:
-          - |+2
-             Working with the Model
-
+          - " Working with the Model\n\n"
           line_break: ''
         unconstrained: true
       - model: TextElement
@@ -1901,7 +1899,7 @@ sections:
         - model: TextElement
           source_line: 318
           content:
-          - |+2
+          - |2+
              Related Documentation
 
             * link:architecture[Architecture] - Model hierarchy diagrams

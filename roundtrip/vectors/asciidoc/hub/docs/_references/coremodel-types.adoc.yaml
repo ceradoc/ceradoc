@@ -51,7 +51,7 @@ children:
     title: Hub-and-Spoke Model
     source_line: 7
     children: []
-    content: |-2
+    content: |2-
                           ┌─────────────────────────────────────┐
                           │           Source Formats            │
                           │                                     │

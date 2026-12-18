@@ -1636,7 +1636,7 @@ sections:
         - model: TextElement
           source_line: 271
           content:
-          - |+2
+          - |2+
              What Gets Preserved
 
             * Semantic structure (sections, blocks, lists)
@@ -1745,7 +1745,7 @@ sections:
         - model: TextElement
           source_line: 286
           content:
-          - |+2
+          - |2+
              What May Not Round-trip
 
             * Unrecognized features
@@ -1890,7 +1890,7 @@ sections:
         - model: TextElement
           source_line: 319
           content:
-          - |+2
+          - |2+
              Summary
 
             In this tutorial you learned:
@@ -2006,7 +2006,7 @@ sections:
         - model: TextElement
           source_line: 337
           content:
-          - |+2
+          - |2+
              Next Steps
 
             * link:html-conversion[HTML Conversion Tutorial] - Converting other formats

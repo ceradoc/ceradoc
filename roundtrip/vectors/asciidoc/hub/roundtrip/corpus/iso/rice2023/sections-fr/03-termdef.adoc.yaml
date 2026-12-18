@@ -663,7 +663,9 @@ children:
         format_type: term
         content: gélatinisation
       - type: TextContent
-        text: ", lorsque le grain de riz est entièrement transparent et totalement exempt de granules blanchâtres et opaques après avoir été écrasé entre deux lamelles de verre"
+        text: ", lorsque le grain de riz est entièrement transparent et totalement
+          exempt de granules blanchâtres et opaques après avoir été écrasé entre deux
+          lamelles de verre"
       content: état atteint à la suite de la gélatinisation, lorsque le grain de riz
         est entièrement transparent et totalement exempt de granules blanchâtres et
         opaques après avoir été écrasé entre deux lamelles de verre

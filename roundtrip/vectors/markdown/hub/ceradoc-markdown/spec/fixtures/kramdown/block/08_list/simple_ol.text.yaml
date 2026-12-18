@@ -20,8 +20,8 @@ children:
 - type: ParagraphBlock
   children:
   - type: TextContent
-    text: '10.	Followed by'
-  content: '10.	Followed by'
+    text: "10.\tFollowed by"
+  content: "10.\tFollowed by"
   callouts: []
 - type: SourceBlock
   children: []

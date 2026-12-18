@@ -2431,7 +2431,8 @@ sections:
       - model: TextElement
         source_line: 501
         content:
-        - "  Ceradoc::Streaming.serialize_incremental(document, format: :html) do |chunk|"
+        - "  Ceradoc::Streaming.serialize_incremental(document, format: :html) do
+          |chunk|"
         line_break: "\n"
       - model: TextElement
         source_line: 502

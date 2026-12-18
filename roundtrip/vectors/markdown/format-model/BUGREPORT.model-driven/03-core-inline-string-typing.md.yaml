@@ -107,7 +107,8 @@ blocks:
       text: HardLineBreakElement
   - model: ListItem
     attributes: []
-    text: "`FORMAT_TYPE_CLASS_MAP` hash added for string-to-class lookup (backward compatibility)"
+    text: "`FORMAT_TYPE_CLASS_MAP` hash added for string-to-class lookup (backward
+      compatibility)"
     children:
     - model: Code
       attributes: []
@@ -145,7 +146,8 @@ blocks:
   start_number: 1
 - model: Paragraph
   attributes: []
-  text: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/inline_element.rb`, `lib/ceradoc/core_model/builder/detection.rb`"
+  text: "**Severity:** HIGH  \n**Location:** `lib/ceradoc/core_model/inline_element.rb`,
+    `lib/ceradoc/core_model/builder/detection.rb`"
   children:
   - model: Strong
     attributes: []
@@ -177,7 +179,11 @@ blocks:
   text: Problem
 - model: Paragraph
   attributes: []
-  text: "`CoreModel::InlineElement` uses a `format_type` string attribute (`'bold'`, `'italic'`, `'monospace'`) to distinguish inline types, while `Block` correctly uses typed subclasses (`SourceBlock < Block`, `QuoteBlock < Block`). This architectural inconsistency forces every consumer to use `case format_type` instead of polymorphic dispatch."
+  text: "`CoreModel::InlineElement` uses a `format_type` string attribute (`'bold'`,
+    `'italic'`, `'monospace'`) to distinguish inline types, while `Block` correctly
+    uses typed subclasses (`SourceBlock < Block`, `QuoteBlock < Block`). This architectural
+    inconsistency forces every consumer to use `case format_type` instead of polymorphic
+    dispatch."
   children:
   - model: Code
     attributes: []
@@ -324,7 +330,8 @@ blocks:
   items:
   - model: ListItem
     attributes: []
-    text: "`FORMAT_TYPES` has: `underline`, `strikethrough`, `xref`, `stem`, `footnote`, `hard_line_break`"
+    text: "`FORMAT_TYPES` has: `underline`, `strikethrough`, `xref`, `stem`, `footnote`,
+      `hard_line_break`"
     children:
     - model: Code
       attributes: []
@@ -367,7 +374,8 @@ blocks:
       text: hard_line_break
   - model: ListItem
     attributes: []
-    text: "`inline_format_types` has: `span`, `cross_reference`, `*_constrained`, `*_unconstrained`"
+    text: "`inline_format_types` has: `span`, `cross_reference`, `*_constrained`,
+      `*_unconstrained`"
     children:
     - model: Code
       attributes: []
@@ -440,7 +448,8 @@ blocks:
       content: " — 20-case chain"
   - model: ListItem
     attributes: []
-    text: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/from_core_model.rb:225-260` — 15-case chain"
+    text: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/from_core_model.rb:225-260`
+      — 15-case chain"
     children:
     - model: Code
       attributes: []
@@ -450,7 +459,8 @@ blocks:
       content: " — 15-case chain"
   - model: ListItem
     attributes: []
-    text: "`ceradoc-markdown/lib/ceradoc/markdown/transform/from_core_model.rb:172-206` — 15-case chain"
+    text: "`ceradoc-markdown/lib/ceradoc/markdown/transform/from_core_model.rb:172-206`
+      — 15-case chain"
     children:
     - model: Code
       attributes: []
@@ -460,7 +470,8 @@ blocks:
       content: " — 15-case chain"
   - model: ListItem
     attributes: []
-    text: "`ceradoc-docx/lib/ceradoc/docx/transform/from_core_model.rb:43-57` — catches all InlineElement then re-dispatches"
+    text: "`ceradoc-docx/lib/ceradoc/docx/transform/from_core_model.rb:43-57` — catches
+      all InlineElement then re-dispatches"
     children:
     - model: Code
       attributes: []

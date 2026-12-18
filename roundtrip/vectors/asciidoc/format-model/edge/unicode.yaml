@@ -22,7 +22,7 @@ sections:
   - model: TextElement
     source_line: 3
     content:
-    - Snowman ☃ and 日本語 and emoji 🙂.
+    - "Snowman ☃ and 日本語 and emoji \U0001F642."
     line_break: "\n"
   attributes:
   tdsinglepara: false

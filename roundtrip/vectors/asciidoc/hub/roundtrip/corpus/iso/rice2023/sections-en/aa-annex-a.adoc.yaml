@@ -384,7 +384,8 @@ children:
           options:
             type: NavigationOptions
       - type: TextContent
-        text: "). When a kernel has several defects, classify it in the defect category for which the maximum permissible value is the lowest (see "
+        text: "). When a kernel has several defects, classify it in the defect category
+          for which the maximum permissible value is the lowest (see "
       - type: CrossReferenceElement
         source_line: 85
         children: []

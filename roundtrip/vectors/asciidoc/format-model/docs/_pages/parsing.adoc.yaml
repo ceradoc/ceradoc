@@ -70,7 +70,8 @@ sections:
       - model: TextElement
         source_line: 9
         content:
-        - " parsing expression grammar library. The parser converts text into an Abstract Syntax Tree (AST), which is then transformed into Model objects."
+        - " parsing expression grammar library. The parser converts text into an Abstract
+          Syntax Tree (AST), which is then transformed into Model objects."
         line_break: ''
       line_break: "\n"
     attributes:

@@ -182,11 +182,7 @@ blocks:
     content: Sep line with tab
 - model: Paragraph
   attributes: []
-  text: |-
-    right | center
-    ---:  	|	:---:
-    cell1 | cell2
-    cell3 | cell4
+  text: "right | center\n---:  \t|\t:---:\ncell1 | cell2\ncell3 | cell4"
   children:
   - model: Text
     attributes: []

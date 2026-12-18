@@ -40,7 +40,7 @@ sections:
       - model: TextElement
         source_line: 5
         content:
-        - |+2
+        - |2+
            Running the Examples
 
           To run any of the Ruby examples:
@@ -898,7 +898,7 @@ sections:
           - model: TextElement
             source_line: 85
             content:
-            - |+2
+            - |2+
                Example Documents
 
               The `documents/` directory contains sample AsciiDoc files for testing:
@@ -1080,3 +1080,4 @@ sections:
     sections: []
     attribute_list:
   attribute_list:
+...

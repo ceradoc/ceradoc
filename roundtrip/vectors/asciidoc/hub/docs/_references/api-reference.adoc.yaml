@@ -1806,7 +1806,7 @@ children:
       - type: HighlightElement
         source_line: 473
         children: []
-        content: |+2
+        content: |2+
            Related Documentation
 
           * link:model-classes[Model Classes] - Complete model class catalog
@@ -1816,7 +1816,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: " Bibliography"
-      content: |-2
+      content: |2-
          Related Documentation
 
         * link:model-classes[Model Classes] - Complete model class catalog
@@ -1825,7 +1825,7 @@ children:
 
          Bibliography
       lines:
-      - |-2
+      - |2-
          Related Documentation
 
         * link:model-classes[Model Classes] - Complete model class catalog

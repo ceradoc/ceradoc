@@ -45,6 +45,14 @@ module Ceradoc
           end
         end
 
+        # Downcast the parser carrier to a plain String through the
+        # String conversion boundary; lutaml's YAML lane otherwise emits
+        # a !ruby/string tag (or unquoted numeric scalars) for the
+        # subclass and the generated loader cannot reload it.
+        def to_s
+          String.new(self)
+        end
+
         def line_and_column
           raise ArgumentError, 'Line/column requires input' unless @source_input
           return @line_and_column if @line_and_column

@@ -72,7 +72,8 @@ children:
       content: grammar/*.bindings.yml
       constraint: constrained
     - type: TextContent
-      text: ") are the single source of truth. The hand-written per-rule Ruby bindings are retired."
+      text: ") are the single source of truth. The hand-written per-rule Ruby bindings
+        are retired."
     content: The table is embedded in each compiled grammar artifact under the additive
       model_bindings key. The .parg grammar plus the bindings sidecar (grammar/*.bindings.yml)
       are the single source of truth. The hand-written per-rule Ruby bindings are
@@ -596,7 +597,8 @@ children:
         content: name => callable
         constraint: constrained
       - type: TextContent
-        text: ", or a callable resolving a name to one. Required when any rule names a "
+        text: ", or a callable resolving a name to one. Required when any rule names
+          a "
       - type: MonospaceElement
         source_line: 94
         children: []
@@ -649,7 +651,8 @@ children:
       content: rake grammar:compile
       constraint: constrained
     - type: TextContent
-      text: "). parsanol's own sidecar loader pins the v1 shape, so the gems embed their tables through the core loader and leave the checksum sealing to parsanol's "
+      text: "). parsanol's own sidecar loader pins the v1 shape, so the gems embed
+        their tables through the core loader and leave the checksum sealing to parsanol's "
     - type: MonospaceElement
       source_line: 97
       children: []
@@ -705,7 +708,9 @@ children:
         content: ArgumentError
         constraint: constrained
       - type: TextContent
-        text: " on an unsupported table version, a rule naming a hook the table does not declare, a hook the provided registry cannot resolve, or a sidecar rule with unknown fields or missing keys."
+        text: " on an unsupported table version, a rule naming a hook the table does
+          not declare, a hook the provided registry cannot resolve, or a sidecar rule
+          with unknown fields or missing keys."
       marker: "*"
       content: ArgumentError on an unsupported table version, a rule naming a hook
         the table does not declare, a hook the provided registry cannot resolve, or

@@ -27,7 +27,8 @@ children:
     - type: TextContent
       text: " with format-neutral ID generation from title text"
     marker: "*"
-    content: "`IdGenerator` module added to `CoreModel` with format-neutral ID generation from title text"
+    content: "`IdGenerator` module added to `CoreModel` with format-neutral ID generation
+      from title text"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -41,7 +42,8 @@ children:
     - type: TextContent
       text: " is present"
     marker: "*"
-    content: "`ToCoreModel` transformer generates IDs from title when no explicit `[[anchor]]` is present"
+    content: "`ToCoreModel` transformer generates IDs from title when no explicit
+      `[[anchor]]` is present"
   - type: ListItem
     children:
     - type: TextContent
@@ -109,7 +111,8 @@ children:
     content: "/Users/mulgogi/src/chinese/cham-format/dist/index.html"
   - type: TextContent
     text: "."
-  content: "`/Users/mulgogi/src/chinese/cham-format/cham-spec.adoc` — 137 headings, most without explicit `[[anchor]]` syntax. Build output at `/Users/mulgogi/src/chinese/cham-format/dist/index.html`."
+  content: "`/Users/mulgogi/src/chinese/cham-format/cham-spec.adoc` — 137 headings,
+    most without explicit `[[anchor]]` syntax. Build output at `/Users/mulgogi/src/chinese/cham-format/dist/index.html`."
   callouts: []
 - type: SectionElement
   title: Problem
@@ -190,7 +193,9 @@ children:
     children: []
     content: id
   - type: TextContent
-    text: " attribute. The TOC builder in the HTML renderer generates link targets from heading text, but those targets don't exist in the page — the links are broken."
+    text: " attribute. The TOC builder in the HTML renderer generates link targets
+      from heading text, but those targets don't exist in the page — the links are
+      broken."
   content: 'The result: headings without explicit anchors have no `id` attribute.
     The TOC builder in the HTML renderer generates link targets from heading text,
     but those targets don''t exist in the page — the links are broken.'
@@ -261,7 +266,8 @@ children:
     content: transform_section
   - type: TextContent
     text: " method):"
-  content: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb:125-135` (the `transform_section` method):"
+  content: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb:125-135`
+    (the `transform_section` method):"
   callouts: []
 - type: SourceBlock
   children: []
@@ -451,7 +457,10 @@ children:
     children: []
     content: add_heading_ids
   - type: TextContent
-    text: " (Nokogiri post-processing) before section numbering to inject auto-generated IDs. This works but is a renderer-side patch over a CoreModel gap. If another format gem (DOCX, PDF) also needs heading IDs for cross-references, it must reimplement the same logic."
+    text: " (Nokogiri post-processing) before section numbering to inject auto-generated
+      IDs. This works but is a renderer-side patch over a CoreModel gap. If another
+      format gem (DOCX, PDF) also needs heading IDs for cross-references, it must
+      reimplement the same logic."
   content: The ClassicRenderer runs `add_heading_ids` (Nokogiri post-processing) before
     section numbering to inject auto-generated IDs. This works but is a renderer-side
     patch over a CoreModel gap. If another format gem (DOCX, PDF) also needs heading
@@ -469,7 +478,8 @@ children:
     children: []
     content: "<<xref>>"
   - type: TextContent
-    text: " links fail when targeting headings without explicit anchors. Every format gem must independently implement ID generation."
+    text: " links fail when targeting headings without explicit anchors. Every format
+      gem must independently implement ID generation."
   content: Cross-references from TOC and `<<xref>>` links fail when targeting headings
     without explicit anchors. Every format gem must independently implement ID generation.
   callouts: []
@@ -502,9 +512,13 @@ children:
       children: []
       content: id
     - type: TextContent
-      text: " from the title text. The generation logic should live in one place (the transformer), not in each format gem's renderer."
+      text: " from the title text. The generation logic should live in one place (the
+        transformer), not in each format gem's renderer."
     marker: '1.'
-    content: "**ToCoreModel transformer**: After constructing a `StructuralElement` for a section, if `section.id` is nil, generate an `id` from the title text. The generation logic should live in one place (the transformer), not in each format gem's renderer."
+    content: "**ToCoreModel transformer**: After constructing a `StructuralElement`
+      for a section, if `section.id` is nil, generate an `id` from the title text.
+      The generation logic should live in one place (the transformer), not in each
+      format gem's renderer."
 - type: ParagraphBlock
   children:
   - type: TextContent
@@ -531,14 +545,19 @@ children:
       children: []
       content: generate_id_from_title
     - type: TextContent
-      text: " method should be format-neutral: lowercase, strip non-alphanumeric characters, replace spaces with underscores, prefix with "
+      text: " method should be format-neutral: lowercase, strip non-alphanumeric characters,
+        replace spaces with underscores, prefix with "
     - type: MonospaceElement
       children: []
       content: _
     - type: TextContent
-      text: ". This is the same convention AsciiDoc uses and is applicable to HTML, PDF, and DOCX."
+      text: ". This is the same convention AsciiDoc uses and is applicable to HTML,
+        PDF, and DOCX."
     marker: '1.'
-    content: "**Move ID generation to CoreModel or shared utility**: The `generate_id_from_title` method should be format-neutral: lowercase, strip non-alphanumeric characters, replace spaces with underscores, prefix with `_`. This is the same convention AsciiDoc uses and is applicable to HTML, PDF, and DOCX."
+    content: "**Move ID generation to CoreModel or shared utility**: The `generate_id_from_title`
+      method should be format-neutral: lowercase, strip non-alphanumeric characters,
+      replace spaces with underscores, prefix with `_`. This is the same convention
+      AsciiDoc uses and is applicable to HTML, PDF, and DOCX."
   - type: ListItem
     children:
     - type: BoldElement
@@ -552,7 +571,9 @@ children:
     - type: TextContent
       text: " method in the ClassicRenderer becomes unnecessary and can be removed."
     marker: '1.'
-    content: "**Remove the Nokogiri post-processing workaround**: Once the CoreModel carries auto-generated IDs, the `add_heading_ids` method in the ClassicRenderer becomes unnecessary and can be removed."
+    content: "**Remove the Nokogiri post-processing workaround**: Once the CoreModel
+      carries auto-generated IDs, the `add_heading_ids` method in the ClassicRenderer
+      becomes unnecessary and can be removed."
   - type: ListItem
     children:
     - type: BoldElement
@@ -571,4 +592,6 @@ children:
     - type: TextContent
       text: " pattern already handles this — the fix is adding the else branch."
     marker: '1.'
-    content: "**Respect explicit anchors**: Explicit `[[anchor]]` values take precedence over auto-generated IDs. The current `element.id = section.id if section.id` pattern already handles this — the fix is adding the else branch."
+    content: "**Respect explicit anchors**: Explicit `[[anchor]]` values take precedence
+      over auto-generated IDs. The current `element.id = section.id if section.id`
+      pattern already handles this — the fix is adding the else branch."

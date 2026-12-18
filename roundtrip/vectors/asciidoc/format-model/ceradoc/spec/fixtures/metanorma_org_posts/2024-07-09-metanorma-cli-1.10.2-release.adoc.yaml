@@ -193,7 +193,8 @@ sections:
           - model: TextElement
             source_line: 22
             content:
-            - " macro for fine-grained control over numerical presentations. These enhancements enable:"
+            - " macro for fine-grained control over numerical presentations. These
+              enhancements enable:"
             line_break: ''
           line_break: "\n"
         attributes:

@@ -95,9 +95,11 @@ children:
         text: " a été estimé à 18,2 min dans cet exemple."
       content: Le temps t_90 a été estimé à 18,2 min dans cet exemple.
       edges: []
-    content: ".Courbe de gélatinisation type image::images/b1.png[] Le temps stem:[t_90] a été estimé à 18,2 min dans cet exemple."
+    content: ".Courbe de gélatinisation type image::images/b1.png[] Le temps stem:[t_90]
+      a été estimé à 18,2 min dans cet exemple."
     lines:
-    - ".Courbe de gélatinisation type image::images/b1.png[] Le temps stem:[t_90] a été estimé à 18,2 min dans cet exemple."
+    - ".Courbe de gélatinisation type image::images/b1.png[] Le temps stem:[t_90]
+      a été estimé à 18,2 min dans cet exemple."
     callouts: []
   - type: DefinitionList
     source_line: 17

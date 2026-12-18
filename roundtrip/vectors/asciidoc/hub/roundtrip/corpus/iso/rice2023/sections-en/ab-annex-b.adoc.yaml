@@ -498,7 +498,8 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: ") until all the kernels are submerged under the solution. Let the kernels soak in the solution for 30 s."
+          text: ") until all the kernels are submerged under the solution. Let the
+            kernels soak in the solution for 30 s."
         content: Add enough iodine working solution (AnnexB-3-3) to soak the kernels,
           and stir (AnnexB-2-5) until all the kernels are submerged under the solution.
           Let the kernels soak in the solution for 30 s.
@@ -532,7 +533,8 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: "), and shake the basket slightly in order to drain out the solution. Then place the wire sieve on a piece of tissue paper ("
+          text: "), and shake the basket slightly in order to drain out the solution.
+            Then place the wire sieve on a piece of tissue paper ("
         - type: CrossReferenceElement
           source_line: 117
           children: []
@@ -596,7 +598,8 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: "), separate the reddish-brown kernels of waxy rice from the dark blue kernels of non-waxy rice."
+          text: "), separate the reddish-brown kernels of waxy rice from the dark
+            blue kernels of non-waxy rice."
         content: Pour the stained kernels into a bowl (AnnexB-2-3). Using tweezers
           or forceps (AnnexB-2-6), separate the reddish-brown kernels of waxy rice
           from the dark blue kernels of non-waxy rice.

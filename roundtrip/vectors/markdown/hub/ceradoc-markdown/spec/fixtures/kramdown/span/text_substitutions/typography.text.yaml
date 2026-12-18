@@ -73,7 +73,7 @@ children:
 - type: ParagraphBlock
   children:
   - type: TextContent
-    text: '"'
+    text: "\""
   - type: ItalicElement
     children: []
     content: Single underscores
@@ -84,7 +84,7 @@ children:
 - type: ParagraphBlock
   children:
   - type: TextContent
-    text: '"'
+    text: "\""
   - type: ItalicElement
     children: []
     content: Single asterisks
@@ -117,12 +117,12 @@ children:
 - type: ParagraphBlock
   children:
   - type: TextContent
-    text: '"'
+    text: "\""
   - type: ItalicElement
     children: []
     content: Hurrah!
   - type: TextContent
-    text: '"'
+    text: "\""
   content: '"_Hurrah!_"'
   callouts: []
 - type: ParagraphBlock

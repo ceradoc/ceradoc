@@ -83,9 +83,7 @@ blocks:
     content: "[otherid8]:test.html#'test' 'title'"
 - model: Paragraph
   attributes: []
-  text: |-
-    [break]:	http://www.example.com/test/asdf.html
-    'Another title'
+  text: "[break]:\thttp://www.example.com/test/asdf.html\n'Another title'"
   children:
   - model: Text
     attributes: []

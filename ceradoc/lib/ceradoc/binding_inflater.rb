@@ -335,7 +335,7 @@ module Ceradoc
       case value
       when Array then value.map { |item| inflate_value(item, context, &residual) }
       when Hash then inflate(value, context, &residual)
-      else value.respond_to?(:to_str) ? value.to_str : value
+      else value.respond_to?(:to_str) ? String.new(value.to_str) : value
       end
     end
   end

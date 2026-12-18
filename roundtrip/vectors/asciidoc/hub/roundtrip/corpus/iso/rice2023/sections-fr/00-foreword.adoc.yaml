@@ -96,7 +96,8 @@ children:
       options:
         type: LinkOptions
   - type: TextContent
-    text: ". L'ISO ne peut être tenue responsable de l'identification de tout ou partie de ces droits de brevet."
+    text: ". L'ISO ne peut être tenue responsable de l'identification de tout ou partie
+      de ces droits de brevet."
   content: L'ISO attire l'attention sur la possibilité que la mise en œuvre du présent
     document puisse impliquer l'utilisation d'un (des) brevet(s). L'ISO ne prend aucune
     position concernant la preuve, la validité ou l'applicabilité des droits de brevet

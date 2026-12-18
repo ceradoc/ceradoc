@@ -158,9 +158,5 @@ children:
     text: "\n"
   - type: TextContent
     text: cell3 | cell4
-  content: |-
-    right | center
-    ---:  	|	:---:
-    cell1 | cell2
-    cell3 | cell4
+  content: "right | center\n---:  \t|\t:---:\ncell1 | cell2\ncell3 | cell4"
   callouts: []

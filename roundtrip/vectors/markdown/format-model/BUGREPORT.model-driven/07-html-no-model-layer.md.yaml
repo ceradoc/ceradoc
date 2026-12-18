@@ -56,7 +56,8 @@ blocks:
   start_number: 1
 - model: Paragraph
   attributes: []
-  text: "**Severity:** CRITICAL  \n**Location:** Entire `ceradoc-html/lib/` tree (~80 files, 435+ CoreModel references)"
+  text: "**Severity:** CRITICAL  \n**Location:** Entire `ceradoc-html/lib/` tree (~80
+    files, 435+ CoreModel references)"
   children:
   - model: Strong
     attributes: []
@@ -278,7 +279,8 @@ blocks:
   text: 7D. Output converters directly consume CoreModel (195 refs, 50 files)
 - model: Paragraph
   attributes: []
-  text: "`converters/base.rb:48-106` — 25 consecutive `is_a?(Ceradoc::CoreModel::*)` checks:"
+  text: "`converters/base.rb:48-106` — 25 consecutive `is_a?(Ceradoc::CoreModel::*)`
+    checks:"
   children:
   - model: Code
     attributes: []
@@ -454,7 +456,8 @@ blocks:
       text: CoreModel::StructuralElement
   - model: ListItem
     attributes: []
-    text: "`renderer.rb:229-233` — iterates `CoreModel.constants(false)` to create Liquid drops"
+    text: "`renderer.rb:229-233` — iterates `CoreModel.constants(false)` to create
+      Liquid drops"
     children:
     - model: Code
       attributes: []
@@ -519,4 +522,6 @@ blocks:
     text: ceradoc-html/lib/ceradoc/html/model/
   - model: Text
     attributes: []
-    content: " with HTML-native types. Implement proper ToCoreModel (HTML models → CoreModel) and FromCoreModel (CoreModel → HTML models) transformers. All converters, renderers, and serializers work only with HTML model types."
+    content: " with HTML-native types. Implement proper ToCoreModel (HTML models →
+      CoreModel) and FromCoreModel (CoreModel → HTML models) transformers. All converters,
+      renderers, and serializers work only with HTML model types."

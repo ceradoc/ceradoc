@@ -192,7 +192,8 @@ children:
           content: number:[]
           constraint: constrained
         - type: TextContent
-          text: " macro for fine-grained control over numerical presentations. These enhancements enable:"
+          text: " macro for fine-grained control over numerical presentations. These
+            enhancements enable:"
         content: 'This release introduces powerful new number formatting capabilities,
           including the number:[] macro for fine-grained control over numerical presentations.
           These enhancements enable:'

@@ -74,7 +74,8 @@ sections:
       - model: TextElement
         source_line: 9
         content:
-        - " method. The serialization layer converts the rich object model back into AsciiDoc text, enabling round-trip document processing."
+        - " method. The serialization layer converts the rich object model back into
+          AsciiDoc text, enabling round-trip document processing."
         line_break: ''
       line_break: "\n"
     attributes:
@@ -401,7 +402,7 @@ sections:
         - model: TextElement
           source_line: 70
           content:
-          - |+2
+          - |2+
              Ceradoc::Output::Adoc.serialize
 
             Explicit serialization through the Output module.
@@ -652,7 +653,7 @@ sections:
         - model: TextElement
           source_line: 102
           content:
-          - |+2
+          - |2+
              Element Registry
 
             The ElementRegistry maps Model classes to their serializers:
@@ -857,9 +858,7 @@ sections:
         - model: TextElement
           source_line: 125
           content:
-          - |+2
-             Serialization Examples
-
+          - " Serialization Examples\n\n"
           line_break: ''
         unconstrained: true
       - model: TextElement
@@ -1460,7 +1459,7 @@ sections:
         - model: TextElement
           source_line: 250
           content:
-          - |+2
+          - |2+
              1. Create the Serializer Class
 
             [source,ruby]
@@ -1546,7 +1545,7 @@ sections:
         - model: TextElement
           source_line: 285
           content:
-          - |+2
+          - |2+
              Related Documentation
 
             * link:architecture[Architecture] - Serialization layer overview

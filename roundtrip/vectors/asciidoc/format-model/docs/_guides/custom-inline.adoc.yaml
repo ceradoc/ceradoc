@@ -1283,7 +1283,7 @@ sections:
           - model: TextElement
             source_line: 222
             content:
-            - |+2
+            - |2+
                Using Custom Inline Elements
 
               === In Paragraphs
@@ -1601,9 +1601,7 @@ sections:
           - model: TextElement
             source_line: 310
             content:
-            - |+2
-               Caveats
-
+            - " Caveats\n\n"
             line_break: ''
           unconstrained: true
         - model: TextElement
@@ -1644,7 +1642,7 @@ sections:
           - model: TextElement
             source_line: 316
             content:
-            - |-2
+            - |2-
                Delimiter Conflicts
 
               Choose delimiters that don't conflict with existing AsciiDoc markup:
@@ -1702,7 +1700,7 @@ sections:
           - model: TextElement
             source_line: 323
             content:
-            - |+2
+            - |2+
                Character Encoding
 
               Ensure special characters are properly escaped:
@@ -2029,7 +2027,7 @@ sections:
           - model: TextElement
             source_line: 401
             content:
-            - |-2
+            - |2-
                Troubleshooting
 
               **Problem:** My inline element isn't being serialized.
@@ -2110,7 +2108,7 @@ sections:
           - model: TextElement
             source_line: 415
             content:
-            - |+2
+            - |2+
                Summary
 
               In this guide you learned:

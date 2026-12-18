@@ -75,14 +75,16 @@ blocks:
       content: " removed"
   - model: ListItem
     attributes: []
-    text: "`dlist_definition` parser still uses raw text capture but inline structure is recovered in the ToCoreModel transformer"
+    text: "`dlist_definition` parser still uses raw text capture but inline structure
+      is recovered in the ToCoreModel transformer"
     children:
     - model: Code
       attributes: []
       text: dlist_definition
     - model: Text
       attributes: []
-      content: " parser still uses raw text capture but inline structure is recovered in the ToCoreModel transformer"
+      content: " parser still uses raw text capture but inline structure is recovered
+        in the ToCoreModel transformer"
   start_number: 1
 - model: Paragraph
   attributes: []
@@ -120,7 +122,9 @@ blocks:
   text: Test file
 - model: Paragraph
   attributes: []
-  text: "`/Users/mulgogi/src/chinese/cham-format/sections/03-terms.adoc` — contains a definition list with `[[term-cham-file]]CHAM file:: ...See <<file-format>>.` entries, and backtick monospace in descriptions."
+  text: "`/Users/mulgogi/src/chinese/cham-format/sections/03-terms.adoc` — contains
+    a definition list with `[[term-cham-file]]CHAM file:: ...See <<file-format>>.`
+    entries, and backtick monospace in descriptions."
   children:
   - model: Code
     attributes: []
@@ -160,7 +164,8 @@ blocks:
     text: "<<cross-reference>>"
   - model: Text
     attributes: []
-    content: " syntax, and backtick monospace inside definition list items are never parsed into inline model objects. They pass through as literal text."
+    content: " syntax, and backtick monospace inside definition list items are never
+      parsed into inline model objects. They pass through as literal text."
 - model: Heading
   attributes: []
   level: 2
@@ -206,7 +211,8 @@ blocks:
     text: "[[term-cham-file]]"
   - model: Text
     attributes: []
-    content: " anchor prefix and any inline formatting in the term text are captured as raw characters."
+    content: " anchor prefix and any inline formatting in the term text are captured
+      as raw characters."
 - model: Heading
   attributes: []
   level: 3
@@ -408,7 +414,8 @@ blocks:
     text: ":string"
   - model: Text
     attributes: []
-    content: ", so even if the parser recognized inline markup in NOTE content, the model can't hold it."
+    content: ", so even if the parser recognized inline markup in NOTE content, the
+      model can't hold it."
 - model: Heading
   attributes: []
   level: 2
@@ -429,7 +436,9 @@ blocks:
     text: id
   - model: Text
     attributes: []
-    content: " attributes, or backtick text as monospace gets literal strings instead of structured inline elements. The HTML gem currently works around this by pattern-matching on the rendered HTML text (see Bug 07 for the broader architectural issue)."
+    content: " attributes, or backtick text as monospace gets literal strings instead
+      of structured inline elements. The HTML gem currently works around this by pattern-matching
+      on the rendered HTML text (see Bug 07 for the broader architectural issue)."
 - model: Heading
   attributes: []
   level: 2
@@ -440,7 +449,9 @@ blocks:
   items:
   - model: ListItem
     attributes: []
-    text: "**Parser**: In `dlist_term`, invoke `element_id_inline` before the term text to capture `[[anchor]]` syntax. In `dlist_definition`, invoke the `inline` sub-parser to recognize backticks, cross-references, and other inline markup."
+    text: "**Parser**: In `dlist_term`, invoke `element_id_inline` before the term
+      text to capture `[[anchor]]` syntax. In `dlist_definition`, invoke the `inline`
+      sub-parser to recognize backticks, cross-references, and other inline markup."
     children:
     - model: Strong
       attributes: []
@@ -477,23 +488,29 @@ blocks:
       text: inline
     - model: Text
       attributes: []
-      content: " sub-parser to recognize backticks, cross-references, and other inline markup."
+      content: " sub-parser to recognize backticks, cross-references, and other inline
+        markup."
   - model: ListItem
     attributes: []
-    text: "**Transformer**: Convert the parsed AST into structured model objects. Terms should produce `Model::Term` instances with structured content (not plain strings). Definitions should produce `Model::TextElement` instances with inline content arrays."
+    text: "**Transformer**: Convert the parsed AST into structured model objects.
+      Terms should produce `Model::Term` instances with structured content (not plain
+      strings). Definitions should produce `Model::TextElement` instances with inline
+      content arrays."
     children:
     - model: Strong
       attributes: []
       text: Transformer
     - model: Text
       attributes: []
-      content: ": Convert the parsed AST into structured model objects. Terms should produce "
+      content: ": Convert the parsed AST into structured model objects. Terms should
+        produce "
     - model: Code
       attributes: []
       text: Model::Term
     - model: Text
       attributes: []
-      content: " instances with structured content (not plain strings). Definitions should produce "
+      content: " instances with structured content (not plain strings). Definitions
+        should produce "
     - model: Code
       attributes: []
       text: Model::TextElement
@@ -502,7 +519,8 @@ blocks:
       content: " instances with inline content arrays."
   - model: ListItem
     attributes: []
-    text: "**Admonition model**: Change `attribute :content, :string` to support structured content with inline elements, matching the pattern used by `Model::TextElement`."
+    text: "**Admonition model**: Change `attribute :content, :string` to support structured
+      content with inline elements, matching the pattern used by `Model::TextElement`."
     children:
     - model: Strong
       attributes: []
@@ -515,7 +533,8 @@ blocks:
       text: attribute :content, :string
     - model: Text
       attributes: []
-      content: " to support structured content with inline elements, matching the pattern used by "
+      content: " to support structured content with inline elements, matching the
+        pattern used by "
     - model: Code
       attributes: []
       text: Model::TextElement
@@ -524,12 +543,14 @@ blocks:
       content: "."
   - model: ListItem
     attributes: []
-    text: "**CoreModel**: See report 10 for DefinitionItem model changes needed to receive this structured content."
+    text: "**CoreModel**: See report 10 for DefinitionItem model changes needed to
+      receive this structured content."
     children:
     - model: Strong
       attributes: []
       text: CoreModel
     - model: Text
       attributes: []
-      content: ": See report 10 for DefinitionItem model changes needed to receive this structured content."
+      content: ": See report 10 for DefinitionItem model changes needed to receive
+        this structured content."
   start_number: 1

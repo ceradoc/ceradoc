@@ -16,7 +16,8 @@ blocks:
   items:
   - model: ListItem
     attributes: []
-    text: "`IdGenerator` module added to `CoreModel` with format-neutral ID generation from title text"
+    text: "`IdGenerator` module added to `CoreModel` with format-neutral ID generation
+      from title text"
     children:
     - model: Code
       attributes: []
@@ -32,7 +33,8 @@ blocks:
       content: " with format-neutral ID generation from title text"
   - model: ListItem
     attributes: []
-    text: "`ToCoreModel` transformer generates IDs from title when no explicit `[[anchor]]` is present"
+    text: "`ToCoreModel` transformer generates IDs from title when no explicit `[[anchor]]`
+      is present"
     children:
     - model: Code
       attributes: []
@@ -106,7 +108,8 @@ blocks:
   text: Test file
 - model: Paragraph
   attributes: []
-  text: "`/Users/mulgogi/src/chinese/cham-format/cham-spec.adoc` — 137 headings, most without explicit `[[anchor]]` syntax. Build output at `/Users/mulgogi/src/chinese/cham-format/dist/index.html`."
+  text: "`/Users/mulgogi/src/chinese/cham-format/cham-spec.adoc` — 137 headings, most
+    without explicit `[[anchor]]` syntax. Build output at `/Users/mulgogi/src/chinese/cham-format/dist/index.html`."
   children:
   - model: Code
     attributes: []
@@ -223,7 +226,9 @@ blocks:
     text: id
   - model: Text
     attributes: []
-    content: " attribute. The TOC builder in the HTML renderer generates link targets from heading text, but those targets don't exist in the page — the links are broken."
+    content: " attribute. The TOC builder in the HTML renderer generates link targets
+      from heading text, but those targets don't exist in the page — the links are
+      broken."
 - model: Heading
   attributes: []
   level: 2
@@ -284,7 +289,8 @@ blocks:
   text: 11B. ToCoreModel passes through parser's id (or nil)
 - model: Paragraph
   attributes: []
-  text: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb:125-135` (the `transform_section` method):"
+  text: "`ceradoc-adoc/lib/ceradoc/asciidoc/transform/to_core_model.rb:125-135` (the
+    `transform_section` method):"
   children:
   - model: Code
     attributes: []
@@ -512,7 +518,10 @@ blocks:
     text: add_heading_ids
   - model: Text
     attributes: []
-    content: " (Nokogiri post-processing) before section numbering to inject auto-generated IDs. This works but is a renderer-side patch over a CoreModel gap. If another format gem (DOCX, PDF) also needs heading IDs for cross-references, it must reimplement the same logic."
+    content: " (Nokogiri post-processing) before section numbering to inject auto-generated
+      IDs. This works but is a renderer-side patch over a CoreModel gap. If another
+      format gem (DOCX, PDF) also needs heading IDs for cross-references, it must
+      reimplement the same logic."
 - model: Heading
   attributes: []
   level: 2
@@ -530,7 +539,8 @@ blocks:
     text: "<<xref>>"
   - model: Text
     attributes: []
-    content: " links fail when targeting headings without explicit anchors. Every format gem must independently implement ID generation."
+    content: " links fail when targeting headings without explicit anchors. Every
+      format gem must independently implement ID generation."
 - model: Heading
   attributes: []
   level: 2
@@ -541,7 +551,10 @@ blocks:
   items:
   - model: ListItem
     attributes: []
-    text: "**ToCoreModel transformer**: After constructing a `StructuralElement` for a section, if `section.id` is nil, generate an `id` from the title text. The generation logic should live in one place (the transformer), not in each format gem's renderer."
+    text: "**ToCoreModel transformer**: After constructing a `StructuralElement` for
+      a section, if `section.id` is nil, generate an `id` from the title text. The
+      generation logic should live in one place (the transformer), not in each format
+      gem's renderer."
     children:
     - model: Strong
       attributes: []
@@ -566,7 +579,8 @@ blocks:
       text: id
     - model: Text
       attributes: []
-      content: " from the title text. The generation logic should live in one place (the transformer), not in each format gem's renderer."
+      content: " from the title text. The generation logic should live in one place
+        (the transformer), not in each format gem's renderer."
   start_number: 1
 - model: Paragraph
   attributes: []
@@ -585,7 +599,10 @@ blocks:
   items:
   - model: ListItem
     attributes: []
-    text: "**Move ID generation to CoreModel or shared utility**: The `generate_id_from_title` method should be format-neutral: lowercase, strip non-alphanumeric characters, replace spaces with underscores, prefix with `_`. This is the same convention AsciiDoc uses and is applicable to HTML, PDF, and DOCX."
+    text: "**Move ID generation to CoreModel or shared utility**: The `generate_id_from_title`
+      method should be format-neutral: lowercase, strip non-alphanumeric characters,
+      replace spaces with underscores, prefix with `_`. This is the same convention
+      AsciiDoc uses and is applicable to HTML, PDF, and DOCX."
     children:
     - model: Strong
       attributes: []
@@ -598,16 +615,20 @@ blocks:
       text: generate_id_from_title
     - model: Text
       attributes: []
-      content: " method should be format-neutral: lowercase, strip non-alphanumeric characters, replace spaces with underscores, prefix with "
+      content: " method should be format-neutral: lowercase, strip non-alphanumeric
+        characters, replace spaces with underscores, prefix with "
     - model: Code
       attributes: []
       text: _
     - model: Text
       attributes: []
-      content: ". This is the same convention AsciiDoc uses and is applicable to HTML, PDF, and DOCX."
+      content: ". This is the same convention AsciiDoc uses and is applicable to HTML,
+        PDF, and DOCX."
   - model: ListItem
     attributes: []
-    text: "**Remove the Nokogiri post-processing workaround**: Once the CoreModel carries auto-generated IDs, the `add_heading_ids` method in the ClassicRenderer becomes unnecessary and can be removed."
+    text: "**Remove the Nokogiri post-processing workaround**: Once the CoreModel
+      carries auto-generated IDs, the `add_heading_ids` method in the ClassicRenderer
+      becomes unnecessary and can be removed."
     children:
     - model: Strong
       attributes: []
@@ -623,7 +644,9 @@ blocks:
       content: " method in the ClassicRenderer becomes unnecessary and can be removed."
   - model: ListItem
     attributes: []
-    text: "**Respect explicit anchors**: Explicit `[[anchor]]` values take precedence over auto-generated IDs. The current `element.id = section.id if section.id` pattern already handles this — the fix is adding the else branch."
+    text: "**Respect explicit anchors**: Explicit `[[anchor]]` values take precedence
+      over auto-generated IDs. The current `element.id = section.id if section.id`
+      pattern already handles this — the fix is adding the else branch."
     children:
     - model: Strong
       attributes: []

@@ -969,7 +969,7 @@ children:
       - type: HighlightElement
         source_line: 405
         children: []
-        content: |+2
+        content: |2+
            Configuration Precedence
 
           Configuration is applied in this order (later overrides earlier):
@@ -982,7 +982,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: " Troubleshooting"
-      content: |-2
+      content: |2-
          Configuration Precedence
 
         Configuration is applied in this order (later overrides earlier):
@@ -994,7 +994,7 @@ children:
 
          Troubleshooting
       lines:
-      - |-2
+      - |2-
          Configuration Precedence
 
         Configuration is applied in this order (later overrides earlier):
@@ -1103,7 +1103,8 @@ children:
         content: 'Solution:'
         constraint: unconstrained
       - type: TextContent
-        text: " Ensure extensions are loaded before use. Register extensions in an initializer or before first parse."
+        text: " Ensure extensions are loaded before use. Register extensions in an
+          initializer or before first parse."
       content: 'Solution: Ensure extensions are loaded before use. Register extensions
         in an initializer or before first parse.'
       lines:
@@ -1116,7 +1117,7 @@ children:
       - type: HighlightElement
         source_line: 428
         children: []
-        content: |+2
+        content: |2+
            Summary
 
           In this guide you learned:
@@ -1131,7 +1132,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: " Related Documentation"
-      content: |-2
+      content: |2-
          Summary
 
         In this guide you learned:
@@ -1145,7 +1146,7 @@ children:
 
          Related Documentation
       lines:
-      - |-2
+      - |2-
          Summary
 
         In this guide you learned:

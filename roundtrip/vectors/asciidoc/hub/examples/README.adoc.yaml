@@ -25,7 +25,7 @@ children:
   - type: HighlightElement
     source_line: 5
     children: []
-    content: |+2
+    content: |2+
        Running the Examples
 
       To run any of the Ruby examples:
@@ -38,7 +38,7 @@ children:
     constraint: unconstrained
   - type: TextContent
     text: " Examples by Category"
-  content: |-2
+  content: |2-
      Running the Examples
 
     To run any of the Ruby examples:
@@ -50,7 +50,7 @@ children:
 
      Examples by Category
   lines:
-  - |-2
+  - |2-
      Running the Examples
 
     To run any of the Ruby examples:
@@ -485,7 +485,7 @@ children:
       - type: HighlightElement
         source_line: 85
         children: []
-        content: |+2
+        content: |2+
            Example Documents
 
           The `documents/` directory contains sample AsciiDoc files for testing:
@@ -505,7 +505,7 @@ children:
         constraint: unconstrained
       - type: TextContent
         text: " Quick Reference"
-      content: |-2
+      content: |2-
          Example Documents
 
         The `documents/` directory contains sample AsciiDoc files for testing:
@@ -524,7 +524,7 @@ children:
 
          Quick Reference
       lines:
-      - |-2
+      - |2-
          Example Documents
 
         The `documents/` directory contains sample AsciiDoc files for testing:

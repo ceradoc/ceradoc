@@ -69,13 +69,11 @@ blocks:
     content: no [resolution][] here and [here]
 - model: Paragraph
   attributes: []
-  text: |-
-    with a [break 	 in
-    the text]
+  text: "with a [break \t in\nthe text]"
   children:
   - model: Text
     attributes: []
-    content: 'with a [break 	 in'
+    content: "with a [break \t in"
   - model: Text
     attributes: []
     content: "\n"

@@ -534,7 +534,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             halign: "^"
             repeat: false
@@ -545,7 +545,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -558,7 +558,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -568,7 +568,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -581,7 +581,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             halign: "^"
             repeat: false
@@ -592,7 +592,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -605,7 +605,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -615,7 +615,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -638,7 +638,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,5
+              - '2,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -651,7 +651,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,3
+              - '0,3'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -661,7 +661,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,5
+              - '2,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -674,7 +674,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,3
+              - '0,3'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -707,7 +707,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -720,7 +720,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -730,7 +730,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -753,7 +753,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -776,7 +776,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -789,7 +789,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -812,7 +812,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -822,7 +822,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -845,7 +845,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -868,7 +868,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -881,7 +881,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -891,7 +891,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -927,7 +927,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,1
+              - '0,1'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -937,7 +937,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,1
+              - '0,1'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -950,7 +950,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,1
+              - '0,1'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -960,7 +960,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,1
+              - '0,1'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -998,7 +998,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,0
+              - '2,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1021,7 +1021,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,0
+              - '2,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1044,7 +1044,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 4,0
+              - '4,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1054,7 +1054,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 3,0
+              - '3,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1067,7 +1067,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 4,0
+              - '4,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1077,7 +1077,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 3,0
+              - '3,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1100,7 +1100,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 8,0
+              - '8,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1113,7 +1113,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,0
+              - '2,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1123,7 +1123,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 8,0
+              - '8,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1136,7 +1136,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,0
+              - '2,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1169,7 +1169,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 5,0
+              - '5,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1215,7 +1215,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 12,0
+              - '12,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1228,7 +1228,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 12,0
+              - '12,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1251,7 +1251,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 12,0
+              - '12,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1307,7 +1307,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 11,0
+              - '11,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1353,7 +1353,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 4,0
+              - '4,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1366,7 +1366,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,0
+              - '2,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1399,7 +1399,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -1422,7 +1422,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''

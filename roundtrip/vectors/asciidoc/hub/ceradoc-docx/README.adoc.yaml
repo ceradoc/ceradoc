@@ -84,7 +84,9 @@ children:
         options:
           type: LinkOptions
     - type: TextContent
-      text: " and transforms the OOXML model tree into Ceradoc's canonical CoreModel. Once in CoreModel, the document can be serialized to AsciiDoc, Markdown, or any other supported output format."
+      text: " and transforms the OOXML model tree into Ceradoc's canonical CoreModel.
+        Once in CoreModel, the document can be serialized to AsciiDoc, Markdown, or
+        any other supported output format."
     content: ceradoc-docx reads Microsoft Word .docx files via Uniword and transforms
       the OOXML model tree into Ceradoc's canonical CoreModel. Once in CoreModel,
       the document can be serialized to AsciiDoc, Markdown, or any other supported
@@ -292,7 +294,9 @@ children:
       content: rule registry
       constraint: unconstrained
     - type: TextContent
-      text: " with priority-based dispatch. Each OOXML element type has a dedicated rule class that produces a typed CoreModel node. Style-based semantic detection (headings, lists, quotes) is handled by "
+      text: " with priority-based dispatch. Each OOXML element type has a dedicated
+        rule class that produces a typed CoreModel node. Style-based semantic detection
+        (headings, lists, quotes) is handled by "
     - type: MonospaceElement
       source_line: 95
       children: []
@@ -327,14 +331,16 @@ children:
       source_line: 99
       children:
       - type: TextContent
-        text: "| OOXML Element | Style/Condition | CoreModel Target | |---------------|-----------------|------------------| | "
+        text: "| OOXML Element | Style/Condition | CoreModel Target | |---------------|-----------------|------------------|
+          | "
       - type: MonospaceElement
         source_line: 101
         children: []
         content: w:p
         constraint: constrained
       - type: TextContent
-        text: " (Heading style) | pStyle=HeadingN | StructuralElement (section) | | "
+        text: " (Heading style) | pStyle=HeadingN | StructuralElement (section) |
+          | "
       - type: MonospaceElement
         source_line: 102
         children: []
@@ -397,7 +403,8 @@ children:
         content: w:r
         constraint: constrained
       - type: TextContent
-        text: " (sub/sup) | rPr/vertAlign | InlineElement (subscript/superscript) | | "
+        text: " (sub/sup) | rPr/vertAlign | InlineElement (subscript/superscript)
+          | | "
       - type: MonospaceElement
         source_line: 111
         children: []
@@ -447,9 +454,31 @@ children:
         constraint: constrained
       - type: TextContent
         text: " | - | FootnoteReference |"
-      content: "| OOXML Element | Style/Condition | CoreModel Target | |---------------|-----------------|------------------| | w:p (Heading style) | pStyle=HeadingN | StructuralElement (section) | | w:p (numPr) | numbering reference | ListBlock + ListItem | | w:p (Quote style) | style detection | Block (quote) | | w:p (Code style) | style detection | Block (source/listing) | | w:p (default) | - | Block (paragraph) | | w:r (bold) | rPr/bold | InlineElement (bold) | | w:r (italic) | rPr/italic | InlineElement (italic) | | w:r (underline) | rPr/underline | InlineElement (underline) | | w:r (strike) | rPr/strike | InlineElement (strikethrough) | | w:r (sub/sup) | rPr/vertAlign | InlineElement (subscript/superscript) | | w:hyperlink | r:id or w:anchor | InlineElement (link) | | w:tbl | - | Table | | w:drawing / w:pict | inline or anchor | Image | | m:oMathPara / m:oMath | - | Block or InlineElement (stem) | | w:footnoteReference | - | FootnoteReference |"
+      content: "| OOXML Element | Style/Condition | CoreModel Target | |---------------|-----------------|------------------|
+        | w:p (Heading style) | pStyle=HeadingN | StructuralElement (section) | |
+        w:p (numPr) | numbering reference | ListBlock + ListItem | | w:p (Quote style)
+        | style detection | Block (quote) | | w:p (Code style) | style detection |
+        Block (source/listing) | | w:p (default) | - | Block (paragraph) | | w:r (bold)
+        | rPr/bold | InlineElement (bold) | | w:r (italic) | rPr/italic | InlineElement
+        (italic) | | w:r (underline) | rPr/underline | InlineElement (underline) |
+        | w:r (strike) | rPr/strike | InlineElement (strikethrough) | | w:r (sub/sup)
+        | rPr/vertAlign | InlineElement (subscript/superscript) | | w:hyperlink |
+        r:id or w:anchor | InlineElement (link) | | w:tbl | - | Table | | w:drawing
+        / w:pict | inline or anchor | Image | | m:oMathPara / m:oMath | - | Block
+        or InlineElement (stem) | | w:footnoteReference | - | FootnoteReference |"
       lines:
-      - "| OOXML Element | Style/Condition | CoreModel Target | |---------------|-----------------|------------------| | w:p (Heading style) | pStyle=HeadingN | StructuralElement (section) | | w:p (numPr) | numbering reference | ListBlock + ListItem | | w:p (Quote style) | style detection | Block (quote) | | w:p (Code style) | style detection | Block (source/listing) | | w:p (default) | - | Block (paragraph) | | w:r (bold) | rPr/bold | InlineElement (bold) | | w:r (italic) | rPr/italic | InlineElement (italic) | | w:r (underline) | rPr/underline | InlineElement (underline) | | w:r (strike) | rPr/strike | InlineElement (strikethrough) | | w:r (sub/sup) | rPr/vertAlign | InlineElement (subscript/superscript) | | w:hyperlink | r:id or w:anchor | InlineElement (link) | | w:tbl | - | Table | | w:drawing / w:pict | inline or anchor | Image | | m:oMathPara / m:oMath | - | Block or InlineElement (stem) | | w:footnoteReference | - | FootnoteReference |"
+      - "| OOXML Element | Style/Condition | CoreModel Target | |---------------|-----------------|------------------|
+        | w:p (Heading style) | pStyle=HeadingN | StructuralElement (section) | |
+        w:p (numPr) | numbering reference | ListBlock + ListItem | | w:p (Quote style)
+        | style detection | Block (quote) | | w:p (Code style) | style detection |
+        Block (source/listing) | | w:p (default) | - | Block (paragraph) | | w:r (bold)
+        | rPr/bold | InlineElement (bold) | | w:r (italic) | rPr/italic | InlineElement
+        (italic) | | w:r (underline) | rPr/underline | InlineElement (underline) |
+        | w:r (strike) | rPr/strike | InlineElement (strikethrough) | | w:r (sub/sup)
+        | rPr/vertAlign | InlineElement (subscript/superscript) | | w:hyperlink |
+        r:id or w:anchor | InlineElement (link) | | w:tbl | - | Table | | w:drawing
+        / w:pict | inline or anchor | Image | | m:oMathPara / m:oMath | - | Block
+        or InlineElement (stem) | | w:footnoteReference | - | FootnoteReference |"
       callouts: []
 - type: SectionElement
   id: _limitations
@@ -484,7 +513,8 @@ children:
         content: Print layout
         constraint: unconstrained
       - type: TextContent
-        text: " -- Page size, margins, headers/footers as page regions are discarded (CoreModel is semantic, not print layout)."
+        text: " -- Page size, margins, headers/footers as page regions are discarded
+          (CoreModel is semantic, not print layout)."
       marker: "*"
       content: Print layout -- Page size, margins, headers/footers as page regions
         are discarded (CoreModel is semantic, not print layout).
@@ -686,7 +716,8 @@ children:
           content: StyleResolver
           constraint: constrained
         - type: TextContent
-          text: " -- Walks the OOXML style definitions to detect semantic roles (heading levels, code style, quote style) including "
+          text: " -- Walks the OOXML style definitions to detect semantic roles (heading
+            levels, code style, quote style) including "
         - type: MonospaceElement
           source_line: 147
           children: []
@@ -706,7 +737,8 @@ children:
           content: NumberingResolver
           constraint: constrained
         - type: TextContent
-          text: " -- Resolves numbering definitions to detect ordered vs. unordered lists and their marker types"
+          text: " -- Resolves numbering definitions to detect ordered vs. unordered
+            lists and their marker types"
         marker: "-"
         content: NumberingResolver -- Resolves numbering definitions to detect ordered
           vs. unordered lists and their marker types

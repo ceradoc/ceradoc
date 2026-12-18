@@ -81,9 +81,7 @@ blocks:
     content: "[^now]:"
 - model: CodeBlock
   attributes: []
-  code: |-
-    	code block
-        continued here
+  code: "\tcode block\n    continued here"
 - model: Paragraph
   attributes: []
   text: "[^empty]:"

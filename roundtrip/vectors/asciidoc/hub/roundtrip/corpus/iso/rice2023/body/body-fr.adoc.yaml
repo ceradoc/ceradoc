@@ -96,7 +96,8 @@ children:
       options:
         type: LinkOptions
   - type: TextContent
-    text: ". L'ISO ne peut être tenue responsable de l'identification de tout ou partie de ces droits de brevet."
+    text: ". L'ISO ne peut être tenue responsable de l'identification de tout ou partie
+      de ces droits de brevet."
   content: L'ISO attire l'attention sur la possibilité que la mise en œuvre du présent
     document puisse impliquer l'utilisation d'un (des) brevet(s). L'ISO ne prend aucune
     position concernant la preuve, la validité ou l'applicabilité des droits de brevet
@@ -1228,7 +1229,9 @@ children:
         format_type: term
         content: gélatinisation
       - type: TextContent
-        text: ", lorsque le grain de riz est entièrement transparent et totalement exempt de granules blanchâtres et opaques après avoir été écrasé entre deux lamelles de verre"
+        text: ", lorsque le grain de riz est entièrement transparent et totalement
+          exempt de granules blanchâtres et opaques après avoir été écrasé entre deux
+          lamelles de verre"
       content: état atteint à la suite de la gélatinisation, lorsque le grain de riz
         est entièrement transparent et totalement exempt de granules blanchâtres et
         opaques après avoir été écrasé entre deux lamelles de verre
@@ -1415,7 +1418,8 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: " (où elle est appelée «teneur en eau»), ne doit pas être supérieure à 15 %."
+          text: " (où elle est appelée «teneur en eau»), ne doit pas être supérieure
+            à 15 %."
         content: La fraction massique d'eau, déterminée conformément à l'ISO712 (où
           elle est appelée «teneur en eau»), ne doit pas être supérieure à 15 %.
         lines:
@@ -1587,8 +1591,10 @@ children:
         source_line: 205
         children:
         - type: TextContent
-          text: ".Fractions massiques maximales autorisées de grains comportant des défauts"
-        content: ".Fractions massiques maximales autorisées de grains comportant des défauts"
+          text: ".Fractions massiques maximales autorisées de grains comportant des
+            défauts"
+        content: ".Fractions massiques maximales autorisées de grains comportant des
+          défauts"
         lines:
         - ".Fractions massiques maximales autorisées de grains comportant des défauts"
         callouts: []
@@ -1725,16 +1731,16 @@ children:
             source_line: 219
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             alignment: center
             header: false
           - type: TableCell
             source_line: 219
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             header: false
           header: false
         - type: TableRow
@@ -1743,15 +1749,15 @@ children:
             source_line: 219
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           - type: TableCell
             source_line: 219
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             header: false
           header: false
         - type: TableRow
@@ -1760,16 +1766,16 @@ children:
             source_line: 220
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             alignment: center
             header: false
           - type: TableCell
             source_line: 220
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             header: false
           header: false
         - type: TableRow
@@ -1778,15 +1784,15 @@ children:
             source_line: 220
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             header: false
           - type: TableCell
             source_line: 220
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             header: false
           header: false
         - type: TableRow
@@ -1802,8 +1808,8 @@ children:
             source_line: 221
             children:
             - type: TextContent
-              text: 2,5
-            content: 2,5
+              text: '2,5'
+            content: '2,5'
             header: false
           header: false
         - type: TableRow
@@ -1812,15 +1818,15 @@ children:
             source_line: 221
             children:
             - type: TextContent
-              text: 0,3
-            content: 0,3
+              text: '0,3'
+            content: '0,3'
             header: false
           - type: TableCell
             source_line: 221
             children:
             - type: TextContent
-              text: 2,5
-            content: 2,5
+              text: '2,5'
+            content: '2,5'
             header: false
           header: false
         - type: TableRow
@@ -1829,8 +1835,8 @@ children:
             source_line: 221
             children:
             - type: TextContent
-              text: 0,3
-            content: 0,3
+              text: '0,3'
+            content: '0,3'
             header: false
           - type: TableCell
             source_line: 222
@@ -1853,8 +1859,8 @@ children:
             source_line: 222
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -1863,15 +1869,15 @@ children:
             source_line: 222
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           - type: TableCell
             source_line: 222
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -1887,8 +1893,8 @@ children:
             source_line: 223
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -1904,8 +1910,8 @@ children:
             source_line: 223
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -1914,8 +1920,8 @@ children:
             source_line: 223
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           - type: TableCell
             source_line: 224
@@ -1931,15 +1937,15 @@ children:
             source_line: 224
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           - type: TableCell
             source_line: 224
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -1955,8 +1961,8 @@ children:
             source_line: 224
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -1972,8 +1978,8 @@ children:
             source_line: 225
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -1982,15 +1988,15 @@ children:
             source_line: 225
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           - type: TableCell
             source_line: 225
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -2016,15 +2022,15 @@ children:
             source_line: 226
             children:
             - type: TextContent
-              text: 0,1
-            content: 0,1
+              text: '0,1'
+            content: '0,1'
             header: false
           - type: TableCell
             source_line: 226
             children:
             - type: TextContent
-              text: 0,1
-            content: 0,1
+              text: '0,1'
+            content: '0,1'
             header: false
           header: false
         - type: TableRow
@@ -2033,15 +2039,15 @@ children:
             source_line: 226
             children:
             - type: TextContent
-              text: 0,1
-            content: 0,1
+              text: '0,1'
+            content: '0,1'
             header: false
           - type: TableCell
             source_line: 226
             children:
             - type: TextContent
-              text: 0,1
-            content: 0,1
+              text: '0,1'
+            content: '0,1'
             header: false
           header: false
         - type: TableRow
@@ -2071,8 +2077,8 @@ children:
             source_line: 227
             children:
             - type: TextContent
-              text: 2,0
-            content: 2,0
+              text: '2,0'
+            content: '2,0'
             header: false
           - type: TableCell
             source_line: 227
@@ -2088,8 +2094,8 @@ children:
             source_line: 227
             children:
             - type: TextContent
-              text: 2,0
-            content: 2,0
+              text: '2,0'
+            content: '2,0'
             header: false
           - type: TableCell
             source_line: 228
@@ -2105,15 +2111,15 @@ children:
             source_line: 228
             children:
             - type: TextContent
-              text: 4,0
-            content: 4,0
+              text: '4,0'
+            content: '4,0'
             header: false
           - type: TableCell
             source_line: 228
             children:
             - type: TextContent
-              text: 3,0
-            content: 3,0
+              text: '3,0'
+            content: '3,0'
             header: false
           header: false
         - type: TableRow
@@ -2122,15 +2128,15 @@ children:
             source_line: 228
             children:
             - type: TextContent
-              text: 4,0
-            content: 4,0
+              text: '4,0'
+            content: '4,0'
             header: false
           - type: TableCell
             source_line: 228
             children:
             - type: TextContent
-              text: 3,0
-            content: 3,0
+              text: '3,0'
+            content: '3,0'
             header: false
           header: false
         - type: TableRow
@@ -2146,8 +2152,8 @@ children:
             source_line: 229
             children:
             - type: TextContent
-              text: 8,0
-            content: 8,0
+              text: '8,0'
+            content: '8,0'
             header: false
           header: false
         - type: TableRow
@@ -2156,15 +2162,15 @@ children:
             source_line: 229
             children:
             - type: TextContent
-              text: 2,0
-            content: 2,0
+              text: '2,0'
+            content: '2,0'
             header: false
           - type: TableCell
             source_line: 229
             children:
             - type: TextContent
-              text: 8,0
-            content: 8,0
+              text: '8,0'
+            content: '8,0'
             header: false
           header: false
         - type: TableRow
@@ -2173,8 +2179,8 @@ children:
             source_line: 229
             children:
             - type: TextContent
-              text: 2,0
-            content: 2,0
+              text: '2,0'
+            content: '2,0'
             header: false
           - type: TableCell
             source_line: 230
@@ -2197,8 +2203,8 @@ children:
             source_line: 230
             children:
             - type: TextContent
-              text: 5,0
-            content: 5,0
+              text: '5,0'
+            content: '5,0'
             header: false
           header: false
         - type: TableRow
@@ -2231,8 +2237,8 @@ children:
             source_line: 231
             children:
             - type: TextContent
-              text: 12,0
-            content: 12,0
+              text: '12,0'
+            content: '12,0'
             header: false
           header: false
         - type: TableRow
@@ -2241,8 +2247,8 @@ children:
             source_line: 231
             children:
             - type: TextContent
-              text: 12,0
-            content: 12,0
+              text: '12,0'
+            content: '12,0'
             header: false
           - type: TableCell
             source_line: 231
@@ -2258,8 +2264,8 @@ children:
             source_line: 231
             children:
             - type: TextContent
-              text: 12,0
-            content: 12,0
+              text: '12,0'
+            content: '12,0'
             header: false
           - type: TableCell
             source_line: 232
@@ -2299,8 +2305,8 @@ children:
             source_line: 232
             children:
             - type: TextContent
-              text: 11,0
-            content: 11,0
+              text: '11,0'
+            content: '11,0'
             header: false
           header: false
         - type: TableRow
@@ -2333,8 +2339,8 @@ children:
             source_line: 233
             children:
             - type: TextContent
-              text: 4,0
-            content: 4,0
+              text: '4,0'
+            content: '4,0'
             header: false
           header: false
         - type: TableRow
@@ -2343,8 +2349,8 @@ children:
             source_line: 233
             children:
             - type: TextContent
-              text: 2,0
-            content: 2,0
+              text: '2,0'
+            content: '2,0'
             header: false
           - type: TableCell
             source_line: 234
@@ -2367,8 +2373,8 @@ children:
             source_line: 234
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -2384,8 +2390,8 @@ children:
             source_line: 234
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -2615,7 +2621,8 @@ children:
           options:
             type: NavigationOptions
       - type: TextContent
-        text: ". Pour plus de détails concernant la détermination de la teneur en protéines au moyen de la méthode de Kjeldahl, voir la Référence "
+        text: ". Pour plus de détails concernant la détermination de la teneur en
+          protéines au moyen de la méthode de Kjeldahl, voir la Référence "
       - type: CrossReferenceElement
         source_line: 266
         children: []
@@ -2917,7 +2924,8 @@ children:
               options:
                 type: NavigationOptions
           - type: TextContent
-            text: ") doivent être obtenus dans un court intervalle de temps, en utilisant :"
+            text: ") doivent être obtenus dans un court intervalle de temps, en utilisant
+              :"
           content: 'Les résultats des essais de répétabilité et de reproductibilité
             (voir cls-6.5.2.2;and!cls-6.5.2.3) doivent être obtenus dans un court
             intervalle de temps, en utilisant :'
@@ -3565,7 +3573,9 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: "), les différents défauts. Lorsqu'un grain présente plusieurs défauts, le classer dans la catégorie où la valeur maximale permise est la plus faible (voir "
+          text: "), les différents défauts. Lorsqu'un grain présente plusieurs défauts,
+            le classer dans la catégorie où la valeur maximale permise est la plus
+            faible (voir "
         - type: CrossReferenceElement
           source_line: 409
           children: []
@@ -4139,7 +4149,8 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: ") jusqu'à ce que les grains soient complètement immergés dans la solution. Laisser les grains tremper pendant 30 s."
+          text: ") jusqu'à ce que les grains soient complètement immergés dans la
+            solution. Laisser les grains tremper pendant 30 s."
         content: Ajouter suffisamment de solution de travail iodée (annexB-3-3) pour
           immerger les grains et remuer (annexB-2-5) jusqu'à ce que les grains soient
           complètement immergés dans la solution. Laisser les grains tremper pendant
@@ -4174,7 +4185,8 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: ") et secouer légèrement le panier afin d'égoutter la solution. Placer ensuite le panier sur un morceau de papier absorbant ("
+          text: ") et secouer légèrement le panier afin d'égoutter la solution. Placer
+            ensuite le panier sur un morceau de papier absorbant ("
         - type: CrossReferenceElement
           source_line: 519
           children: []
@@ -4240,7 +4252,8 @@ children:
             options:
               type: NavigationOptions
         - type: TextContent
-          text: "), séparer les grains brun rougeâtre de riz gluant et les grains bleu foncé de riz non gluant."
+          text: "), séparer les grains brun rougeâtre de riz gluant et les grains
+            bleu foncé de riz non gluant."
         content: Verser les grains colorés dans une coupelle (annexB-2-3). Au moyen
           des brucelles ou des pincettes (annexB-2-6), séparer les grains brun rougeâtre
           de riz gluant et les grains bleu foncé de riz non gluant.
@@ -4505,9 +4518,11 @@ children:
         text: " a été estimé à 18,2 min dans cet exemple."
       content: Le temps t_90 a été estimé à 18,2 min dans cet exemple.
       edges: []
-    content: ".Courbe de gélatinisation type image::images/b1.png[] Le temps stem:[t_90] a été estimé à 18,2 min dans cet exemple."
+    content: ".Courbe de gélatinisation type image::images/b1.png[] Le temps stem:[t_90]
+      a été estimé à 18,2 min dans cet exemple."
     lines:
-    - ".Courbe de gélatinisation type image::images/b1.png[] Le temps stem:[t_90] a été estimé à 18,2 min dans cet exemple."
+    - ".Courbe de gélatinisation type image::images/b1.png[] Le temps stem:[t_90]
+      a été estimé à 18,2 min dans cet exemple."
     callouts: []
   - type: DefinitionList
     source_line: 564
@@ -4645,7 +4660,10 @@ children:
         options:
           type: NavigationOptions
     - type: TextContent
-      text: " a été effectué par l'ENR [Centre de recherches du riz (Italie)] conformément à l'ISO 5725-1 et à l'ISO 5725-2, avec la participation de 15 laboratoires. Chaque laboratoire a effectué trois déterminations sur quatre types différents de grains. Les résultats statistiques figurent dans le "
+      text: " a été effectué par l'ENR [Centre de recherches du riz (Italie)] conformément
+        à l'ISO 5725-1 et à l'ISO 5725-2, avec la participation de 15 laboratoires.
+        Chaque laboratoire a effectué trois déterminations sur quatre types différents
+        de grains. Les résultats statistiques figurent dans le "
     - type: CrossReferenceElement
       source_line: 590
       children: []
@@ -4804,15 +4822,15 @@ children:
         source_line: 601
         children:
         - type: TextContent
-          text: 81,2
-        content: 81,2
+          text: '81,2'
+        content: '81,2'
         header: false
       - type: TableCell
         source_line: 601
         children:
         - type: TextContent
-          text: 82,0
-        content: 82,0
+          text: '82,0'
+        content: '82,0'
         header: false
       header: false
     - type: TableRow
@@ -4821,15 +4839,15 @@ children:
         source_line: 601
         children:
         - type: TextContent
-          text: 81,8
-        content: 81,8
+          text: '81,8'
+        content: '81,8'
         header: false
       - type: TableCell
         source_line: 601
         children:
         - type: TextContent
-          text: 77,7
-        content: 77,7
+          text: '77,7'
+        content: '77,7'
         header: false
       header: false
     - type: TableRow
@@ -4852,8 +4870,8 @@ children:
         source_line: 602
         children:
         - type: TextContent
-          text: 0,41
-        content: 0,41
+          text: '0,41'
+        content: '0,41'
         header: false
       header: false
     - type: TableRow
@@ -4862,15 +4880,15 @@ children:
         source_line: 602
         children:
         - type: TextContent
-          text: 0,15
-        content: 0,15
+          text: '0,15'
+        content: '0,15'
         header: false
       - type: TableCell
         source_line: 602
         children:
         - type: TextContent
-          text: 0,31
-        content: 0,31
+          text: '0,31'
+        content: '0,31'
         header: false
       header: false
     - type: TableRow
@@ -4879,8 +4897,8 @@ children:
         source_line: 602
         children:
         - type: TextContent
-          text: 0,53
-        content: 0,53
+          text: '0,53'
+        content: '0,53'
         header: false
       - type: TableCell
         source_line: 603
@@ -4896,15 +4914,15 @@ children:
         source_line: 603
         children:
         - type: TextContent
-          text: 0,5
-        content: 0,5
+          text: '0,5'
+        content: '0,5'
         header: false
       - type: TableCell
         source_line: 603
         children:
         - type: TextContent
-          text: 0,2
-        content: 0,2
+          text: '0,2'
+        content: '0,2'
         header: false
       header: false
     - type: TableRow
@@ -4913,15 +4931,15 @@ children:
         source_line: 603
         children:
         - type: TextContent
-          text: 0,4
-        content: 0,4
+          text: '0,4'
+        content: '0,4'
         header: false
       - type: TableCell
         source_line: 603
         children:
         - type: TextContent
-          text: 0,7
-        content: 0,7
+          text: '0,7'
+        content: '0,7'
         header: false
       header: false
     - type: TableRow
@@ -4942,8 +4960,8 @@ children:
         source_line: 604
         children:
         - type: TextContent
-          text: 1,16
-        content: 1,16
+          text: '1,16'
+        content: '1,16'
         header: false
       header: false
     - type: TableRow
@@ -4952,8 +4970,8 @@ children:
         source_line: 604
         children:
         - type: TextContent
-          text: 0,42
-        content: 0,42
+          text: '0,42'
+        content: '0,42'
         header: false
       - type: TableCell
         source_line: 604
@@ -4969,8 +4987,8 @@ children:
         source_line: 604
         children:
         - type: TextContent
-          text: 1,50
-        content: 1,50
+          text: '1,50'
+        content: '1,50'
         header: false
       - type: TableCell
         source_line: 605
@@ -4993,15 +5011,15 @@ children:
         source_line: 605
         children:
         - type: TextContent
-          text: 1,02
-        content: 1,02
+          text: '1,02'
+        content: '1,02'
         header: false
       - type: TableCell
         source_line: 605
         children:
         - type: TextContent
-          text: 0,20
-        content: 0,20
+          text: '0,20'
+        content: '0,20'
         header: false
       header: false
     - type: TableRow
@@ -5017,8 +5035,8 @@ children:
         source_line: 605
         children:
         - type: TextContent
-          text: 2,14
-        content: 2,14
+          text: '2,14'
+        content: '2,14'
         header: false
       header: false
     - type: TableRow
@@ -5034,8 +5052,8 @@ children:
         source_line: 606
         children:
         - type: TextContent
-          text: 1,3
-        content: 1,3
+          text: '1,3'
+        content: '1,3'
         header: false
       header: false
     - type: TableRow
@@ -5044,15 +5062,15 @@ children:
         source_line: 606
         children:
         - type: TextContent
-          text: 0,2
-        content: 0,2
+          text: '0,2'
+        content: '0,2'
         header: false
       - type: TableCell
         source_line: 606
         children:
         - type: TextContent
-          text: 1,0
-        content: 1,0
+          text: '1,0'
+        content: '1,0'
         header: false
       header: false
     - type: TableRow
@@ -5061,8 +5079,8 @@ children:
         source_line: 606
         children:
         - type: TextContent
-          text: 2,7
-        content: 2,7
+          text: '2,7'
+        content: '2,7'
         header: false
       - type: TableCell
         source_line: 607
@@ -5083,15 +5101,15 @@ children:
         source_line: 607
         children:
         - type: TextContent
-          text: 2,89
-        content: 2,89
+          text: '2,89'
+        content: '2,89'
         header: false
       - type: TableCell
         source_line: 607
         children:
         - type: TextContent
-          text: 0,57
-        content: 0,57
+          text: '0,57'
+        content: '0,57'
         header: false
       header: false
     - type: TableRow
@@ -5100,15 +5118,15 @@ children:
         source_line: 607
         children:
         - type: TextContent
-          text: 2,26
-        content: 2,26
+          text: '2,26'
+        content: '2,26'
         header: false
       - type: TableCell
         source_line: 607
         children:
         - type: TextContent
-          text: 6,06
-        content: 6,06
+          text: '6,06'
+        content: '6,06'
         header: false
       header: false
   attributes:
@@ -5237,25 +5255,37 @@ children:
           type: LinkOptions
     - type: TextContent
       text: ")"
-    content: "* [[[ref10,9]]], Standard No I.C.C 167. Determination of the protein content in cereal and cereal products for food and animal feeding stuffs according to the Dumas combustion method (see http://www.icc.or.at)"
+    content: "* [[[ref10,9]]], Standard No I.C.C 167. Determination of the protein
+      content in cereal and cereal products for food and animal feeding stuffs according
+      to the Dumas combustion method (see http://www.icc.or.at)"
     lines:
-    - "* [[[ref10,9]]], Standard No I.C.C 167. Determination of the protein content in cereal and cereal products for food and animal feeding stuffs according to the Dumas combustion method (see http://www.icc.or.at)"
+    - "* [[[ref10,9]]], Standard No I.C.C 167. Determination of the protein content
+      in cereal and cereal products for food and animal feeding stuffs according to
+      the Dumas combustion method (see http://www.icc.or.at)"
     callouts: []
   - type: ParagraphBlock
     source_line: 631
     children:
     - type: TextContent
-      text: "* [[[ref11,10]]], Nitrogen-ammonia-protein modified Kjeldahl method -- Titanium oxide and copper sulfate catalyst. "
+      text: "* [[[ref11,10]]], Nitrogen-ammonia-protein modified Kjeldahl method --
+        Titanium oxide and copper sulfate catalyst. "
     - type: ItalicElement
       source_line: 631
       children: []
       content: Official Methods and Recommended Practices of the AOCS
       constraint: constrained
     - type: TextContent
-      text: " (ed. Firestone, D.E.), AOCS Official Method Ba Ai 4-91, 1997, AOCS Press, Champaign, IL"
-    content: "* [[[ref11,10]]], Nitrogen-ammonia-protein modified Kjeldahl method -- Titanium oxide and copper sulfate catalyst. Official Methods and Recommended Practices of the AOCS (ed. Firestone, D.E.), AOCS Official Method Ba Ai 4-91, 1997, AOCS Press, Champaign, IL"
+      text: " (ed. Firestone, D.E.), AOCS Official Method Ba Ai 4-91, 1997, AOCS Press,
+        Champaign, IL"
+    content: "* [[[ref11,10]]], Nitrogen-ammonia-protein modified Kjeldahl method
+      -- Titanium oxide and copper sulfate catalyst. Official Methods and Recommended
+      Practices of the AOCS (ed. Firestone, D.E.), AOCS Official Method Ba Ai 4-91,
+      1997, AOCS Press, Champaign, IL"
     lines:
-    - "* [[[ref11,10]]], Nitrogen-ammonia-protein modified Kjeldahl method -- Titanium oxide and copper sulfate catalyst. Official Methods and Recommended Practices of the AOCS (ed. Firestone, D.E.), AOCS Official Method Ba Ai 4-91, 1997, AOCS Press, Champaign, IL"
+    - "* [[[ref11,10]]], Nitrogen-ammonia-protein modified Kjeldahl method -- Titanium
+      oxide and copper sulfate catalyst. Official Methods and Recommended Practices
+      of the AOCS (ed. Firestone, D.E.), AOCS Official Method Ba Ai 4-91, 1997, AOCS
+      Press, Champaign, IL"
     callouts: []
   - type: ParagraphBlock
     source_line: 633
@@ -5272,7 +5302,9 @@ children:
       content: Berner D.L., Brown J.
       constraint: constrained
     - type: TextContent
-      text: ", Protein nitrogen combustion method collaborative study I. Comparison with Smalley total Kjeldahl nitrogen and combustion results. J. Am. Oil Chem. Soc. 1994, "
+      text: ", Protein nitrogen combustion method collaborative study I. Comparison
+        with Smalley total Kjeldahl nitrogen and combustion results. J. Am. Oil Chem.
+        Soc. 1994, "
     - type: BoldElement
       source_line: 633
       children: []
@@ -5280,9 +5312,13 @@ children:
       constraint: constrained
     - type: TextContent
       text: " (11) pp. 1291-1293"
-    content: "* [[[ref12,11]]], Berner D.L., Brown J., Protein nitrogen combustion method collaborative study I. Comparison with Smalley total Kjeldahl nitrogen and combustion results. J. Am. Oil Chem. Soc. 1994, 71 (11) pp. 1291-1293"
+    content: "* [[[ref12,11]]], Berner D.L., Brown J., Protein nitrogen combustion
+      method collaborative study I. Comparison with Smalley total Kjeldahl nitrogen
+      and combustion results. J. Am. Oil Chem. Soc. 1994, 71 (11) pp. 1291-1293"
     lines:
-    - "* [[[ref12,11]]], Berner D.L., Brown J., Protein nitrogen combustion method collaborative study I. Comparison with Smalley total Kjeldahl nitrogen and combustion results. J. Am. Oil Chem. Soc. 1994, 71 (11) pp. 1291-1293"
+    - "* [[[ref12,11]]], Berner D.L., Brown J., Protein nitrogen combustion method
+      collaborative study I. Comparison with Smalley total Kjeldahl nitrogen and combustion
+      results. J. Am. Oil Chem. Soc. 1994, 71 (11) pp. 1291-1293"
     callouts: []
   - type: ParagraphBlock
     source_line: 635
@@ -5299,7 +5335,9 @@ children:
       content: Buckee G.K.
       constraint: constrained
     - type: TextContent
-      text: ", Determination of total nitrogen in barley, malt and beer by Kjeldahl procedures and the Dumas combustion method -- Collaborative trial. J. Inst. Brew. 1994, "
+      text: ", Determination of total nitrogen in barley, malt and beer by Kjeldahl
+        procedures and the Dumas combustion method -- Collaborative trial. J. Inst.
+        Brew. 1994, "
     - type: BoldElement
       source_line: 635
       children: []
@@ -5307,9 +5345,13 @@ children:
       constraint: constrained
     - type: TextContent
       text: " (2) pp. 57-64"
-    content: "* [[[ref13,12]]], Buckee G.K., Determination of total nitrogen in barley, malt and beer by Kjeldahl procedures and the Dumas combustion method -- Collaborative trial. J. Inst. Brew. 1994, 100 (2) pp. 57-64"
+    content: "* [[[ref13,12]]], Buckee G.K., Determination of total nitrogen in barley,
+      malt and beer by Kjeldahl procedures and the Dumas combustion method -- Collaborative
+      trial. J. Inst. Brew. 1994, 100 (2) pp. 57-64"
     lines:
-    - "* [[[ref13,12]]], Buckee G.K., Determination of total nitrogen in barley, malt and beer by Kjeldahl procedures and the Dumas combustion method -- Collaborative trial. J. Inst. Brew. 1994, 100 (2) pp. 57-64"
+    - "* [[[ref13,12]]], Buckee G.K., Determination of total nitrogen in barley, malt
+      and beer by Kjeldahl procedures and the Dumas combustion method -- Collaborative
+      trial. J. Inst. Brew. 1994, 100 (2) pp. 57-64"
     callouts: []
   - type: ParagraphBlock
     source_line: 637
@@ -5334,10 +5376,17 @@ children:
         study on precision characteristics
       constraint: constrained
     - type: TextContent
-      text: ". AOAC International, Europe Section 4th International Symposium, Nyon, Switzerland, 1994, 33 pp"
-    content: "* [[[ref14,13]]], Frister H. et al. Direct determination of nitrogen content by Dumas analysis; Interlaboratory study on precision characteristics. AOAC International, Europe Section 4th International Symposium, Nyon, Switzerland, 1994, 33 pp"
+      text: ". AOAC International, Europe Section 4th International Symposium, Nyon,
+        Switzerland, 1994, 33 pp"
+    content: "* [[[ref14,13]]], Frister H. et al. Direct determination of nitrogen
+      content by Dumas analysis; Interlaboratory study on precision characteristics.
+      AOAC International, Europe Section 4th International Symposium, Nyon, Switzerland,
+      1994, 33 pp"
     lines:
-    - "* [[[ref14,13]]], Frister H. et al. Direct determination of nitrogen content by Dumas analysis; Interlaboratory study on precision characteristics. AOAC International, Europe Section 4th International Symposium, Nyon, Switzerland, 1994, 33 pp"
+    - "* [[[ref14,13]]], Frister H. et al. Direct determination of nitrogen content
+      by Dumas analysis; Interlaboratory study on precision characteristics. AOAC
+      International, Europe Section 4th International Symposium, Nyon, Switzerland,
+      1994, 33 pp"
     callouts: []
   - type: ParagraphBlock
     source_line: 639
@@ -5354,7 +5403,8 @@ children:
       content: Ranghino F.
       constraint: constrained
     - type: TextContent
-      text: ", Evaluation of rice resistance to cooking, based on the gelatinization time of kernels. Il Riso. 1966, "
+      text: ", Evaluation of rice resistance to cooking, based on the gelatinization
+        time of kernels. Il Riso. 1966, "
     - type: BoldElement
       source_line: 639
       children: []
@@ -5362,9 +5412,11 @@ children:
       constraint: constrained
     - type: TextContent
       text: " pp. 117-127"
-    content: "* [[[ref15,14]]], Ranghino F., Evaluation of rice resistance to cooking, based on the gelatinization time of kernels. Il Riso. 1966, XV pp. 117-127"
+    content: "* [[[ref15,14]]], Ranghino F., Evaluation of rice resistance to cooking,
+      based on the gelatinization time of kernels. Il Riso. 1966, XV pp. 117-127"
     lines:
-    - "* [[[ref15,14]]], Ranghino F., Evaluation of rice resistance to cooking, based on the gelatinization time of kernels. Il Riso. 1966, XV pp. 117-127"
+    - "* [[[ref15,14]]], Ranghino F., Evaluation of rice resistance to cooking, based
+      on the gelatinization time of kernels. Il Riso. 1966, XV pp. 117-127"
     callouts: []
   - type: ParagraphBlock
     source_line: 641
@@ -5381,7 +5433,8 @@ children:
       content: Tkachuk R.
       constraint: constrained
     - type: TextContent
-      text: ", Nitrogen-to-protein conversion factors for cereals and oilseed meals. Cereal Chem. 1969, "
+      text: ", Nitrogen-to-protein conversion factors for cereals and oilseed meals.
+        Cereal Chem. 1969, "
     - type: BoldElement
       source_line: 641
       children: []
@@ -5389,9 +5442,11 @@ children:
       constraint: constrained
     - type: TextContent
       text: " (4) pp. 419-423"
-    content: "* [[[ref16,15]]], Tkachuk R., Nitrogen-to-protein conversion factors for cereals and oilseed meals. Cereal Chem. 1969, 46 (4) pp. 419-423"
+    content: "* [[[ref16,15]]], Tkachuk R., Nitrogen-to-protein conversion factors
+      for cereals and oilseed meals. Cereal Chem. 1969, 46 (4) pp. 419-423"
     lines:
-    - "* [[[ref16,15]]], Tkachuk R., Nitrogen-to-protein conversion factors for cereals and oilseed meals. Cereal Chem. 1969, 46 (4) pp. 419-423"
+    - "* [[[ref16,15]]], Tkachuk R., Nitrogen-to-protein conversion factors for cereals
+      and oilseed meals. Cereal Chem. 1969, 46 (4) pp. 419-423"
     callouts: []
   attributes:
     type: Metadata

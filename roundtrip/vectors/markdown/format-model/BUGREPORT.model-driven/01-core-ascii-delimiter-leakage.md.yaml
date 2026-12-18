@@ -42,7 +42,8 @@ blocks:
       text: BlockBuilder
   - model: ListItem
     attributes: []
-    text: "`delimiter_type` attribute retained on `Block` for format-specific round-trip serialization (correct design)"
+    text: "`delimiter_type` attribute retained on `Block` for format-specific round-trip
+      serialization (correct design)"
     children:
     - model: Code
       attributes: []
@@ -59,7 +60,8 @@ blocks:
   start_number: 1
 - model: Paragraph
   attributes: []
-  text: "**Severity:** CRITICAL  \n**Location:** `lib/ceradoc/core_model/block.rb`, `lib/ceradoc/core_model/builder/block_builder.rb`"
+  text: "**Severity:** CRITICAL  \n**Location:** `lib/ceradoc/core_model/block.rb`,
+    `lib/ceradoc/core_model/builder/block_builder.rb`"
   children:
   - model: Strong
     attributes: []
@@ -135,7 +137,8 @@ blocks:
     text: "+"
   - model: Text
     attributes: []
-    content: " and the convention of 4-character delimiters are AsciiDoc-specific. Markdown uses fences (```), HTML uses tags ("
+    content: " and the convention of 4-character delimiters are AsciiDoc-specific.
+      Markdown uses fences (```), HTML uses tags ("
   - model: Code
     attributes: []
     text: "<pre>"
@@ -405,5 +408,6 @@ blocks:
       text: ceradoc-adoc
     - model: Text
       attributes: []
-      content: "'s ToCoreModel transformer, which should resolve the semantic type before constructing CoreModel objects."
+      content: "'s ToCoreModel transformer, which should resolve the semantic type
+        before constructing CoreModel objects."
   start_number: 1

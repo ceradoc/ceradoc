@@ -739,7 +739,8 @@ sections:
       - model: TextElement
         source_line: 55
         content:
-        - "    │  .adoc  │     │  │         │  │  Core  │  │Render│ │     │  .html  │"
+        - "    │  .adoc  │     │  │         │  │  Core  │  │Render│ │     │  .html
+          \ │"
         line_break: "\n"
       - model: TextElement
         source_line: 56
@@ -759,12 +760,14 @@ sections:
       - model: TextElement
         source_line: 59
         content:
-        - "    │Markdown │────►│  │      │CoreModel│     │  │      │────►│Markdown │"
+        - "    │Markdown │────►│  │      │CoreModel│     │  │      │────►│Markdown
+          │"
         line_break: "\n"
       - model: TextElement
         source_line: 60
         content:
-        - "    │   .md   │     │  │      │   Hub   │     │  │      │ │     │   .md   │"
+        - "    │   .md   │     │  │      │   Hub   │     │  │      │ │     │   .md
+          \  │"
         line_break: "\n"
       - model: TextElement
         source_line: 61
@@ -789,7 +792,8 @@ sections:
       - model: TextElement
         source_line: 65
         content:
-        - "    │  .html  │     │  └─────────────────────┘  └──────┘ │     │  .adoc  │"
+        - "    │  .html  │     │  └─────────────────────┘  └──────┘ │     │  .adoc
+          \ │"
         line_break: "\n"
       - model: TextElement
         source_line: 66
@@ -4138,7 +4142,8 @@ sections:
       - model: TextElement
         source_line: 614
         content:
-        - "  Ceradoc::Streaming.serialize_incremental(document, format: :html) do |chunk|"
+        - "  Ceradoc::Streaming.serialize_incremental(document, format: :html) do
+          |chunk|"
         line_break: "\n"
       - model: TextElement
         source_line: 615

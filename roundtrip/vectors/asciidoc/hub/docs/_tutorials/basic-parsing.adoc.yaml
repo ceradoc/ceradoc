@@ -320,8 +320,10 @@ children:
       - 'puts "Author: #{doc.header.author&.first&.name}"'
       - section = doc.sections.find { |s| s.is_a?(Ceradoc::Model::Section) }
       - if section
-      - "  paragraphs = section.contents.select { |c| c.is_a?(Ceradoc::Model::Paragraph) }"
-      - "  lists = section.contents.select { |c| c.is_a?(Ceradoc::Model::List::Core) }"
+      - "  paragraphs = section.contents.select { |c| c.is_a?(Ceradoc::Model::Paragraph)
+        }"
+      - "  lists = section.contents.select { |c| c.is_a?(Ceradoc::Model::List::Core)
+        }"
       - '  puts "Number of paragraphs: #{paragraphs.size}"'
       - '  puts "Number of lists: #{lists.size}"'
       - end

@@ -55,7 +55,8 @@ children:
       content: verb
       constraint: unconstrained
     - type: TextContent
-      text: " is a pure data operation: it builds no models, parses no syntax, and holds no format vocabulary. "
+      text: " is a pure data operation: it builds no models, parses no syntax, and
+        holds no format vocabulary. "
     - type: MonospaceElement
       source_line: 12
       children: []
@@ -90,7 +91,9 @@ children:
       content: 'then:'
       constraint: constrained
     - type: TextContent
-      text: ") cover the recurring shapes — a wrapper capture, fields promoted out of a child, a stringified capture. If a step could run unchanged for a second format's raw tree, it is a verb."
+      text: ") cover the recurring shapes — a wrapper capture, fields promoted out
+        of a child, a stringified capture. If a step could run unchanged for a second
+        format's raw tree, it is a verb."
     content: 'A verb is a pure data operation: it builds no models, parses no syntax,
       and holds no format vocabulary. unwrap, flatten, promote, and string (plus composition
       through then:) cover the recurring shapes — a wrapper capture, fields promoted
@@ -167,7 +170,8 @@ children:
         content: Apply format semantics
         constraint: constrained
       - type: TextContent
-        text: " — decisions only that format's grammar implies: the admonition-label check, delimiter→semantic-type mapping, quote collapsing."
+        text: " — decisions only that format's grammar implies: the admonition-label
+          check, delimiter→semantic-type mapping, quote collapsing."
       marker: '2.'
       content: 'Apply format semantics — decisions only that format''s grammar implies:
         the admonition-label check, delimiter→semantic-type mapping, quote collapsing.'
@@ -180,7 +184,9 @@ children:
         content: Interpret format nodes
         constraint: constrained
       - type: TextContent
-        text: " — walks over the format's own node classes (LineBreak markers, term models, attribute lists) whose meaning only that format defines: inline extraction ("
+        text: " — walks over the format's own node classes (LineBreak markers, term
+          models, attribute lists) whose meaning only that format defines: inline
+          extraction ("
       - type: MonospaceElement
         source_line: 27
         children: []
@@ -218,7 +224,8 @@ children:
       content: and
       constraint: constrained
     - type: TextContent
-      text: " touches only hashes and scalars, it is a verb waiting to happen — migrate it."
+      text: " touches only hashes and scalars, it is a verb waiting to happen — migrate
+        it."
     content: If a hook body would be identical for two formats and touches only hashes
       and scalars, it is a verb waiting to happen — migrate it.
     lines:
@@ -276,7 +283,8 @@ children:
         content: 'raw:'
         constraint: constrained
       - type: TextContent
-        text: " keys, inflated values otherwise) and returns the attribute hash the model is built from — or, with "
+        text: " keys, inflated values otherwise) and returns the attribute hash the
+          model is built from — or, with "
       - type: MonospaceElement
         source_line: 40
         children: []
@@ -299,7 +307,8 @@ children:
         content: at most one
         constraint: constrained
       - type: TextContent
-        text: " semantic step beyond what its rule's verbs express; if you need two, split the rule or the hook."
+        text: " semantic step beyond what its rule's verbs express; if you need two,
+          split the rule or the hook."
       marker: "*"
       content: A hook adds at most one semantic step beyond what its rule's verbs
         express; if you need two, split the rule or the hook.

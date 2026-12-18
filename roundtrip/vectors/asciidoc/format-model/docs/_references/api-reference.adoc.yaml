@@ -3508,7 +3508,7 @@ sections:
           - model: TextElement
             source_line: 473
             content:
-            - |+2
+            - |2+
                Related Documentation
 
               * link:model-classes[Model Classes] - Complete model class catalog

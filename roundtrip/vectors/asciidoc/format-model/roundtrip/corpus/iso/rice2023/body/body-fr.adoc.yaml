@@ -78,7 +78,8 @@ sections:
     - model: TextElement
       source_line: 7
       content:
-      - ". L'ISO ne peut être tenue responsable de l'identification de tout ou partie de ces droits de brevet."
+      - ". L'ISO ne peut être tenue responsable de l'identification de tout ou partie
+        de ces droits de brevet."
       line_break: ''
     line_break: "\n"
   attributes:
@@ -1444,7 +1445,9 @@ sections:
         - model: TextElement
           source_line: 164
           content:
-          - ", lorsque le grain de riz est entièrement transparent et totalement exempt de granules blanchâtres et opaques après avoir été écrasé entre deux lamelles de verre"
+          - ", lorsque le grain de riz est entièrement transparent et totalement exempt
+            de granules blanchâtres et opaques après avoir été écrasé entre deux lamelles
+            de verre"
           line_break: ''
         line_break: "\n"
       attributes:
@@ -1645,7 +1648,10 @@ sections:
       source_line: 189
       content: Caractéristiques physiques et chimiques
       level_int: 2
-      line_break: "\n\n\n"
+      line_break: |2+
+
+
+
     attrs: []
     contents: []
     sections:
@@ -1677,7 +1683,8 @@ sections:
           - model: TextElement
             source_line: 194
             content:
-            - " (où elle est appelée «teneur en eau»), ne doit pas être supérieure à 15 %."
+            - " (où elle est appelée «teneur en eau»), ne doit pas être supérieure
+              à 15 %."
             line_break: ''
           line_break: "\n"
         attributes:
@@ -2016,7 +2023,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             halign: "^"
             repeat: false
@@ -2027,7 +2034,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2040,7 +2047,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2050,7 +2057,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2063,7 +2070,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             halign: "^"
             repeat: false
@@ -2074,7 +2081,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2087,7 +2094,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2097,7 +2104,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,5
+              - '0,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2120,7 +2127,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,5
+              - '2,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2133,7 +2140,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,3
+              - '0,3'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2143,7 +2150,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,5
+              - '2,5'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2156,7 +2163,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,3
+              - '0,3'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2189,7 +2196,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2202,7 +2209,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2212,7 +2219,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2235,7 +2242,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2258,7 +2265,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2271,7 +2278,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2294,7 +2301,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2304,7 +2311,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2327,7 +2334,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2350,7 +2357,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2363,7 +2370,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2373,7 +2380,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2409,7 +2416,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,1
+              - '0,1'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2419,7 +2426,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,1
+              - '0,1'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2432,7 +2439,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,1
+              - '0,1'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2442,7 +2449,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 0,1
+              - '0,1'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2480,7 +2487,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,0
+              - '2,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2503,7 +2510,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,0
+              - '2,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2526,7 +2533,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 4,0
+              - '4,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2536,7 +2543,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 3,0
+              - '3,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2549,7 +2556,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 4,0
+              - '4,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2559,7 +2566,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 3,0
+              - '3,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2582,7 +2589,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 8,0
+              - '8,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2595,7 +2602,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,0
+              - '2,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2605,7 +2612,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 8,0
+              - '8,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2618,7 +2625,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,0
+              - '2,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2651,7 +2658,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 5,0
+              - '5,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2697,7 +2704,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 12,0
+              - '12,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2710,7 +2717,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 12,0
+              - '12,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2733,7 +2740,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 12,0
+              - '12,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2789,7 +2796,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 11,0
+              - '11,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2835,7 +2842,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 4,0
+              - '4,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2848,7 +2855,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 2,0
+              - '2,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2881,7 +2888,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -2904,7 +2911,7 @@ sections:
             content:
             - model: TextElement
               content:
-              - 1,0
+              - '1,0'
               line_break: ''
             repeat: false
             colrowattr: ''
@@ -3184,7 +3191,8 @@ sections:
         - model: TextElement
           source_line: 266
           content:
-          - ". Pour plus de détails concernant la détermination de la teneur en protéines au moyen de la méthode de Kjeldahl, voir la Référence "
+          - ". Pour plus de détails concernant la détermination de la teneur en protéines
+            au moyen de la méthode de Kjeldahl, voir la Référence "
           line_break: ''
         - model: Inline::CrossReference
           source_line: 266
@@ -3455,7 +3463,8 @@ sections:
             - model: TextElement
               source_line: 290
               content:
-              - ") doivent être obtenus dans un court intervalle de temps, en utilisant :"
+              - ") doivent être obtenus dans un court intervalle de temps, en utilisant
+                :"
               line_break: ''
             line_break: "\n"
           attributes:
@@ -4411,7 +4420,9 @@ sections:
           - model: TextElement
             source_line: 409
             content:
-            - "), les différents défauts. Lorsqu'un grain présente plusieurs défauts, le classer dans la catégorie où la valeur maximale permise est la plus faible (voir "
+            - "), les différents défauts. Lorsqu'un grain présente plusieurs défauts,
+              le classer dans la catégorie où la valeur maximale permise est la plus
+              faible (voir "
             line_break: ''
           - model: Inline::CrossReference
             source_line: 409
@@ -5175,7 +5186,8 @@ sections:
           - model: TextElement
             source_line: 515
             content:
-            - ") jusqu'à ce que les grains soient complètement immergés dans la solution. Laisser les grains tremper pendant 30 s."
+            - ") jusqu'à ce que les grains soient complètement immergés dans la solution.
+              Laisser les grains tremper pendant 30 s."
             line_break: ''
           line_break: "\n"
         attributes:
@@ -5211,7 +5223,8 @@ sections:
           - model: TextElement
             source_line: 519
             content:
-            - ") et secouer légèrement le panier afin d'égoutter la solution. Placer ensuite le panier sur un morceau de papier absorbant ("
+            - ") et secouer légèrement le panier afin d'égoutter la solution. Placer
+              ensuite le panier sur un morceau de papier absorbant ("
             line_break: ''
           - model: Inline::CrossReference
             source_line: 519
@@ -5265,7 +5278,8 @@ sections:
           - model: TextElement
             source_line: 523
             content:
-            - "), séparer les grains brun rougeâtre de riz gluant et les grains bleu foncé de riz non gluant."
+            - "), séparer les grains brun rougeâtre de riz gluant et les grains bleu
+              foncé de riz non gluant."
             line_break: ''
           line_break: "\n"
         attributes:
@@ -5820,7 +5834,10 @@ sections:
       - model: TextElement
         source_line: 590
         content:
-        - " a été effectué par l'ENR [Centre de recherches du riz (Italie)] conformément à l'ISO 5725-1 et à l'ISO 5725-2, avec la participation de 15 laboratoires. Chaque laboratoire a effectué trois déterminations sur quatre types différents de grains. Les résultats statistiques figurent dans le "
+        - " a été effectué par l'ENR [Centre de recherches du riz (Italie)] conformément
+          à l'ISO 5725-1 et à l'ISO 5725-2, avec la participation de 15 laboratoires.
+          Chaque laboratoire a effectué trois déterminations sur quatre types différents
+          de grains. Les résultats statistiques figurent dans le "
         line_break: ''
       - model: Inline::CrossReference
         source_line: 590
@@ -6024,7 +6041,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 81,2
+          - '81,2'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6034,7 +6051,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 82,0
+          - '82,0'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6047,7 +6064,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 81,8
+          - '81,8'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6057,7 +6074,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 77,7
+          - '77,7'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6093,7 +6110,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,41
+          - '0,41'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6106,7 +6123,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,15
+          - '0,15'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6116,7 +6133,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,31
+          - '0,31'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6129,7 +6146,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,53
+          - '0,53'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6152,7 +6169,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,5
+          - '0,5'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6162,7 +6179,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,2
+          - '0,2'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6175,7 +6192,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,4
+          - '0,4'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6185,7 +6202,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,7
+          - '0,7'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6216,7 +6233,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 1,16
+          - '1,16'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6229,7 +6246,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,42
+          - '0,42'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6252,7 +6269,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 1,50
+          - '1,50'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6288,7 +6305,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 1,02
+          - '1,02'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6298,7 +6315,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,20
+          - '0,20'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6321,7 +6338,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 2,14
+          - '2,14'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6344,7 +6361,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 1,3
+          - '1,3'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6357,7 +6374,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,2
+          - '0,2'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6367,7 +6384,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 1,0
+          - '1,0'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6380,7 +6397,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 2,7
+          - '2,7'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6411,7 +6428,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 2,89
+          - '2,89'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6421,7 +6438,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 0,57
+          - '0,57'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6434,7 +6451,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 2,26
+          - '2,26'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6444,7 +6461,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - 6,06
+          - '6,06'
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -6632,7 +6649,8 @@ sections:
       - model: TextElement
         source_line: 631
         content:
-        - "* [[[ref11,10]]], Nitrogen-ammonia-protein modified Kjeldahl method -- Titanium oxide and copper sulfate catalyst. "
+        - "* [[[ref11,10]]], Nitrogen-ammonia-protein modified Kjeldahl method --
+          Titanium oxide and copper sulfate catalyst. "
         line_break: ''
       - model: Inline::Italic
         source_line: 631
@@ -6646,7 +6664,8 @@ sections:
       - model: TextElement
         source_line: 631
         content:
-        - " (ed. Firestone, D.E.), AOCS Official Method Ba Ai 4-91, 1997, AOCS Press, Champaign, IL"
+        - " (ed. Firestone, D.E.), AOCS Official Method Ba Ai 4-91, 1997, AOCS Press,
+          Champaign, IL"
         line_break: ''
       line_break: "\n"
     attributes:
@@ -6679,7 +6698,9 @@ sections:
       - model: TextElement
         source_line: 633
         content:
-        - ", Protein nitrogen combustion method collaborative study I. Comparison with Smalley total Kjeldahl nitrogen and combustion results. J. Am. Oil Chem. Soc. 1994, "
+        - ", Protein nitrogen combustion method collaborative study I. Comparison
+          with Smalley total Kjeldahl nitrogen and combustion results. J. Am. Oil
+          Chem. Soc. 1994, "
         line_break: ''
       - model: Inline::Bold
         source_line: 633
@@ -6726,7 +6747,9 @@ sections:
       - model: TextElement
         source_line: 635
         content:
-        - ", Determination of total nitrogen in barley, malt and beer by Kjeldahl procedures and the Dumas combustion method -- Collaborative trial. J. Inst. Brew. 1994, "
+        - ", Determination of total nitrogen in barley, malt and beer by Kjeldahl
+          procedures and the Dumas combustion method -- Collaborative trial. J. Inst.
+          Brew. 1994, "
         line_break: ''
       - model: Inline::Bold
         source_line: 635
@@ -6788,7 +6811,8 @@ sections:
       - model: TextElement
         source_line: 637
         content:
-        - ". AOAC International, Europe Section 4th International Symposium, Nyon, Switzerland, 1994, 33 pp"
+        - ". AOAC International, Europe Section 4th International Symposium, Nyon,
+          Switzerland, 1994, 33 pp"
         line_break: ''
       line_break: "\n"
     attributes:
@@ -6821,7 +6845,8 @@ sections:
       - model: TextElement
         source_line: 639
         content:
-        - ", Evaluation of rice resistance to cooking, based on the gelatinization time of kernels. Il Riso. 1966, "
+        - ", Evaluation of rice resistance to cooking, based on the gelatinization
+          time of kernels. Il Riso. 1966, "
         line_break: ''
       - model: Inline::Bold
         source_line: 639
@@ -6868,7 +6893,8 @@ sections:
       - model: TextElement
         source_line: 641
         content:
-        - ", Nitrogen-to-protein conversion factors for cereals and oilseed meals. Cereal Chem. 1969, "
+        - ", Nitrogen-to-protein conversion factors for cereals and oilseed meals.
+          Cereal Chem. 1969, "
         line_break: ''
       - model: Inline::Bold
         source_line: 641
@@ -6902,3 +6928,4 @@ sections:
       - Bibliography
     rejected_positional: []
     rejected_named: []
+...

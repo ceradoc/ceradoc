@@ -40,7 +40,8 @@ children:
       children: []
       content: HeaderElement
     marker: "*"
-    content: "`StructuralElement` subclasses created: `DocumentElement`, `SectionElement`, `PreambleElement`, `HeaderElement`"
+    content: "`StructuralElement` subclasses created: `DocumentElement`, `SectionElement`,
+      `PreambleElement`, `HeaderElement`"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -54,7 +55,8 @@ children:
     - type: TextContent
       text: " (now a derived method via class hierarchy)"
     marker: "*"
-    content: "`element_type` removed from `StructuralElement` (now a derived method via class hierarchy)"
+    content: "`element_type` removed from `StructuralElement` (now a derived method
+      via class hierarchy)"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -87,7 +89,8 @@ children:
     - type: TextContent
       text: ") instead of AsciiDoc vocabulary"
     marker: "*"
-    content: "`marker_type` uses semantic terms (`unordered`, `ordered`, `definition`) instead of AsciiDoc vocabulary"
+    content: "`marker_type` uses semantic terms (`unordered`, `ordered`, `definition`)
+      instead of AsciiDoc vocabulary"
   - type: ListItem
     children:
     - type: MonospaceElement
@@ -244,7 +247,9 @@ children:
     content: "'definition'"
   - type: TextContent
     text: ". The specific marker character is a rendering detail."
-  content: "`'asterisk'` and `'labeled'` are AsciiDoc vocabulary. Format-neutral terms should be `'unordered'`, `'ordered'`, `'definition'`. The specific marker character is a rendering detail."
+  content: "`'asterisk'` and `'labeled'` are AsciiDoc vocabulary. Format-neutral terms
+    should be `'unordered'`, `'ordered'`, `'definition'`. The specific marker character
+    is a rendering detail."
   callouts: []
 - type: SectionElement
   title: 6C. `ListItem.marker` stores raw format-specific marker strings
@@ -311,7 +316,9 @@ children:
     content: 'block_semantic_type: ''paragraph'''
   - type: TextContent
     text: " — string-based."
-  content: "`BlockSemanticType::PARAGRAPH = :paragraph` exists but there is no `ParagraphBlock` subclass. Paragraphs are represented as `Block` with `block_semantic_type: 'paragraph'` — string-based."
+  content: "`BlockSemanticType::PARAGRAPH = :paragraph` exists but there is no `ParagraphBlock`
+    subclass. Paragraphs are represented as `Block` with `block_semantic_type: 'paragraph'`
+    — string-based."
   callouts: []
 - type: SectionElement
   title: 6E. No `CommentBlock` subclass
@@ -360,7 +367,8 @@ children:
     content: ListBlock
   - type: TextContent
     text: " with different attributes:"
-  content: "`lib/ceradoc/core_model/list_block.rb` and `lib/ceradoc/core_model/list_item.rb` both define `ListBlock` with different attributes:"
+  content: "`lib/ceradoc/core_model/list_block.rb` and `lib/ceradoc/core_model/list_item.rb`
+    both define `ListBlock` with different attributes:"
   callouts: []
 - type: ListBlock
   marker_type: unordered

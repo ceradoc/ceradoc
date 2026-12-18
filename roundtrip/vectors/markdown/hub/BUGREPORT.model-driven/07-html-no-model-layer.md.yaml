@@ -67,7 +67,8 @@ children:
     content: ceradoc-html/lib/
   - type: TextContent
     text: " tree (~80 files, 435+ CoreModel references)"
-  content: "**Severity:** CRITICAL  \n**Location:** Entire `ceradoc-html/lib/` tree (~80 files, 435+ CoreModel references)"
+  content: "**Severity:** CRITICAL  \n**Location:** Entire `ceradoc-html/lib/` tree
+    (~80 files, 435+ CoreModel references)"
   callouts: []
 - type: SectionElement
   title: Problem
@@ -257,7 +258,8 @@ children:
     content: is_a?(Ceradoc::CoreModel::*)
   - type: TextContent
     text: " checks:"
-  content: "`converters/base.rb:48-106` — 25 consecutive `is_a?(Ceradoc::CoreModel::*)` checks:"
+  content: "`converters/base.rb:48-106` — 25 consecutive `is_a?(Ceradoc::CoreModel::*)`
+    checks:"
   callouts: []
 - type: SourceBlock
   children: []
@@ -423,7 +425,8 @@ children:
     - type: TextContent
       text: " to create Liquid drops"
     marker: "*"
-    content: "`renderer.rb:229-233` — iterates `CoreModel.constants(false)` to create Liquid drops"
+    content: "`renderer.rb:229-233` — iterates `CoreModel.constants(false)` to create
+      Liquid drops"
 - type: SectionElement
   title: 7I. Top-level `html.rb` rejects non-CoreModel input
   level: 3
@@ -466,7 +469,9 @@ children:
     children: []
     content: ceradoc-html/lib/ceradoc/html/model/
   - type: TextContent
-    text: " with HTML-native types. Implement proper ToCoreModel (HTML models → CoreModel) and FromCoreModel (CoreModel → HTML models) transformers. All converters, renderers, and serializers work only with HTML model types."
+    text: " with HTML-native types. Implement proper ToCoreModel (HTML models → CoreModel)
+      and FromCoreModel (CoreModel → HTML models) transformers. All converters, renderers,
+      and serializers work only with HTML model types."
   content: Create an HTML model layer under `ceradoc-html/lib/ceradoc/html/model/`
     with HTML-native types. Implement proper ToCoreModel (HTML models → CoreModel)
     and FromCoreModel (CoreModel → HTML models) transformers. All converters, renderers,

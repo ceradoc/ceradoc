@@ -2090,7 +2090,7 @@ sections:
           - model: TextElement
             source_line: 405
             content:
-            - |+2
+            - |2+
                Configuration Precedence
 
               Configuration is applied in this order (later overrides earlier):
@@ -2277,7 +2277,8 @@ sections:
         - model: TextElement
           source_line: 426
           content:
-          - " Ensure extensions are loaded before use. Register extensions in an initializer or before first parse."
+          - " Ensure extensions are loaded before use. Register extensions in an initializer
+            or before first parse."
           line_break: ''
         line_break: "\n"
       attributes:
@@ -2295,7 +2296,7 @@ sections:
           - model: TextElement
             source_line: 428
             content:
-            - |+2
+            - |2+
                Summary
 
               In this guide you learned:

@@ -23,11 +23,11 @@ blocks:
   start_number: 1
 - model: Paragraph
   attributes: []
-  text: '10.	Followed by'
+  text: "10.\tFollowed by"
   children:
   - model: Text
     attributes: []
-    content: '10.	Followed by'
+    content: "10.\tFollowed by"
 - model: CodeBlock
   attributes: []
   code: a para list item

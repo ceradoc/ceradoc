@@ -28,7 +28,8 @@ children:
     - type: TextContent
       text: " syntax and extract IDs"
     marker: "*"
-    content: "`dlist_term` parser updated to parse `[[anchor]]` syntax and extract IDs"
+    content: "`dlist_term` parser updated to parse `[[anchor]]` syntax and extract
+      IDs"
   - type: ListItem
     children:
     - type: TextContent
@@ -72,9 +73,11 @@ children:
       children: []
       content: dlist_definition
     - type: TextContent
-      text: " parser still uses raw text capture but inline structure is recovered in the ToCoreModel transformer"
+      text: " parser still uses raw text capture but inline structure is recovered
+        in the ToCoreModel transformer"
     marker: "*"
-    content: "`dlist_definition` parser still uses raw text capture but inline structure is recovered in the ToCoreModel transformer"
+    content: "`dlist_definition` parser still uses raw text capture but inline structure
+      is recovered in the ToCoreModel transformer"
 - type: ParagraphBlock
   children:
   - type: BoldElement
@@ -117,7 +120,9 @@ children:
     content: "[[term-cham-file]]CHAM file:: ...See <<file-format>>."
   - type: TextContent
     text: " entries, and backtick monospace in descriptions."
-  content: "`/Users/mulgogi/src/chinese/cham-format/sections/03-terms.adoc` — contains a definition list with `[[term-cham-file]]CHAM file:: ...See <<file-format>>.` entries, and backtick monospace in descriptions."
+  content: "`/Users/mulgogi/src/chinese/cham-format/sections/03-terms.adoc` — contains
+    a definition list with `[[term-cham-file]]CHAM file:: ...See <<file-format>>.`
+    entries, and backtick monospace in descriptions."
   callouts: []
 - type: SectionElement
   title: Problem
@@ -137,7 +142,8 @@ children:
     children: []
     content: "<<cross-reference>>"
   - type: TextContent
-    text: " syntax, and backtick monospace inside definition list items are never parsed into inline model objects. They pass through as literal text."
+    text: " syntax, and backtick monospace inside definition list items are never
+      parsed into inline model objects. They pass through as literal text."
   content: The AsciiDoc parser captures definition list terms and definitions as raw
     strings without processing inline markup. The `[[anchor]]` syntax, `<<cross-reference>>`
     syntax, and backtick monospace inside definition list items are never parsed into
@@ -182,7 +188,8 @@ children:
     children: []
     content: "[[term-cham-file]]"
   - type: TextContent
-    text: " anchor prefix and any inline formatting in the term text are captured as raw characters."
+    text: " anchor prefix and any inline formatting in the term text are captured
+      as raw characters."
   content: This captures everything before `::` as an opaque string. The `[[term-cham-file]]`
     anchor prefix and any inline formatting in the term text are captured as raw characters.
   callouts: []
@@ -369,7 +376,8 @@ children:
     children: []
     content: ":string"
   - type: TextContent
-    text: ", so even if the parser recognized inline markup in NOTE content, the model can't hold it."
+    text: ", so even if the parser recognized inline markup in NOTE content, the model
+      can't hold it."
   content: Admonition content is stored as `:string`, so even if the parser recognized
     inline markup in NOTE content, the model can't hold it.
   callouts: []
@@ -385,7 +393,9 @@ children:
     children: []
     content: id
   - type: TextContent
-    text: " attributes, or backtick text as monospace gets literal strings instead of structured inline elements. The HTML gem currently works around this by pattern-matching on the rendered HTML text (see Bug 07 for the broader architectural issue)."
+    text: " attributes, or backtick text as monospace gets literal strings instead
+      of structured inline elements. The HTML gem currently works around this by pattern-matching
+      on the rendered HTML text (see Bug 07 for the broader architectural issue)."
   content: Any consumer that needs to render cross-references as links, anchors as
     `id` attributes, or backtick text as monospace gets literal strings instead of
     structured inline elements. The HTML gem currently works around this by pattern-matching
@@ -430,28 +440,36 @@ children:
       children: []
       content: inline
     - type: TextContent
-      text: " sub-parser to recognize backticks, cross-references, and other inline markup."
+      text: " sub-parser to recognize backticks, cross-references, and other inline
+        markup."
     marker: '1.'
-    content: "**Parser**: In `dlist_term`, invoke `element_id_inline` before the term text to capture `[[anchor]]` syntax. In `dlist_definition`, invoke the `inline` sub-parser to recognize backticks, cross-references, and other inline markup."
+    content: "**Parser**: In `dlist_term`, invoke `element_id_inline` before the term
+      text to capture `[[anchor]]` syntax. In `dlist_definition`, invoke the `inline`
+      sub-parser to recognize backticks, cross-references, and other inline markup."
   - type: ListItem
     children:
     - type: BoldElement
       children: []
       content: Transformer
     - type: TextContent
-      text: ": Convert the parsed AST into structured model objects. Terms should produce "
+      text: ": Convert the parsed AST into structured model objects. Terms should
+        produce "
     - type: MonospaceElement
       children: []
       content: Model::Term
     - type: TextContent
-      text: " instances with structured content (not plain strings). Definitions should produce "
+      text: " instances with structured content (not plain strings). Definitions should
+        produce "
     - type: MonospaceElement
       children: []
       content: Model::TextElement
     - type: TextContent
       text: " instances with inline content arrays."
     marker: '1.'
-    content: "**Transformer**: Convert the parsed AST into structured model objects. Terms should produce `Model::Term` instances with structured content (not plain strings). Definitions should produce `Model::TextElement` instances with inline content arrays."
+    content: "**Transformer**: Convert the parsed AST into structured model objects.
+      Terms should produce `Model::Term` instances with structured content (not plain
+      strings). Definitions should produce `Model::TextElement` instances with inline
+      content arrays."
   - type: ListItem
     children:
     - type: BoldElement
@@ -463,20 +481,24 @@ children:
       children: []
       content: attribute :content, :string
     - type: TextContent
-      text: " to support structured content with inline elements, matching the pattern used by "
+      text: " to support structured content with inline elements, matching the pattern
+        used by "
     - type: MonospaceElement
       children: []
       content: Model::TextElement
     - type: TextContent
       text: "."
     marker: '1.'
-    content: "**Admonition model**: Change `attribute :content, :string` to support structured content with inline elements, matching the pattern used by `Model::TextElement`."
+    content: "**Admonition model**: Change `attribute :content, :string` to support
+      structured content with inline elements, matching the pattern used by `Model::TextElement`."
   - type: ListItem
     children:
     - type: BoldElement
       children: []
       content: CoreModel
     - type: TextContent
-      text: ": See report 10 for DefinitionItem model changes needed to receive this structured content."
+      text: ": See report 10 for DefinitionItem model changes needed to receive this
+        structured content."
     marker: '1.'
-    content: "**CoreModel**: See report 10 for DefinitionItem model changes needed to receive this structured content."
+    content: "**CoreModel**: See report 10 for DefinitionItem model changes needed
+      to receive this structured content."

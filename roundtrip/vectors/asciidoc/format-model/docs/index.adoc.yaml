@@ -240,7 +240,8 @@ sections:
       - model: TextElement
         source_line: 18
         content:
-        - " for model definition, providing a robust foundation for AsciiDoc document processing."
+        - " for model definition, providing a robust foundation for AsciiDoc document
+          processing."
         line_break: ''
       line_break: "\n"
     attributes:

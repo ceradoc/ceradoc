@@ -1275,18 +1275,16 @@ children:
     - type: HighlightElement
       source_line: 328
       children: []
-      content: |+2
-         Error Messages Reference
-
+      content: " Error Messages Reference\n\n"
       constraint: unconstrained
     - type: TextContent
       text: "# Parse Errors"
-    content: |-2
+    content: |2-
        Error Messages Reference
 
       # Parse Errors
     lines:
-    - |-2
+    - |2-
        Error Messages Reference
 
       # Parse Errors
@@ -1371,7 +1369,7 @@ children:
     - type: HighlightElement
       source_line: 350
       children: []
-      content: |+2
+      content: |2+
          Serialization Errors
 
         [source,text]
@@ -1554,7 +1552,7 @@ children:
     - type: HighlightElement
       source_line: 405
       children: []
-      content: |+2
+      content: |2+
          Getting Help
 
         If you can't resolve the issue:
@@ -1562,14 +1560,14 @@ children:
       constraint: unconstrained
     - type: TextContent
       text: "# 1. Check Documentation"
-    content: |-2
+    content: |2-
        Getting Help
 
       If you can't resolve the issue:
 
       # 1. Check Documentation
     lines:
-    - |-2
+    - |2-
        Getting Help
 
       If you can't resolve the issue:
@@ -1649,7 +1647,7 @@ children:
     - type: HighlightElement
       source_line: 415
       children: []
-      content: |+2
+      content: |2+
          2. Search Issues
 
         https://github.com/ceradoc/ceradoc/issues[GitHub Issues]
@@ -1719,7 +1717,7 @@ children:
     - type: HighlightElement
       source_line: 426
       children: []
-      content: |+2
+      content: |2+
          4. Report a Bug
 
         If you've found a bug:
@@ -1872,7 +1870,7 @@ children:
     - type: HighlightElement
       source_line: 495
       children: []
-      content: |+2
+      content: |2+
          Summary
 
         In this guide you learned:
@@ -1886,7 +1884,7 @@ children:
       constraint: unconstrained
     - type: TextContent
       text: " Related Documentation"
-    content: |-2
+    content: |2-
        Summary
 
       In this guide you learned:
@@ -1899,7 +1897,7 @@ children:
 
        Related Documentation
     lines:
-    - |-2
+    - |2-
        Summary
 
       In this guide you learned:

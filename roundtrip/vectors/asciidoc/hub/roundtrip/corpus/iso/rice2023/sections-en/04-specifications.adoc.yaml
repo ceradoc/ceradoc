@@ -413,16 +413,16 @@ children:
             source_line: 58
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             alignment: center
             header: false
           - type: TableCell
             source_line: 58
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             header: false
           header: false
         - type: TableRow
@@ -431,15 +431,15 @@ children:
             source_line: 58
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           - type: TableCell
             source_line: 58
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             header: false
           header: false
         - type: TableRow
@@ -448,16 +448,16 @@ children:
             source_line: 59
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             alignment: center
             header: false
           - type: TableCell
             source_line: 59
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             header: false
           header: false
         - type: TableRow
@@ -466,15 +466,15 @@ children:
             source_line: 59
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             header: false
           - type: TableCell
             source_line: 59
             children:
             - type: TextContent
-              text: 0,5
-            content: 0,5
+              text: '0,5'
+            content: '0,5'
             header: false
           header: false
         - type: TableRow
@@ -490,8 +490,8 @@ children:
             source_line: 60
             children:
             - type: TextContent
-              text: 2,5
-            content: 2,5
+              text: '2,5'
+            content: '2,5'
             header: false
           header: false
         - type: TableRow
@@ -500,15 +500,15 @@ children:
             source_line: 60
             children:
             - type: TextContent
-              text: 0,3
-            content: 0,3
+              text: '0,3'
+            content: '0,3'
             header: false
           - type: TableCell
             source_line: 60
             children:
             - type: TextContent
-              text: 2,5
-            content: 2,5
+              text: '2,5'
+            content: '2,5'
             header: false
           header: false
         - type: TableRow
@@ -517,8 +517,8 @@ children:
             source_line: 60
             children:
             - type: TextContent
-              text: 0,3
-            content: 0,3
+              text: '0,3'
+            content: '0,3'
             header: false
           - type: TableCell
             source_line: 61
@@ -541,8 +541,8 @@ children:
             source_line: 61
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -551,15 +551,15 @@ children:
             source_line: 61
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           - type: TableCell
             source_line: 61
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -575,8 +575,8 @@ children:
             source_line: 62
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -592,8 +592,8 @@ children:
             source_line: 62
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -602,8 +602,8 @@ children:
             source_line: 62
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           - type: TableCell
             source_line: 63
@@ -619,15 +619,15 @@ children:
             source_line: 63
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           - type: TableCell
             source_line: 63
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -643,8 +643,8 @@ children:
             source_line: 63
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -660,8 +660,8 @@ children:
             source_line: 64
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -670,15 +670,15 @@ children:
             source_line: 64
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           - type: TableCell
             source_line: 64
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -704,15 +704,15 @@ children:
             source_line: 65
             children:
             - type: TextContent
-              text: 0,1
-            content: 0,1
+              text: '0,1'
+            content: '0,1'
             header: false
           - type: TableCell
             source_line: 65
             children:
             - type: TextContent
-              text: 0,1
-            content: 0,1
+              text: '0,1'
+            content: '0,1'
             header: false
           header: false
         - type: TableRow
@@ -721,15 +721,15 @@ children:
             source_line: 65
             children:
             - type: TextContent
-              text: 0,1
-            content: 0,1
+              text: '0,1'
+            content: '0,1'
             header: false
           - type: TableCell
             source_line: 65
             children:
             - type: TextContent
-              text: 0,1
-            content: 0,1
+              text: '0,1'
+            content: '0,1'
             header: false
           header: false
         - type: TableRow
@@ -759,8 +759,8 @@ children:
             source_line: 66
             children:
             - type: TextContent
-              text: 2,0
-            content: 2,0
+              text: '2,0'
+            content: '2,0'
             header: false
           - type: TableCell
             source_line: 66
@@ -776,8 +776,8 @@ children:
             source_line: 66
             children:
             - type: TextContent
-              text: 2,0
-            content: 2,0
+              text: '2,0'
+            content: '2,0'
             header: false
           - type: TableCell
             source_line: 67
@@ -793,15 +793,15 @@ children:
             source_line: 67
             children:
             - type: TextContent
-              text: 4,0
-            content: 4,0
+              text: '4,0'
+            content: '4,0'
             header: false
           - type: TableCell
             source_line: 67
             children:
             - type: TextContent
-              text: 3,0
-            content: 3,0
+              text: '3,0'
+            content: '3,0'
             header: false
           header: false
         - type: TableRow
@@ -810,15 +810,15 @@ children:
             source_line: 67
             children:
             - type: TextContent
-              text: 4,0
-            content: 4,0
+              text: '4,0'
+            content: '4,0'
             header: false
           - type: TableCell
             source_line: 67
             children:
             - type: TextContent
-              text: 3,0
-            content: 3,0
+              text: '3,0'
+            content: '3,0'
             header: false
           header: false
         - type: TableRow
@@ -834,8 +834,8 @@ children:
             source_line: 68
             children:
             - type: TextContent
-              text: 8,0
-            content: 8,0
+              text: '8,0'
+            content: '8,0'
             header: false
           header: false
         - type: TableRow
@@ -844,15 +844,15 @@ children:
             source_line: 68
             children:
             - type: TextContent
-              text: 2,0
-            content: 2,0
+              text: '2,0'
+            content: '2,0'
             header: false
           - type: TableCell
             source_line: 68
             children:
             - type: TextContent
-              text: 8,0
-            content: 8,0
+              text: '8,0'
+            content: '8,0'
             header: false
           header: false
         - type: TableRow
@@ -861,8 +861,8 @@ children:
             source_line: 68
             children:
             - type: TextContent
-              text: 2,0
-            content: 2,0
+              text: '2,0'
+            content: '2,0'
             header: false
           - type: TableCell
             source_line: 69
@@ -885,8 +885,8 @@ children:
             source_line: 69
             children:
             - type: TextContent
-              text: 5,0
-            content: 5,0
+              text: '5,0'
+            content: '5,0'
             header: false
           header: false
         - type: TableRow
@@ -919,8 +919,8 @@ children:
             source_line: 70
             children:
             - type: TextContent
-              text: 12,0
-            content: 12,0
+              text: '12,0'
+            content: '12,0'
             header: false
           header: false
         - type: TableRow
@@ -929,8 +929,8 @@ children:
             source_line: 70
             children:
             - type: TextContent
-              text: 12,0
-            content: 12,0
+              text: '12,0'
+            content: '12,0'
             header: false
           - type: TableCell
             source_line: 70
@@ -946,8 +946,8 @@ children:
             source_line: 70
             children:
             - type: TextContent
-              text: 12,0
-            content: 12,0
+              text: '12,0'
+            content: '12,0'
             header: false
           - type: TableCell
             source_line: 71
@@ -987,8 +987,8 @@ children:
             source_line: 71
             children:
             - type: TextContent
-              text: 11,0
-            content: 11,0
+              text: '11,0'
+            content: '11,0'
             header: false
           header: false
         - type: TableRow
@@ -1021,8 +1021,8 @@ children:
             source_line: 72
             children:
             - type: TextContent
-              text: 4,0
-            content: 4,0
+              text: '4,0'
+            content: '4,0'
             header: false
           header: false
         - type: TableRow
@@ -1031,8 +1031,8 @@ children:
             source_line: 72
             children:
             - type: TextContent
-              text: 2,0
-            content: 2,0
+              text: '2,0'
+            content: '2,0'
             header: false
           - type: TableCell
             source_line: 73
@@ -1055,8 +1055,8 @@ children:
             source_line: 73
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow
@@ -1072,8 +1072,8 @@ children:
             source_line: 73
             children:
             - type: TextContent
-              text: 1,0
-            content: 1,0
+              text: '1,0'
+            content: '1,0'
             header: false
           header: false
         - type: TableRow

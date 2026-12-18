@@ -114,7 +114,8 @@ children:
           options:
             type: NavigationOptions
       - type: TextContent
-        text: ". Pour plus de détails concernant la détermination de la teneur en protéines au moyen de la méthode de Kjeldahl, voir la Référence "
+        text: ". Pour plus de détails concernant la détermination de la teneur en
+          protéines au moyen de la méthode de Kjeldahl, voir la Référence "
       - type: CrossReferenceElement
         source_line: 18
         children: []
@@ -416,7 +417,8 @@ children:
               options:
                 type: NavigationOptions
           - type: TextContent
-            text: ") doivent être obtenus dans un court intervalle de temps, en utilisant :"
+            text: ") doivent être obtenus dans un court intervalle de temps, en utilisant
+              :"
           content: 'Les résultats des essais de répétabilité et de reproductibilité
             (voir cls-6.5.2.2;and!cls-6.5.2.3) doivent être obtenus dans un court
             intervalle de temps, en utilisant :'

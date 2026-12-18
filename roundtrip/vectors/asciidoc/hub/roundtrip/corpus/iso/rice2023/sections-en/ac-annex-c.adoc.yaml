@@ -124,9 +124,11 @@ children:
         text: " was estimated to be 18,2 min for this example."
       content: The time t_90 was estimated to be 18,2 min for this example.
       edges: []
-    content: ".Typical gelatinization curve image::images/b1.png[] The time stem:[t_90] was estimated to be 18,2 min for this example."
+    content: ".Typical gelatinization curve image::images/b1.png[] The time stem:[t_90]
+      was estimated to be 18,2 min for this example."
     lines:
-    - ".Typical gelatinization curve image::images/b1.png[] The time stem:[t_90] was estimated to be 18,2 min for this example."
+    - ".Typical gelatinization curve image::images/b1.png[] The time stem:[t_90] was
+      estimated to be 18,2 min for this example."
     callouts: []
   - type: DefinitionList
     source_line: 23

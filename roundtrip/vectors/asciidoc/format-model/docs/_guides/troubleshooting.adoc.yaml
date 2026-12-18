@@ -2522,9 +2522,7 @@ sections:
         - model: TextElement
           source_line: 328
           content:
-          - |+2
-             Error Messages Reference
-
+          - " Error Messages Reference\n\n"
           line_break: ''
         unconstrained: true
       - model: TextElement
@@ -2693,7 +2691,7 @@ sections:
         - model: TextElement
           source_line: 350
           content:
-          - |+2
+          - |2+
              Serialization Errors
 
             [source,text]
@@ -2947,7 +2945,7 @@ sections:
         - model: TextElement
           source_line: 405
           content:
-          - |+2
+          - |2+
              Getting Help
 
             If you can't resolve the issue:
@@ -3051,7 +3049,7 @@ sections:
         - model: TextElement
           source_line: 415
           content:
-          - |+2
+          - |2+
              2. Search Issues
 
             https://github.com/ceradoc/ceradoc/issues[GitHub Issues]
@@ -3170,7 +3168,7 @@ sections:
         - model: TextElement
           source_line: 426
           content:
-          - |+2
+          - |2+
              4. Report a Bug
 
             If you've found a bug:
@@ -3469,7 +3467,7 @@ sections:
         - model: TextElement
           source_line: 495
           content:
-          - |+2
+          - |2+
              Summary
 
             In this guide you learned:

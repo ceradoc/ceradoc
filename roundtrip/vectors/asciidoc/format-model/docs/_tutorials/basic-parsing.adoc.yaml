@@ -639,12 +639,14 @@ sections:
       - model: TextElement
         source_line: 97
         content:
-        - "  paragraphs = section.contents.select { |c| c.is_a?(Ceradoc::Model::Paragraph) }"
+        - "  paragraphs = section.contents.select { |c| c.is_a?(Ceradoc::Model::Paragraph)
+          }"
         line_break: "\n"
       - model: TextElement
         source_line: 98
         content:
-        - "  lists = section.contents.select { |c| c.is_a?(Ceradoc::Model::List::Core) }"
+        - "  lists = section.contents.select { |c| c.is_a?(Ceradoc::Model::List::Core)
+          }"
         line_break: "\n"
       - model: TextElement
         source_line: 99

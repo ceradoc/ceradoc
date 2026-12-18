@@ -94,7 +94,7 @@ children:
 - type: ParagraphBlock
   children:
   - type: TextContent
-    text: "<<"
+    text: !!str '<<'
   content: "\\<<"
   callouts: []
 - type: ParagraphBlock
@@ -118,7 +118,7 @@ children:
 - type: ParagraphBlock
   children:
   - type: TextContent
-    text: '"'
+    text: "\""
   content: \"
   callouts: []
 - type: ParagraphBlock

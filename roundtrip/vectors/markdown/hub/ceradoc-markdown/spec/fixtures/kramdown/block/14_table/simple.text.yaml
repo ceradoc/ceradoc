@@ -17,7 +17,8 @@ children:
     text: "\n"
   - type: TextContent
     text: "| cell7|cell8   "
-  content: "| cell1 | cell2 |\n|cell3 | cell4|\n|cell5|cell6 \\|\t\n| cell7|cell8   "
+  content: "| cell1 | cell2 |\n|cell3 | cell4|\n|cell5|cell6 \\|\t\n| cell7|cell8
+    \  "
   callouts: []
 - type: ParagraphBlock
   children:

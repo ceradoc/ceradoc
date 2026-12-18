@@ -68,9 +68,7 @@ children:
     text: "\n"
   - type: TextContent
     text: "'Another title'"
-  content: |-
-    [break]:	http://www.example.com/test/asdf.html
-    'Another title'
+  content: "[break]:\thttp://www.example.com/test/asdf.html\n'Another title'"
   callouts: []
 - type: ParagraphBlock
   children:

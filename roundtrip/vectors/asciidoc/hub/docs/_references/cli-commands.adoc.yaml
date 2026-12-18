@@ -1074,17 +1074,10 @@ children:
     - type: SourceBlock
       source_line: 367
       children: []
-      content: |-
-        .SUFFIXES: .adoc .html .md
-        ADOC_FILES := $(wildcard docs/*.adoc)
-        HTML_FILES := $(patsubst %.adoc,build/%.html,$(ADOC_FILES))
-        all: $(HTML_FILES)
-        build/%.html: docs/%.adoc
-        	@mkdir -p build
-        	ceradoc convert $< -o $@
-        clean:
-        	rm -rf build/
-        .PHONY: all clean
+      content: ".SUFFIXES: .adoc .html .md\nADOC_FILES := $(wildcard docs/*.adoc)\nHTML_FILES
+        := $(patsubst %.adoc,build/%.html,$(ADOC_FILES))\nall: $(HTML_FILES)\nbuild/%.html:
+        docs/%.adoc\n\t@mkdir -p build\n\tceradoc convert $< -o $@\nclean:\n\trm -rf
+        build/\n.PHONY: all clean"
       lines:
       - ".SUFFIXES: .adoc .html .md"
       - ADOC_FILES := $(wildcard docs/*.adoc)

@@ -71,9 +71,7 @@ children:
   callouts: []
 - type: SourceBlock
   children: []
-  content: |-
-    	code block
-        continued here
+  content: "\tcode block\n    continued here"
   callouts: []
 - type: ParagraphBlock
   children:

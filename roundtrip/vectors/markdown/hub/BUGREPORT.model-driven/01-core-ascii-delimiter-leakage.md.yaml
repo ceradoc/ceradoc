@@ -51,7 +51,8 @@ children:
     - type: TextContent
       text: " for format-specific round-trip serialization (correct design)"
     marker: "*"
-    content: "`delimiter_type` attribute retained on `Block` for format-specific round-trip serialization (correct design)"
+    content: "`delimiter_type` attribute retained on `Block` for format-specific round-trip
+      serialization (correct design)"
 - type: ParagraphBlock
   children:
   - type: BoldElement
@@ -74,7 +75,8 @@ children:
   - type: MonospaceElement
     children: []
     content: lib/ceradoc/core_model/builder/block_builder.rb
-  content: "**Severity:** CRITICAL  \n**Location:** `lib/ceradoc/core_model/block.rb`, `lib/ceradoc/core_model/builder/block_builder.rb`"
+  content: "**Severity:** CRITICAL  \n**Location:** `lib/ceradoc/core_model/block.rb`,
+    `lib/ceradoc/core_model/builder/block_builder.rb`"
   callouts: []
 - type: SectionElement
   title: Problem
@@ -114,7 +116,8 @@ children:
     children: []
     content: "+"
   - type: TextContent
-    text: " and the convention of 4-character delimiters are AsciiDoc-specific. Markdown uses fences (```), HTML uses tags ("
+    text: " and the convention of 4-character delimiters are AsciiDoc-specific. Markdown
+      uses fences (```), HTML uses tags ("
   - type: MonospaceElement
     children: []
     content: "<pre>"
@@ -367,7 +370,8 @@ children:
       children: []
       content: ceradoc-adoc
     - type: TextContent
-      text: "'s ToCoreModel transformer, which should resolve the semantic type before constructing CoreModel objects."
+      text: "'s ToCoreModel transformer, which should resolve the semantic type before
+        constructing CoreModel objects."
     marker: '1.'
     content: Move all delimiter-to-semantics mapping to `ceradoc-adoc`'s ToCoreModel
       transformer, which should resolve the semantic type before constructing CoreModel

@@ -67,7 +67,8 @@ children:
       content: to_adoc
       constraint: constrained
     - type: TextContent
-      text: " method. The serialization layer converts the rich object model back into AsciiDoc text, enabling round-trip document processing."
+      text: " method. The serialization layer converts the rich object model back
+        into AsciiDoc text, enabling round-trip document processing."
     content: All Model objects in Ceradoc can be serialized to AsciiDoc through the
       to_adoc method. The serialization layer converts the rich object model back
       into AsciiDoc text, enabling round-trip document processing.
@@ -227,7 +228,7 @@ children:
     - type: HighlightElement
       source_line: 70
       children: []
-      content: |+2
+      content: |2+
          Ceradoc::Output::Adoc.serialize
 
         Explicit serialization through the Output module.
@@ -384,7 +385,7 @@ children:
     - type: HighlightElement
       source_line: 102
       children: []
-      content: |+2
+      content: |2+
          Element Registry
 
         The ElementRegistry maps Model classes to their serializers:
@@ -522,18 +523,16 @@ children:
     - type: HighlightElement
       source_line: 125
       children: []
-      content: |+2
-         Serialization Examples
-
+      content: " Serialization Examples\n\n"
       constraint: unconstrained
     - type: TextContent
       text: "# Serializing Lists"
-    content: |-2
+    content: |2-
        Serialization Examples
 
       # Serializing Lists
     lines:
-    - |-2
+    - |2-
        Serialization Examples
 
       # Serializing Lists
@@ -789,7 +788,7 @@ children:
     - type: HighlightElement
       source_line: 250
       children: []
-      content: |+2
+      content: |2+
          1. Create the Serializer Class
 
         [source,ruby]
@@ -895,7 +894,7 @@ children:
     - type: HighlightElement
       source_line: 285
       children: []
-      content: |+2
+      content: |2+
          Related Documentation
 
         * link:architecture[Architecture] - Serialization layer overview
@@ -906,7 +905,7 @@ children:
       constraint: unconstrained
     - type: TextContent
       text: " Bibliography"
-    content: |-2
+    content: |2-
        Related Documentation
 
       * link:architecture[Architecture] - Serialization layer overview
@@ -916,7 +915,7 @@ children:
 
        Bibliography
     lines:
-    - |-2
+    - |2-
        Related Documentation
 
       * link:architecture[Architecture] - Serialization layer overview

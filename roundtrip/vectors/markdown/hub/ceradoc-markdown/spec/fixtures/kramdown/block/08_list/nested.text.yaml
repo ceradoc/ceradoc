@@ -35,10 +35,7 @@ children:
     - type: TextContent
       text: "\tsome text"
     marker: "*"
-    content: |-
-      last item
-      ^
-      *	some text
+    content: "last item\n^\n*\tsome text"
 - type: ParagraphBlock
   children:
   - type: TextContent

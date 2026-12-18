@@ -45,7 +45,9 @@ children:
         alt_text: Über mich
   - type: TextContent
     text: "!"
-  content: "Das ist gewöhnlich *ein* [Über-Problem](http://example.org) mit manchen  \nSälen <http://example.org> und <span id='test'>anderen Dinge</span>. Siehe\n![Über mich](http://example.org)!"
+  content: "Das ist gewöhnlich *ein* [Über-Problem](http://example.org) mit manchen
+    \ \nSälen <http://example.org> und <span id='test'>anderen Dinge</span>. Siehe\n![Über
+    mich](http://example.org)!"
   callouts: []
 - type: QuoteBlock
   element_attributes:
