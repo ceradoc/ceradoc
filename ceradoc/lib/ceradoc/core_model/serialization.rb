@@ -112,8 +112,17 @@ module Ceradoc
       #   the wire by default, so a parsed "" title or an empty children
       #   array would come back as nil and break round-trip equality.
       #   Rendering empties keeps every set value on the wire.
+      # - render_default: lutaml 0.12.15 starts treating explicit values
+      #   equal to the declared default as defaults (e.g. ListBlock
+      #   marker_level 1) and omits them unless render_default is on.
       def rule_options(attr)
         options = { render_empty: true }
+        model_typed = attr.type.is_a?(Class) && attr.type < Lutaml::Model::Serializable
+        # lutaml 0.12.15 skips attributes still using their declared
+        # default unless render_default is on. Old output kept scalar
+        # and collection defaults (e.g. ListBlock marker_level 1) on
+        # the wire, while unset default model objects were omitted.
+        options[:render_default] = true unless model_typed && !attr.collection?
         options[:polymorphic] = POLYMORPHIC if attr.polymorphic?
         options
       end

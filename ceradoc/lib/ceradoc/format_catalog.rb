@@ -21,20 +21,34 @@ module Ceradoc
         registry.get(format_name) || lazy_load_format(format_name)
       end
 
-      # If a format gem (e.g. ceradoc-adoc) is in the bundle but has not
-      # been required yet, attempt to require it on first lookup. This
-      # removes the friction where `Ceradoc.parse(text, format: :asciidoc)`
-      # blows up just because the user only wrote `require "ceradoc"` and
-      # never explicitly required `ceradoc/asciidoc`. The require is for
-      # an external gem, not internal library code, so it stays within
-      # the autoload-over-require_relative rule.
+      # Load a format module lazily on first lookup when the user only
+      # required "ceradoc" (autoload targets in ceradoc.rb).
+      FORMAT_LOADERS = {
+        asciidoc: %i[AsciiDoc],
+        markdown: %i[Markdown],
+        docx: %i[Docx],
+        mirror_json: %i[Mirror MirrorJsonFormat],
+        mirror_yaml: %i[Mirror MirrorYamlFormat]
+      }.freeze
+
       def lazy_load_format(format_name)
         return nil if format_name.nil? || format_name.to_s.empty?
 
-        begin
-          require "ceradoc/#{format_name}"
-        rescue LoadError
-          return nil
+        if format_name.to_sym == :html
+          begin
+            require 'ceradoc/html'
+          rescue LoadError
+            return nil
+          end
+        else
+          loader = FORMAT_LOADERS[format_name.to_sym]
+          return nil unless loader
+
+          begin
+            loader.reduce(Ceradoc) { |mod, const| mod.const_get(const) }
+          rescue NameError, LoadError
+            return nil
+          end
         end
 
         registry.get(format_name)

@@ -1,18 +1,9 @@
 # frozen_string_literal: true
 
+# Deprecated shim entrypoint: the mirror namespace lives in the ceradoc gem.
 require 'ceradoc'
 
-module Ceradoc
-  module Mirror
-    # autoload target: loading mirror.rb populates the Mirror namespace.
-    autoload :Error, "#{__dir__}/ceradoc/mirror"
-  end
-end
-
-# Side-effect: registers format modules with Ceradoc registry.
-Ceradoc::Mirror.const_get(:Error)
+Ceradoc.const_get(:Mirror)
 Ceradoc::Mirror.const_get(:MirrorJsonFormat)
 Ceradoc::Mirror.const_get(:MirrorYamlFormat)
-
-# Ensure Ceradoc error classes are loaded (autoloaded via Ceradoc::Error).
 Ceradoc::Error

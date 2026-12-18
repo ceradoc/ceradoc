@@ -4,8 +4,6 @@ on:
   pull_request:
     paths:
       - 'ceradoc/**'
-      - 'ceradoc-adoc/**'
-      - 'ceradoc-markdown/**'
       - 'gemfiles/metanorma.gemfile*'
       - '.github/workflows/metanorma.yml'
   push:

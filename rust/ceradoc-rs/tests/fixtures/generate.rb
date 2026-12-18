@@ -7,10 +7,9 @@
 
 require 'json'
 
-$LOAD_PATH.unshift 'ceradoc/lib', 'ceradoc-adoc/lib'
+$LOAD_PATH.unshift 'ceradoc/lib'
 require 'ceradoc'
-require 'ceradoc/asciidoc'
-require 'ceradoc/asciidoc/parser'
+Ceradoc.const_get(:AsciiDoc).const_get(:Parser)
 require 'parsanol'
 
 def normalize(obj)

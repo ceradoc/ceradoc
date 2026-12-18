@@ -33,7 +33,6 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   spec.add_dependency 'ceradoc', '~> 3.0'
-  spec.add_dependency 'ceradoc-adoc', '~> 2.0'
   spec.add_dependency 'kotoshu', '~> 1.0'
   spec.add_dependency 'lutaml', '~> 0.12.5'
   spec.add_dependency 'thor', '~> 1.5'

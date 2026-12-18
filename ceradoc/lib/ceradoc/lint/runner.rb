@@ -19,6 +19,15 @@ module Ceradoc
 
       attr_reader :registry
 
+      # Rules for a format, lazily loading the format's lint ruleset on
+      # first sight — mirrors FormatCatalog.lazy_load_format.
+      LINT_LOADERS = {
+        asciidoc: %i[AsciiDoc Lint],
+        adoc: %i[AsciiDoc Lint],
+        markdown: %i[Markdown Lint],
+        md: %i[Markdown Lint]
+      }.freeze
+
       # @param sources [String, Array<String>, SourceGraph::Graph]
       # @return [Array<Diagnostic>]
       def run(sources)
@@ -51,16 +60,28 @@ module Ceradoc
         []
       end
 
-      # Rules for a format, lazily requiring the format gem's lint
-      # ruleset on first sight — mirrors FormatCatalog.lazy_load_format.
       def rules_for(format)
         rules = @registry.for_format(format, only: @only, except: @except)
         return rules unless rules.empty? && !format.nil?
 
-        require "ceradoc/#{format}/lint"
+        return rules unless load_lint_for(format)
+
         @registry.for_format(format, only: @only, except: @except)
-      rescue LoadError
-        rules
+      end
+
+      def load_lint_for(format)
+        if %i[html htm].include?(format.to_sym)
+          require 'ceradoc/html'
+          Ceradoc.const_get(:Html).const_get(:Lint)
+        else
+          loader = LINT_LOADERS[format.to_sym]
+          return false unless loader
+
+          loader.reduce(Ceradoc) { |mod, const| mod.const_get(const) }
+        end
+        true
+      rescue NameError, LoadError
+        false
       end
     end
   end

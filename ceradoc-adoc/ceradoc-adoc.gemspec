@@ -1,38 +1,19 @@
 # frozen_string_literal: true
 
-require_relative 'lib/ceradoc/asciidoc/version'
+require_relative '../ceradoc/lib/ceradoc/version'
 
 Gem::Specification.new do |spec|
   spec.name = 'ceradoc-adoc'
-  spec.version = Ceradoc::AsciiDoc::VERSION
+  spec.version = Ceradoc::VERSION
   spec.authors = ['Ribose Inc.']
   spec.email = ['open.source@ribose.com']
-
-  spec.summary = 'AsciiDoc support for Ceradoc'
-  spec.description = 'AsciiDoc Document Model, Parser, and Serializer for the ' \
-                     'Ceradoc document transformation framework. Provides ' \
-                     'bidirectional transformation between AsciiDoc and CoreModel.'
+  spec.summary = 'AsciiDoc support for Ceradoc (deprecated shim)'
+  spec.description = 'Deprecated: this functionality now ships in the ceradoc gem. Install ceradoc instead.'
   spec.homepage = 'https://github.com/ceradoc/ceradoc'
   spec.license = 'MIT'
   spec.required_ruby_version = '>= 3.3.0'
-
-  spec.metadata['homepage_uri'] = spec.homepage
-  spec.metadata['source_code_uri'] = spec.homepage
-
-  spec.files = Dir.chdir(__dir__) do
-    `git ls-files -z`.split("\x0").reject do |f|
-      f == __FILE__ || f.match(%r{\A(?:test|spec|features)/})
-    end
-  end
-
-  spec.require_paths = ['lib']
-
-  spec.add_dependency 'ceradoc', '~> 3.0'
-  spec.add_dependency 'lutaml', '~> 0.12.5'
-  spec.add_dependency 'parsanol', '~> 1.7'
-
-  spec.add_development_dependency 'rake'
-  spec.add_development_dependency 'rspec'
-  spec.add_development_dependency 'rubocop'
   spec.metadata['rubygems_mfa_required'] = 'true'
+  spec.files = Dir['lib/**/*']
+  spec.require_paths = ['lib']
+  spec.add_dependency 'ceradoc', "~> #{Ceradoc::VERSION.split('.').first}.0"
 end

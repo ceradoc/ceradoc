@@ -15,7 +15,7 @@ const wasm = await import(join(pkg, 'ceradoc_rs.js'));
 await wasm.default({ module_or_path: await readFile(join(pkg, 'ceradoc_rs_bg.wasm')) });
 
 const artifact = await readFile(
-  join(here, '..', '..', '..', 'ceradoc-adoc', 'grammar', 'ceradoc-adoc.artifact.json'),
+  join(here, '..', '..', '..', 'ceradoc', 'grammar', 'ceradoc-adoc.artifact.json'),
   'utf8'
 );
 

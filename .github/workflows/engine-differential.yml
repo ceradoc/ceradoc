@@ -10,8 +10,8 @@ on:
     branches: [main, master]
   pull_request:
     paths:
-      - 'ceradoc-adoc/lib/**'
-      - 'ceradoc-adoc/grammar/**'
+      - 'ceradoc/lib/**'
+      - 'ceradoc/grammar/**'
       - 'ceradoc-adoc/spec/**'
       - 'ceradoc-markdown/spec/**'
       - 'Gemfile'
@@ -44,8 +44,7 @@ jobs:
           '
 
       - name: Run grammar self-tests (PARG test section)
-        run: bundle exec parsanol parg test grammar/ceradoc-adoc.parg
-        working-directory: ceradoc-adoc
+        run: bundle exec parsanol parg test ceradoc/grammar/ceradoc-adoc.parg
 
       - name: Run engine identity + differential specs (adoc)
         run: bundle exec rspec

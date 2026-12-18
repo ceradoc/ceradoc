@@ -62,11 +62,9 @@ module Ceradoc
       def self.parse(source, format: :asciidoc, **)
         frontend = case format.to_sym
                    when :asciidoc, :adoc
-                     require 'ceradoc/asciidoc'
-                     Ceradoc::AsciiDoc
+                     Ceradoc.const_get(:AsciiDoc)
                    when :markdown
-                     require 'ceradoc/markdown'
-                     Ceradoc::Markdown
+                     Ceradoc.const_get(:Markdown)
                    else
                      raise ArgumentError, "Unsupported source format: #{format}"
                    end

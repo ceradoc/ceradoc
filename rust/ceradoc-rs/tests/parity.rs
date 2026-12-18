@@ -10,7 +10,7 @@ use std::path::PathBuf;
 
 fn artifact_text() -> String {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../ceradoc-adoc/grammar/ceradoc-adoc.artifact.json");
+        .join("../../ceradoc/grammar/ceradoc-adoc.artifact.json");
     fs::read_to_string(&path).expect("sealed artifact")
 }
 

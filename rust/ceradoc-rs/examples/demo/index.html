@@ -38,7 +38,7 @@ A *bold* and `mono` line.
       const init = (await import('../../pkg/ceradoc_rs.js')).default;
       await init();
       const artifact = await (await fetch(
-        '/ceradoc-adoc/grammar/ceradoc-adoc.artifact.json'
+        '/ceradoc/grammar/ceradoc-adoc.artifact.json'
       )).text();
       document.getElementById('status').textContent = 'core loaded';
       const input = document.getElementById('input');

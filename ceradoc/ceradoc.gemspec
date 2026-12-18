@@ -33,6 +33,8 @@ Gem::Specification.new do |spec|
 
   # Dependencies
   spec.add_dependency 'lutaml', '~> 0.12.5'
+  spec.add_dependency 'parsanol', '~> 1.7'
   spec.add_dependency 'thor', '~> 1.5'
+  spec.add_dependency 'uniword', '~> 1.7'
   spec.metadata['rubygems_mfa_required'] = 'true'
 end

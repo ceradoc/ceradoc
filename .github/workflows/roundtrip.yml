@@ -9,9 +9,8 @@ on:
   pull_request:
     paths:
       - 'ceradoc/lib/**'
-      - 'ceradoc-adoc/lib/**'
-      - 'ceradoc-markdown/lib/**'
-      - 'ceradoc-markdown/schemas/**'
+      - 'ceradoc/grammar/**'
+      - 'ceradoc/schemas/**'
       - 'roundtrip/**'
       - 'Gemfile'
       - '.github/workflows/roundtrip.yml'

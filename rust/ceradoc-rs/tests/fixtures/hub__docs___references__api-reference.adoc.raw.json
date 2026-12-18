@@ -209,7 +209,15 @@
                   "paragraph": {
                     "lines": [
                       {
-                        "text": "*Parameters:*",
+                        "text": [
+                          {
+                            "bold_constrained": [
+                              {
+                                "text": "Parameters:"
+                              }
+                            ]
+                          }
+                        ],
                         "line_break": "\n"
                       }
                     ]
@@ -444,7 +452,15 @@
                   "paragraph": {
                     "lines": [
                       {
-                        "text": "*Examples:*",
+                        "text": [
+                          {
+                            "bold_constrained": [
+                              {
+                                "text": "Examples:"
+                              }
+                            ]
+                          }
+                        ],
                         "line_break": "\n"
                       }
                     ]
@@ -579,7 +595,15 @@
                   "paragraph": {
                     "lines": [
                       {
-                        "text": "*Parameters:*",
+                        "text": [
+                          {
+                            "bold_constrained": [
+                              {
+                                "text": "Parameters:"
+                              }
+                            ]
+                          }
+                        ],
                         "line_break": "\n"
                       }
                     ]
@@ -833,7 +857,15 @@
                   "paragraph": {
                     "lines": [
                       {
-                        "text": "*Examples:*",
+                        "text": [
+                          {
+                            "bold_constrained": [
+                              {
+                                "text": "Examples:"
+                              }
+                            ]
+                          }
+                        ],
                         "line_break": "\n"
                       }
                     ]
@@ -941,7 +973,15 @@
                   "paragraph": {
                     "lines": [
                       {
-                        "text": "*Parameters:*",
+                        "text": [
+                          {
+                            "bold_constrained": [
+                              {
+                                "text": "Parameters:"
+                              }
+                            ]
+                          }
+                        ],
                         "line_break": "\n"
                       }
                     ]
@@ -1162,7 +1202,15 @@
                   "paragraph": {
                     "lines": [
                       {
-                        "text": "*Examples:*",
+                        "text": [
+                          {
+                            "bold_constrained": [
+                              {
+                                "text": "Examples:"
+                              }
+                            ]
+                          }
+                        ],
                         "line_break": "\n"
                       }
                     ]
@@ -2877,7 +2925,15 @@
                   "paragraph": {
                     "lines": [
                       {
-                        "text": "*Parameters:*",
+                        "text": [
+                          {
+                            "bold_constrained": [
+                              {
+                                "text": "Parameters:"
+                              }
+                            ]
+                          }
+                        ],
                         "line_break": "\n"
                       }
                     ]
@@ -2946,7 +3002,15 @@
                   "paragraph": {
                     "lines": [
                       {
-                        "text": "*Examples:*",
+                        "text": [
+                          {
+                            "bold_constrained": [
+                              {
+                                "text": "Examples:"
+                              }
+                            ]
+                          }
+                        ],
                         "line_break": "\n"
                       }
                     ]
