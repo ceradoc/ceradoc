@@ -202,6 +202,15 @@ impl Engine {
         let format_model = self.parse("document", input)?;
         crate::adoc_core::transform_with_engine(self, &format_model)
     }
+
+    /// Bytes-in → bytes-out AsciiDoc to Markdown conversion through the
+    /// shared engine (the Rust fast path for `Ceradoc.convert`).
+    pub fn convert_asciidoc_to_markdown(&self, input: &str) -> Result<String, Error> {
+        let parsed = self.parse("document", input)?;
+        let core = crate::adoc_core::transform_with_engine_rich(self, &parsed)?;
+        let format_model = crate::md_transform::md_from_core(&core)?;
+        crate::md_serializer::serialize_md_model(&format_model)
+    }
 }
 
 fn layer_of(artifact: &Value) -> &'static str {

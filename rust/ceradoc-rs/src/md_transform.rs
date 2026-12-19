@@ -979,6 +979,9 @@ enum FmValue {
     Int(i64),
     Float(f64),
     Str(String),
+    Date(String),
+    Time(String),
+    DateTime(String),
     Seq(Vec<FmValue>),
     Map(Vec<(String, FmValue)>),
 }
@@ -1001,9 +1004,9 @@ fn fm_value_from_json(v: &Value) -> FmValue {
                         .and_then(Value::as_bool)
                         .unwrap_or(false),
                 ),
-                "date" => FmValue::Str(str_or_empty(get(v, "date_value"))),
-                "datetime" => FmValue::Str(str_or_empty(get(v, "datetime_value"))),
-                "time" => FmValue::Str(str_or_empty(get(v, "time_value"))),
+                "date" => FmValue::Date(str_or_empty(get(v, "date_value"))),
+                "datetime" => FmValue::DateTime(str_or_empty(get(v, "datetime_value"))),
+                "time" => FmValue::Time(str_or_empty(get(v, "time_value"))),
                 "symbol" => FmValue::Str(str_or_empty(get(v, "symbol_value"))),
                 "array" => FmValue::Seq(
                     as_array_or_empty(get(v, "items"))
@@ -1077,21 +1080,56 @@ fn yaml_plain_safe(s: &str) -> bool {
 
 fn yaml_emit_scalar(s: &str) -> String {
     if yaml_plain_safe(s) {
-        s.to_string()
-    } else {
-        let mut out = String::from("\"");
-        for c in s.chars() {
-            match c {
-                '\\' => out.push_str("\\\\"),
-                '"' => out.push_str("\\\""),
-                '\n' => out.push_str("\\n"),
-                '\r' => out.push_str("\\r"),
-                '\t' => out.push_str("\\t"),
-                other => out.push(other),
-            }
+        return s.to_string();
+    }
+    // Psych's YAML emitter prefers single quotes when the string needs
+    // quoting but contains no characters requiring escape sequences.
+    if !s.is_empty()
+        && !s.contains('\'')
+        && !s.chars().any(|c| c.is_control() || c == '\n' || c == '\r')
+    {
+        return format!("'{s}'");
+    }
+    let mut out = String::from("\"");
+    for c in s.chars() {
+        match c {
+            '\\' => out.push_str("\\\\"),
+            '"' => out.push_str("\\\""),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            other => out.push(other),
         }
-        out.push('"');
-        out
+    }
+    out.push('"');
+    out
+}
+
+/// Format a `Time` as Psych's YAML timestamp spelling
+/// (e.g. `2018-08-24 20:37:38.000000000 +07:00`).
+fn yaml_time_spelling(raw: &str) -> String {
+    let trimmed = raw.trim();
+    let (date, rest) = match trimmed.find(['T', ' ']) {
+        Some(idx) => (&trimmed[..idx], &trimmed[idx + 1..]),
+        None => return trimmed.to_string(),
+    };
+    let (time_part, offset) = match rest.rfind(['+', '-']) {
+        Some(idx) if idx > 0 => (&rest[..idx], rest[idx..].to_string()),
+        _ => match rest.strip_suffix('Z') {
+            Some(time) => (time, "UTC".to_string()),
+            None => (rest, String::new()),
+        },
+    };
+    let (hms, frac) = match time_part.split_once('.') {
+        Some((hms, frac)) => (hms, frac.to_string()),
+        None => (time_part, String::new()),
+    };
+    let frac = format!("{frac:0<9}");
+    let frac = if frac.len() > 9 { frac[..9].to_string() } else { frac };
+    if offset.is_empty() {
+        format!("{date} {hms}.{frac}")
+    } else {
+        format!("{date} {hms}.{frac} {offset}")
     }
 }
 
@@ -1102,6 +1140,10 @@ fn yaml_emit_scalar_line(value: &FmValue) -> Option<String> {
         FmValue::Int(n) => Some(format!("{n}\n")),
         FmValue::Float(f) => Some(format!("{f}\n")),
         FmValue::Str(s) => Some(format!("{}\n", yaml_emit_scalar(s))),
+        FmValue::Date(s) => Some(format!("{s}\n")),
+        FmValue::Time(s) | FmValue::DateTime(s) => {
+            Some(format!("{}\n", yaml_time_spelling(s)))
+        }
         _ => None,
     }
 }
@@ -1122,8 +1164,15 @@ fn yaml_emit_nested(value: &FmValue, indent: usize, out: &mut String) {
                     out.push(' ');
                     out.push_str(&line);
                 } else {
-                    out.push(' ');
-                    yaml_emit_nested(val, indent + 2, out);
+                    match val {
+                        FmValue::Map(entries) if entries.is_empty() => {
+                            out.push_str(" {}\n");
+                        }
+                        FmValue::Seq(items) if items.is_empty() => {
+                            out.push_str(" []\n");
+                        }
+                        _ => yaml_emit_nested(val, indent + 2, out),
+                    }
                 }
             }
         }
@@ -2193,7 +2242,10 @@ impl FromCore {
                 Some(v) if !v.is_null() => Some(self.transform_definition_list(v)),
                 _ => None,
             };
-            let term_children: Vec<Value> = Vec::new();
+            let term_children: Vec<Value> = as_array_or_empty(get(item, "term_children"))
+                .iter()
+                .map(|c| self.transform_inline_content(c).into_value())
+                .collect();
             let terms = terms_for(item);
             if terms.is_empty() {
                 continue;

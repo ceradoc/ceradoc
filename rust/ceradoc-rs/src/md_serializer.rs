@@ -60,7 +60,7 @@ fn serialize(element: &Value) -> Result<String, String> {
                 "Superscript" => Ok(format!("<sup>{}</sup>", str_or_empty(get(element, "text")))),
                 "Underline" => Ok(format!("<u>{}</u>", str_or_empty(get(element, "text")))),
                 "CrossReference" => Ok(format!(
-                    "[{}](##{})",
+                    "[{}](#{})",
                     str_or_empty(get(element, "text")),
                     str_or_empty(get(element, "target"))
                 )),
