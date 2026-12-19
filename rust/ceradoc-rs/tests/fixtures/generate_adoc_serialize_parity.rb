@@ -94,9 +94,7 @@ vectors(HUB_ROOT, '.input').each do |rel, path|
   encoded = encode_model(model)
   begin
     actual = JSON.parse(model.to_json)
-    unless actual == encoded
-      raise "tolerant encoder diverges from lutaml to_json for #{rel}"
-    end
+    raise "tolerant encoder diverges from lutaml to_json for #{rel}" unless actual == encoded
   rescue Lutaml::Model::IncorrectModelError
     # Table cells with String content cannot pass lutaml validation;
     # the tolerant encoder is the expected shape.
