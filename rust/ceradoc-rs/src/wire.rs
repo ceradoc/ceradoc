@@ -106,19 +106,27 @@ pub fn attr_names(layer_id: &str, model: &str) -> Vec<String> {
 /// produced: start from the default-constructed wire object and apply
 /// each explicit attribute with the generated serializer's semantics.
 pub fn materialize(layer_id: &str, model: &str, attrs: &Map<String, Value>) -> Value {
+    let wire_key = layer(layer_id)
+        .and_then(|layer| layer.get("wire_key"))
+        .and_then(Value::as_str)
+        .unwrap_or("model");
+    let discriminator_attr = layer(layer_id)
+        .and_then(|layer| layer.get("discriminator_attr"))
+        .and_then(Value::as_str)
+        .unwrap_or("");
     let mut object = default_wire(layer_id, model)
         .and_then(|value| value.as_object().cloned())
         .unwrap_or_else(|| {
             let mut map = Map::new();
-            map.insert("model".to_string(), Value::String(model.to_string()));
+            map.insert(wire_key.to_string(), Value::String(model.to_string()));
             map
         });
     object
-        .entry("model".to_string())
+        .entry(wire_key.to_string())
         .or_insert_with(|| Value::String(model.to_string()));
 
     for (key, raw_value) in attrs {
-        if key == "model" {
+        if key == "model" || key == wire_key || key == discriminator_attr {
             continue;
         }
         // Unknown constructor keywords are ignored by the generated

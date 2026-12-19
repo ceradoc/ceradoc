@@ -69,6 +69,7 @@ module Ceradoc
       def native_parse_document(text)
         return nil if ENV['CERADOC_NATIVE'] == '0'
         return nil unless Native.available?
+        return nil if custom_admonition_styles?
 
         engine = Native::Engine.shared(Parser::GrammarBackend::ARTIFACT_PATH)
         Native::Materializer.from_json('adoc', engine.parse_document(text))
@@ -80,9 +81,39 @@ module Ceradoc
       #
       # @param text [String] AsciiDoc content to parse
       # @return [Ceradoc::CoreModel::Document] CoreModel document
-      def parse_to_core(text)
+      def parse_to_core(text, native: true)
+        native_core = native_parse_to_core_document(text) if native
+        return native_core if native_core
+
         doc = parse(text)
         Ceradoc::AsciiDoc::Transform::ToCoreModel.transform(doc)
+      end
+
+      # Shared-engine CoreModel lane (#542): parse + transform run in Rust,
+      # and the materializer rebuilds the CoreModel tree. Falls back to the
+      # pure-Ruby transform on any native failure; `CERADOC_NATIVE=0`
+      # disables it.
+      def native_parse_to_core_document(text)
+        return nil if ENV['CERADOC_NATIVE'] == '0'
+        return nil unless Native.available?
+        return nil if custom_admonition_styles?
+
+        engine = Native::Engine.shared(Parser::GrammarBackend::ARTIFACT_PATH)
+        json = engine.parse_to_core(text)
+        # DefinitionItem carries in-memory term_children/definition_children
+        # that are not part of the serialized wire; keep the Ruby transform
+        # as the source of those in-memory structures.
+        return nil if json.include?('"type":"DefinitionList"')
+
+        Native::Materializer.from_json('core', json)
+      rescue StandardError
+        nil
+      end
+
+      def custom_admonition_styles?
+        Transform::ElementTransformers::AdmonitionStyles.custom.any?
+      rescue NameError
+        false
       end
 
       # Check if this format can transform the given model to CoreModel

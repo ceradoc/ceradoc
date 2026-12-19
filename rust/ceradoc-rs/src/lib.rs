@@ -10,6 +10,7 @@
 //! let inflated = ceradoc_rs::parse(&text, "document", "= T\n\ntext\n").unwrap();
 //! ```
 
+pub mod adoc_core;
 pub mod artifact;
 pub mod bindings;
 #[cfg(not(target_arch = "wasm32"))]
@@ -188,6 +189,14 @@ impl Engine {
         let mut value = self.inflate(&raw)?;
         attach_frontmatter(&mut value, entry, frontmatter);
         Ok(value)
+    }
+
+    /// Parse AsciiDoc input from the `document` entry and transform the
+    /// resulting format-model JSON into the CoreModel hub JSON (the Rust
+    /// port of Ruby's `Ceradoc.parse(input, format: :asciidoc)`).
+    pub fn parse_to_core(&self, input: &str) -> Result<Value, Error> {
+        let format_model = self.parse("document", input)?;
+        crate::adoc_core::transform_with_engine(self, &format_model)
     }
 }
 

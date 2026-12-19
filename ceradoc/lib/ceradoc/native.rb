@@ -65,6 +65,10 @@ module Ceradoc
                                    Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                    Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
                                   Fiddle::TYPE_VOIDP)
+        @engine_parse_to_core = ffi(library, 'ceradoc_rs_engine_parse_to_core',
+                                    [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+                                     Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+                                    Fiddle::TYPE_VOIDP)
         @engine_inflate = ffi(library, 'ceradoc_rs_engine_inflate',
                               [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
@@ -104,6 +108,11 @@ module Ceradoc
                [handle, entry, bytesize(entry), input, bytesize(input), out_len])
       end
 
+      def engine_parse_to_core(handle, input)
+        output(@engine_parse_to_core,
+               [handle, input, bytesize(input), out_len])
+      end
+
       def engine_inflate(handle, raw_json)
         output(@engine_inflate,
                [handle, raw_json, bytesize(raw_json), out_len])
@@ -111,6 +120,10 @@ module Ceradoc
 
       def parse_document(artifact_json, input)
         with_engine(artifact_json) { |handle| engine_parse_document(handle, input) }
+      end
+
+      def parse_to_core(artifact_json, input)
+        with_engine(artifact_json) { |handle| engine_parse_to_core(handle, input) }
       end
 
       def parse_shape(artifact_json, entry, input)
@@ -195,6 +208,14 @@ module Ceradoc
         Materializer.from_json(layer, extension!.parse_document(artifact_json, input))
       end
 
+      def parse_to_core(artifact_json, input)
+        extension!.parse_to_core(artifact_json, input)
+      end
+
+      def parse_to_core_model(artifact_json, input)
+        Materializer.from_json('core', parse_to_core(artifact_json, input))
+      end
+
       def parse_shape(artifact_json, entry, input)
         extension!.parse_shape(artifact_json, entry, input)
       end
@@ -260,6 +281,14 @@ module Ceradoc
 
       def parse_document_model(input, layer: 'adoc')
         Materializer.from_json(layer, @extension.engine_parse_document(open_handle!, input))
+      end
+
+      def parse_to_core(input)
+        @extension.engine_parse_to_core(open_handle!, input)
+      end
+
+      def parse_to_core_model(input)
+        Materializer.from_json('core', parse_to_core(input))
       end
 
       def parse_shape(entry, input)
