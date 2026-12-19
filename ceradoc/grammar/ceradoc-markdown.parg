@@ -81,6 +81,7 @@ grammar CeradocMarkdown version "0.1.0" {
 
   state fence: string
   state fence_indent: string
+  state list_marker: string
   fence_info_backtick = [((1*(!"`" line_char)) as info)]
   fence_info_tilde = [((1*line_char) as info)]
   custom fence_info = "Ceradoc::Markdown::Parser::Nesting::FenceInfo"
@@ -131,7 +132,7 @@ grammar CeradocMarkdown version "0.1.0" {
   table_cell = ((*(!"|" line_char)) as cell)
   table_row = (("|" [whitespace] ((1*(table_cell [whitespace] "|" [whitespace])) as row)) / ((table_cell [whitespace] "|" [whitespace] ((*(table_cell [whitespace] "|" [whitespace])) as row_rest) ([table_cell] as last_cell)) as row))
   table_separator_cell = ([":"] 1*"-" [":"])
-  table_separator_row = (("|" [whitespace] 1*((table_separator_cell as sep) [whitespace] "|" [whitespace])) / ((table_separator_cell as sep) [whitespace] "|" [whitespace] *((table_separator_cell as sep) [whitespace] "|" [whitespace]) [(table_separator_cell as sep)]))
+  table_separator_row = (("|" [whitespace] 1*((table_separator_cell as sep) [whitespace] "|" [whitespace])) / ((table_separator_cell as sep) [whitespace] "|" [whitespace] *((table_separator_cell as sep) [whitespace] "|" [whitespace]) [(table_separator_cell as sep_tail)]))
   table = ((table_row as table_header) line_ending (table_separator_row as table_separator) line_ending ((1*((table_row as table_body_row) (line_ending / !any_char))) as table_body))
 
   block = (blank_line / eob_marker / atx_heading / thematic_break / indented_code_block / fenced_code_block / block_quote / setext_heading / unordered_list / ordered_list / definition_list / footnote_definition / abbreviation_definition / ial_block / extension / block_math / table / paragraph)

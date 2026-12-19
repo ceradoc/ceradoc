@@ -5,7 +5,7 @@
 //
 // Run after `wasm-pack build --target web --features wasm`:
 //   node rust/ceradoc-rs/examples/parity-node.mjs
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -66,4 +66,41 @@ for (const file of files) {
 }
 
 assert.equal(failures.length, 0, `${failures.length} divergent fixtures:\n${failures.join('\n')}`);
-console.log(`WASM parity OK: ${files.length}/${files.length} sealed vectors match Ruby`);
+console.log(`WASM raw-tree parity OK: ${files.length}/${files.length} sealed vectors match Ruby`);
+
+// Inflated-tree parity (#541): parse (raw tree + native Rust bindings
+// hooks + schema materialization) equals the sealed format-model vector
+// JSON, frontmatter handling included.
+async function collectJson(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await collectJson(path)));
+    else if (entry.name.endsWith('.json')) out.push(path);
+  }
+  return out;
+}
+
+const vectorsRoot = join(crateRoot, '..', '..', 'roundtrip', 'vectors', 'asciidoc', 'format-model');
+const vectorFiles = (await collectJson(vectorsRoot)).sort();
+assert(vectorFiles.length >= 100, `expected the sealed vector set, found ${vectorFiles.length}`);
+
+const inflatedFailures = [];
+for (const jsonPath of vectorFiles) {
+  const inputPath = jsonPath.replace(/\.json$/, '.input');
+  const input = await readFile(inputPath, 'utf8');
+  const expected = JSON.parse(await readFile(jsonPath, 'utf8'));
+  const name = jsonPath.slice(vectorsRoot.length + 1);
+  try {
+    const actual = JSON.parse(wasm.parse(artifact, 'document', input));
+    assert.deepStrictEqual(actual, expected);
+  } catch (err) {
+    inflatedFailures.push(`${name}: ${err.message.slice(0, 300)}`);
+  }
+}
+assert.equal(
+  inflatedFailures.length,
+  0,
+  `${inflatedFailures.length} divergent inflated vectors:\n${inflatedFailures.join('\n')}`
+);
+console.log(`WASM inflated-tree parity OK: ${vectorFiles.length}/${vectorFiles.length} vectors match Ruby`);

@@ -8,9 +8,10 @@ description = "Rust core for Ceradoc: executes sealed grammar artifacts against 
 repository = "https://github.com/ceradoc/ceradoc"
 
 [dependencies]
-parsanol = "1.8.5"
+parsanol = "1.8.17"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
+sha2 = "=0.11.0"
 
 [lib]
 crate-type = ["cdylib", "rlib"]

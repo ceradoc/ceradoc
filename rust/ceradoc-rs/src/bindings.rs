@@ -8,10 +8,11 @@
 //! `{"model": <name>, ...attrs}` maps: the LML-generated model structs
 //! replace the maps in a later stage.
 
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 
 use crate::artifact::ModelBindings;
+use crate::hooks::HookEnv;
 
 pub type BindError = String;
 
@@ -34,7 +35,11 @@ pub struct Binding {
 #[derive(Debug, Clone)]
 pub enum Via {
     Hook(String),
-    Verb { verb: String, config: Map<String, Value>, then: Option<String> },
+    Verb {
+        verb: String,
+        config: Map<String, Value>,
+        then: Option<String>,
+    },
 }
 
 /// Compile the artifact's `model_bindings.rules` section.
@@ -57,7 +62,11 @@ pub fn compile(table: &ModelBindings) -> Result<Vec<Binding>, BindError> {
         let optional: Vec<String> = rule
             .get("optional")
             .and_then(Value::as_array)
-            .map(|a| a.iter().filter_map(|k| k.as_str().map(str::to_string)).collect())
+            .map(|a| {
+                a.iter()
+                    .filter_map(|k| k.as_str().map(str::to_string))
+                    .collect()
+            })
             .unwrap_or_default();
 
         let via = match rule.get("via") {
@@ -74,7 +83,9 @@ pub fn compile(table: &ModelBindings) -> Result<Vec<Binding>, BindError> {
                 }
                 let mut config = map.clone();
                 config.remove("verb");
-                let then = config.remove("then").and_then(|v| v.as_str().map(str::to_string));
+                let then = config
+                    .remove("then")
+                    .and_then(|v| v.as_str().map(str::to_string));
                 Some(Via::Verb { verb, config, then })
             }
             Some(other) => {
@@ -91,8 +102,11 @@ pub fn compile(table: &ModelBindings) -> Result<Vec<Binding>, BindError> {
         }
 
         let binding = Binding {
-            keys: base_keys,
-            model: rule.get("model").and_then(Value::as_str).map(str::to_string),
+            keys: base_keys.clone(),
+            model: rule
+                .get("model")
+                .and_then(Value::as_str)
+                .map(str::to_string),
             captures: feed,
             defaults: rule
                 .get("defaults")
@@ -104,16 +118,25 @@ pub fn compile(table: &ModelBindings) -> Result<Vec<Binding>, BindError> {
             optional: optional.clone(),
         };
 
-        // Expand `optional:` into one binding per present/absent set.
-        // When `optional` is empty, `1 << 0 == 1` emits the single base rule.
+        // Expand `optional:` into one binding per present/absent set, the
+        // Ruby `key_sets(keys, optional)` contract: `required = keys -
+        // optional`, then one key set per subset of `optional` added to
+        // `required` (the optional captures may be declared outside `keys`).
+        let required: Vec<String> = base_keys
+            .iter()
+            .filter(|key| !optional.contains(key))
+            .cloned()
+            .collect();
         for mask in 0..(1usize << optional.len()) {
             let mut b = binding.clone();
+            let mut keys = required.clone();
             for (i, key) in optional.iter().enumerate() {
-                if mask & (1 << i) == 0 {
-                    b.keys.retain(|k| k != key);
+                if mask & (1 << i) != 0 {
+                    keys.push(key.clone());
                 }
             }
-            b.keys.sort();
+            keys.sort();
+            b.keys = keys;
             b.captures.retain(|_, capture| b.keys.contains(capture));
             b.raw.retain(|_, capture| b.keys.contains(capture));
             out.push(b);
@@ -137,122 +160,238 @@ fn capture_map(value: Option<&Value>) -> Result<BTreeMap<String, String>, BindEr
     Ok(map)
 }
 
-/// The compiled table + interpreter.
+/// The compiled table + interpreter. A bound node's captures are
+/// already transformed (children first, the Parsanol Transform order);
+/// the node's rule verb/hook builds its attributes and the shared
+/// schema materializes the model wire node.
+struct Out {
+    value: Value,
+    line: Option<i64>,
+}
+
+fn line_of_json(value: &Value) -> Option<i64> {
+    match value {
+        Value::Object(map) if map.contains_key("model") => {
+            map.get("source_line").and_then(Value::as_i64)
+        }
+        Value::Object(map) => map.values().find_map(line_of_json),
+        Value::Array(items) => items.iter().find_map(line_of_json),
+        _ => None,
+    }
+}
+
 pub struct Inflater {
     pub bindings: Vec<Binding>,
+    pub layer: &'static str,
+    pub artifact_json: Option<String>,
 }
 
 impl Inflater {
     pub fn new(table: &ModelBindings) -> Result<Self, BindError> {
-        Ok(Self { bindings: compile(table)? })
+        Self::for_layer(table, "adoc", None)
+    }
+
+    pub fn for_layer(
+        table: &ModelBindings,
+        layer: &'static str,
+        artifact_json: Option<String>,
+    ) -> Result<Self, BindError> {
+        Ok(Self {
+            bindings: compile(table)?,
+            layer,
+            artifact_json,
+        })
+    }
+
+    /// Clone an inflater's compiled bindings with a different artifact
+    /// context text (the Engine reuse path).
+    pub fn for_layer_with_text(other: &Inflater, artifact_json: Option<String>) -> Self {
+        Self {
+            bindings: other.bindings.clone(),
+            layer: other.layer,
+            artifact_json,
+        }
     }
 
     fn find(&self, node: &Map<String, Value>) -> Option<&Binding> {
         let mut keys: Vec<&String> = node.keys().collect();
         keys.sort();
-        self.bindings.iter().find(|b| b.keys.iter().eq(keys.iter().copied()))
+        self.bindings
+            .iter()
+            .find(|b| b.keys.iter().eq(keys.iter().copied()))
     }
 
-    /// Inflate one parsed node (a capture-keyed mapping). Unbound nodes
-    /// pass through untouched — the format's residual lane, exactly the
-    /// Ruby inflater's contract.
+    /// Inflate one parsed node (a capture-keyed mapping) — the public
+    /// entry point used by the tests and the parse pipeline.
     pub fn inflate(&self, node: &Value) -> Result<Value, BindError> {
+        let env = HookEnv {
+            layer: self.layer,
+            artifact_json: self.artifact_json.as_deref(),
+        };
+        Ok(self.transform(node, &env)?.value)
+    }
+
+    /// Transform one raw subtree bottom-up: children first, then the
+    /// node's binding (verbs + native hooks + model materialization) and
+    /// the source-line injection.
+    fn transform(&self, node: &Value, env: &HookEnv) -> Result<Out, BindError> {
         match node {
             Value::Array(items) => {
                 let mut out = Vec::with_capacity(items.len());
+                let mut line: Option<i64> = None;
                 for item in items {
-                    out.push(self.inflate(item)?);
+                    let child = self.transform(item, env)?;
+                    if line.is_none() {
+                        line = child.line;
+                    }
+                    out.push(child.value);
                 }
-                Ok(Value::Array(out))
+                Ok(Out {
+                    value: Value::Array(out),
+                    line,
+                })
             }
             Value::Object(map) if is_terminal(map) => {
-                Ok(map.get("value").cloned().unwrap_or(Value::Null))
+                let line = map.get("line").and_then(Value::as_i64);
+                Ok(Out {
+                    value: map.get("value").cloned().unwrap_or(Value::Null),
+                    line,
+                })
             }
-            Value::Object(map) => match self.find(map) {
-                None => {
-                    let mut out = Map::new();
-                    for (key, value) in map {
-                        out.insert(key.clone(), self.inflate(value)?);
+            Value::Object(map) => {
+                let mut children: Map<String, Value> = Map::with_capacity(map.len());
+                let mut first_line: Option<i64> = None;
+                for (key, value) in map {
+                    let child = self.transform(value, env)?;
+                    if first_line.is_none() {
+                        first_line = child.line;
                     }
-                    Ok(Value::Object(out))
+                    children.insert(key.clone(), child.value);
                 }
-                Some(binding) => self.apply(binding, map),
-            },
-            leaf => Ok(leaf.clone()),
+                match self.find(map) {
+                    None => Ok(Out {
+                        value: Value::Object(children),
+                        line: first_line,
+                    }),
+                    Some(binding) => self.apply_binding(binding, &children, first_line, env),
+                }
+            }
+            other => Ok(Out {
+                value: other.clone(),
+                line: None,
+            }),
         }
     }
 
-    fn apply(&self, binding: &Binding, node: &Map<String, Value>) -> Result<Value, BindError> {
-        // Assign the declared captures (inflated recursively); raw
-        // captures are assigned as captured.
-        let mut attrs: Map<String, Value> = Map::new();
+    fn apply_binding(
+        &self,
+        binding: &Binding,
+        children: &Map<String, Value>,
+        first_line: Option<i64>,
+        env: &HookEnv,
+    ) -> Result<Out, BindError> {
+        let mut attrs: Map<String, Value> = binding.defaults.clone();
         for (attr, capture) in &binding.captures {
-            if let Some(value) = node.get(capture) {
-                attrs.insert(attr.clone(), self.inflate(value)?);
-            }
-        }
-        for (attr, capture) in &binding.raw {
-            if let Some(value) = node.get(capture) {
+            if let Some(value) = children.get(capture) {
                 attrs.insert(attr.clone(), value.clone());
             }
         }
-        for (key, value) in &binding.defaults {
-            attrs.entry(key.clone()).or_insert_with(|| value.clone());
+        for (attr, capture) in &binding.raw {
+            if let Some(value) = children.get(capture) {
+                attrs.insert(attr.clone(), value.clone());
+            }
         }
 
-        // The step between the assigned attributes and the model build.
-        // A named hook rides the wire as `_hook` (format-owned
-        // semantics, run per-format); a verb runs here and, when the
-        // rule declares `then:`, carries the hook name as `_then` —
-        // merged into object results, wrapped around scalar ones.
-        match &binding.via {
+        let mut result = match &binding.via {
+            None => {
+                if let Some(model) = &binding.model {
+                    crate::wire::materialize(self.layer, model, &attrs)
+                } else {
+                    Value::Object(attrs)
+                }
+            }
             Some(Via::Hook(hook)) => {
-                attrs.insert("_hook".into(), json!(hook));
-                Ok(stamp_model(binding, Value::Object(attrs)))
+                let value = crate::hooks::apply(hook, attrs, env)?;
+                if let Some(model) = &binding.model {
+                    match value {
+                        Value::Object(map) => crate::wire::materialize(self.layer, model, &map),
+                        other => other,
+                    }
+                } else {
+                    value
+                }
             }
             Some(Via::Verb { verb, config, then }) => {
-                let result = apply_verb(verb, config, attrs, node)?;
-                let result = match (&result, binding.defaults.is_empty()) {
-                    (Value::Object(_), false) if verb == "flatten" || verb == "promote" => {
-                        // flatten/promote produce attribute mappings;
-                        // the rule's defaults sit under them (the Ruby
-                        // `defaults.merge(result)` contract).
+                let mut value = apply_verb(verb, config, attrs, children)?;
+                if matches!(verb.as_str(), "flatten" | "promote") && !binding.defaults.is_empty() {
+                    if let Value::Object(map) = value {
                         let mut merged = binding.defaults.clone();
-                        if let Value::Object(result) = &result {
-                            for (key, value) in result {
-                                merged.insert(key.clone(), value.clone());
-                            }
+                        for (key, item) in map {
+                            merged.insert(key, item);
                         }
-                        Value::Object(merged)
+                        value = Value::Object(merged);
                     }
-                    _ => result,
-                };
-                let result = match (then, result) {
-                    (Some(hook), Value::Object(mut map)) => {
-                        map.insert("_then".into(), json!(hook));
-                        Value::Object(map)
+                }
+                if let Some(then_hook) = then {
+                    let hook_attrs = match value {
+                        Value::Object(map) => map,
+                        other => {
+                            let mut map = Map::new();
+                            map.insert("value".to_string(), other);
+                            map
+                        }
+                    };
+                    let hooked = crate::hooks::apply(then_hook, hook_attrs, env)?;
+                    value = match (&binding.model, hooked) {
+                        (Some(model), Value::Object(map)) => {
+                            crate::wire::materialize(self.layer, model, &map)
+                        }
+                        (_, other) => other,
+                    };
+                } else if let Some(model) = &binding.model {
+                    if let Value::Object(map) = value {
+                        value = crate::wire::materialize(self.layer, model, &map);
                     }
-                    (Some(hook), other) => json!({ "_then": hook, "value": other }),
-                    (None, other) => other,
-                };
-                Ok(stamp_model(binding, result))
+                }
+                value
             }
-            None => Ok(stamp_model(binding, Value::Object(attrs))),
+        };
+
+        let is_model_map = result
+            .as_object()
+            .map(|map| map.get("model").and_then(Value::as_str).is_some())
+            .unwrap_or(false);
+        if is_model_map {
+            let needs_line = result
+                .as_object()
+                .map(|map| match map.get("source_line") {
+                    None | Some(Value::Null) => true,
+                    _ => false,
+                })
+                .unwrap_or(false);
+            if needs_line {
+                if let Some(line) = first_line {
+                    if let Some(map) = result.as_object_mut() {
+                        map.insert("source_line".to_string(), Value::Number(line.into()));
+                    }
+                }
+            }
         }
+        let out_line = if is_model_map {
+            result.get("source_line").and_then(Value::as_i64)
+        } else {
+            line_of_json(&result)
+        };
+        Ok(Out {
+            value: result,
+            line: out_line,
+        })
     }
 }
 
-/// Stamp the rule's model discriminator on a mapping result — the Ruby
-/// inflater builds `model_class.new(**result)` for a declared model,
-/// and the wire carries the class as the `model` key.
-fn stamp_model(binding: &Binding, value: Value) -> Value {
-    match (binding.model.as_ref(), value) {
-        (Some(model), Value::Object(mut map)) => {
-            map.insert("model".into(), json!(model));
-            Value::Object(map)
-        }
-        (_, other) => other,
-    }
+/// Ruby truthiness: only nil and false are falsey.
+fn truthy(value: &Value) -> bool {
+    !matches!(value, Value::Null | Value::Bool(false))
 }
 
 fn apply_verb(
@@ -281,8 +420,12 @@ fn apply_verb(
                 .or_else(|| sole_capture(&attrs, "flatten"))
                 .ok_or("verb flatten: no key")?;
             match attrs.remove(&key) {
-                Some(Value::Object(child)) => Ok(Value::Object(child)),
-                Some(other) => Err(format!("verb flatten: capture {key} is not a mapping: {other}")),
+                Some(Value::Object(child)) if !child.contains_key("model") => {
+                    Ok(Value::Object(child))
+                }
+                Some(other) => Err(format!(
+                    "verb flatten: capture {key} is not a mapping: {other}"
+                )),
                 None => Err(format!("verb flatten: capture {key} missing")),
             }
         }
@@ -292,14 +435,10 @@ fn apply_verb(
                 .and_then(Value::as_str)
                 .ok_or("verb string: no capture")?;
             match attrs.get(capture) {
-                Some(value) => Ok(Value::String(value_to_string(value))),
+                Some(value) => Ok(Value::String(crate::hooks::ruby_to_s(value))),
                 None => Err(format!("verb string: capture {capture} missing")),
             }
         }
-        // `promote`: build the result by copying fields out of a source
-        // (a child capture's mapping, or the node's own attrs when no
-        // source is named), each through a declared converter — the
-        // Ruby BindingVerbs.promote contract.
         "promote" => {
             let source = match config.get("source").and_then(Value::as_str) {
                 Some(source) => attrs
@@ -315,14 +454,13 @@ fn apply_verb(
                 .ok_or("verb promote: no attrs spec")?;
             let mut out = Map::new();
             for (attr, spec) in specs {
-                // Shorthand string spec (`text: text`) names the key with
-                // `copy`; a mapping without `key` defaults to `attr` —
-                // matching Ruby `BindingInflater.promote_spec`.
                 let empty_map = Map::new();
                 let (key, spec_map): (&str, &Map<String, Value>) = match spec {
                     Value::String(k) => (k.as_str(), &empty_map),
                     Value::Object(map) => (
-                        map.get("key").and_then(Value::as_str).unwrap_or(attr.as_str()),
+                        map.get("key")
+                            .and_then(Value::as_str)
+                            .unwrap_or(attr.as_str()),
                         map,
                     ),
                     other => {
@@ -332,22 +470,28 @@ fn apply_verb(
                 let raw = source.get(key);
                 let mut converted = match spec_map.get("as").and_then(Value::as_str) {
                     None | Some("copy") => raw.cloned().unwrap_or(Value::Null),
-                    Some("string") => Value::String(
-                        raw.map(value_to_string).unwrap_or_default(),
-                    ),
+                    Some("string") => {
+                        Value::String(raw.map(crate::hooks::ruby_to_s).unwrap_or_default())
+                    }
                     Some("string_or_nil") => match raw {
-                        Some(value) if !value.is_null() => Value::String(value_to_string(value)),
+                        Some(value) if !value.is_null() => {
+                            Value::String(crate::hooks::ruby_to_s(value))
+                        }
                         _ => Value::Null,
                     },
                     Some("joined") => Value::String(match raw {
-                        Some(Value::Array(items)) => {
-                            items.iter().map(value_to_string).collect::<Vec<_>>().join("")
-                        }
-                        Some(value) => value_to_string(value),
+                        Some(Value::Array(items)) => items
+                            .iter()
+                            .map(crate::hooks::ruby_to_s)
+                            .collect::<Vec<_>>()
+                            .join(""),
+                        Some(value) => crate::hooks::ruby_to_s(value),
                         None => String::new(),
                     }),
                     Some(other) => {
-                        return Err(format!("verb promote: spec {attr}: unknown converter {other}"));
+                        return Err(format!(
+                            "verb promote: spec {attr}: unknown converter {other}"
+                        ));
                     }
                 };
                 if spec_map
@@ -356,15 +500,15 @@ fn apply_verb(
                     .unwrap_or(false)
                 {
                     if let Value::String(text) = &mut converted {
-                        *text = text.trim().to_string();
+                        *text = text
+                            .trim_matches(|c: char| c == '\0' || c.is_ascii_whitespace())
+                            .to_string();
                     }
                 }
-                // `wrap` mirrors the truthiness of the field itself: an
-                // absent field falls back, an empty string still wraps.
                 if let Some(wrap) = spec_map.get("wrap").and_then(Value::as_bool) {
                     if wrap {
                         converted = match raw {
-                            Some(value) if !value.is_null() => Value::Array(vec![converted]),
+                            Some(value) if truthy(value) => Value::Array(vec![converted]),
                             _ => spec_map
                                 .get("default")
                                 .cloned()
@@ -388,19 +532,6 @@ fn sole_capture(attrs: &Map<String, Value>, verb: &str) -> Option<String> {
         Some(first.clone())
     } else {
         None
-    }
-}
-
-fn value_to_string(value: &Value) -> String {
-    match value {
-        Value::String(s) => s.clone(),
-        Value::Null => String::new(),
-        Value::Object(map) if is_terminal(map) => map
-            .get("value")
-            .and_then(Value::as_str)
-            .unwrap_or("")
-            .to_string(),
-        other => other.to_string(),
     }
 }
 

@@ -59,7 +59,37 @@ def main() -> int:
         )
         return 1
 
-    print(f"Python parity OK: {len(inputs)}/{len(inputs)} sealed vectors match Ruby")
+    print(f"Python raw-tree parity OK: {len(inputs)}/{len(inputs)} sealed vectors match Ruby")
+
+    # Inflated-tree parity (#541): parse (raw tree + native Rust bindings
+    # hooks + schema materialization) equals the sealed format-model
+    # vector JSON, frontmatter handling included.
+    vectors_root = (
+        CRATE_ROOT.parent.parent / "roundtrip" / "vectors" / "asciidoc" / "format-model"
+    )
+    vector_files = sorted(vectors_root.rglob("*.json"))
+    assert len(vector_files) >= 100, f"expected the sealed vector set, found {len(vector_files)}"
+    inflated_failures = []
+    for json_path in vector_files:
+        input_path = json_path.with_suffix(".input")
+        name = str(json_path.relative_to(vectors_root))
+        try:
+            actual = json.loads(core.parse("document", input_path.read_text(encoding="utf-8")))
+            expected = json.loads(json_path.read_text(encoding="utf-8"))
+            if actual != expected:
+                inflated_failures.append(name)
+        except Exception as exc:  # pragma: no cover
+            inflated_failures.append(f"{name} ({exc})")
+    if inflated_failures:
+        print(
+            f"Python inflated parity FAILED: {len(inflated_failures)} divergent vectors: "
+            f"{inflated_failures[:10]}",
+            file=sys.stderr,
+        )
+        return 1
+    print(
+        f"Python inflated-tree parity OK: {len(vector_files)}/{len(vector_files)} vectors match Ruby"
+    )
     return 0
 
 
