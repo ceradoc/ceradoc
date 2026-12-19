@@ -73,7 +73,8 @@ module CeradocCodegen
           'discriminator_attr' => layer[:discriminator_attr].to_s,
           'prefix' => layer[:prefix],
           'root' => layer[:root],
-          'classes' => collect_layer(layer)
+          'classes' => collect_layer(layer),
+          'default_wire' => collect_default_wire(layer)
         }
       end
     }
@@ -92,6 +93,33 @@ module CeradocCodegen
     classes
   end
 
+  # The wire JSON of a default-constructed model: the serialization a
+  # Rust/Python/TS materializer starts from before applying the fields
+  # the parse produced. Extracted through the generated lutaml
+  # serializer (the same machinery the parity vectors are sealed with).
+  def collect_default_wire(layer)
+    layer[:registry].keys.sort.each_with_object({}) do |wire, out|
+      next if wire == 'Base'
+
+      klass = layer[:registry][wire]
+      out[wire] = JSON.parse(klass.new.to_json)
+    rescue StandardError
+      next
+    end
+  end
+
+  # Whether assigning nil explicitly renders a null on the wire (the
+  # adoc lane's `render_nil` rule options; the other lanes never set
+  # it). Mirrors `AsciiDoc::Model::DataSerialization.rule_options`.
+  def render_nil?(attr, layer)
+    return false unless layer[:id] == 'adoc'
+
+    model_typed = attr.type.is_a?(Class) && attr.type < Lutaml::Model::Serializable
+    return true if model_typed && !attr.collection?
+
+    !attr.collection? && attr.options.key?(:default)
+  end
+
   def poly_scalar?(poly_list)
     poly_list.is_a?(Array) && poly_list.any? { |m| SCALARS.key?(m.name.to_s) }
   end
@@ -101,31 +129,33 @@ module CeradocCodegen
     poly_list = attr.options[:polymorphic]
     poly = layer[:poly_marker].call(attr, nil)
 
-    return record(attr, :passthrough, collection) if poly && poly_list.is_a?(Array) && poly_list.any?(Symbol)
-    return record(attr, :poly_scalar, collection) if poly && poly_scalar?(poly_list)
-    return record(attr, :poly, collection) if poly
+    render_nil = render_nil?(attr, layer)
+    return record(attr, :passthrough, collection, render_nil: render_nil) if poly && poly_list.is_a?(Array) && poly_list.any?(Symbol)
+    return record(attr, :poly_scalar, collection, render_nil: render_nil) if poly && poly_scalar?(poly_list)
+    return record(attr, :poly, collection, render_nil: render_nil) if poly
 
     type = attr.type
     type_name = type.is_a?(Class) ? type.name : type.to_s
-    return record(attr, :scalar, collection, scalar: SCALARS[type_name]) if SCALARS.key?(type_name)
+    return record(attr, :scalar, collection, render_nil: render_nil, scalar: SCALARS[type_name]) if SCALARS.key?(type_name)
 
     if type.is_a?(Class) && type < Lutaml::Model::Serializable
       wire = type_name.delete_prefix('Ceradoc::CoreModel::')
                       .delete_prefix('Ceradoc::AsciiDoc::Model::')
                       .delete_prefix('Ceradoc::Markdown::')
-      return record(attr, :model, collection, model_wire: wire) if known_wires.include?(wire)
+      return record(attr, :model, collection, render_nil: render_nil, model_wire: wire) if known_wires.include?(wire)
     end
 
-    record(attr, :passthrough, collection)
+    record(attr, :passthrough, collection, render_nil: render_nil)
   end
 
-  def record(attr, kind, collection, scalar: nil, model_wire: nil)
+  def record(attr, kind, collection, scalar: nil, model_wire: nil, render_nil: false)
     {
       'name' => attr.name.to_s,
       'kind' => kind.to_s,
       'scalar' => scalar,
       'model_wire' => model_wire,
-      'collection' => collection
+      'collection' => collection,
+      'render_nil' => render_nil
     }
   end
 end

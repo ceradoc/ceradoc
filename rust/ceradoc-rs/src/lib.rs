@@ -12,14 +12,19 @@
 
 pub mod artifact;
 pub mod bindings;
+pub mod compile;
+pub mod hooks;
+mod markdown_hooks;
 pub mod models_gen;
-#[cfg(feature = "wasm")]
-pub mod wasm;
 #[cfg(feature = "python")]
 pub mod python;
+#[cfg(feature = "wasm")]
+pub mod wasm;
+pub mod wire;
 
 pub use artifact::{load_artifact, ModelBindings};
 pub use bindings::{Binding, Inflater, Via};
+pub use compile::{compile_artifact, embed_model_bindings, seal_artifact};
 
 use serde_json::Value;
 
@@ -31,10 +36,55 @@ pub type Error = String;
 /// The artifact must be its original sealed text: the engine verifies
 /// the byte checksum before executing.
 pub fn parse(artifact_json: &str, entry: &str, input: &str) -> Result<Value, Error> {
-    let raw = parse_shape(artifact_json, entry, input)?;
-    inflate(artifact_json, &raw)
+    let (frontmatter, body) = split_frontmatter(input);
+    let raw = parse_shape(artifact_json, entry, &body)?;
+    let mut value = inflate(artifact_json, &raw)?;
+    attach_frontmatter(&mut value, entry, frontmatter);
+    Ok(value)
 }
 
+/// The format-agnostic `---\n...\n---\n` frontmatter split (the
+/// shared `CoreModel::FrontmatterBlock::TextSplitter` convention).
+pub(crate) fn split_frontmatter(text: &str) -> (Option<String>, String) {
+    if text.is_empty() {
+        return (None, String::new());
+    }
+    let lines: Vec<&str> = text.split_inclusive('\n').collect();
+    let opens = lines.first().is_some_and(|line| line.trim() == "---");
+    if !opens {
+        return (None, text.to_string());
+    }
+    let close = (1..lines.len()).find(|&i| {
+        let trimmed = lines[i].trim();
+        trimmed == "---" || trimmed == "..."
+    });
+    let Some(close) = close else {
+        return (None, text.to_string());
+    };
+    let frontmatter: String = lines[1..close].concat();
+    let mut body: String = lines[(close + 1)..].concat();
+    if body.starts_with('\n') {
+        body = body.trim_start_matches('\n').to_string();
+    }
+    (Some(frontmatter), body)
+}
+
+fn attach_frontmatter(value: &mut Value, entry: &str, frontmatter: Option<String>) {
+    if entry != "document" {
+        return;
+    }
+    let Some(frontmatter) = frontmatter else {
+        return;
+    };
+    if frontmatter.is_empty() {
+        return;
+    }
+    if let Some(map) = value.as_object_mut() {
+        if map.get("model").and_then(Value::as_str) == Some("Document") {
+            map.insert("frontmatter".to_string(), Value::String(frontmatter));
+        }
+    }
+}
 
 /// Parse + inflate with a rule-group filter: a rule tagged `group:` is
 /// included only when its tag is listed; untagged rules always run.
@@ -50,8 +100,7 @@ pub fn parse_with_groups(
 
 /// The raw capture tree (the Ruby `GrammarBackend.parse` surface).
 pub fn parse_shape(artifact_json: &str, entry: &str, input: &str) -> Result<Value, Error> {
-    let parg =
-        parsanol::parg::PargArtifact::from_json(artifact_json).map_err(|e| e.to_string())?;
+    let parg = parsanol::parg::PargArtifact::from_json(artifact_json).map_err(|e| e.to_string())?;
     parg.parse_shape(entry, input).map_err(|e| e.to_string())
 }
 
@@ -67,8 +116,80 @@ pub fn inflate_with_groups(
     groups: &[String],
 ) -> Result<Value, Error> {
     let artifact = load_artifact(artifact_json)?;
-    let filter = if groups.is_empty() { None } else { Some(groups) };
+    let filter = if groups.is_empty() {
+        None
+    } else {
+        Some(groups)
+    };
     let table = ModelBindings::from_artifact_with_groups(&artifact, filter)?;
-    let inflater = Inflater::new(&table)?;
+    let layer = layer_of(&artifact);
+    let inflater = Inflater::for_layer(&table, layer, Some(artifact_json.to_string()))?;
     inflater.inflate(raw)
+}
+
+/// Parse a named artifact entry and inflate it (the recursive path the
+/// table-cell inline hook needs).
+pub(crate) fn parse_entry_inflated(
+    artifact_json: &str,
+    entry: &str,
+    input: &str,
+) -> Result<Value, Error> {
+    let raw = parse_shape(artifact_json, entry, input)?;
+    inflate(artifact_json, &raw)
+}
+
+/// A loaded artifact engine: the parsed PARG artifact, its embedded
+/// model-bindings table, and the inflater — built once and reused
+/// across inputs (the handle-backed engine surface the bindings wrap).
+pub struct Engine {
+    parg: parsanol::parg::PargArtifact,
+    artifact_json: String,
+    inflater: Inflater,
+    pub layer: &'static str,
+}
+
+impl Engine {
+    pub fn new(artifact_json: &str) -> Result<Self, Error> {
+        let parg =
+            parsanol::parg::PargArtifact::from_json(artifact_json).map_err(|e| e.to_string())?;
+        let artifact = load_artifact(artifact_json)?;
+        let table = ModelBindings::from_artifact_with_groups(&artifact, None)?;
+        let layer = layer_of(&artifact);
+        let inflater = Inflater::for_layer(&table, layer, None)?;
+        Ok(Self {
+            parg,
+            artifact_json: artifact_json.to_string(),
+            inflater,
+            layer,
+        })
+    }
+
+    pub fn parse_shape(&self, entry: &str, input: &str) -> Result<Value, Error> {
+        self.parg
+            .parse_shape(entry, input)
+            .map_err(|e| e.to_string())
+    }
+
+    pub fn inflate(&self, raw: &Value) -> Result<Value, Error> {
+        // The inflater carries the artifact text so recursive entry
+        // parses (table-cell inline parsing) can run the same engine.
+        let inflater =
+            Inflater::for_layer_with_text(&self.inflater, Some(self.artifact_json.clone()));
+        inflater.inflate(raw)
+    }
+
+    pub fn parse(&self, entry: &str, input: &str) -> Result<Value, Error> {
+        let (frontmatter, body) = split_frontmatter(input);
+        let raw = self.parse_shape(entry, &body)?;
+        let mut value = self.inflate(&raw)?;
+        attach_frontmatter(&mut value, entry, frontmatter);
+        Ok(value)
+    }
+}
+
+fn layer_of(artifact: &Value) -> &'static str {
+    match artifact.get("grammar").and_then(Value::as_str) {
+        Some("CeradocMarkdown") => "md",
+        _ => "adoc",
+    }
 }

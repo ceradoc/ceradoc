@@ -60,6 +60,7 @@ dependencies = [
  "pyo3",
  "serde",
  "serde_json",
+ "sha2",
  "wasm-bindgen",
 ]
 
@@ -242,9 +243,9 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "parsanol"
-version = "1.8.8"
+version = "1.8.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36c1c7ee7a284280779167eb3193d1891df7bf270e836d5c3750789bc8598ce4"
+checksum = "4f0a102837a75bca45b8b665263b19f491396acdd8a1cd4dae968392e23a11d8"
 dependencies = [
  "ahash",
  "getrandom 0.3.4",
@@ -262,9 +263,9 @@ dependencies = [
 
 [[package]]
 name = "parsanol-derive"
-version = "1.8.8"
+version = "1.8.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "51b311252ba768facdc5ba47c6d66b9dd2fa1d5bc0b5a4fda33e7ecc668d2894"
+checksum = "2f5047ea6225bbcca88d8eaaac95309f316b9da27276e71b577bbab18e6cfbf5"
 dependencies = [
  "proc-macro2",
  "quote",

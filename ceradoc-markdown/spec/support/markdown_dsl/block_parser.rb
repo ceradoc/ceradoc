@@ -403,7 +403,7 @@ module Ceradoc
                str('|') >>
                whitespace.maybe
              ).repeat >>
-             table_separator_cell.as(:sep).maybe)
+             table_separator_cell.as(:sep_tail).maybe)
         end
 
         # GFM Table: header row, separator row, body rows
