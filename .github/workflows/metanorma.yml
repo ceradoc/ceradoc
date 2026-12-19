@@ -52,7 +52,7 @@ jobs:
         run: |
           bundle exec ruby -rbundler/setup -rjson -e '
             sdk = Gem.loaded_specs.fetch("metanorma-document")
-            expected = "328e45559a98fab536e1955ed0fc960b6d0390cf"
+            expected = "0474deeae89500bfaed57c60f504ef5d5843e0c1"
             abort "Unexpected SDK source" unless sdk.source.is_a?(Bundler::Source::Git) && sdk.source.revision == expected
             puts JSON.pretty_generate(ruby: RUBY_DESCRIPTION, sdk_revision: sdk.source.revision,
               dependencies: Gem.loaded_specs.transform_values { |spec| spec.version.to_s })
