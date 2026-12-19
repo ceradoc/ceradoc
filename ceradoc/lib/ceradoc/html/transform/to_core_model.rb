@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require 'ceradoc'
 require 'leptris'
 module Ceradoc
   module Html

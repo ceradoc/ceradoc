@@ -7,9 +7,9 @@ require 'spec_helper'
 # From an installed gem, Static rendering silently fell back to inspect
 # strings — no exception, green pipelines, unusable output. These specs
 # evaluate the gemspec itself so the packaged file set is under test.
-RSpec.describe 'ceradoc-html packaging' do
-  gem_root = File.expand_path('../../..', __dir__)
-  gemspec_path = File.join(gem_root, 'ceradoc-html.gemspec')
+RSpec.describe 'ceradoc packaging' do
+  gem_root = File.expand_path('../../../../ceradoc', __dir__)
+  gemspec_path = File.join(gem_root, 'ceradoc.gemspec')
 
   def packaged_files(gemspec_path)
     # Gem::Specification.load returns nil under bundler's patched

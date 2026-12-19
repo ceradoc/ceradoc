@@ -25,7 +25,9 @@ module Ceradoc
         asciidoc: %i[AsciiDoc Lint],
         adoc: %i[AsciiDoc Lint],
         markdown: %i[Markdown Lint],
-        md: %i[Markdown Lint]
+        md: %i[Markdown Lint],
+        html: %i[Html Lint],
+        htm: %i[Html Lint]
       }.freeze
 
       # @param sources [String, Array<String>, SourceGraph::Graph]
@@ -70,15 +72,10 @@ module Ceradoc
       end
 
       def load_lint_for(format)
-        if %i[html htm].include?(format.to_sym)
-          require 'ceradoc/html'
-          Ceradoc.const_get(:Html).const_get(:Lint)
-        else
-          loader = LINT_LOADERS[format.to_sym]
-          return false unless loader
+        loader = LINT_LOADERS[format.to_sym]
+        return false unless loader
 
-          loader.reduce(Ceradoc) { |mod, const| mod.const_get(const) }
-        end
+        loader.reduce(Ceradoc) { |mod, const| mod.const_get(const) }
         true
       rescue NameError, LoadError
         false

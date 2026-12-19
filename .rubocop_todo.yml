@@ -39,7 +39,7 @@ Gemspec/RequiredRubyVersion:
 # Configuration parameters: IndentationWidth.
 Layout/AssignmentIndentation:
   Exclude:
-    - 'ceradoc-html/lib/ceradoc/html/config.rb'
+    - 'ceradoc/lib/ceradoc/html/config.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
@@ -63,7 +63,7 @@ Layout/LineEndStringConcatenationIndentation:
 # Configuration parameters: AllowInHeredoc.
 Layout/TrailingWhitespace:
   Exclude:
-    - 'ceradoc-html/lib/ceradoc/html/config.rb'
+    - 'ceradoc/lib/ceradoc/html/config.rb'
 
 # Offense count: 14
 # This cop supports safe autocorrection (--autocorrect).
@@ -107,7 +107,7 @@ Lint/EmptyWhen:
 # Configuration parameters: AllowedParentClasses.
 Lint/MissingSuper:
   Exclude:
-    - 'ceradoc-html/lib/ceradoc/html/drop/base.rb'
+    - 'ceradoc/lib/ceradoc/html/drop/base.rb'
     - 'ceradoc-html/spec/ceradoc/html/converter_base_spec.rb'
     - 'ceradoc/lib/ceradoc/include_resolver/filesystem.rb'
     - 'ceradoc/lib/ceradoc/introspection/element_counter.rb'
@@ -116,7 +116,7 @@ Lint/MissingSuper:
 # Offense count: 1
 Lint/NoReturnInBeginEndBlocks:
   Exclude:
-    - 'ceradoc-html/lib/ceradoc/html/template_config.rb'
+    - 'ceradoc/lib/ceradoc/html/template_config.rb'
 
 # Offense count: 6
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -569,7 +569,7 @@ Style/MultilineBlockChain:
 # This cop supports safe autocorrection (--autocorrect).
 Style/MultilineIfModifier:
   Exclude:
-    - 'ceradoc-html/lib/ceradoc/html/config.rb'
+    - 'ceradoc/lib/ceradoc/html/config.rb'
 
 # Offense count: 3
 # This cop supports unsafe autocorrection (--autocorrect-all).

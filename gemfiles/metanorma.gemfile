@@ -5,25 +5,26 @@ source 'https://rubygems.org'
 # Optional feature bundle: frozen native model/presentation integration graph.
 gem 'ceradoc', path: '../ceradoc'
 gem 'ceradoc-adoc', path: '../ceradoc-adoc'
+gem 'ceradoc-html', path: '../ceradoc-html'
 gem 'ceradoc-markdown', path: '../ceradoc-markdown'
 
+gem 'metanorma', git: 'https://github.com/metanorma/metanorma-standoc.git',
+                 ref: '1ec91e6a4a409a088afafc1caf9ef94613d839a4'
 gem 'metanorma-core', git: 'https://github.com/metanorma/metanorma-core.git',
-                      ref: '231ea6e236a6ccb199ff236df675b6a1edc0240a'
+                      ref: 'cdd3149c6399a97f8c249c43f37bfc17d6c486b7'
 gem 'metanorma-document', git: 'https://github.com/metanorma/metanorma-document.git',
-                          ref: '328e45559a98fab536e1955ed0fc960b6d0390cf'
+                          ref: '0474deeae89500bfaed57c60f504ef5d5843e0c1'
 gem 'metanorma-iso', git: 'https://github.com/metanorma/metanorma-iso.git',
-                     ref: '61f4da151214a50f47fe061fd778624311a90f21'
+                     ref: 'f69f2ecb15a01596de6a6ec22c80e8d0b8c2800d'
 gem 'metanorma-ladl', git: 'https://github.com/metanorma/metanorma-ladl.git',
-                      ref: '2a0cb2022f94d72d32c5068c819408ad821ee8ef'
-gem 'metanorma-standoc', git: 'https://github.com/metanorma/metanorma-standoc.git',
-                         ref: '734d190f7b6c483fb6f2ffe5ab400311dc41cb0b'
+                      ref: 'b5c63d680bf19d04ed032c4ad48724555300340c'
 gem 'metanorma-taste', git: 'https://github.com/metanorma/metanorma-taste.git',
-                       ref: 'd0c26613f78bf44fb10c07290b38b7e87aeaf544'
+                       ref: 'f100a3ffa15a3e532bcfb44c4ce46ca8166324f3'
 
-gem 'amath', '= 0.2.0'
-gem 'bigdecimal', '= 3.3.1'
+gem 'amath', '= 0.2.10'
+gem 'bigdecimal', '= 4.1.4'
 gem 'lutaml-lml', '= 0.3.9'
-gem 'mml', '= 2.4.8'
-gem 'parsanol', '= 1.7.1.1'
+gem 'mml', '= 2.4.13'
+gem 'parsanol', '= 1.8.17.1'
 gem 'rspec', '~> 3.13'
-gem 'sts', '= 0.6.15'
+gem 'sts', '= 0.6.21'

@@ -48,7 +48,7 @@ module Ceradoc
         metadata = ISO::Metadata
         bib = metadata::IsoBibliographicItem.new
         if title
-          bib.titles = [metadata::TitleFull.new(_type: 'main', value: title,
+          bib.titles = [metadata::TitleFull.new(_type: 'main', content: [title],
                                                 language: values['language'])]
         end
         bib.docnumber = values['docnumber'].to_s if values['docnumber']

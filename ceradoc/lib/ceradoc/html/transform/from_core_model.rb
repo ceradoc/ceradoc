@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require 'ceradoc'
 module Ceradoc
   module Html
     module Transform

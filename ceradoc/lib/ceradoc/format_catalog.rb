@@ -26,6 +26,8 @@ module Ceradoc
       FORMAT_LOADERS = {
         asciidoc: %i[AsciiDoc],
         markdown: %i[Markdown],
+        html: %i[Html],
+        htm: %i[Html],
         docx: %i[Docx],
         mirror_json: %i[Mirror MirrorJsonFormat],
         mirror_yaml: %i[Mirror MirrorYamlFormat]
@@ -34,21 +36,13 @@ module Ceradoc
       def lazy_load_format(format_name)
         return nil if format_name.nil? || format_name.to_s.empty?
 
-        if format_name.to_sym == :html
-          begin
-            require 'ceradoc/html'
-          rescue LoadError
-            return nil
-          end
-        else
-          loader = FORMAT_LOADERS[format_name.to_sym]
-          return nil unless loader
+        loader = FORMAT_LOADERS[format_name.to_sym]
+        return nil unless loader
 
-          begin
-            loader.reduce(Ceradoc) { |mod, const| mod.const_get(const) }
-          rescue NameError, LoadError
-            return nil
-          end
+        begin
+          loader.reduce(Ceradoc) { |mod, const| mod.const_get(const) }
+        rescue NameError, LoadError
+          return nil
         end
 
         registry.get(format_name)
