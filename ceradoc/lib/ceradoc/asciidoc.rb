@@ -147,10 +147,10 @@ module Ceradoc
       #   Document model to serialize
       # @param options [Hash] Serialization options forwarded to the serializer
       # @return [String] AsciiDoc representation
-      def serialize(document, options = {}, native: true)
+      def serialize(document, options = {})
         case document
         when Ceradoc::CoreModel::Base
-          serialized = native_serialize_document(document, options) if native
+          serialized = native_serialize_document(document, options)
           return serialized if serialized
 
           # Convert CoreModel to AsciiDoc model first
