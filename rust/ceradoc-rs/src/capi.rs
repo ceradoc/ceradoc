@@ -218,6 +218,23 @@ pub extern "C" fn ceradoc_rs_engine_to_adoc(
     })
 }
 
+/// Serialize CoreModel hub JSON (JSON text) to AsciiDoc text.
+#[no_mangle]
+pub extern "C" fn ceradoc_rs_engine_serialize_core_to_adoc(
+    handle: u64,
+    core_ptr: *const u8,
+    core_len: usize,
+    out_len: *mut usize,
+) -> *mut u8 {
+    guard(out_len, || {
+        let engine = engine_for(handle)?;
+        let core_text = parse_input(core_ptr, core_len)?;
+        let core: Value =
+            serde_json::from_str(&core_text).map_err(|e| format!("core json: {e}"))?;
+        engine.serialize_core_to_adoc(&core)
+    })
+}
+
 /// Bytes-in -> bytes-out AsciiDoc to Markdown conversion.
 #[no_mangle]
 pub extern "C" fn ceradoc_rs_engine_convert_asciidoc_to_markdown(
