@@ -53,6 +53,23 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     end
   end
 
+  it 'materializes the native JSON through the generated lutaml loader' do
+    files = vector_files(vectors_root)
+    failures = []
+
+    with_engine(artifact) do |engine|
+      files.each do |json_path|
+        input = File.read(json_path.sub(/\.json\z/, '.input'))
+        expected = Ceradoc::AsciiDoc.parse(input)
+        actual = engine.parse_document(input, Ceradoc::AsciiDoc::Model::Document)
+        failures << json_path unless actual.is_a?(Ceradoc::AsciiDoc::Model::Document)
+        failures << "#{json_path} (serialization)" unless actual.to_adoc == expected.to_adoc
+      end
+    end
+
+    expect(failures).to be_empty, failures.first(5).join("\n")
+  end
+
   it 'exposes the raw tree and inflate surfaces from the handle-backed engine' do
     input = "= Title\n\nhello world\n"
     with_engine(artifact) do |engine|

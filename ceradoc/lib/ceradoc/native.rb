@@ -28,8 +28,9 @@ module Ceradoc
         !extension.nil?
       end
 
-      def parse_document(artifact_json, input)
-        extension!.parse_document(artifact_json, input)
+      def parse_document(artifact_json, input, model_class = nil)
+        json = extension!.parse_document(artifact_json, input)
+        model_class ? model_class.from_json(json) : json
       end
 
       def parse_shape(artifact_json, entry, input)
@@ -68,8 +69,9 @@ module Ceradoc
 
       attr_reader :handle
 
-      def parse_document(input)
-        @extension.engine_parse_document(open_handle!, input)
+      def parse_document(input, model_class = nil)
+        json = @extension.engine_parse_document(open_handle!, input)
+        model_class ? model_class.from_json(json) : json
       end
 
       def parse_shape(entry, input)
