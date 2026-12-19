@@ -174,6 +174,28 @@ fn ruby_to_adoc(artifact_json: String, input: String) -> Result<String, Error> {
     .map_err(runtime_error)
 }
 
+fn ruby_engine_serialize_core_to_adoc(
+    handle: u64,
+    core_json: String,
+) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        let core: Value =
+            serde_json::from_str(&core_json).map_err(|e| format!("core json: {e}"))?;
+        engine.serialize_core_to_adoc(&core)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_serialize_core_to_adoc(artifact_json: String, core_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let engine = Engine::new(&artifact_json)?;
+        let core: Value =
+            serde_json::from_str(&core_json).map_err(|e| format!("core json: {e}"))?;
+        engine.serialize_core_to_adoc(&core)
+    })
+    .map_err(runtime_error)
+}
+
 fn ruby_engine_convert_asciidoc_to_markdown(
     handle: u64,
     input: String,
@@ -261,6 +283,14 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
     module.define_module_function("engine_inflate", function!(ruby_engine_inflate, 2))?;
     module.define_module_function("engine_to_adoc", function!(ruby_engine_to_adoc, 2))?;
     module.define_module_function("to_adoc", function!(ruby_to_adoc, 2))?;
+    module.define_module_function(
+        "engine_serialize_core_to_adoc",
+        function!(ruby_engine_serialize_core_to_adoc, 2),
+    )?;
+    module.define_module_function(
+        "serialize_core_to_adoc",
+        function!(ruby_serialize_core_to_adoc, 2),
+    )?;
     module.define_module_function(
         "engine_convert_asciidoc_to_markdown",
         function!(ruby_engine_convert_asciidoc_to_markdown, 2),

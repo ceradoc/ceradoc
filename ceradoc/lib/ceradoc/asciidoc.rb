@@ -147,15 +147,33 @@ module Ceradoc
       #   Document model to serialize
       # @param options [Hash] Serialization options forwarded to the serializer
       # @return [String] AsciiDoc representation
-      def serialize(document, options = {})
+      def serialize(document, options = {}, native: true)
         case document
         when Ceradoc::CoreModel::Base
+          serialized = native_serialize_document(document, options) if native
+          return serialized if serialized
+
           # Convert CoreModel to AsciiDoc model first
           adoc_model = Ceradoc::AsciiDoc::Transform::FromCoreModel.transform(document)
           Serializer.serialize(adoc_model, options)
         else
           document.to_adoc
         end
+      end
+
+      # Shared-engine serialization lane (#543): CoreModel -> AsciiDoc text
+      # through the Rust FromCoreModel + serializer ports. Falls back to the
+      # pure-Ruby serializer on any native failure; `CERADOC_NATIVE=0`
+      # disables it.
+      def native_serialize_document(document, options)
+        return nil if ENV['CERADOC_NATIVE'] == '0'
+        return nil unless options.empty?
+        return nil unless Native.available?
+
+        engine = Native::Engine.shared(Parser::GrammarBackend::ARTIFACT_PATH)
+        engine.serialize_core_to_adoc(document.to_json)
+      rescue StandardError
+        nil
       end
 
       # AsciiDoc round-trips include:: directives natively — graph-mode

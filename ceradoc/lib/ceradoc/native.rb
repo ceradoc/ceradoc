@@ -73,6 +73,12 @@ module Ceradoc
                               [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
                               Fiddle::TYPE_VOIDP)
+        @engine_serialize_core_to_adoc = ffi(
+          library, 'ceradoc_rs_engine_serialize_core_to_adoc',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+          Fiddle::TYPE_VOIDP
+        )
         @engine_to_adoc = ffi(library, 'ceradoc_rs_engine_to_adoc',
                               [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
@@ -132,6 +138,11 @@ module Ceradoc
         output(@engine_to_adoc, [handle, input, bytesize(input), out_len])
       end
 
+      def engine_serialize_core_to_adoc(handle, core_json)
+        output(@engine_serialize_core_to_adoc,
+               [handle, core_json, bytesize(core_json), out_len])
+      end
+
       def engine_convert_asciidoc_to_markdown(handle, input)
         output(@engine_convert_asciidoc_to_markdown,
                [handle, input, bytesize(input), out_len])
@@ -147,6 +158,12 @@ module Ceradoc
 
       def to_adoc(artifact_json, input)
         with_engine(artifact_json) { |handle| engine_to_adoc(handle, input) }
+      end
+
+      def serialize_core_to_adoc(artifact_json, core_json)
+        with_engine(artifact_json) do |handle|
+          engine_serialize_core_to_adoc(handle, core_json)
+        end
       end
 
       def convert_asciidoc_to_markdown(artifact_json, input)
@@ -277,6 +294,10 @@ module Ceradoc
         extension!.to_adoc(artifact_json, input)
       end
 
+      def serialize_core_to_adoc(artifact_json, core_json)
+        extension!.serialize_core_to_adoc(artifact_json, core_json)
+      end
+
       def convert_asciidoc_to_markdown(artifact_json, input)
         extension!.convert_asciidoc_to_markdown(artifact_json, input)
       end
@@ -358,6 +379,10 @@ module Ceradoc
 
       def to_adoc(input)
         @extension.engine_to_adoc(open_handle!, input)
+      end
+
+      def serialize_core_to_adoc(core_json)
+        @extension.engine_serialize_core_to_adoc(open_handle!, core_json)
       end
 
       def convert_asciidoc_to_markdown(input)

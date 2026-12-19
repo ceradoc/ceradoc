@@ -97,11 +97,11 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     with_engine(artifact) do |engine|
       failures = files.filter_map do |json_path|
         input = File.read(json_path.sub(/\.json\z/, '.input'))
-        expected = Ceradoc.serialize(
-          Ceradoc.parse(input, format: :asciidoc), to: :asciidoc
-        )
+        core = Ceradoc.parse(input, format: :asciidoc)
+        expected = Ceradoc::AsciiDoc.serialize(core, {}, native: false)
         actual = engine.to_adoc(input)
-        json_path unless actual == expected
+        core_json_actual = engine.serialize_core_to_adoc(core.to_json)
+        json_path unless actual == expected && core_json_actual == expected
       end
       expect(failures).to be_empty, failures.first(5).join("\n")
     end
