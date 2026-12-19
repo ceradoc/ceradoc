@@ -18,12 +18,12 @@
 # tolerant encoder matches Ruby's own to_json byte-for-byte on every vector
 # where to_json succeeds (176/176), and emits the same wire shape otherwise.
 
-require "json"
-require "ceradoc"
+require 'json'
+require 'ceradoc'
 
 FIXTURE_DIR = __dir__
-REPO_ROOT = File.expand_path("../../../..", __dir__)
-VECTOR_ROOT = File.join(REPO_ROOT, "roundtrip/vectors/markdown")
+REPO_ROOT = File.expand_path('../../../..', __dir__)
+VECTOR_ROOT = File.join(REPO_ROOT, 'roundtrip/vectors/markdown')
 
 def encode_markdown_wire(value)
   case value
@@ -32,7 +32,7 @@ def encode_markdown_wire(value)
   when Array
     value.map { |item| encode_markdown_wire(item) }
   when Ceradoc::Markdown::Base
-    out = { "model" => value.class.name.to_s.split("::").last }
+    out = { 'model' => value.class.name.to_s.split('::').last }
     value.class.attributes.each_key do |name|
       next if name == :model_type
 
@@ -49,32 +49,32 @@ end
 
 def vector_paths(subdir)
   root = File.join(VECTOR_ROOT, subdir)
-  Dir.glob(File.join(root, "**", "*.json"))
+  Dir.glob(File.join(root, '**', '*.json'))
      .map { |path| path.delete_prefix("#{root}/") }
      .sort
 end
 
 serialized = {}
-vector_paths("format-model").each do |rel|
-  input = File.read(File.join(VECTOR_ROOT, "format-model", rel.sub(/\.json\z/, ".input")))
+vector_paths('format-model').each do |rel|
+  input = File.read(File.join(VECTOR_ROOT, 'format-model', rel.sub(/\.json\z/, '.input')))
   model = Ceradoc::Markdown.parse(input)
   serialized[rel] = Ceradoc::Markdown.serialize(model)
 end
 
 from_core = {}
-vector_paths("hub").each do |rel|
-  input = File.read(File.join(VECTOR_ROOT, "hub", rel.sub(/\.json\z/, ".input")))
+vector_paths('hub').each do |rel|
+  input = File.read(File.join(VECTOR_ROOT, 'hub', rel.sub(/\.json\z/, '.input')))
   core = Ceradoc.parse(input, format: :markdown)
   transformed = Ceradoc::Markdown::Transform::FromCoreModel.transform(core)
   from_core[rel] = encode_markdown_wire(transformed)
 end
 
 File.write(
-  File.join(FIXTURE_DIR, "markdown_serialized.json"),
+  File.join(FIXTURE_DIR, 'markdown_serialized.json'),
   "#{JSON.pretty_generate(serialized)}\n"
 )
 File.write(
-  File.join(FIXTURE_DIR, "markdown_from_core.json"),
+  File.join(FIXTURE_DIR, 'markdown_from_core.json'),
   "#{JSON.pretty_generate(from_core)}\n"
 )
 
