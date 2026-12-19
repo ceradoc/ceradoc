@@ -17,7 +17,7 @@ module Ceradoc
     # new verbatim block type means overriding +prose?+ on it, not editing
     # a list here. The visitor is closed for that change.
     #
-    # Dispatch is class-based (no +respond_to?+ duck-typing). Unrecognized
+    # Dispatch is class-based (no duck-typing). Unrecognized
     # classes are returned unchanged — the visitor is closed by design.
     class Visitor
       # Structural/container classes that own a child collection. Each

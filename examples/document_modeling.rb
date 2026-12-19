@@ -191,8 +191,10 @@ doc = Ceradoc.parse(input)
 puts 'Block types in document:'
 doc.sections.first.blocks.each do |block|
   puts "  - #{block.class.name}"
-  puts "    Lines: #{block.lines.size}" if block.respond_to?(:lines)
-  puts "    Content: #{block.content}" if block.respond_to?(:content)
+  next unless block.is_a?(Lutaml::Model::Serializable)
+
+  puts "    Lines: #{block.lines.size}" if block.class.attributes.key?(:lines)
+  puts "    Content: #{block.content}" if block.class.attributes.key?(:content)
 end
 puts
 

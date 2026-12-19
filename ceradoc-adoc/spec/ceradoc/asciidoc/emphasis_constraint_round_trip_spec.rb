@@ -31,7 +31,7 @@ RSpec.describe 'emphasis constraint round-trip' do
 
       if node.is_a?(Ceradoc::CoreModel::InlineElement)
         bold = node
-      elsif node.respond_to?(:children) && depth < 5
+      elsif node.is_a?(Ceradoc::CoreModel::HasChildren) && depth < 5
         Array(node.children).each { |c| walker.call(c, depth + 1) }
       end
     end

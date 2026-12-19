@@ -18,7 +18,7 @@ RSpec.describe 'Markdown inline links' do
 
       if node.is_a?(Ceradoc::CoreModel::ParagraphBlock)
         para = node
-      elsif node.respond_to?(:children) && depth < 4
+      elsif node.is_a?(Ceradoc::CoreModel::HasChildren) && depth < 4
         Array(node.children).each { |c| walker.call(c, depth + 1) }
       end
     end

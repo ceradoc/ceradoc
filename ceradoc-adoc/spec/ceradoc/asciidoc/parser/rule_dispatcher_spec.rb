@@ -19,13 +19,13 @@ RSpec.describe Ceradoc::AsciiDoc::Parser::RuleDispatcher do
 
     it 'defines the alias_dispatch_* pattern for parameterized rules' do
       parser = parser_class.new
-      expect(parser.respond_to?(:alias_dispatch_section)).to be(true)
+      expect(parser.class.method_defined?(:alias_dispatch_section)).to be(true)
     end
 
     it 'does not alias parameterless rules under the dispatch name' do
       # block(n_deep=3) is parameterized → wrapped via wrap_dispatch
       parser = parser_class.new
-      expect(parser.respond_to?(:alias_dispatch_block)).to be(true)
+      expect(parser.class.method_defined?(:alias_dispatch_block)).to be(true)
     end
   end
 

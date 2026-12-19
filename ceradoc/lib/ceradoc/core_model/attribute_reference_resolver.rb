@@ -132,8 +132,8 @@ module Ceradoc
         # Capability check: nodes that include ChildrenContent expose a
         # `content` attribute alongside `children`. We resolve attribute
         # references only when content is a String (plain-text inline
-        # content). Using is_a?(ChildrenContent) instead of
-        # respond_to?(:content) catches type drift early: if a node
+        # content). Using is_a?(ChildrenContent) rather than a duck-typed
+        # content check catches type drift early: if a node
         # acquires string content without including ChildrenContent,
         # this method returns false (no resolution) rather than
         # silently resolving on a mis-typed node.
