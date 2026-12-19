@@ -50,12 +50,30 @@ module Ceradoc
       #
       # @param text [String] AsciiDoc content to parse
       # @return [Ceradoc::AsciiDoc::Model::Document] Parsed document model
-      def parse(text)
+      def parse(text, native: true)
+        native_document = native_parse_document(text) if native
+        return native_document if native_document
+
         split = Parser::FrontmatterParser.call(text)
         ast = Ceradoc::AsciiDoc::Parser::Base.parse(split.body)
         doc = Ceradoc::AsciiDoc::Transformer.transform(ast)
         doc.frontmatter = split.frontmatter if split.frontmatter?
         doc
+      end
+
+      # The shared-engine parse lane (#543): when the native binding is
+      # available the Rust engine parses the document and the materializer
+      # rebuilds the Ruby model tree from the wire attributes; any native
+      # failure falls back to the pure-Ruby lane. `CERADOC_NATIVE=0`
+      # disables it.
+      def native_parse_document(text)
+        return nil if ENV['CERADOC_NATIVE'] == '0'
+        return nil unless Native.available?
+
+        engine = Native::Engine.shared(Parser::GrammarBackend::ARTIFACT_PATH)
+        Native::Materializer.from_json('adoc', engine.parse_document(text))
+      rescue StandardError
+        nil
       end
 
       # Parse AsciiDoc text and convert to CoreModel

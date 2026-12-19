@@ -44,7 +44,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     with_engine(artifact) do |engine|
       failures = files.filter_map do |json_path|
         input = File.read(json_path.sub(/\.json\z/, '.input'))
-        expected = JSON.parse(Ceradoc::AsciiDoc.parse(input).to_json)
+        expected = JSON.parse(Ceradoc::AsciiDoc.parse(input, native: false).to_json)
         actual = JSON.parse(engine.parse_document(input))
         json_path unless actual == expected
       end
@@ -60,7 +60,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     with_engine(artifact) do |engine|
       files.each do |json_path|
         input = File.read(json_path.sub(/\.json\z/, '.input'))
-        expected = Ceradoc::AsciiDoc.parse(input)
+        expected = Ceradoc::AsciiDoc.parse(input, native: false)
         actual = engine.parse_document(input, Ceradoc::AsciiDoc::Model::Document)
         failures << json_path unless actual.is_a?(Ceradoc::AsciiDoc::Model::Document)
         failures << "#{json_path} (serialization)" unless actual.to_adoc == expected.to_adoc
@@ -75,7 +75,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     with_engine(artifact) do |engine|
       raw = engine.parse_shape('document', input)
       actual = JSON.parse(engine.inflate(raw))
-      expected = JSON.parse(Ceradoc::AsciiDoc.parse(input).to_json)
+      expected = JSON.parse(Ceradoc::AsciiDoc.parse(input, native: false).to_json)
 
       expect(actual).to eq(expected)
       expect(raw).to include('document')
@@ -115,7 +115,30 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
   end
 
   it 'releases handles back to zero' do
-    with_engine(artifact) { |_engine| expect(Ceradoc::Native.engine_count).to eq(1) }
-    expect(Ceradoc::Native.engine_count).to eq(0)
+    before = Ceradoc::Native.engine_count
+    with_engine(artifact) do |_engine|
+      expect(Ceradoc::Native.engine_count).to eq(before + 1)
+    end
+    expect(Ceradoc::Native.engine_count).to eq(before)
+  end
+
+  it 'materializes byte-identical model trees through the wire materializer' do
+    with_engine(artifact) do |engine|
+      files = vector_files(vectors_root)
+      mismatches = files.filter_map do |json_path|
+        input = File.read(json_path.sub(/\.json\z/, '.input'))
+        expected = Ceradoc::AsciiDoc.parse(input, native: false)
+        actual = Ceradoc::Native::Materializer.from_json('adoc', engine.parse_document(input))
+        json_path unless actual.to_json == expected.to_json
+      end
+      expect(mismatches).to be_empty, mismatches.first(5).join("\n")
+    end
+  end
+
+  it 'routes the default AsciiDoc parse lane through the native engine' do
+    input = "= Title\n\nhello *world*\n"
+    parsed = Ceradoc::AsciiDoc.parse(input)
+    expect(parsed.class).to eq(Ceradoc::AsciiDoc::Model::Document)
+    expect(parsed.to_json).to eq(Ceradoc::AsciiDoc.parse(input, native: false).to_json)
   end
 end
