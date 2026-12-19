@@ -11,6 +11,7 @@ on:
       - 'ceradoc/lib/**'
       - 'ceradoc/lib/ceradoc/html/**'
       - 'ceradoc/spec/**'
+      - 'rust/ceradoc-rs/**'
       - '.github/workflows/performance.yml'
 
 permissions:
@@ -85,6 +86,20 @@ jobs:
           name: benchmark-results-${{ matrix.ruby }}
           path: benchmark_results/
           retention-days: 30
+
+  rust-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - name: Rust engine performance smoke gate
+        run: cargo test --manifest-path rust/ceradoc-rs/Cargo.toml --release --test perf_gate -- --nocapture
+        env:
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
 
   # Optional: Compare against baseline from main branch
   compare-baseline:
