@@ -21,6 +21,9 @@ pub mod yaml;
 pub mod compile;
 pub mod hooks;
 mod markdown_hooks;
+mod md_entities;
+mod md_inflate;
+pub mod md_parse;
 pub mod md_serializer;
 pub mod md_transform;
 pub mod models_gen;
@@ -39,6 +42,12 @@ pub use md_transform::{md_from_core, md_to_core};
 use serde_json::Value;
 
 pub type Error = String;
+
+/// Parse Markdown input into the format-model wire JSON (standalone
+/// form of `Engine::parse_markdown`).
+pub fn parse_markdown(input: &str) -> Result<Value, Error> {
+    md_inflate::parse_markdown_model(input)
+}
 
 /// Parse `input` from the artifact's named entry and inflate the raw
 /// capture tree through the embedded model-bindings table.
@@ -194,6 +203,14 @@ impl Engine {
         let mut value = self.inflate(&raw)?;
         attach_frontmatter(&mut value, entry, frontmatter);
         Ok(value)
+    }
+
+    /// Parse Markdown input into the format-model wire JSON (the Rust
+    /// counterpart of Ruby `Ceradoc::Markdown.parse(input).to_json`).
+    /// The Markdown grammar does not use the bound artifact; the method
+    /// ignores `self` and runs the crate's dedicated Markdown parser.
+    pub fn parse_markdown(&self, input: &str) -> Result<Value, Error> {
+        md_inflate::parse_markdown_model(input)
     }
 
     /// Parse AsciiDoc input from the `document` entry and transform the
