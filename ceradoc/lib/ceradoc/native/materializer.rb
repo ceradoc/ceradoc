@@ -27,6 +27,19 @@ module Ceradoc
         'core' => ['Ceradoc::CoreModel', 'type'].freeze
       }.freeze
 
+      # Reference edge option subclasses live under Ceradoc::Reference::Edge
+      # (core wire `type` discriminator) rather than Ceradoc::CoreModel.
+      REFERENCE_TYPES = {
+        'NavigationOptions' => 'Ceradoc::Reference::Edge::NavigationOptions',
+        'CitationOptions' => 'Ceradoc::Reference::Edge::CitationOptions',
+        'LinkOptions' => 'Ceradoc::Reference::Edge::LinkOptions',
+        'IncludeOptions' => 'Ceradoc::Reference::Edge::IncludeOptions',
+        'ImageRefOptions' => 'Ceradoc::Reference::Edge::ImageRefOptions',
+        'FootnoteRefOptions' => 'Ceradoc::Reference::Edge::FootnoteRefOptions',
+        'FrontmatterValue' => 'Ceradoc::CoreModel::FrontmatterBlock::FrontmatterValue',
+        'FrontmatterEntry' => 'Ceradoc::CoreModel::FrontmatterBlock::FrontmatterEntry'
+      }.freeze
+
       module_function
 
       # Parse wire JSON text and materialize the model tree for +layer+.
@@ -53,15 +66,32 @@ module Ceradoc
 
             attrs[attribute.to_sym] = build(layer, item)
           end
-          resolve(root, type).new(**attrs)
+          resolve_for(root, type, value).new(**attrs)
         else
           value
         end
       end
 
+      def resolve_for(root, type, value)
+        # The wire name "IncludeOptions" is shared: the CoreModel include
+        # options carry the selector fields directly, while the Reference
+        # edge wrapper nests them under `include_options`.
+        if root == 'Ceradoc::CoreModel' && type == 'IncludeOptions' &&
+           value.is_a?(Hash) && !value.key?('include_options')
+          return resolve('Ceradoc::CoreModel', '__CoreIncludeOptions')
+        end
+
+        resolve(root, type)
+      end
+
       def resolve(root, type)
+        path = if type == '__CoreIncludeOptions'
+                 'Ceradoc::CoreModel::IncludeOptions'
+               else
+                 REFERENCE_TYPES.fetch(type) { "#{root}::#{type}" }
+               end
         @classes ||= {}
-        @classes[[root, type]] ||= Object.const_get("#{root}::#{type}")
+        @classes[path] ||= Object.const_get(path)
       end
     end
   end

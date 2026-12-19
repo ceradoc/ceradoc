@@ -68,6 +68,7 @@ version = "0.1.0"
 dependencies = [
  "parsanol",
  "pyo3",
+ "regex",
  "serde",
  "serde_json",
  "sha2",

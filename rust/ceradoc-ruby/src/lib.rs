@@ -145,6 +145,23 @@ fn ruby_engine_parse_document(handle: u64, input: String) -> Result<String, Erro
     .map_err(runtime_error)
 }
 
+fn ruby_engine_parse_to_core(handle: u64, input: String) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        let value = engine.parse_to_core(&input)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_parse_to_core(artifact_json: String, input: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let engine = Engine::new(&artifact_json)?;
+        let value = engine.parse_to_core(&input)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
 fn ruby_engine_parse_shape(handle: u64, entry: String, input: String) -> Result<String, Error> {
     with_engine(handle, move |engine| {
         let value = engine.parse_shape(&entry, &input)?;
@@ -202,6 +219,11 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
         "engine_parse_document",
         function!(ruby_engine_parse_document, 2),
     )?;
+    module.define_module_function(
+        "engine_parse_to_core",
+        function!(ruby_engine_parse_to_core, 2),
+    )?;
+    module.define_module_function("parse_to_core", function!(ruby_parse_to_core, 2))?;
     module.define_module_function(
         "engine_parse_shape",
         function!(ruby_engine_parse_shape, 3),
