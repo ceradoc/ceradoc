@@ -13,6 +13,7 @@ module Ceradoc
   # compiled artifact and its bindings table live in Rust, addressed
   # from Ruby by an integer handle.
   module Native
+    autoload :Materializer, "#{__dir__}/native/materializer"
     EXTENSION_PATH = 'ceradoc/native/ceradoc_native'
     FFI_LIBRARY_NAME = 'libceradoc_rs'
     FFI_ENV = 'CERADOC_NATIVE_FFI_LIB'
@@ -190,6 +191,10 @@ module Ceradoc
         model_class ? model_class.from_json(json) : json
       end
 
+      def parse_document_model(artifact_json, input, layer: 'adoc')
+        Materializer.from_json(layer, extension!.parse_document(artifact_json, input))
+      end
+
       def parse_shape(artifact_json, entry, input)
         extension!.parse_shape(artifact_json, entry, input)
       end
@@ -229,6 +234,15 @@ module Ceradoc
     # Handle-backed engine: one compiled artifact loaded in Rust, reused
     # across parses through an integer handle.
     class Engine
+      class << self
+        # One process-wide handle per artifact path (used by the default
+        # AsciiDoc parse lane). The handle lives for the process lifetime.
+        def shared(artifact_path)
+          @shared ||= {}
+          @shared[artifact_path] ||= new(File.read(artifact_path))
+        end
+      end
+
       def initialize(artifact_json)
         ext = Native.extension
         raise LoadError, 'ceradoc native extension is not built' unless ext
@@ -242,6 +256,10 @@ module Ceradoc
       def parse_document(input, model_class = nil)
         json = @extension.engine_parse_document(open_handle!, input)
         model_class ? model_class.from_json(json) : json
+      end
+
+      def parse_document_model(input, layer: 'adoc')
+        Materializer.from_json(layer, @extension.engine_parse_document(open_handle!, input))
       end
 
       def parse_shape(entry, input)

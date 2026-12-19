@@ -65,3 +65,6 @@ jobs:
         env:
           CERADOC_NATIVE_BACKEND: ffi
         run: REQUIRE_NATIVE=1 bundle exec rspec spec/ceradoc/native_shadow_spec.rb --format progress
+      - name: AsciiDoc suite on the native default parse lane
+        working-directory: ceradoc-adoc
+        run: bundle exec rspec --format progress
