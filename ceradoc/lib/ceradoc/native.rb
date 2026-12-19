@@ -73,6 +73,16 @@ module Ceradoc
                               [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
                               Fiddle::TYPE_VOIDP)
+        @engine_to_adoc = ffi(library, 'ceradoc_rs_engine_to_adoc',
+                              [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+                               Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+                              Fiddle::TYPE_VOIDP)
+        @engine_convert_asciidoc_to_markdown = ffi(
+          library, 'ceradoc_rs_engine_convert_asciidoc_to_markdown',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+          Fiddle::TYPE_VOIDP
+        )
         @compile_artifact = ffi(library, 'ceradoc_rs_compile_artifact',
                                 [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                  Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
@@ -118,12 +128,31 @@ module Ceradoc
                [handle, raw_json, bytesize(raw_json), out_len])
       end
 
+      def engine_to_adoc(handle, input)
+        output(@engine_to_adoc, [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_convert_asciidoc_to_markdown(handle, input)
+        output(@engine_convert_asciidoc_to_markdown,
+               [handle, input, bytesize(input), out_len])
+      end
+
       def parse_document(artifact_json, input)
         with_engine(artifact_json) { |handle| engine_parse_document(handle, input) }
       end
 
       def parse_to_core(artifact_json, input)
         with_engine(artifact_json) { |handle| engine_parse_to_core(handle, input) }
+      end
+
+      def to_adoc(artifact_json, input)
+        with_engine(artifact_json) { |handle| engine_to_adoc(handle, input) }
+      end
+
+      def convert_asciidoc_to_markdown(artifact_json, input)
+        with_engine(artifact_json) do |handle|
+          engine_convert_asciidoc_to_markdown(handle, input)
+        end
       end
 
       def parse_shape(artifact_json, entry, input)
@@ -216,6 +245,42 @@ module Ceradoc
         Materializer.from_json('core', parse_to_core(artifact_json, input))
       end
 
+      CONVERTERS = {
+        %i[asciidoc markdown] => :convert_asciidoc_to_markdown,
+        %i[adoc markdown] => :convert_asciidoc_to_markdown,
+        %i[asciidoc asciidoc] => :to_adoc,
+        %i[adoc adoc] => :to_adoc
+      }.freeze
+
+      # Bytes-in -> bytes-out conversion fast path (#543): the engine
+      # parses, transforms and serializes the document in Rust with no
+      # Ruby model objects materialized. Returns nil when the pair is not
+      # supported by the native converter.
+      def convert(text, from:, to:, artifact_json: nil)
+        target = CONVERTERS[[from.to_sym, to.to_sym]]
+        return nil unless target
+        return nil unless available?
+
+        artifact = artifact_json || shared_artifact_json
+        @convert_engines ||= {}
+        engine = (@convert_engines[artifact] ||= Engine.new(artifact))
+        engine.public_send(target, text)
+      end
+
+      def shared_artifact_json
+        @shared_artifact_json ||= File.read(
+          File.expand_path('../../grammar/ceradoc-adoc.artifact.json', __dir__)
+        )
+      end
+
+      def to_adoc(artifact_json, input)
+        extension!.to_adoc(artifact_json, input)
+      end
+
+      def convert_asciidoc_to_markdown(artifact_json, input)
+        extension!.convert_asciidoc_to_markdown(artifact_json, input)
+      end
+
       def parse_shape(artifact_json, entry, input)
         extension!.parse_shape(artifact_json, entry, input)
       end
@@ -289,6 +354,14 @@ module Ceradoc
 
       def parse_to_core_model(input)
         Materializer.from_json('core', parse_to_core(input))
+      end
+
+      def to_adoc(input)
+        @extension.engine_to_adoc(open_handle!, input)
+      end
+
+      def convert_asciidoc_to_markdown(input)
+        @extension.engine_convert_asciidoc_to_markdown(open_handle!, input)
       end
 
       def parse_shape(entry, input)

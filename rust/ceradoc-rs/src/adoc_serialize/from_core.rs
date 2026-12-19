@@ -1907,7 +1907,7 @@ fn fm_value_from(v: &Value) -> FmVal {
     }
 }
 
-fn core_frontmatter_to_yaml(block: &Value) -> Result<String, String> {
+pub(crate) fn core_frontmatter_to_yaml(block: &Value) -> Result<String, String> {
     let mut entries: Vec<(String, FmVal)> = Vec::new();
     if let Some(schema) = get(block, "schema") {
         if ruby_truthy(schema) {

@@ -127,9 +127,14 @@ module Ceradoc
         ).call(document)
       end
 
-      def convert(text, from:, to:, **)
+      def convert(text, from:, to:, **options)
+        if options.empty? && Hooks.list.none?
+          fast = Native.convert(text, from: from, to: to)
+          return fast if fast
+        end
+
         core = parse(text, format: from)
-        serialize(core, to: to, **)
+        serialize(core, to: to, **options)
       end
 
       def to_core(model)
