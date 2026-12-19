@@ -11,10 +11,10 @@ $LOAD_PATH.unshift 'ceradoc/lib'
 require 'ceradoc'
 
 root = File.expand_path('../../../../roundtrip/vectors/asciidoc/hub', __dir__)
-vectors = Dir.glob(File.join(root, '**/*.json')).sort
+vectors = Dir.glob(File.join(root, '**/*.json'))
 out = vectors.to_h do |json_path|
   rel = json_path.delete_prefix("#{root}/").delete_suffix('.json')
-  input_path = json_path.delete_suffix('.json') + '.input'
+  input_path = "#{json_path.delete_suffix('.json')}.input"
   expected = Ceradoc.convert(File.read(input_path), from: :asciidoc, to: :markdown)
   [rel, expected]
 end

@@ -81,7 +81,7 @@ def encode_value(value)
 end
 
 def vectors(root, ext)
-  Dir["#{root}/**/*#{ext}"].sort.map do |path|
+  Dir["#{root}/**/*#{ext}"].map do |path|
     [path.delete_prefix("#{root}/").delete_suffix(ext), path]
   end
 end
