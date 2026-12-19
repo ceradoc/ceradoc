@@ -6,7 +6,7 @@ require 'spec_helper'
 # This spec enforces it at the lib/ level for ceradoc-mirror so future
 # commits don't silently reintroduce it.
 RSpec.describe 'no respond_to? type-dispatch in lib/' do
-  let(:lib_dir) { File.expand_path('../../../lib/ceradoc/mirror', __dir__) }
+  let(:lib_dir) { File.expand_path('../../../../ceradoc/lib/ceradoc/mirror', __dir__) }
 
   it 'ceradoc-mirror lib never uses respond_to?' do
     files = Dir.glob("#{lib_dir}/**/*.rb")

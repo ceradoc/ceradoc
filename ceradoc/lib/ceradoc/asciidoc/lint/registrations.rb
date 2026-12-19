@@ -20,8 +20,7 @@ module Ceradoc
         end
 
         def title_text(section)
-          title = section.title
-          title.respond_to?(:content) ? title.content : title.to_s
+          section.title.to_s
         end
 
         def section_id(section)
