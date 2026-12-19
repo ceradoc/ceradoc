@@ -20,6 +20,8 @@ pub mod yaml;
 pub mod compile;
 pub mod hooks;
 mod markdown_hooks;
+pub mod md_serializer;
+pub mod md_transform;
 pub mod models_gen;
 #[cfg(feature = "python")]
 pub mod python;
@@ -30,6 +32,8 @@ pub mod wire;
 pub use artifact::{load_artifact, ModelBindings};
 pub use bindings::{Binding, Inflater, Via};
 pub use compile::{compile_artifact, embed_model_bindings, seal_artifact};
+pub use md_serializer::serialize_md_model;
+pub use md_transform::{md_from_core, md_to_core};
 
 use serde_json::Value;
 
