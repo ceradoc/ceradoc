@@ -1,0 +1,212 @@
+//! Ruby native binding for the ceradoc-rs engine (#543).
+//!
+//! Exposes the Rust engine to Ruby through magnus/rb-sys: a stateless
+//! parse/inflate/compile surface plus handle-backed `Engine` handles
+//! (compiled artifacts kept in Rust, addressed by an integer handle from
+//! Ruby). Engine calls release the GVL so Ruby threads can run while the
+//! parse executes.
+
+use std::collections::HashMap;
+use std::ffi::c_void;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex, OnceLock};
+
+use magnus::{function, Error, Ruby};
+use serde_json::Value;
+
+type Engine = ceradoc_rs::Engine;
+
+extern "C" {
+    fn rb_thread_call_without_gvl(
+        func: *const c_void,
+        data1: *mut c_void,
+        ubf: *const c_void,
+        data2: *mut c_void,
+    ) -> *mut c_void;
+    fn rb_ext_ractor_safe(flag: bool);
+}
+
+/// Run a closure with the Ruby GVL released (CRuby only; the extension
+/// is only built for CRuby).
+fn without_gvl<F, R>(func: F) -> R
+where
+    F: FnOnce() -> R,
+{
+    struct Job<F: FnOnce() -> R, R> {
+        func: Option<F>,
+        result: Option<R>,
+    }
+
+    extern "C" fn trampoline<F: FnOnce() -> R, R>(data: *mut c_void) -> *mut c_void {
+        let job = unsafe { &mut *(data as *mut Job<F, R>) };
+        if let Some(func) = job.func.take() {
+            job.result = Some(func());
+        }
+        data
+    }
+
+    let mut job = Job {
+        func: Some(func),
+        result: None,
+    };
+    unsafe {
+        rb_thread_call_without_gvl(
+            trampoline::<F, R> as *const c_void,
+            &mut job as *mut Job<F, R> as *mut c_void,
+            std::ptr::null(),
+            std::ptr::null_mut(),
+        );
+    }
+    job.result.expect("without_gvl job did not run")
+}
+
+static ENGINES: OnceLock<Mutex<HashMap<u64, Arc<Engine>>>> = OnceLock::new();
+static NEXT_HANDLE: AtomicU64 = AtomicU64::new(1);
+
+fn engines() -> &'static Mutex<HashMap<u64, Arc<Engine>>> {
+    ENGINES.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn runtime_error(message: impl Into<String>) -> Error {
+    let ruby = Ruby::get().expect("Ruby is initialized");
+    Error::new(ruby.exception_runtime_error(), message.into())
+}
+
+fn json_text(value: &Value) -> Result<String, String> {
+    serde_json::to_string(value).map_err(|e| format!("json: {e}"))
+}
+
+fn lookup(handle: u64) -> Result<Arc<Engine>, String> {
+    engines()
+        .lock()
+        .map_err(|_| "engine registry poisoned".to_string())?
+        .get(&handle)
+        .cloned()
+        .ok_or_else(|| format!("unknown engine handle {handle}"))
+}
+
+fn with_engine<T>(
+    handle: u64,
+    func: impl FnOnce(&Engine) -> Result<T, String> + Send,
+) -> Result<T, String>
+where
+    T: Send,
+{
+    let engine = lookup(handle)?;
+    without_gvl(move || func(&engine))
+}
+
+fn register_engine(artifact_json: &str) -> Result<u64, String> {
+    let text = artifact_json.to_string();
+    let engine = without_gvl(move || Engine::new(&text))?;
+    let handle = NEXT_HANDLE.fetch_add(1, Ordering::SeqCst);
+    engines()
+        .lock()
+        .map_err(|_| "engine registry poisoned".to_string())?
+        .insert(handle, Arc::new(engine));
+    Ok(handle)
+}
+
+fn ruby_register_engine(artifact_json: String) -> Result<u64, Error> {
+    register_engine(&artifact_json).map_err(runtime_error)
+}
+
+fn ruby_release_engine(handle: u64) -> Result<bool, Error> {
+    let removed = engines()
+        .lock()
+        .map_err(|_| runtime_error("engine registry poisoned"))?
+        .remove(&handle)
+        .is_some();
+    Ok(removed)
+}
+
+fn ruby_engine_count() -> Result<u64, Error> {
+    let count = engines()
+        .lock()
+        .map_err(|_| runtime_error("engine registry poisoned"))?
+        .len() as u64;
+    Ok(count)
+}
+
+fn ruby_parse_document(artifact_json: String, input: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let engine = Engine::new(&artifact_json)?;
+        let value = engine.parse("document", &input)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_engine_parse_document(handle: u64, input: String) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        let value = engine.parse("document", &input)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_engine_parse_shape(handle: u64, entry: String, input: String) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        let value = engine.parse_shape(&entry, &input)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_parse_shape(
+    artifact_json: String,
+    entry: String,
+    input: String,
+) -> Result<String, Error> {
+    without_gvl(move || {
+        let value = ceradoc_rs::parse_shape(&artifact_json, &entry, &input)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_engine_inflate(handle: u64, raw_json: String) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        let raw: Value = serde_json::from_str(&raw_json).map_err(|e| format!("raw json: {e}"))?;
+        let value = engine.inflate(&raw)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_compile_artifact(source: String, bindings_json: Option<String>) -> Result<String, Error> {
+    without_gvl(move || {
+        let bindings = match bindings_json.as_deref() {
+            Some(text) => Some(
+                serde_json::from_str::<Value>(text)
+                    .map_err(|e| format!("bindings json: {e}"))?,
+            ),
+            None => None,
+        };
+        ceradoc_rs::compile_artifact(&source, bindings.as_ref())
+    })
+    .map_err(runtime_error)
+}
+
+#[magnus::init]
+fn init(ruby: &Ruby) -> Result<(), Error> {
+    unsafe { rb_ext_ractor_safe(true) };
+
+    let module = ruby.define_module("CeradocNative")?;
+    module.define_module_function("register_engine", function!(ruby_register_engine, 1))?;
+    module.define_module_function("release_engine", function!(ruby_release_engine, 1))?;
+    module.define_module_function("engine_count", function!(ruby_engine_count, 0))?;
+    module.define_module_function("parse_document", function!(ruby_parse_document, 2))?;
+    module.define_module_function("parse_shape", function!(ruby_parse_shape, 3))?;
+    module.define_module_function(
+        "engine_parse_document",
+        function!(ruby_engine_parse_document, 2),
+    )?;
+    module.define_module_function(
+        "engine_parse_shape",
+        function!(ruby_engine_parse_shape, 3),
+    )?;
+    module.define_module_function("engine_inflate", function!(ruby_engine_inflate, 2))?;
+    module.define_module_function("compile_artifact", function!(ruby_compile_artifact, 2))?;
+    Ok(())
+}

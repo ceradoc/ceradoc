@@ -124,6 +124,27 @@ namespace :release do
   task all: GEMS.map { |g| "release:#{task_name(g)}" }
 end
 
+namespace :native do
+  desc 'Build the Ruby native extension and install it into the ceradoc gem'
+  task :build do
+    require 'rbconfig'
+    require 'fileutils'
+    dir = File.expand_path('rust/ceradoc-ruby', __dir__)
+    Dir.chdir(dir) { sh 'cargo build --release' }
+    lib = case RbConfig::CONFIG['host_os']
+          when /darwin/ then 'libceradoc_native.dylib'
+          when /mswin|mingw/ then 'ceradoc_native.dll'
+          else 'libceradoc_native.so'
+          end
+    src = File.join(dir, 'target', 'release', lib)
+    dest_dir = File.expand_path('ceradoc/lib/ceradoc/native', __dir__)
+    FileUtils.mkdir_p(dest_dir)
+    dest = File.join(dest_dir, "ceradoc_native.#{RbConfig::CONFIG['DLEXT']}")
+    FileUtils.cp(src, dest)
+    puts "installed #{dest}"
+  end
+end
+
 # --- Defaults ---
 
 task default: 'spec:all'
