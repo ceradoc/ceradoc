@@ -51,6 +51,11 @@ module Ceradoc
 
       verbose_log "Converting #{file} (#{source_format}) to #{target_format}"
 
+      if (fast = native_convert_result(file, source_format, target_format))
+        write_output(fast, options[:output])
+        return
+      end
+
       doc = Ceradoc.parse_file(file, format: source_format)
       doc = resolve_includes!(doc, file) if options[:resolve_includes]
 
@@ -365,6 +370,23 @@ module Ceradoc
 
         opts[key] = SYMBOL_OPTIONS.include?(key) ? value.to_sym : value
       end
+    end
+
+    # Bytes-in -> bytes-out fast path for the supported Rust converter
+    # pairs (#544): plain AsciiDoc inputs without include/image/resolve
+    # options convert through the shared engine without Ruby model
+    # objects. Nil falls back to the normal parse + serialize pipeline.
+    def native_convert_result(file, source_format, target_format)
+      return nil if options[:resolve_includes]
+      return nil unless source_format == :asciidoc
+      return nil unless %i[markdown asciidoc].include?(target_format)
+      return nil unless File.exist?(file)
+      return nil unless Ceradoc::Hooks.list.none?
+
+      text = File.read(file)
+      return nil if text.match?(/^(?:include|embed)::/m)
+
+      Ceradoc::Native.convert(text, from: source_format, to: target_format)
     end
 
     def resolve_includes!(doc, source_file)
