@@ -12,6 +12,8 @@
 
 pub mod artifact;
 pub mod bindings;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod capi;
 pub mod compile;
 pub mod hooks;
 mod markdown_hooks;

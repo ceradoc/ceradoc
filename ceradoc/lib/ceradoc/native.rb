@@ -1,27 +1,184 @@
 # frozen_string_literal: true
 
 module Ceradoc
-  # Ruby facade over the ceradoc-rs native extension (#543).
+  # Ruby facade over the ceradoc-rs native binding (#543).
   #
-  # The extension is optional: when it is not built (or the engine does
-  # not support the current platform) `available?` is false and callers
-  # keep using the pure-Ruby lane. The shadow lane compares the native
-  # parse against the Ruby parse over the sealed vectors; `Engine` is the
-  # handle-backed entry point — the compiled artifact and its bindings
-  # table live in Rust, addressed from Ruby by an integer handle.
+  # Two backends implement the same extension surface:
+  # - the magnus/rb-sys extension (`CeradocNative`, preferred when built);
+  # - a C ABI fallback loaded through Ruby's stdlib Fiddle, backed by the
+  #   `ceradoc-rs` cdylib (`libceradoc_rs`).
+  #
+  # When neither is available `available?` is false and callers keep the
+  # pure-Ruby lane. `Engine` is the handle-backed entry point — the
+  # compiled artifact and its bindings table live in Rust, addressed
+  # from Ruby by an integer handle.
   module Native
     EXTENSION_PATH = 'ceradoc/native/ceradoc_native'
+    FFI_LIBRARY_NAME = 'libceradoc_rs'
+    FFI_ENV = 'CERADOC_NATIVE_FFI_LIB'
+
+    # Fiddle-backed C ABI backend (the FFI fallback tier).
+    class Ffi
+      def self.library_path
+        return ENV.fetch(FFI_ENV) if ENV[FFI_ENV]
+
+        dir = File.expand_path('native', __dir__)
+        exts = case RbConfig::CONFIG['host_os']
+               when /darwin/ then %w[dylib bundle]
+               when /mswin|mingw/ then %w[dll]
+               else %w[so]
+               end
+        candidates = exts.flat_map do |ext|
+          [
+            File.join(dir, "#{FFI_LIBRARY_NAME}.#{ext}"),
+            File.join(dir, "ceradoc_rs.#{ext}")
+          ]
+        end
+        candidates.find { |path| File.exist?(path) }
+      end
+
+      def self.available?
+        library_path
+      end
+
+      def initialize(library_path = nil)
+        require 'fiddle'
+        @size_t = Fiddle::SIZEOF_SIZE_T
+        @unpack = @size_t == 8 ? 'Q<' : 'L<'
+        @library_path = library_path || self.class.library_path
+        raise LoadError, 'libceradoc_rs C ABI library is not built' unless @library_path
+
+        library = Fiddle.dlopen(@library_path)
+        @engine_new = ffi(library, 'ceradoc_rs_engine_new',
+                          [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T], Fiddle::TYPE_SIZE_T)
+        @engine_free = ffi(library, 'ceradoc_rs_engine_free',
+                           [Fiddle::TYPE_SIZE_T], Fiddle::TYPE_INT)
+        @engine_count = ffi(library, 'ceradoc_rs_engine_count',
+                            [], Fiddle::TYPE_SIZE_T)
+        @engine_parse_document = ffi(library, 'ceradoc_rs_engine_parse_document',
+                                     [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+                                      Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+                                     Fiddle::TYPE_VOIDP)
+        @engine_parse_shape = ffi(library, 'ceradoc_rs_engine_parse_shape',
+                                  [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+                                   Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+                                   Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+                                  Fiddle::TYPE_VOIDP)
+        @engine_inflate = ffi(library, 'ceradoc_rs_engine_inflate',
+                              [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+                               Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+                              Fiddle::TYPE_VOIDP)
+        @compile_artifact = ffi(library, 'ceradoc_rs_compile_artifact',
+                                [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                                 Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                                 Fiddle::TYPE_VOIDP],
+                                Fiddle::TYPE_VOIDP)
+        @string_free = ffi(library, 'ceradoc_rs_string_free',
+                           [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T], Fiddle::TYPE_VOID)
+        @last_error = ffi(library, 'ceradoc_rs_last_error', [], Fiddle::TYPE_VOIDP)
+      end
+
+      def register_engine(artifact_json)
+        handle = @engine_new.call(artifact_json, bytesize(artifact_json))
+        raise last_error_message if handle.zero?
+
+        handle
+      end
+
+      def release_engine(handle)
+        @engine_free.call(handle) != 0
+      end
+
+      def engine_count
+        @engine_count.call
+      end
+
+      def engine_parse_document(handle, input)
+        output(@engine_parse_document,
+               [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_parse_shape(handle, entry, input)
+        output(@engine_parse_shape,
+               [handle, entry, bytesize(entry), input, bytesize(input), out_len])
+      end
+
+      def engine_inflate(handle, raw_json)
+        output(@engine_inflate,
+               [handle, raw_json, bytesize(raw_json), out_len])
+      end
+
+      def parse_document(artifact_json, input)
+        with_engine(artifact_json) { |handle| engine_parse_document(handle, input) }
+      end
+
+      def parse_shape(artifact_json, entry, input)
+        with_engine(artifact_json) { |handle| engine_parse_shape(handle, entry, input) }
+      end
+
+      def compile_artifact(source, bindings_json = nil)
+        args = [source, bytesize(source)]
+        if bindings_json
+          args.push(bindings_json, bytesize(bindings_json))
+        else
+          args.push(Fiddle::NULL, 0)
+        end
+        args << out_len
+        output(@compile_artifact, args)
+      end
+
+      private
+
+      def ffi(library, name, args, ret)
+        Fiddle::Function.new(library[name], args, ret)
+      end
+
+      def with_engine(artifact_json)
+        handle = register_engine(artifact_json)
+        yield handle
+      ensure
+        release_engine(handle) if handle&.positive?
+      end
+
+      def bytesize(text)
+        text.to_s.bytesize
+      end
+
+      def out_len
+        Fiddle::Pointer.malloc(@size_t)
+      end
+
+      def output(function, args)
+        length_ptr = args.pop
+        result = function.call(*args, length_ptr)
+        length = length_ptr[0, @size_t].unpack1(@unpack)
+        pointer = result.is_a?(Fiddle::Pointer) ? result : Fiddle::Pointer.new(result)
+        raise last_error_message if pointer.null?
+
+        begin
+          pointer[0, length].force_encoding(Encoding::UTF_8)
+        ensure
+          @string_free.call(pointer, length)
+        end
+      end
+
+      def last_error_message
+        pointer = @last_error.call
+        pointer = Fiddle::Pointer.new(pointer) unless pointer.is_a?(Fiddle::Pointer)
+        message = pointer.to_s
+        RuntimeError.new(message.empty? ? 'ceradoc native call failed' : message)
+      end
+    end
 
     class << self
       def extension
         return @extension if defined?(@extension)
 
-        @extension = begin
-          require EXTENSION_PATH
-          ::CeradocNative
-        rescue LoadError
-          nil
-        end
+        @extension = case ENV.fetch('CERADOC_NATIVE_BACKEND', nil)
+                     when 'ffi' then load_ffi
+                     when 'magnus' then load_magnus
+                     else load_magnus || load_ffi
+                     end
       end
 
       def available?
@@ -50,6 +207,19 @@ module Ceradoc
       end
 
       private
+
+      def load_magnus
+        require EXTENSION_PATH
+        ::CeradocNative
+      rescue LoadError
+        nil
+      end
+
+      def load_ffi
+        Ffi.new
+      rescue LoadError
+        nil
+      end
 
       def extension!
         extension || raise(LoadError, 'ceradoc native extension is not built')

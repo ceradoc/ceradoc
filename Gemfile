@@ -36,6 +36,9 @@ group :test do
   gem 'benchmark'
   gem 'bundler-audit'
   gem 'codeclimate-test-reporter'
+  # C ABI fallback for Ceradoc::Native loads through Fiddle (a bundled
+  # gem, not a default gem, since Ruby 4.0).
+  gem 'fiddle'
   gem 'rspec'
   gem 'rspec-its'
   gem 'simplecov'

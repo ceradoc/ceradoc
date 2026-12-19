@@ -142,6 +142,17 @@ namespace :native do
     dest = File.join(dest_dir, "ceradoc_native.#{RbConfig::CONFIG['DLEXT']}")
     FileUtils.cp(src, dest)
     puts "installed #{dest}"
+
+    sh 'cargo build --release --manifest-path rust/ceradoc-rs/Cargo.toml'
+    ffi_lib = case RbConfig::CONFIG['host_os']
+              when /darwin/ then 'libceradoc_rs.dylib'
+              when /mswin|mingw/ then 'ceradoc_rs.dll'
+              else 'libceradoc_rs.so'
+              end
+    ffi_src = File.join(File.expand_path('rust/target/release', __dir__), ffi_lib)
+    ffi_dest = File.join(dest_dir, ffi_lib)
+    FileUtils.cp(ffi_src, ffi_dest)
+    puts "installed #{ffi_dest} (C ABI fallback)"
   end
 end
 

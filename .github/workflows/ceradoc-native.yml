@@ -44,15 +44,23 @@ jobs:
         run: cargo build --release
         env:
           CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
-      - name: Install the built extension
+      - name: Build the C ABI fallback library
+        run: cargo build --release --manifest-path rust/ceradoc-rs/Cargo.toml
+      - name: Install the built libraries
         run: |
           dlext=$(ruby -rrbconfig -e 'print RbConfig::CONFIG["DLEXT"]')
           case "$(uname)" in
-            Darwin) lib=libceradoc_native.dylib ;;
-            *) lib=libceradoc_native.so ;;
+            Darwin) lib=libceradoc_native.dylib; ffi_lib=libceradoc_rs.dylib ;;
+            *) lib=libceradoc_native.so; ffi_lib=libceradoc_rs.so ;;
           esac
           mkdir -p ceradoc/lib/ceradoc/native
           cp "rust/ceradoc-ruby/target/release/$lib" "ceradoc/lib/ceradoc/native/ceradoc_native.${dlext}"
-      - name: Shadow-lane parity
+          cp "rust/target/release/$ffi_lib" ceradoc/lib/ceradoc/native/
+      - name: Shadow-lane parity (magnus)
         working-directory: ceradoc
+        run: REQUIRE_NATIVE=1 bundle exec rspec spec/ceradoc/native_shadow_spec.rb --format progress
+      - name: Shadow-lane parity (C ABI/FFI fallback)
+        working-directory: ceradoc
+        env:
+          CERADOC_NATIVE_BACKEND: ffi
         run: REQUIRE_NATIVE=1 bundle exec rspec spec/ceradoc/native_shadow_spec.rb --format progress
