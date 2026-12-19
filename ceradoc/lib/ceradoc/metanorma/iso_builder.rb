@@ -9,7 +9,7 @@ module Ceradoc
 
       def build(document)
         root = super
-        root.flavor = flavor_name if root.respond_to?(:flavor=)
+        root.flavor = flavor_name if @root_class.attributes.key?(:flavor)
         root
       end
 

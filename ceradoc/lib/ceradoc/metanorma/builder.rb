@@ -40,13 +40,15 @@ module Ceradoc
         return true if root_class <= ::Metanorma::Document::Root
         return true if root_class.ancestors.any? { |k| FLAVOR_ROOT_NAME.match?(k.name.to_s) }
 
-        root_class.respond_to?(:attributes) && %i[bibdata sections].all? { |a| root_class.attributes.key?(a) }
+        root_class < Lutaml::Model::Serializable && %i[bibdata sections].all? { |a| root_class.attributes.key?(a) }
       end
 
       # Type of the root's sections attribute, which selects the vocabulary
       # (ISO sections for ISO and IEC, Standoc sections otherwise).
       def self.sections_type(root_class)
-        root_class.attributes[:sections]&.type if root_class.respond_to?(:attributes)
+        return nil unless root_class.is_a?(Class) && root_class < Lutaml::Model::Serializable
+
+        root_class.attributes[:sections]&.type
       end
 
       def self.builder_class(root_class)
@@ -105,7 +107,7 @@ module Ceradoc
         unsupported(document, 'document', 'string document body; use typed children') unless document.content.to_s.empty?
         reserve_ids(document, 'document')
         root = @root_class.new
-        root.type = 'semantic' if root.respond_to?(:type=)
+        root.type = 'semantic' if @root_class.attributes.key?(:type)
         root.bibdata = bibliography_data(document)
         sections = sections_class.new
         root.sections = root_sections_collection? ? [sections] : sections
@@ -291,14 +293,19 @@ module Ceradoc
       end
 
       def inline_content(target, node, path)
-        children = node.respond_to?(:children) ? Array(node.children) : []
+        if node.is_a?(CORE::TextContent)
+          append(target, '#text', node.text.to_s) unless node.text.nil?
+          return
+        end
+
+        children = Array(node.children)
         if node.is_a?(CORE::InlineElement) && !Array(node.nested_elements).empty?
           unsupported(node, path, 'ambiguous children and nested_elements') unless children.empty?
           children = Array(node.nested_elements)
         end
         if children.empty?
-          text = node.respond_to?(:text) ? node.text : node.content
-          text ||= Array(node.lines).join("\n") if node.respond_to?(:lines) && !Array(node.lines).empty?
+          text = node.content
+          text ||= Array(node.lines).join("\n") if node.is_a?(CORE::Block) && !Array(node.lines).empty?
           append(target, '#text', text.to_s) unless text.nil?
         else
           children.each_with_index { |child, i| inline(target, child, "#{path}/#{i}") }
@@ -334,8 +341,9 @@ module Ceradoc
           elsif (mapping = INLINE[format])
             tag, klass = mapping
             element = klass.new
-            element.id = node.id if node.id && element.respond_to?(:id=)
-            unsupported(node, path, 'inline ID cannot be represented') if node.id && !element.respond_to?(:id=)
+            writable = element.class.attributes.key?(:id)
+            element.id = node.id if node.id && writable
+            unsupported(node, path, 'inline ID cannot be represented') if node.id && !writable
             element.target = node.target if %w[link xref].include?(format)
             inline_content(element, node, path)
             append(parent, tag, element)

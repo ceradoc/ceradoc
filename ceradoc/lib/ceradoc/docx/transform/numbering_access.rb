@@ -47,13 +47,20 @@ module Ceradoc
         end
 
         def paragraph_properties(paragraph)
-          paragraph.properties if paragraph.respond_to?(:properties)
+          return nil unless paragraph.is_a?(Uniword::Wordprocessingml::Paragraph)
+
+          paragraph.properties
         end
 
         # Unwrap w:numId / w:ilvl element models to their value; sentinel
         # objects (UninitializedClass) and nils fail the Integer check.
         def wrapper_value(node)
-          value = node.respond_to?(:value) ? node.value : node
+          value = case node
+                  when Uniword::Properties::NumberingId, Uniword::Properties::NumberingLevel
+                    node.value
+                  else
+                    node
+                  end
           value.is_a?(Integer) ? value : nil
         end
       end

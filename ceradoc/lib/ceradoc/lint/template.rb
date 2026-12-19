@@ -38,7 +38,9 @@ module Ceradoc
           missing = self.class::REQUIRED - refs.keys
           raise ArgumentError, "missing refs #{missing.inspect} for #{self.class.name}" unless missing.empty?
 
-          bad = refs.reject { |name, value| self.class::CONFIG.include?(name) || value.respond_to?(:call) }
+          bad = refs.reject do |name, value|
+            self.class::CONFIG.include?(name) || value.is_a?(Proc) || value.is_a?(Method)
+          end
           raise ArgumentError, "refs #{bad.keys.inspect} must be callable" unless bad.empty?
 
           @refs = refs

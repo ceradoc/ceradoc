@@ -287,7 +287,8 @@ module Ceradoc
         raise ArgumentError, "model bindings: rule #{rule.inspect} names undeclared hook #{name.inspect}" unless @declared.key?(name)
 
         callable = @registry.is_a?(Hash) ? @registry[name] : @registry&.call(name)
-        raise ArgumentError, "model bindings: rule #{rule.inspect}: hook #{name.inspect} is not provided" unless callable.respond_to?(:call)
+        provided = callable.is_a?(Proc) || callable.is_a?(Method)
+        raise ArgumentError, "model bindings: rule #{rule.inspect}: hook #{name.inspect} is not provided" unless provided
 
         callable
       end
@@ -335,7 +336,9 @@ module Ceradoc
       case value
       when Array then value.map { |item| inflate_value(item, context, &residual) }
       when Hash then inflate(value, context, &residual)
-      else value.respond_to?(:to_str) ? String.new(value.to_str) : value
+      else
+        string = String.try_convert(value)
+        string ? String.new(string) : value
       end
     end
   end

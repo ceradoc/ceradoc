@@ -27,8 +27,7 @@ module Ceradoc
 
         def hoist!(document)
           entries = []
-          document.sections = walk(document.sections, entries) if document.respond_to?(:sections)
-          document.contents = walk(document.contents, entries) if document.respond_to?(:contents)
+          document.sections = walk(document.sections, entries)
           append_entries(document, entries)
           document
         end
@@ -39,8 +38,8 @@ module Ceradoc
             when Ceradoc::AsciiDoc::Model::Paragraph
               clean_paragraph(node, entries)
             when Ceradoc::AsciiDoc::Model::Section
-              node.contents = walk(node.contents, entries) if node.respond_to?(:contents)
-              node.sections = walk(node.sections, entries) if node.respond_to?(:sections)
+              node.contents = walk(node.contents, entries)
+              node.sections = walk(node.sections, entries)
               node
             else
               node

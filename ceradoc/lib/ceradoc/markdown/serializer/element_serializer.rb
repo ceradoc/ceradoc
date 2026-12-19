@@ -16,7 +16,7 @@ module Ceradoc
               @handles_type = klass
               self
             else
-              @handles_type || (superclass.respond_to?(:handles_type) ? superclass.handles_type : nil)
+              @handles_type || (superclass <= ElementSerializer ? superclass.handles_type : nil)
             end
           end
 
