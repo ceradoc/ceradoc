@@ -69,6 +69,7 @@ module Ceradoc
   autoload :Markdown, "#{__dir__}/ceradoc/markdown"
   autoload :Docx, "#{__dir__}/ceradoc/docx"
   autoload :Mirror, "#{__dir__}/ceradoc/mirror"
+  autoload :Html, "#{__dir__}/ceradoc/html"
 
   extend Facade
 end

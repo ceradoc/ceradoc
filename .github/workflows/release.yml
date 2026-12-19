@@ -52,7 +52,7 @@ jobs:
       version_file: >-
         ${{
           (github.event.inputs.gem_name == 'ceradoc-adoc' && '../ceradoc/lib/ceradoc/asciidoc/version.rb') ||
-          (github.event.inputs.gem_name == 'ceradoc-html' && 'ceradoc-html/lib/ceradoc/html/version.rb') ||
+          (github.event.inputs.gem_name == 'ceradoc-html' && '../ceradoc/lib/ceradoc/html/version.rb') ||
           (github.event.inputs.gem_name == 'ceradoc-markdown' && '../ceradoc/lib/ceradoc/markdown/version.rb') ||
           (github.event.inputs.gem_name == 'ceradoc-docx' && '../ceradoc/lib/ceradoc/docx/version.rb') ||
           (github.event.inputs.gem_name == 'ceradoc-mirror' && '../ceradoc/lib/ceradoc/mirror/version.rb') ||

@@ -10,12 +10,12 @@ gem 'ceradoc-html', path: './ceradoc-html'
 gem 'ceradoc-markdown', path: './ceradoc-markdown'
 gem 'ceradoc-mirror', path: './ceradoc-mirror'
 
-gem 'lutaml', '~> 0.12.5'
+gem 'lutaml', '~> 0.12.20'
 gem 'lutaml-xsd'
 
 # In-house parsing engines (roadmap: TODO.inhouseparsing/)
-gem 'leptris'
-gem 'parsanol'
+gem 'leptris', '~> 1.10.3'
+gem 'parsanol', '~> 1.8'
 gem 'rake'
 
 # Local dev: use in-tree uniword source when present (themes/office_theme.xml

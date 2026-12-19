@@ -8,7 +8,7 @@ RSpec.describe Ceradoc::Html::TemplateLocator do
   let(:default_dir) do
     Pathname.new(File.join(
                    File.dirname(__FILE__),
-                   '../../../lib/ceradoc/html/templates/core_model'
+                   '../../../../ceradoc/lib/ceradoc/html/templates/core_model'
                  ))
   end
 

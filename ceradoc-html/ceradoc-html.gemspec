@@ -1,44 +1,22 @@
 # frozen_string_literal: true
 
-require_relative 'lib/ceradoc/html/version'
+ceradoc_version_file = File.expand_path('../ceradoc/lib/ceradoc/version.rb', __dir__)
+ceradoc_major = File.read(ceradoc_version_file)[/VERSION = '([^']+)'/, 1].split('.').first
+html_version_file = File.expand_path('../ceradoc/lib/ceradoc/html/version.rb', __dir__)
+html_version = File.read(html_version_file)[/VERSION = '([^']+)'/, 1]
 
 Gem::Specification.new do |spec|
   spec.name = 'ceradoc-html'
-  spec.version = Ceradoc::Html::VERSION
+  spec.version = html_version
   spec.authors = ['Ribose Inc.']
   spec.email = ['open.source@ribose.com']
-
-  spec.summary = 'HTML input/output converters for Ceradoc'
-  spec.description = 'Provides HTML to AsciiDoc conversion and AsciiDoc to HTML ' \
-                     'rendering with both classic and modern Vue.js SPA themes'
+  spec.summary = 'HTML support for Ceradoc (deprecated shim)'
+  spec.description = 'Deprecated: this functionality now ships in the ceradoc gem. Install ceradoc instead.'
   spec.homepage = 'https://github.com/ceradoc/ceradoc'
   spec.license = 'MIT'
-
   spec.required_ruby_version = '>= 3.3.0'
-
-  spec.metadata['homepage_uri'] = spec.homepage
-  spec.metadata['source_code_uri'] = 'https://github.com/ceradoc/ceradoc'
-  spec.metadata['changelog_uri'] = 'https://github.com/ceradoc/ceradoc/releases'
-
-  # Include all lib/ files — Liquid templates, CSS, and JS are runtime
-  # assets, not packaging extras (#438)
-  spec.files = Dir.chdir(__dir__) do
-    Dir['lib/**/*.rb', 'lib/**/*.liquid', 'lib/**/*.css', 'lib/**/*.js'] + ['LICENSE.txt']
-  end
-
-  spec.bindir = 'exe'
-  spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
-  spec.require_paths = ['lib']
-
-  # Dependencies
-  spec.add_dependency 'ceradoc', '~> 3.0'
-  spec.add_dependency 'leptris', '~> 1.10.1'
-  spec.add_dependency 'marcel', '~> 2.1.0'
-  spec.add_dependency 'plurimath', '~> 0.12'
-
-  # Development dependencies
-  spec.add_development_dependency 'rspec'
-  spec.add_development_dependency 'rspec-its'
-  spec.add_development_dependency 'simplecov'
   spec.metadata['rubygems_mfa_required'] = 'true'
+  spec.files = Dir['lib/**/*']
+  spec.require_paths = ['lib']
+  spec.add_dependency 'ceradoc', "~> #{ceradoc_major}.0"
 end
