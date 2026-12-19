@@ -198,8 +198,7 @@ pub extern "C" fn ceradoc_rs_engine_inflate(
     guard(out_len, || {
         let engine = engine_for(handle)?;
         let raw_text = parse_input(raw_ptr, raw_len)?;
-        let raw: Value =
-            serde_json::from_str(&raw_text).map_err(|e| format!("raw json: {e}"))?;
+        let raw: Value = serde_json::from_str(&raw_text).map_err(|e| format!("raw json: {e}"))?;
         let value = engine.inflate(&raw)?;
         json_text(&value)
     })
