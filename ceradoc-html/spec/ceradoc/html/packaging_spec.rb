@@ -35,6 +35,27 @@ RSpec.describe 'ceradoc packaging' do
     expect(missing).to eq([]), "gemspec omits runtime assets: #{missing.join(', ')}"
   end
 
+  it 'packages the sealed grammar artifacts and the native binding entry point' do
+    files = packaged_files(gemspec_path)
+    %w[
+      grammar/ceradoc-adoc.parg
+      grammar/ceradoc-adoc.artifact.json
+      grammar/ceradoc-adoc.bindings.yml
+      grammar/ceradoc-adoc.correspondences.yml
+      grammar/ceradoc-markdown.parg
+      grammar/ceradoc-markdown.artifact.json
+      grammar/ceradoc-markdown.bindings.yml
+      grammar/ceradoc-markdown.correspondences.yml
+      lib/ceradoc/native.rb
+    ].each { |path| expect(files).to include(path) }
+  end
+
+  it 'packages every library Ruby file' do
+    files = packaged_files(gemspec_path)
+    missing = Dir.chdir(gem_root) { Dir['lib/**/*.rb'] } - files
+    expect(missing).to eq([]), "gemspec omits library files: #{missing.join(', ')}"
+  end
+
   it 'ships a populated default template directory' do
     expect(Dir[File.join(Ceradoc::Html::TemplateLocator::DEFAULT_TEMPLATE_DIR, '*.liquid')])
       .not_to be_empty
