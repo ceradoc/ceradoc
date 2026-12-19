@@ -117,3 +117,10 @@ TODO.kotoshu/
 
 # Rust core (#390)
 rust/target/
+
+# Built Ruby native extension (built locally / in CI)
+/ceradoc/lib/ceradoc/native/*.bundle
+/ceradoc/lib/ceradoc/native/*.so
+/ceradoc/lib/ceradoc/native/*.dylib
+/ceradoc/lib/ceradoc/native/*.dll
+/rust/ceradoc-ruby/target/

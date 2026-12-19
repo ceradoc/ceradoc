@@ -1,0 +1,121 @@
+# frozen_string_literal: true
+
+require 'json'
+
+# Shadow lane for the Ruby native binding (#543): the Rust engine's
+# parse/inflate/compile output must equal the pure-Ruby lane's output
+# over every sealed AsciiDoc vector. Skipped when the extension is not
+# built; REQUIRE_NATIVE=1 turns the skip into a hard failure (used by
+# the dedicated native CI lane).
+RSpec.describe 'Ceradoc::Native shadow lane' do
+  vectors_root = File.expand_path(
+    '../../../roundtrip/vectors/asciidoc/format-model', __dir__
+  )
+
+  around do |example|
+    if Ceradoc::Native.available?
+      example.run
+    elsif ENV['REQUIRE_NATIVE'] == '1'
+      raise 'ceradoc native extension missing but REQUIRE_NATIVE=1'
+    else
+      skip 'ceradoc native extension not built'
+    end
+  end
+
+  let(:artifact) do
+    File.read(Ceradoc::AsciiDoc::Parser::GrammarBackend::ARTIFACT_PATH)
+  end
+
+  def with_engine(artifact_json)
+    engine = Ceradoc::Native::Engine.new(artifact_json)
+    yield engine
+  ensure
+    engine&.close
+  end
+
+  def vector_files(root)
+    Dir.glob(File.join(root, '**/*.json'))
+  end
+
+  it 'matches the Ruby AsciiDoc parse for every sealed format-model vector' do
+    files = vector_files(vectors_root)
+    expect(files.size).to be >= 100
+
+    with_engine(artifact) do |engine|
+      failures = files.filter_map do |json_path|
+        input = File.read(json_path.sub(/\.json\z/, '.input'))
+        expected = JSON.parse(Ceradoc::AsciiDoc.parse(input).to_json)
+        actual = JSON.parse(engine.parse_document(input))
+        json_path unless actual == expected
+      end
+
+      expect(failures).to be_empty, failures.first(5).join("\n")
+    end
+  end
+
+  it 'materializes the native JSON through the generated lutaml loader' do
+    files = vector_files(vectors_root)
+    failures = []
+
+    with_engine(artifact) do |engine|
+      files.each do |json_path|
+        input = File.read(json_path.sub(/\.json\z/, '.input'))
+        expected = Ceradoc::AsciiDoc.parse(input)
+        actual = engine.parse_document(input, Ceradoc::AsciiDoc::Model::Document)
+        failures << json_path unless actual.is_a?(Ceradoc::AsciiDoc::Model::Document)
+        failures << "#{json_path} (serialization)" unless actual.to_adoc == expected.to_adoc
+      end
+    end
+
+    expect(failures).to be_empty, failures.first(5).join("\n")
+  end
+
+  it 'exposes the raw tree and inflate surfaces from the handle-backed engine' do
+    input = "= Title\n\nhello world\n"
+    with_engine(artifact) do |engine|
+      raw = engine.parse_shape('document', input)
+      actual = JSON.parse(engine.inflate(raw))
+      expected = JSON.parse(Ceradoc::AsciiDoc.parse(input).to_json)
+
+      expect(actual).to eq(expected)
+      expect(raw).to include('document')
+    end
+  end
+
+  it 'compiles both sealed grammars to the Ruby compiler semantics hash' do
+    {
+      'adoc' => [
+        File.expand_path('../../grammar/ceradoc-adoc.parg', __dir__),
+        File.expand_path('../../grammar/ceradoc-adoc.artifact.json', __dir__),
+        Ceradoc::AsciiDoc::Parser::GrammarBackend
+      ],
+      'markdown' => [
+        File.expand_path('../../grammar/ceradoc-markdown.parg', __dir__),
+        File.expand_path('../../grammar/ceradoc-markdown.artifact.json', __dir__),
+        Ceradoc::Markdown::Parser::Grammar
+      ]
+    }.each do |label, (parg_path, artifact_path, backend)|
+      bindings = JSON.parse(File.read(artifact_path))['model_bindings']
+      native = JSON.parse(
+        Ceradoc::Native.compile_artifact(File.read(parg_path), JSON.generate(bindings))
+      )
+      ruby = JSON.parse(backend.compile_source)
+
+      expect(native['semantics_hash']).to eq(ruby['semantics_hash']), label
+      expect(native['source_hash']).to eq(ruby['source_hash']), label
+    end
+  end
+
+  it 'rejects unknown engine handles' do
+    closed = Ceradoc::Native::Engine.new(artifact)
+    closed.close
+    expect { closed.parse_document('x') }
+      .to raise_error(RuntimeError, /engine handle is closed/)
+    expect { Ceradoc::Native.release_engine(0) }.not_to raise_error
+  end
+
+  it 'releases handles back to zero' do
+    with_engine(artifact) { |_engine| expect(Ceradoc::Native.engine_count).to eq(1) }
+    expect(Ceradoc::Native.engine_count).to eq(0)
+  end
+end

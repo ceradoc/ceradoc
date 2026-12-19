@@ -1,0 +1,66 @@
+name: ceradoc-native
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/ceradoc-ruby/**'
+      - 'rust/ceradoc-rs/**'
+      - 'ceradoc/lib/ceradoc/native.rb'
+      - 'ceradoc/spec/ceradoc/native_shadow_spec.rb'
+      - '.github/workflows/ceradoc-native.yml'
+  pull_request:
+    paths:
+      - 'rust/ceradoc-ruby/**'
+      - 'rust/ceradoc-rs/**'
+      - 'ceradoc/lib/ceradoc/native.rb'
+      - 'ceradoc/spec/ceradoc/native_shadow_spec.rb'
+      - '.github/workflows/ceradoc-native.yml'
+  workflow_dispatch:
+
+jobs:
+  native-ruby:
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.4', '4.0']
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust/ceradoc-ruby
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - name: Build the native extension
+        working-directory: rust/ceradoc-ruby
+        run: cargo build --release
+        env:
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      - name: Build the C ABI fallback library
+        run: cargo build --release --manifest-path rust/ceradoc-rs/Cargo.toml
+      - name: Install the built libraries
+        run: |
+          dlext=$(ruby -rrbconfig -e 'print RbConfig::CONFIG["DLEXT"]')
+          case "$(uname)" in
+            Darwin) lib=libceradoc_native.dylib; ffi_lib=libceradoc_rs.dylib ;;
+            *) lib=libceradoc_native.so; ffi_lib=libceradoc_rs.so ;;
+          esac
+          mkdir -p ceradoc/lib/ceradoc/native
+          cp "rust/ceradoc-ruby/target/release/$lib" "ceradoc/lib/ceradoc/native/ceradoc_native.${dlext}"
+          cp "rust/target/release/$ffi_lib" ceradoc/lib/ceradoc/native/
+      - name: Shadow-lane parity (magnus)
+        working-directory: ceradoc
+        run: REQUIRE_NATIVE=1 bundle exec rspec spec/ceradoc/native_shadow_spec.rb --format progress
+      - name: Shadow-lane parity (C ABI/FFI fallback)
+        working-directory: ceradoc
+        env:
+          CERADOC_NATIVE_BACKEND: ffi
+        run: REQUIRE_NATIVE=1 bundle exec rspec spec/ceradoc/native_shadow_spec.rb --format progress
