@@ -39,8 +39,18 @@ pub fn adoc_to_core(format_model: &Value) -> Result<Value, String> {
 /// Transform a format-model document using an existing engine for inline
 /// re-parsing.
 pub fn transform_with_engine(engine: &Engine, format_model: &Value) -> Result<Value, String> {
-    let xf = Xf { engine };
-    xf.transform_document(format_model)
+    Xf { engine, rich: false }.transform_document(format_model)
+}
+
+/// Like [`transform_with_engine`] but carries the in-memory
+/// `term_children`/`definition_children` collections on DefinitionItem
+/// nodes (the fields Ruby's DefinitionItem keeps outside the wire
+/// serialization), used by the Rust cross-format conversion fast path.
+pub(crate) fn transform_with_engine_rich(
+    engine: &Engine,
+    format_model: &Value,
+) -> Result<Value, String> {
+    Xf { engine, rich: true }.transform_document(format_model)
 }
 
 static EMBEDDED_ENGINE: OnceLock<Result<Engine, String>> = OnceLock::new();
@@ -515,6 +525,7 @@ fn escape_text_delimiters(text: &str) -> String {
 
 struct Xf<'a> {
     engine: &'a Engine,
+    rich: bool,
 }
 
 impl<'a> Xf<'a> {
@@ -2093,10 +2104,14 @@ impl<'a> Xf<'a> {
             Some(other) => vec![other.clone()],
         };
         let mut term_strings: Vec<String> = Vec::new();
-        for part in &term_parts {
+        let mut primary_term_children: Vec<Value> = Vec::new();
+        for (index, part) in term_parts.iter().enumerate() {
             let raw = value_to_s(Some(part));
             let parsed = self.parse_inline_text(&raw)?;
             let transformed = self.transform_inline_content(&Value::Array(parsed))?;
+            if index == 0 {
+                primary_term_children = transformed.clone();
+            }
             term_strings.push(extract_text(&Value::Array(transformed)));
         }
 
@@ -2148,7 +2163,20 @@ impl<'a> Xf<'a> {
         if let Some(nested) = nested_val {
             attrs.push(("nested", nested));
         }
-        Ok(core("DefinitionItem", attrs))
+        let mut value = core("DefinitionItem", attrs);
+        if self.rich {
+            if let Some(map) = value.as_object_mut() {
+                map.insert(
+                    "term_children".to_string(),
+                    Value::Array(primary_term_children),
+                );
+                map.insert(
+                    "definition_children".to_string(),
+                    Value::Array(def_children),
+                );
+            }
+        }
+        Ok(value)
     }
 
     fn definition_item_nested(&self, item: &Value) -> Result<Option<Value>, String> {

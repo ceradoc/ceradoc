@@ -89,6 +89,41 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     end
   end
 
+  it 'round-trips AsciiDoc text through the Rust FromCoreModel + serializer' do
+    hub_root = File.expand_path('../../../roundtrip/vectors/asciidoc/hub', __dir__)
+    files = vector_files(hub_root)
+    expect(files.size).to eq(109)
+
+    with_engine(artifact) do |engine|
+      failures = files.filter_map do |json_path|
+        input = File.read(json_path.sub(/\.json\z/, '.input'))
+        expected = Ceradoc.serialize(
+          Ceradoc.parse(input, format: :asciidoc), to: :asciidoc
+        )
+        actual = engine.to_adoc(input)
+        json_path unless actual == expected
+      end
+      expect(failures).to be_empty, failures.first(5).join("\n")
+    end
+  end
+
+  it 'converts AsciiDoc to Markdown bytes-in/bytes-out identically to Ruby' do
+    fixture_path = File.expand_path(
+      '../../../rust/ceradoc-rs/tests/fixtures/adoc_to_markdown_expected.json', __dir__
+    )
+    expected = JSON.parse(File.read(fixture_path))
+    hub_root = File.expand_path('../../../roundtrip/vectors/asciidoc/hub', __dir__)
+
+    with_engine(artifact) do |engine|
+      failures = expected.filter_map do |rel, want|
+        input = File.read(File.join(hub_root, "#{rel}.input"))
+        actual = engine.convert_asciidoc_to_markdown(input)
+        rel unless actual == want
+      end
+      expect(failures).to be_empty, failures.first(5).join("\n")
+    end
+  end
+
   it 'exposes the raw tree and inflate surfaces from the handle-backed engine' do
     input = "= Title\n\nhello world\n"
     with_engine(artifact) do |engine|

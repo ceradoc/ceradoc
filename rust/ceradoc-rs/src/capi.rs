@@ -203,6 +203,36 @@ pub extern "C" fn ceradoc_rs_engine_parse_shape(
     })
 }
 
+/// Parse `input` and serialize it back to AsciiDoc text.
+#[no_mangle]
+pub extern "C" fn ceradoc_rs_engine_to_adoc(
+    handle: u64,
+    input_ptr: *const u8,
+    input_len: usize,
+    out_len: *mut usize,
+) -> *mut u8 {
+    guard(out_len, || {
+        let engine = engine_for(handle)?;
+        let input = parse_input(input_ptr, input_len)?;
+        engine.to_adoc(&input)
+    })
+}
+
+/// Bytes-in -> bytes-out AsciiDoc to Markdown conversion.
+#[no_mangle]
+pub extern "C" fn ceradoc_rs_engine_convert_asciidoc_to_markdown(
+    handle: u64,
+    input_ptr: *const u8,
+    input_len: usize,
+    out_len: *mut usize,
+) -> *mut u8 {
+    guard(out_len, || {
+        let engine = engine_for(handle)?;
+        let input = parse_input(input_ptr, input_len)?;
+        engine.convert_asciidoc_to_markdown(&input)
+    })
+}
+
 /// Inflate a raw capture tree (JSON text) through the handle's engine.
 #[no_mangle]
 pub extern "C" fn ceradoc_rs_engine_inflate(

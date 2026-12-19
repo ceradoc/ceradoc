@@ -162,6 +162,36 @@ fn ruby_parse_to_core(artifact_json: String, input: String) -> Result<String, Er
     .map_err(runtime_error)
 }
 
+fn ruby_engine_to_adoc(handle: u64, input: String) -> Result<String, Error> {
+    with_engine(handle, move |engine| engine.to_adoc(&input)).map_err(runtime_error)
+}
+
+fn ruby_to_adoc(artifact_json: String, input: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let engine = Engine::new(&artifact_json)?;
+        engine.to_adoc(&input)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_engine_convert_asciidoc_to_markdown(
+    handle: u64,
+    input: String,
+) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        engine.convert_asciidoc_to_markdown(&input)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_convert_asciidoc_to_markdown(artifact_json: String, input: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let engine = Engine::new(&artifact_json)?;
+        engine.convert_asciidoc_to_markdown(&input)
+    })
+    .map_err(runtime_error)
+}
+
 fn ruby_engine_parse_shape(handle: u64, entry: String, input: String) -> Result<String, Error> {
     with_engine(handle, move |engine| {
         let value = engine.parse_shape(&entry, &input)?;
@@ -229,6 +259,16 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
         function!(ruby_engine_parse_shape, 3),
     )?;
     module.define_module_function("engine_inflate", function!(ruby_engine_inflate, 2))?;
+    module.define_module_function("engine_to_adoc", function!(ruby_engine_to_adoc, 2))?;
+    module.define_module_function("to_adoc", function!(ruby_to_adoc, 2))?;
+    module.define_module_function(
+        "engine_convert_asciidoc_to_markdown",
+        function!(ruby_engine_convert_asciidoc_to_markdown, 2),
+    )?;
+    module.define_module_function(
+        "convert_asciidoc_to_markdown",
+        function!(ruby_convert_asciidoc_to_markdown, 2),
+    )?;
     module.define_module_function("compile_artifact", function!(ruby_compile_artifact, 2))?;
     Ok(())
 }
