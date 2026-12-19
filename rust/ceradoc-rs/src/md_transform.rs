@@ -687,6 +687,7 @@ enum YamlVal {
     Float(f64),
     Str(String),
     Date(String),
+    Time(String),
     Seq(Vec<YamlVal>),
     Map(Vec<(String, YamlVal)>),
 }
@@ -762,6 +763,9 @@ fn yaml_scalar(raw: &str) -> YamlVal {
             return YamlVal::Float(f);
         }
     }
+    if let Some(time) = parse_yaml_timestamp(s) {
+        return YamlVal::Time(time);
+    }
     let bytes = s.as_bytes();
     if bytes.len() == 10
         && bytes[4] == b'-'
@@ -781,72 +785,196 @@ struct YamlLine {
     text: String,
 }
 
-fn parse_yaml_block(lines: &[YamlLine], idx: &mut usize, indent: usize) -> YamlVal {
-    if *idx >= lines.len() || lines[*idx].indent < indent {
-        return YamlVal::Null;
-    }
-    let actual_indent = lines[*idx].indent;
-    if lines[*idx].text == "-" || lines[*idx].text.starts_with("- ") {
-        let mut items = Vec::new();
-        while *idx < lines.len()
-            && lines[*idx].indent == actual_indent
-            && (lines[*idx].text == "-" || lines[*idx].text.starts_with("- "))
-        {
-            let rest = if lines[*idx].text == "-" {
-                String::new()
-            } else {
-                lines[*idx].text[1..].trim_start().to_string()
-            };
-            *idx += 1;
-            if rest.is_empty() {
-                if *idx < lines.len() && lines[*idx].indent > actual_indent {
-                    let next_indent = lines[*idx].indent;
-                    items.push(parse_yaml_block(lines, idx, next_indent));
-                } else {
-                    items.push(YamlVal::Null);
-                }
-            } else {
-                items.push(yaml_scalar(&rest));
+fn is_yaml_seq_line(text: &str) -> bool {
+    text == "-" || text.starts_with("- ")
+}
+
+fn split_yaml_map_entry(text: &str) -> Option<(&str, &str)> {
+    let mut in_single = false;
+    let mut in_double = false;
+    let bytes = text.as_bytes();
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let ch = bytes[i] as char;
+        if ch == '\'' && !in_double {
+            in_single = !in_single;
+        } else if ch == '"' && !in_single {
+            in_double = !in_double;
+        } else if ch == ':' && !in_single && !in_double {
+            let after = &text[i + 1..];
+            if after.is_empty() || after.starts_with(char::is_whitespace) {
+                return Some((&text[..i], after));
             }
         }
-        return YamlVal::Seq(items);
+        i += 1;
     }
-    let mut entries = Vec::new();
-    while *idx < lines.len() && lines[*idx].indent == actual_indent {
-        let line = &lines[*idx];
-        if line.text.starts_with("- ") || line.text == "-" {
-            break;
+    None
+}
+
+/// Parse a YAML timestamp (`YYYY-MM-DD HH:MM:SS [+-]HHMM` / ISO 8601)
+/// into the canonical ISO string (`2018-08-24T20:37:38+07:00`).
+fn parse_yaml_timestamp(raw: &str) -> Option<String> {
+    let s = raw.trim();
+    let bytes = s.as_bytes();
+    if bytes.len() < 19
+        || bytes[4] != b'-'
+        || bytes[7] != b'-'
+        || (bytes[10] != b'T' && bytes[10] != b' ')
+        || bytes[13] != b':'
+        || bytes[16] != b':'
+    {
+        return None;
+    }
+    for (index, byte) in bytes.iter().enumerate() {
+        if index == 4 || index == 7 || index == 10 || index == 13 || index == 16 {
+            continue;
         }
-        let Some(colon) = line.text.find(':') else {
+        if index < 19 && !byte.is_ascii_digit() {
+            return None;
+        }
+    }
+    let date = &s[..10];
+    let time = &s[11..19];
+    let offset_raw = s[19..].trim();
+    let offset = if offset_raw.is_empty() {
+        String::new()
+    } else {
+        let normalized = offset_raw.strip_prefix(' ').unwrap_or(offset_raw);
+        let normalized = normalized.strip_prefix('+').map(|v| format!("+{v}")).unwrap_or_else(|| normalized.to_string());
+        if normalized.len() == 5 && normalized.as_bytes()[3].is_ascii_digit() {
+            format!("{}:{}", &normalized[..3], &normalized[3..])
+        } else if normalized.len() == 6 && normalized.as_bytes()[3] == b':' {
+            normalized
+        } else {
+            return None;
+        }
+    };
+    Some(format!("{date}T{time}{offset}"))
+}
+
+fn parse_block_scalar(lines: &[YamlLine], idx: &mut usize, parent_indent: usize, header: &str) -> YamlVal {
+    let folded = header.starts_with('>');
+    let strip = header.ends_with('-');
+    let mut parts: Vec<String> = Vec::new();
+    let mut content_indent: Option<usize> = None;
+    while *idx < lines.len() && lines[*idx].indent > parent_indent {
+        let indent = lines[*idx].indent;
+        let base = *content_indent.get_or_insert(indent);
+        let text = lines[*idx].text.clone();
+        *idx += 1;
+        if indent >= base {
+            parts.push(text.trim().to_string());
+        }
+    }
+    let value = if folded {
+        let mut out = String::new();
+        for (i, part) in parts.iter().enumerate() {
+            if i > 0 {
+                if part.is_empty() || parts[i - 1].is_empty() {
+                    out.push('\n');
+                } else {
+                    out.push(' ');
+                }
+            }
+            out.push_str(part);
+        }
+        out
+    } else {
+        parts.join("\n")
+    };
+    let value = if strip {
+        value.trim_end_matches('\n').to_string()
+    } else {
+        format!("{value}\n")
+    };
+    YamlVal::Str(value)
+}
+
+fn parse_yaml_mapping(
+    lines: &[YamlLine],
+    idx: &mut usize,
+    indent: usize,
+    first: Option<String>,
+) -> YamlVal {
+    let mut entries = Vec::new();
+    let mut pending = first;
+    loop {
+        let text = if let Some(text) = pending.take() {
+            text
+        } else {
+            if *idx >= lines.len() || lines[*idx].indent != indent {
+                break;
+            }
+            if is_yaml_seq_line(&lines[*idx].text) {
+                break;
+            }
+            let text = lines[*idx].text.clone();
             *idx += 1;
+            text
+        };
+        let Some((key_part, after)) = split_yaml_map_entry(&text) else {
             continue;
         };
-        let key_part = &line.text[..colon];
-        let after = &line.text[colon + 1..];
-        let key_trim = key_part.trim();
-        if !after.is_empty()
-            && !after.starts_with(char::is_whitespace)
-            && !(key_trim.starts_with('"') || key_trim.starts_with('\''))
-        {
-            *idx += 1;
-            continue;
-        }
         let key = unquote_yaml_key(key_part);
         let value_part = after.trim_start();
-        *idx += 1;
         let value = if value_part.is_empty() {
-            if *idx < lines.len() && lines[*idx].indent > actual_indent {
+            if *idx < lines.len()
+                && (lines[*idx].indent > indent
+                    || (lines[*idx].indent == indent && is_yaml_seq_line(&lines[*idx].text)))
+            {
                 let next_indent = lines[*idx].indent;
                 parse_yaml_block(lines, idx, next_indent)
             } else {
                 YamlVal::Null
             }
+        } else if value_part.starts_with('>') || value_part.starts_with('|') {
+            parse_block_scalar(lines, idx, indent, value_part)
         } else {
             yaml_scalar(value_part)
         };
         entries.push((key, value));
     }
     YamlVal::Map(entries)
+}
+
+fn parse_yaml_sequence(lines: &[YamlLine], idx: &mut usize, indent: usize) -> YamlVal {
+    let mut items = Vec::new();
+    while *idx < lines.len() && lines[*idx].indent == indent && is_yaml_seq_line(&lines[*idx].text) {
+        let line_text = lines[*idx].text.clone();
+        let rest = if line_text == "-" {
+            ""
+        } else {
+            line_text[1..].trim_start()
+        };
+        *idx += 1;
+        if rest.is_empty() {
+            if *idx < lines.len() && lines[*idx].indent > indent {
+                let next_indent = lines[*idx].indent;
+                items.push(parse_yaml_block(lines, idx, next_indent));
+            } else {
+                items.push(YamlVal::Null);
+            }
+        } else if split_yaml_map_entry(rest).is_some() {
+            let map_indent = indent + 2;
+            items.push(parse_yaml_mapping(lines, idx, map_indent, Some(rest.to_string())));
+        } else if rest.starts_with('>') || rest.starts_with('|') {
+            items.push(parse_block_scalar(lines, idx, indent, rest));
+        } else {
+            items.push(yaml_scalar(rest));
+        }
+    }
+    YamlVal::Seq(items)
+}
+
+fn parse_yaml_block(lines: &[YamlLine], idx: &mut usize, indent: usize) -> YamlVal {
+    if *idx >= lines.len() || lines[*idx].indent < indent {
+        return YamlVal::Null;
+    }
+    let actual_indent = lines[*idx].indent;
+    if is_yaml_seq_line(&lines[*idx].text) {
+        return parse_yaml_sequence(lines, idx, actual_indent);
+    }
+    parse_yaml_mapping(lines, idx, actual_indent, None)
 }
 
 fn parse_frontmatter_yaml(text: &str) -> Option<YamlVal> {
@@ -909,6 +1037,10 @@ fn fm_value(node: &YamlVal) -> Value {
             "FrontmatterValue",
             vec![("value_type", sv("date")), ("date_value", sv(s))],
         ),
+        YamlVal::Time(s) => core(
+            "FrontmatterValue",
+            vec![("value_type", sv("time")), ("time_value", sv(s))],
+        ),
         YamlVal::Seq(items) => {
             let mapped: Vec<Value> = items.iter().map(fm_value).collect();
             core(
@@ -940,12 +1072,12 @@ fn yaml_val_to_string(node: &YamlVal) -> String {
         YamlVal::Bool(b) => b.to_string(),
         YamlVal::Int(n) => n.to_string(),
         YamlVal::Float(f) => f.to_string(),
-        YamlVal::Str(s) | YamlVal::Date(s) => s.clone(),
+        YamlVal::Str(s) | YamlVal::Date(s) | YamlVal::Time(s) => s.clone(),
         _ => String::new(),
     }
 }
 
-fn frontmatter_block_from_yaml(text: &str) -> Value {
+pub(crate) fn frontmatter_block_from_yaml(text: &str) -> Value {
     let Some(YamlVal::Map(entries)) = parse_frontmatter_yaml(text) else {
         return core("FrontmatterBlock", vec![]);
     };

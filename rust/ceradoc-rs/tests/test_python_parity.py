@@ -90,6 +90,47 @@ def main() -> int:
     print(
         f"Python inflated-tree parity OK: {len(vector_files)}/{len(vector_files)} vectors match Ruby"
     )
+
+    # Full-pipeline parity (#544): AsciiDoc -> CoreModel, AsciiDoc -> AsciiDoc,
+    # CoreModel -> AsciiDoc, and AsciiDoc -> Markdown bytes-in/bytes-out.
+    fixtures_dir = CRATE_ROOT / "tests" / "fixtures"
+    roundtrip_expected = json.loads(
+        (fixtures_dir / "adoc_roundtrip_expected.json").read_text(encoding="utf-8")
+    )
+    to_md_expected = json.loads(
+        (fixtures_dir / "adoc_to_markdown_expected.json").read_text(encoding="utf-8")
+    )
+    hub_root = CRATE_ROOT.parent.parent / "roundtrip" / "vectors" / "asciidoc" / "hub"
+    hub_files = sorted(hub_root.rglob("*.json"))
+    assert len(hub_files) == 109, f"expected 109 hub vectors, found {len(hub_files)}"
+    pipeline_failures = []
+    for hub_path in hub_files:
+        rel = str(hub_path.relative_to(hub_root)).removesuffix(".json")
+        input_text = hub_path.with_suffix(".input").read_text(encoding="utf-8")
+        expected_hub = json.loads(hub_path.read_text(encoding="utf-8"))
+        try:
+            actual_hub = json.loads(core.parse_to_core(input_text))
+            if actual_hub != expected_hub:
+                pipeline_failures.append(f"{rel}: parse_to_core differs")
+                continue
+            if core.to_adoc(input_text) != roundtrip_expected[rel]:
+                pipeline_failures.append(f"{rel}: to_adoc differs")
+                continue
+            if core.serialize_core_to_adoc(json.dumps(expected_hub)) != roundtrip_expected[rel]:
+                pipeline_failures.append(f"{rel}: serialize_core_to_adoc differs")
+                continue
+            if core.convert_asciidoc_to_markdown(input_text) != to_md_expected[rel]:
+                pipeline_failures.append(f"{rel}: convert_asciidoc_to_markdown differs")
+        except Exception as exc:  # pragma: no cover
+            pipeline_failures.append(f"{rel}: {exc}")
+    if pipeline_failures:
+        print(
+            f"Python full-pipeline parity FAILED: {len(pipeline_failures)} divergences: "
+            f"{pipeline_failures[:10]}",
+            file=sys.stderr,
+        )
+        return 1
+    print(f"Python full-pipeline parity OK: {len(hub_files)}/{len(hub_files)} AsciiDoc vectors")
     return 0
 
 

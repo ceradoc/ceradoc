@@ -104,3 +104,42 @@ assert.equal(
   `${inflatedFailures.length} divergent inflated vectors:\n${inflatedFailures.join('\n')}`
 );
 console.log(`WASM inflated-tree parity OK: ${vectorFiles.length}/${vectorFiles.length} vectors match Ruby`);
+
+
+// Full-pipeline parity (#544): AsciiDoc parse -> CoreModel, Ash -> CoreModel -> AsciiDoc,
+// and AsciiDoc -> Markdown bytes-in/bytes-out, all through the WASM projection.
+const fixturesDir2 = join(crateRoot, 'tests', 'fixtures');
+const hubRoot = join(crateRoot, '..', '..', 'roundtrip', 'vectors', 'asciidoc', 'hub');
+const readJson = async (p) => JSON.parse(await readFile(p, 'utf8'));
+const roundtripExpected = await readJson(join(fixturesDir2, 'adoc_roundtrip_expected.json'));
+const toMdExpected = await readJson(join(fixturesDir2, 'adoc_to_markdown_expected.json'));
+const hubFiles = (await collectJson(hubRoot)).sort();
+assert.equal(hubFiles.length, 109, `expected 109 hub vectors, found ${hubFiles.length}`);
+
+const pipelineFailures = [];
+for (const hubPath of hubFiles) {
+  const rel = hubPath.slice(hubRoot.length + 1).replace(/\.json$/, '');
+  const input = await readFile(hubPath.replace(/\.json$/, '.input'), 'utf8');
+  const expectedHub = await readJson(hubPath);
+  try {
+    const actualHub = JSON.parse(wasm.parseToCore(artifact, input));
+    assert.deepStrictEqual(actualHub, expectedHub);
+
+    const adocOut = wasm.toAdoc(artifact, input);
+    assert.equal(adocOut, roundtripExpected[rel]);
+
+    const coreOut = wasm.serializeCoreToAdoc(artifact, JSON.stringify(expectedHub));
+    assert.equal(coreOut, roundtripExpected[rel]);
+
+    const mdOut = wasm.convertAsciidocToMarkdown(artifact, input);
+    assert.equal(mdOut, toMdExpected[rel]);
+  } catch (err) {
+    pipelineFailures.push(`${rel}: ${err.message.slice(0, 300)}`);
+  }
+}
+assert.equal(
+  pipelineFailures.length,
+  0,
+  `${pipelineFailures.length} full-pipeline divergences:\n${pipelineFailures.join('\n')}`
+);
+console.log(`WASM full-pipeline parity OK: ${hubFiles.length}/${hubFiles.length} AsciiDoc vectors`);

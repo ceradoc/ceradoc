@@ -1071,8 +1071,8 @@ impl<'a> Xf<'a> {
     }
 
     #[cfg(target_arch = "wasm32")]
-    fn frontmatter_block(&self, _text: &str) -> Result<Value, String> {
-        Err("frontmatter YAML parsing is unavailable in wasm32 builds".to_string())
+    fn frontmatter_block(&self, text: &str) -> Result<Value, String> {
+        Ok(crate::md_transform::frontmatter_block_from_yaml(text))
     }
 }
 
