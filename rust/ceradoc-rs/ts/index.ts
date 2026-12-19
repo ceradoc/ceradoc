@@ -7,12 +7,16 @@
  * repository's sealed artifact.
  */
 import init, { parse as wasmParse, parseShape as wasmParseShape } from './ceradoc_rs.js';
+import type { AdocModel, CoreModel, MdModel } from './models_gen.d';
 
 /** A raw capture tree: engine terminals arrive position-annotated. */
 export type RawTree = unknown;
 
-/** The inflated model tree: `{ model: string, ...attrs }` maps. */
-export type InflatedTree = unknown;
+/**
+ * The inflated model tree: wire JSON matching one of the shared model
+ * schema layers (AsciiDoc/CoreModel/Markdown format models).
+ */
+export type InflatedTree = AdocModel | CoreModel | MdModel;
 
 export interface CeradocRs {
   /** The raw capture tree (the Ruby GrammarBackend.parse surface). */
