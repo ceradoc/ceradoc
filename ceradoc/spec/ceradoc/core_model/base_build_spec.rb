@@ -29,7 +29,7 @@ RSpec.describe 'CoreModel builder API (Base.build + fluent constructors)' do
        Ceradoc::CoreModel::ParagraphBlock,
        Ceradoc::CoreModel::ListItem,
        Ceradoc::CoreModel::ListBlock].each do |klass|
-        expect(klass.respond_to?(:build)).to be(true), "#{klass} should respond to build"
+        expect(klass.build).to be_a(klass), "#{klass} should build instances"
       end
     end
   end

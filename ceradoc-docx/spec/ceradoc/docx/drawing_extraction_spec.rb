@@ -23,7 +23,7 @@ RSpec.describe 'DOCX drawing extraction' do
       next if node.nil? || depth > 6
 
       nodes << node if node.is_a?(Ceradoc::CoreModel::Image)
-      Array(node.children).each { |child| walker.call(child, depth + 1) } if node.respond_to?(:children)
+      Array(node.children).each { |child| walker.call(child, depth + 1) } if node.is_a?(Ceradoc::CoreModel::HasChildren)
     end
     walker.call(core, 0)
     nodes

@@ -138,7 +138,12 @@ RSpec.describe 'AsciiDoc definition list parsing' do
     def find_adoc_dlist(node)
       return node if node.is_a?(Ceradoc::AsciiDoc::Model::List::Definition)
 
-      children = node.respond_to?(:sections) ? node.sections : Array(node.blocks)
+      children = case node
+                 when Ceradoc::AsciiDoc::Model::Document, Ceradoc::AsciiDoc::Model::Section
+                   node.sections
+                 else
+                   []
+                 end
       children.flat_map { |c| [find_adoc_dlist(c)].compact }.first
     end
 

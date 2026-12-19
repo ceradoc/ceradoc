@@ -10,6 +10,7 @@
 # records a digest of each stage's output so identity can be compared.
 require 'json'
 require 'digest'
+require 'yaml'
 require 'ceradoc'
 require 'ceradoc/asciidoc'
 
@@ -25,7 +26,7 @@ warn "skipping #{(all - files).size} files > #{max} bytes"
 A = Ceradoc::AsciiDoc
 
 def dump(obj)
-  obj.respond_to?(:to_yaml) ? obj.to_yaml : obj.inspect
+  YAML.dump(obj)
 rescue StandardError => e
   "dump-error: #{e.class}"
 end

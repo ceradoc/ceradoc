@@ -41,7 +41,7 @@ module Ceradoc
             key = dispatch_key(alias_name, args, kwargs)
             unless cache.key?(key)
               rule_name = dispatch_rule_name(alias_name, key)
-              unless parser_instance.respond_to?(rule_name)
+              unless parser_instance.class.method_defined?(rule_name)
                 build_dispatch_rule(parser_instance.class, alias_name,
                                     rule_name, args, kwargs)
               end

@@ -35,8 +35,7 @@ module LegacyLint
     end
 
     def title_text(section)
-      title = section.title
-      title.respond_to?(:content) ? title.content : title.to_s
+      section.title.to_s
     end
   end
 

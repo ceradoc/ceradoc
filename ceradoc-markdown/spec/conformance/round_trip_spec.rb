@@ -18,7 +18,7 @@ RSpec.describe 'Markdown serialization round-trip', :aggregate_failures do
   end
 
   def flatten_text(core)
-    Array(core.children).map { |c| c.respond_to?(:flat_text) ? c.flat_text.to_s : c.to_s }.join("\n")
+    Array(core.children).map { |c| c.is_a?(Ceradoc::CoreModel::Base) ? c.flat_text.to_s : c.to_s }.join("\n")
   end
 
   describe 'block elements' do
@@ -256,7 +256,9 @@ RSpec.describe 'Markdown serialization round-trip', :aggregate_failures do
       expect(text2).to include('$$')
       expect(text2).to include('x = y')
       # The re-parse should yield some block carrying the math content
-      content = c2.children.map { |c| c.respond_to?(:content) ? c.content.to_s : c.flat_text.to_s }.join
+      content = c2.children.map do |c|
+        c.is_a?(Ceradoc::CoreModel::Base) && c.class.attributes.key?(:content) ? c.content.to_s : c.flat_text.to_s
+      end.join
       expect(content).to include('x = y')
     end
 

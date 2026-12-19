@@ -78,7 +78,7 @@ RSpec.describe 'mixed adoc/markdown include trees', :asciidoc do
       found << node
       next unless node.is_a?(Ceradoc::CoreModel::Base)
 
-      Array(node.children).each { |c| walker.call(c) } if node.respond_to?(:children)
+      Array(node.children).each { |c| walker.call(c) } if node.is_a?(Ceradoc::CoreModel::HasChildren)
       Array(node.items).each { |c| walker.call(c) } if node.is_a?(Ceradoc::CoreModel::ListBlock)
     }
     walker.call(core)

@@ -5,9 +5,10 @@ require 'spec_helper'
 # Global CLAUDE.md rule #8: NEVER use `respond_to?` for type checking.
 # This guard keeps it out of every gem's lib/ tree.
 RSpec.describe 'no respond_to? type-dispatch in lib/' do
-  it 'gem lib trees never call respond_to?' do
+  it 'project Ruby code never calls respond_to?' do
     root = File.expand_path('../../..', __dir__)
-    files = Dir.glob("#{root}/ceradoc*/lib/**/*.rb")
+    patterns = ['ceradoc*/lib/**/*.rb', 'bench/**/*.rb', 'examples/**/*.rb', 'roundtrip/lib/**/*.rb']
+    files = patterns.flat_map { |pattern| Dir.glob(File.join(root, pattern)) }.uniq
     expect(files).not_to be_empty
 
     offenders = files.each_with_object([]) do |file, list|

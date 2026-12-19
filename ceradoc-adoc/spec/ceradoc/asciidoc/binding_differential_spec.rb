@@ -28,7 +28,7 @@ RSpec.describe 'AsciiDoc bound-vs-unbound differential (M3 binding seam)' do
       [value.class.name, value.source_line,
        value.class.attributes.each_key.to_h { |attr| [attr, dump(value.public_send(attr))] }]
     when Array then value.map { |item| dump(item) }
-    else value.respond_to?(:to_str) ? value.to_str : value
+    else String.try_convert(value) || value
     end
   end
 
