@@ -21,6 +21,9 @@ default = []
 wasm = ["dep:wasm-bindgen"]
 python = ["dep:pyo3"]
 
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+yeptris = { version = "0.6", default-features = false, features = ["serde", "vendored"] }
+
 [dependencies.wasm-bindgen]
 version = "0.2"
 optional = true

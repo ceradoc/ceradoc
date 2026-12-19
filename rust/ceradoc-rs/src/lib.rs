@@ -14,6 +14,8 @@ pub mod artifact;
 pub mod bindings;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod capi;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod yaml;
 pub mod compile;
 pub mod hooks;
 mod markdown_hooks;
@@ -47,7 +49,7 @@ pub fn parse(artifact_json: &str, entry: &str, input: &str) -> Result<Value, Err
 
 /// The format-agnostic `---\n...\n---\n` frontmatter split (the
 /// shared `CoreModel::FrontmatterBlock::TextSplitter` convention).
-pub(crate) fn split_frontmatter(text: &str) -> (Option<String>, String) {
+pub fn split_frontmatter(text: &str) -> (Option<String>, String) {
     if text.is_empty() {
         return (None, String::new());
     }
