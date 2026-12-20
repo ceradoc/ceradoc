@@ -343,6 +343,27 @@ module Ceradoc
         extension!.parse_markdown(input)
       end
 
+      # Model-returning API: callers receive materialized Ruby models
+      # instead of wire JSON strings.
+      def parse_markdown_model(input)
+        Materializer.from_json('md', parse_markdown(input))
+      end
+
+      def md_to_core_model(format_model)
+        json = format_model.is_a?(String) ? format_model : format_model.to_json
+        Materializer.from_json('core', md_to_core(json))
+      end
+
+      def md_from_core_model(core_model)
+        json = core_model.is_a?(String) ? core_model : core_model.to_json
+        Materializer.from_json('md', md_from_core(json))
+      end
+
+      def serialize_markdown_document(document)
+        json = document.is_a?(String) ? document : document.to_json
+        serialize_markdown_model(json)
+      end
+
       def serialize_markdown_model(format_model_json)
         extension!.serialize_markdown_model(format_model_json)
       end
