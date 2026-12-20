@@ -1,11 +1,11 @@
 # Site Configuration
 title: Ceradoc Documentation
-description: Parser, model, and serializer for AsciiDoc documents
-baseurl: "/ceradoc"
+description: Parser, model, and serializer for AsciiDoc and Markdown documents
+baseurl: "/ceradoc-ruby"
 url: "https://www.ceradoc.org"
 
 # Repository Information
-repository: ceradoc/ceradoc
+repository: ceradoc/ceradoc-ruby
 
 # Theme Configuration
 theme: just-the-docs
@@ -28,8 +28,8 @@ asciidoc:
     stylesheet:
     imagesdir: /assets/images/
     # Set site attributes for proper link resolution
-    site-uri: https://www.ceradoc.org/ceradoc/
-    site-url: https://www.ceradoc.org/ceradoc/
+    site-uri: https://www.ceradoc.org/ceradoc-ruby/
+    site-url: https://www.ceradoc.org/ceradoc-ruby/
     relfilesuffix: /
 
 # Collections Configuration
@@ -74,7 +74,7 @@ just_the_docs:
 
   # Aux links (external links in top navigation)
   aux_links:
-    "Ceradoc on GitHub": https://github.com/ceradoc/ceradoc
+    "Ceradoc on GitHub": https://github.com/ceradoc/ceradoc-ruby
     "RubyGems": https://rubygems.org/gems/ceradoc
 
   # Aux links new tab setting
