@@ -570,7 +570,7 @@ jobs:
   shim-release:
     name: Release shim gem
     needs: route
-    if: needs.route.outputs.gem != 'ceradoc'
+    if: needs.route.outputs.gem != 'ceradoc' && needs.route.outputs.gem != 'none'
     uses: metanorma/ci/.github/workflows/monorepo-rubygems-release.yml@main
     with:
       gated: false
