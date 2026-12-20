@@ -113,15 +113,13 @@ namespace :install do
 end
 
 namespace :release do
-  for_each_gem do |gem_name, task, dir|
-    desc "Release #{gem_name} to RubyGems"
-    task task => "build:#{task}" do
-      Dir.chdir(dir) { sh "gem push #{Dir['*.gem'].first}" }
-    end
+  desc 'Release ceradoc to RubyGems'
+  task ceradoc: 'build:ceradoc' do
+    Dir.chdir('ceradoc') { sh "gem push #{Dir['*.gem'].first}" }
   end
 
-  desc 'Release all gems to RubyGems in dependency order'
-  task all: GEMS.map { |g| "release:#{task_name(g)}" }
+  desc 'Release ceradoc to RubyGems (single gem, single version)'
+  task all: 'release:ceradoc'
 end
 
 namespace :native do
@@ -129,8 +127,8 @@ namespace :native do
   task :build do
     require 'rbconfig'
     require 'fileutils'
-    dir = File.expand_path('rust/ceradoc-ruby', __dir__)
-    Dir.chdir(dir) { sh 'cargo build --release' }
+    dir = File.expand_path('ceradoc', __dir__)
+    Dir.chdir(dir) { sh 'cargo build --release -p ceradoc_native' }
     lib = case RbConfig::CONFIG['host_os']
           when /darwin/ then 'libceradoc_native.dylib'
           when /mswin|mingw/ then 'ceradoc_native.dll'
@@ -143,13 +141,13 @@ namespace :native do
     FileUtils.cp(src, dest)
     puts "installed #{dest}"
 
-    sh 'cargo build --release --manifest-path rust/ceradoc-rs/Cargo.toml'
+    Dir.chdir(dir) { sh 'cargo build --release -p ceradoc-rs' }
     ffi_lib = case RbConfig::CONFIG['host_os']
               when /darwin/ then 'libceradoc_rs.dylib'
               when /mswin|mingw/ then 'ceradoc_rs.dll'
               else 'libceradoc_rs.so'
               end
-    ffi_src = File.join(File.expand_path('rust/target/release', __dir__), ffi_lib)
+    ffi_src = File.join(dir, 'target', 'release', ffi_lib)
     ffi_dest = File.join(dest_dir, ffi_lib)
     FileUtils.cp(ffi_src, ffi_dest)
     puts "installed #{ffi_dest} (C ABI fallback)"

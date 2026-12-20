@@ -365,10 +365,21 @@ module Ceradoc
 
       private
 
+      # Extension load order:
+      # 1. per-Ruby-version binary from a precompiled platform gem
+      #    (lib/ceradoc/<ruby>/ceradoc_native.*);
+      # 2. the `rake compile` output (lib/ceradoc/ceradoc_native.*);
+      # 3. the legacy in-tree install path (lib/ceradoc/native/).
       def load_magnus
-        require EXTENSION_PATH
-        ::CeradocNative
-      rescue LoadError
+        ruby_version = RUBY_VERSION.split('.').take(2).join('.')
+        ["ceradoc/#{ruby_version}/ceradoc_native",
+         'ceradoc/ceradoc_native',
+         EXTENSION_PATH].each do |path|
+          require path
+          return ::CeradocNative
+        rescue LoadError
+          next
+        end
         nil
       end
 

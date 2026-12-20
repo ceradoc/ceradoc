@@ -1,0 +1,19 @@
+[package]
+name = "ceradoc_native"
+version = "0.1.0"
+edition = "2021"
+authors = ["Ribose Inc. <open.source@ribose.com>"]
+license = "MIT"
+description = "Ruby native binding for the ceradoc-rs engine (#543)"
+repository = "https://github.com/ceradoc/ceradoc"
+build = "build.rs"
+
+[lib]
+name = "ceradoc_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+ceradoc-rs = { path = "../ceradoc_rs" }
+magnus = "0.9"
+rb-sys = { version = "0.9", features = ["global-allocator"] }
+serde_json = "1.0"

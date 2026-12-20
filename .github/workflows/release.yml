@@ -1,19 +1,9 @@
+---
 name: release
 
 on:
   workflow_dispatch:
     inputs:
-      gem_name:
-        description: Select gem to release
-        required: true
-        type: choice
-        options:
-          - ceradoc
-          - ceradoc-adoc
-          - ceradoc-html
-          - ceradoc-markdown
-          - ceradoc-docx
-          - ceradoc-mirror
       next_version:
         description: >-
           Next release version. Possible values: x.y.z, major, minor,
@@ -21,12 +11,33 @@ on:
           'gem push' for the current version.
         required: true
         default: skip
+      custom_version:
+        description: Custom version (only used when next_version is 'custom', e.g. 1.1.0)
+        required: false
+        type: string
+      draft:
+        description: Create as draft release
+        required: false
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      next_version:
+        required: false
+        type: string
+        default: skip
+      custom_version:
+        required: false
+        type: string
+        default: ''
+      draft:
+        required: false
+        type: boolean
+        default: false
   repository_dispatch:
     types: [do-release]
-  # The recovery publish leg: if the dispatch run's 20-minute merge wait
-  # timed out, the release PR (head release/*) merging still triggers this
-  # workflow, and the reusable publishes from the merge commit
-  # (metanorma/ci#515). Ordinary PR closes are skipped inside the reusable.
+  # The recovery publish leg: if the dispatch run's merge wait timed out,
+  # the release PR (head release/*) merging still triggers this workflow.
   pull_request:
     types:
       - closed
@@ -37,32 +48,488 @@ permissions:
   id-token: write
   pull-requests: write
 
+# ONE release at a time: serialize a dispatch run with the recovery leg
+# (fixed group — interpolated groups would let them race into a half-published gem).
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  route:
+    name: Route release
+    runs-on: ubuntu-22.04
+    outputs:
+      run: ${{ steps.route.outputs.run }}
+    steps:
+      - name: Resolve whether this event is a ceradoc release
+        id: route
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_MERGED: ${{ github.event.pull_request.merged }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          RUN=true
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            RUN=false
+            if [ "$PR_MERGED" = "true" ]; then
+              case "$PR_BRANCH" in
+                release/bump-*|release/ceradoc-v*) RUN=true ;;
+              esac
+            fi
+          fi
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+
+  # ------------------------------------------------------------------
+  # ceradoc: precompiled platform gems (parsanol-ruby release flow)
+  # ------------------------------------------------------------------
+  prepare-version:
+    name: Prepare version (ceradoc)
+    runs-on: ubuntu-22.04
+    needs: route
+    if: needs.route.outputs.run == 'true'
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      sha: ${{ steps.version.outputs.sha }}
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # Recovery leg precedence: the merged release PR's commit, then
+          # the do-release payload ref, then the dispatch ref.
+          ref: >-
+            ${{ github.event.pull_request.merge_commit_sha ||
+                github.event.client_payload.ref || github.ref }}
+          token: ${{ secrets.CERADOC_CI_PAT_TOKEN || github.token }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - name: Install gem-release
+        run: gem install gem-release
+
+      - name: Determine and bump version
+        id: version
+        env:
+          GH_TOKEN: ${{ secrets.CERADOC_CI_PAT_TOKEN || github.token }}
+          BUMP_INPUT: ${{ inputs.next_version }}
+          CUSTOM_VERSION_INPUT: ${{ inputs.custom_version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          BUMP="$BUMP_INPUT"
+          if [ -z "$BUMP" ] || [ "$BUMP" = "skip" ]; then
+            echo "release=true" >> $GITHUB_OUTPUT
+            VERSION=$(ruby -Iceradoc/lib -rceradoc/version -e 'puts Ceradoc::VERSION')
+            SHA=$(git rev-parse HEAD)
+            TAG="v$VERSION"
+
+            if git tag -l | grep -q "^${TAG}$"; then
+              echo "Tag $TAG already exists locally"
+            else
+              echo "Creating tag $TAG..."
+              git tag -a "$TAG" -m "Release $VERSION"
+            fi
+            echo "version=$VERSION" >> $GITHUB_OUTPUT
+            echo "tag=$TAG" >> $GITHUB_OUTPUT
+            echo "sha=$SHA" >> $GITHUB_OUTPUT
+          else
+            echo "release=false" >> $GITHUB_OUTPUT
+            if [ "$BUMP" = "custom" ]; then
+              VERSION_ARG="$CUSTOM_VERSION_INPUT"
+            else
+              VERSION_ARG="$BUMP"
+            fi
+
+            BRANCH="release/bump-ceradoc-$(date +%s)"
+            git checkout -b "$BRANCH"
+            (cd ceradoc && gem bump --version "$VERSION_ARG")
+            VERSION=$(ruby -Iceradoc/lib -rceradoc/version -e 'puts Ceradoc::VERSION')
+            git push origin "$BRANCH"
+
+            {
+              echo "Version bump to ${VERSION} for release (dispatched with next_version=${BUMP})."
+              echo ""
+              echo "Merging publishes: the merge triggers the release workflow's pull_request recovery path, which tags this commit and builds the platform gems."
+            } > /tmp/bump-pr-body.md
+            PR_URL=$(gh pr create \
+              --title "Release: bump ceradoc to ${VERSION}" \
+              --body-file /tmp/bump-pr-body.md \
+              --head "$BRANCH")
+            echo "Bump PR: $PR_URL (auto-merge enabled; waiting for its CI + merge)"
+            if ! gh pr merge --auto --merge "$PR_URL"; then
+              gh pr view "${PR_URL##*/}" --json state,mergeable --jq '"\(.state) mergeable=\(.mergeable)"'
+              if [ "$(gh pr view "${PR_URL##*/}" --json state --jq .state)" = "OPEN" ] &&
+                 [ "$(gh pr view "${PR_URL##*/}" --json mergeable --jq .mergeable)" = "MERGEABLE" ]; then
+                gh pr merge "${PR_URL##*/}" --squash
+              fi
+            fi
+
+            PR_NUMBER=$(basename "$PR_URL")
+            for i in $(seq 1 120); do
+              STATE=$(gh pr view "$PR_NUMBER" --json state --jq .state)
+              [ "$STATE" = "MERGED" ] && break
+              [ "$STATE" = "CLOSED" ] && {
+                echo "Bump PR was closed without merging"
+                exit 1
+              }
+              sleep 30
+            done
+            [ "$STATE" = "MERGED" ] || {
+              echo "Timed out waiting for the bump PR to merge (60m)"
+              exit 1
+            }
+
+            git fetch origin main
+            git checkout -q main
+            git pull -q origin main
+            SHA=$(git rev-parse HEAD)
+            TAG="v${VERSION}"
+            git tag -a "$TAG" -m "Release $VERSION" "$SHA"
+            echo "tag=$TAG" >> $GITHUB_OUTPUT
+            echo "sha=$SHA" >> $GITHUB_OUTPUT
+            echo "release=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Push release tag
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          if git ls-remote --tags origin "refs/tags/${TAG}" | grep -q "refs/tags/${TAG}$"; then
+            echo "Tag ${TAG} already exists on origin"
+          else
+            git push origin "$TAG"
+          fi
+
+  ci-data:
+    name: Release CI data
+    runs-on: ubuntu-22.04
+    needs: prepare-version
+    if: needs.prepare-version.outputs.release == 'true'
+    outputs:
+      result: ${{ steps.fetch.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Assert the gem workspace lock is consistent with the manifests
+        run: cargo metadata --locked --manifest-path ceradoc/Cargo.toml --format-version 1 > /dev/null
+
+      - id: fetch
+        uses: oxidize-rb/actions/fetch-ci-data@v1
+        with:
+          supported-ruby-platforms: |
+            exclude: [x64-mingw32]
+          stable-ruby-versions: |
+            only: [3.3, 3.4, 4.0]
+
+  build:
+    name: Build native gems
+    needs: [prepare-version, ci-data]
+    if: needs.prepare-version.outputs.release == 'true'
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby-platform: ${{ fromJSON(needs.ci-data.outputs.result).supported-ruby-platforms }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: oxidize-rb/actions/cross-gem@v1.5.0
+        id: cross-gem
+        with:
+          platform: ${{ matrix.ruby-platform }}
+          ruby-versions: "3.3,3.4,4.0"
+          working-directory: ceradoc
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-gem-${{ matrix.ruby-platform }}
+          path: ${{ steps.cross-gem.outputs.gem-path }}
+          if-no-files-found: error
+
+  # Ruby >= 3.3 (our floor) never shipped a legacy-MinGW build: the
+  # newest x64-mingw32 Ruby is 3.0, which cannot run ceradoc at all.
+  # Publish a lib-only platform stub so the platform matrix on RubyGems
+  # is complete for resolvers; it uses the pure-Ruby engine lane.
+  stub-x64-mingw32:
+    name: Build stub gem (x64-mingw32)
+    needs: prepare-version
+    if: needs.prepare-version.outputs.release == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - name: Build lib-only platform stub
+        working-directory: ceradoc
+        run: |
+          ruby build_mingw32_stub.rb
+          mkdir -p pkg
+          mv ceradoc-*-x64-mingw32.gem pkg/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-gem-x64-mingw32
+          path: ceradoc/pkg/*-x64-mingw32.gem
+          if-no-files-found: error
+
+  # Smoke test Linux x86_64 gem
+  smoke-linux:
+    name: Smoke test Linux x86_64
+    needs: [prepare-version, build]
+    if: needs.prepare-version.outputs.release == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-x86_64-linux
+          path: pkg/
+
+      - name: Install and test gem
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test Linux ARM64 gem
+  smoke-linux-arm:
+    name: Smoke test Linux ARM64
+    needs: [prepare-version, build]
+    if: needs.prepare-version.outputs.release == 'true'
+    runs-on: ubuntu-22.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-aarch64-linux
+          path: pkg/
+
+      - name: Install and test gem
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test macOS Apple Silicon gem
+  smoke-macos-arm:
+    name: Smoke test macOS ARM64
+    needs: [prepare-version, build]
+    if: needs.prepare-version.outputs.release == 'true'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-arm64-darwin
+          path: pkg/
+
+      - name: Install and test gem
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test macOS Intel gem
+  smoke-macos-intel:
+    name: Smoke test macOS x86_64
+    needs: [prepare-version, build]
+    if: needs.prepare-version.outputs.release == 'true'
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-x86_64-darwin
+          path: pkg/
+
+      - name: Install and test gem
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test Windows x64 gem
+  smoke-windows:
+    name: Smoke test Windows x64
+    needs: [prepare-version, build]
+    if: needs.prepare-version.outputs.release == 'true'
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-x64-mingw-ucrt
+          path: pkg/
+
+      - name: Install and test gem
+        shell: bash
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test Windows ARM64 gem
+  smoke-windows-arm:
+    name: Smoke test Windows ARM64
+    needs: [prepare-version, build]
+    if: needs.prepare-version.outputs.release == 'true'
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-aarch64-mingw-ucrt
+          path: pkg/
+
+      - name: Install and test gem
+        shell: bash
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
   release:
-    uses: metanorma/ci/.github/workflows/monorepo-rubygems-release.yml@main
-    with:
-      # gated=false: ceradoc has no test→do-release relay wired up, and
-      # metanorma/ci's do-release payload doesn't carry gem-name, so gated
-      # mode can never publish the right gem. Publish immediately on
-      # workflow_dispatch; the idempotency guard handles any duplicates.
-      gated: false
-      gem_name: ${{ github.event.client_payload.gem-name || github.event.inputs.gem_name || 'ceradoc' }}
-      gem_directory: '.'
-      next_version: ${{ github.event.inputs.next_version || 'skip' }}
-      version_file: >-
-        ${{
-          (github.event.inputs.gem_name == 'ceradoc-adoc' && '../ceradoc/lib/ceradoc/asciidoc/version.rb') ||
-          (github.event.inputs.gem_name == 'ceradoc-html' && '../ceradoc/lib/ceradoc/html/version.rb') ||
-          (github.event.inputs.gem_name == 'ceradoc-markdown' && '../ceradoc/lib/ceradoc/markdown/version.rb') ||
-          (github.event.inputs.gem_name == 'ceradoc-docx' && '../ceradoc/lib/ceradoc/docx/version.rb') ||
-          (github.event.inputs.gem_name == 'ceradoc-mirror' && '../ceradoc/lib/ceradoc/mirror/version.rb') ||
-          ''
-        }}
-    # The release-PR creation runs on the CERADOC_CI_PAT_TOKEN when set
-    # (the reusable's HAVE_PAT_TOKEN path: checkout and gh-rubygems-setup
-    # authenticate as the ceradoc-ci account, which the ceradoc org allows
-    # to create pull requests — GITHUB_TOKEN is policy-blocked for PR
-    # creation here, which stranded release/ceradoc-adoc-v2.0.38). Without
-    # the secret the flow falls back to GITHUB_TOKEN + Trusted Publishing.
-    secrets:
-      pat_token: ${{ secrets.CERADOC_CI_PAT_TOKEN }}
+    name: Release ceradoc
+    needs: [prepare-version, build, stub-x64-mingw32, smoke-linux, smoke-linux-arm, smoke-macos-arm, smoke-macos-intel, smoke-windows, smoke-windows-arm]
+    if: needs.prepare-version.outputs.release == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+          fetch-depth: 0
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          working-directory: ceradoc
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cross-gem-*
+          merge-multiple: true
+          path: pkg/
+
+      - name: Package source gem
+        working-directory: ceradoc
+        run: bundle exec rake gem:native:any
+
+      - name: Collect source gem into pkg/
+        run: cp ceradoc/pkg/*.gem pkg/
+
+      - name: List built gems
+        run: ls -la pkg/
+
+      - name: Configure RubyGems credentials for Trusted Publishing
+        uses: rubygems/configure-rubygems-credentials@v2.1.0
+
+      - name: Push Gem
+        working-directory: pkg/
+        run: |
+          set +e
+          echo "Using trusted publishing..."
+          echo "Listing gems to push..."
+          ls -l
+          final_exit=0
+          for i in *.gem; do
+            if [ -f "$i" ]; then
+              echo "Pushing $i..."
+              gem push "$i" 2>&1 | tee push.out
+              gemerr=${PIPESTATUS[0]}
+              echo "gem push exit code: $gemerr"
+              if [ "$gemerr" -ne 0 ]; then
+                if ! grep -q "Repushing of gem" push.out; then
+                  echo "::error::Failed to push $i (exit code: $gemerr)"
+                  final_exit=$gemerr
+                else
+                  echo "Gem already pushed, continuing..."
+                fi
+              fi
+            fi
+          done
+          exit $final_exit
+
+      - name: Create GitHub release
+        uses: ncipollo/release-action@v1
+        with:
+          tag: ${{ needs.prepare-version.outputs.tag }}
+          allowUpdates: true
+          generateReleaseNotes: true
+          draft: ${{ inputs.draft == true || inputs.draft == 'true' }}
+          omitBodyDuringUpdate: true
+          omitNameDuringUpdate: true
+          omitPrereleaseDuringUpdate: true
+          skipIfReleaseExists: true
+          prerelease: >-
+            ${{ contains(needs.prepare-version.outputs.version, 'rc') ||
+                contains(needs.prepare-version.outputs.version, 'pre') ||
+                contains(needs.prepare-version.outputs.version, 'beta') ||
+                contains(needs.prepare-version.outputs.version, 'alpha') }}

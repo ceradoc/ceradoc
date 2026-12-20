@@ -1,20 +1,24 @@
 name: release-all
 
+# Single-gem release entry point: Ceradoc ships one gem (`ceradoc`) with
+# one version. Delegates to release.yml for the full precompiled platform
+# gem flow.
 on:
   workflow_dispatch:
     inputs:
       next_version:
         description: |
           Next release version. Possible values: x.y.z, major, minor, patch (or pre|rc|etc).
-          Pass 'skip' to skip version bump and release gems at current versions.
+          Pass 'skip' to skip version bump and release at the current version.
         required: true
         default: 'skip'
-      gems:
-        description: |
-          Comma-separated list of gems to release (e.g. 'ceradoc,ceradoc-adoc').
-          Leave empty to release ALL gems.
+      custom_version:
         required: false
         default: ''
+      draft:
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,44 +26,11 @@ permissions:
   id-token: write
   pull-requests: write
 
-# Fan out to the same reusable the per-gem release.yml uses: the
-# release-PR flow authenticates as the ceradoc-ci account
-# (CERADOC_CI_PAT_TOKEN), which the org allows to open and merge
-# release PRs — a direct `git push origin main` with GITHUB_TOKEN is
-# rejected by branch protection (GH006), which stranded this workflow.
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.plan.outputs.matrix }}
-    steps:
-      - id: plan
-        run: |
-          ALL='[{"gem":"ceradoc","version_file":""},{"gem":"ceradoc-adoc","version_file":"../ceradoc/lib/ceradoc/asciidoc/version.rb"},{"gem":"ceradoc-html","version_file":"../ceradoc/lib/ceradoc/html/version.rb"},{"gem":"ceradoc-markdown","version_file":"../ceradoc/lib/ceradoc/markdown/version.rb"},{"gem":"ceradoc-docx","version_file":"../ceradoc/lib/ceradoc/docx/version.rb"},{"gem":"ceradoc-mirror","version_file":"../ceradoc/lib/ceradoc/mirror/version.rb"}]'
-          INPUT="${{ inputs.gems }}"
-          if [ -z "$INPUT" ]; then
-            echo "matrix=$ALL" >> "$GITHUB_OUTPUT"
-            echo "Releasing all gems"
-          else
-            FILTERED=$(echo "$ALL" | jq -c --arg gems "$INPUT" '
-              map(select(.gem == ($gems | split(",") | map(gsub("^ +| +$"; "")) | .[])))
-              | if length == 0 then error("no matching gems in " + $gems) else . end')
-            echo "matrix=$FILTERED" >> "$GITHUB_OUTPUT"
-            echo "Releasing: $FILTERED"
-          fi
-
   release:
-    needs: plan
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    uses: metanorma/ci/.github/workflows/monorepo-rubygems-release.yml@main
+    uses: ./.github/workflows/release.yml
     with:
-      gated: false
-      gem_name: ${{ matrix.gem }}
-      gem_directory: '.'
       next_version: ${{ inputs.next_version }}
-      version_file: ${{ matrix.version_file }}
-    secrets:
-      pat_token: ${{ secrets.CERADOC_CI_PAT_TOKEN }}
+      custom_version: ${{ inputs.custom_version }}
+      draft: ${{ inputs.draft }}
+    secrets: inherit
