@@ -12,7 +12,7 @@ module Ceradoc
       # timestamp, summary counts) followed by an ordered list of {ReportError}
       # entries — one per misspelled occurrence.
       #
-      # Serialization is provided by lutaml-model: {#to_yaml}, {#to_json},
+      # Serialization is provided by lutaml: {#to_yaml}, {#to_json},
       # {.from_yaml}, {.from_json} are all framework-supplied and reflect the
       # declared attributes + mappings.
       class Report < Lutaml::Model::Serializable

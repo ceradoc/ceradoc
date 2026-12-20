@@ -1,8 +1,8 @@
-# Proposal: Support for Recursive/Self-Referential Types in lutaml-model
+# Proposal: Support for Recursive/Self-Referential Types in lutaml
 
 ## Problem Description
 
-When a lutaml-model class has an attribute that references itself (recursive/self-referential type), calling `to_hash` or `to_json` causes a `SystemStackError` (stack level too deep).
+When a lutaml class has an attribute that references itself (recursive/self-referential type), calling `to_hash` or `to_json` causes a `SystemStackError` (stack level too deep).
 
 ### Example
 
@@ -98,14 +98,14 @@ end
 
 ### Option C: Add `recursive: true` Option
 
-Allow users to mark attributes as recursive, signaling lutaml-model to handle them specially:
+Allow users to mark attributes as recursive, signaling lutaml to handle them specially:
 
 ```ruby
 class InlineElement < Lutaml::Model::Serializable
   attribute :format_type, :string
   attribute :content, :string
 
-  # Mark as recursive - lutaml-model handles serialization specially
+  # Mark as recursive - lutaml handles serialization specially
   attribute :nested_elements, InlineElement, collection: true, recursive: true
 end
 ```

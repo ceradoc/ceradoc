@@ -32,7 +32,7 @@ module Ceradoc
       # @!attribute entries
       #   @return [Array<TocEntry>] the TOC entries
       #   Declared as Base (not :string): TocEntry is defined below and
-      #   lutaml-model never re-registers a re-declared attribute — the
+      #   lutaml never re-registers a re-declared attribute — the
       #   old remove_method reopen did not fix the :string cast, so every
       #   entry was stringified at construction (issue #255). Base-typed
       #   collections preserve TocEntry instances (the pattern used by

@@ -6,10 +6,10 @@ require 'fileutils'
 module Ceradoc
   module Markdown
     module Schema
-      # Compiles Definitions into classes with lutaml-model's schema
+      # Compiles Definitions into classes with lutaml's schema
       # pipeline and applies the hand-written behavior modules.
       #
-      # lutaml-model's ClassLoader writes class files under
+      # lutaml's ClassLoader writes class files under
       # <dir>/<nested/namespace>/ but its registry requires them from
       # <dir>/<last_segment>/, so a nested namespace cannot load; this
       # subclass mirrors the files to where the registry looks for them.

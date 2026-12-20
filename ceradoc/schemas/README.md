@@ -5,7 +5,7 @@ Declarative model definitions (M1 of the PARG-bindings plan, ceradoc/ceradoc#303
 - `*.yml` — one file per model group; each class lists its attributes
   (type, `collection`, `default`) and the hand-written `behaviors` it takes.
 - `Ceradoc::Markdown::Schema.load_generated` compiles them through
-  lutaml-model's schema pipeline (`Definitions::Model` → `CompiledOutput` →
+  lutaml's schema pipeline (`Definitions::Model` → `CompiledOutput` →
   `ClassLoader`) into `Ceradoc::Markdown::Generated`.
 - `CERADOC_MARKDOWN_GENERATED=1` installs the generated classes in
   `Ceradoc::Markdown` itself, replacing the hand-written model files.
@@ -31,4 +31,4 @@ Class-level helpers go in a nested `ClassMethods`, extended from `prepended`.
   after load by `Schema::Loader`.
 - The renderer always emits an `xml do ... end` block; markdown models have
   none by hand. It is harmless for parity (attributes are compared).
-- LML carrier (lutaml-model#1033) is not available; YAML is the carrier.
+- LML carrier (lutaml#1033) is not available; YAML is the carrier.

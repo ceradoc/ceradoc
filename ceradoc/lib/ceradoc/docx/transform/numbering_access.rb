@@ -13,7 +13,7 @@ module Ceradoc
       # consult the nested shape first and fall back to the flat one —
       # documents deserialized from DOCX only ever carry the nested shape.
       #
-      # lutaml-model also returns an UninitializedClass sentinel for
+      # lutaml also returns an UninitializedClass sentinel for
       # attributes that were not deserialized from source, so every read
       # is guarded by an Integer type check instead of truthiness.
       module NumberingAccess

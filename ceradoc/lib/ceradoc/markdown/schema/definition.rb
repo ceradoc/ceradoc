@@ -3,12 +3,12 @@
 module Ceradoc
   module Markdown
     module Schema
-      # Reads schema files and builds lutaml-model schema definitions
+      # Reads schema files and builds lutaml schema definitions
       # (Lutaml::Model::Schema::Definitions::Model) from them.
       class Definition
         SCALARS = %w[string integer boolean float date].freeze
 
-        # `false` is a legitimate default but lutaml-model's renderer only
+        # `false` is a legitimate default but lutaml's renderer only
         # emits `default:` for truthy values; this renders as the literal.
         FalseDefault = Struct.new(:source) do
           def inspect = source

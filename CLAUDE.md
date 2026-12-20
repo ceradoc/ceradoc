@@ -44,7 +44,7 @@ bundle exec rake console     # IRB with ceradoc preloaded
 
 ### CoreModel (`ceradoc/lib/ceradoc/core_model.rb`)
 
-The canonical document representation using `lutaml-model`. Key types: `StructuralElement`, `Block`, `ListBlock`, `ListItem`, `InlineElement`, `Table`, `Image`, `Metadata`, `Footnote`, `DefinitionList`, `Bibliography`. All inherit from `CoreModel::Base`.
+The canonical document representation using `lutaml`. Key types: `StructuralElement`, `Block`, `ListBlock`, `ListItem`, `InlineElement`, `Table`, `Image`, `Metadata`, `Footnote`, `DefinitionList`, `Bibliography`. All inherit from `CoreModel::Base`.
 
 ### Transformation Flow
 
@@ -63,14 +63,14 @@ Format gems register via `Ceradoc.register_format(:name, Module)` and must imple
 ### AsciiDoc Gem Internals
 
 - **Parser** (`ceradoc-adoc/lib/ceradoc/asciidoc/parser/`) — Parslet-based, rule files: `header`, `inline`, `block`, `list`, `section`, `table`, `bibliography`, `citation`, `stem`, `admonition`
-- **Model** (`ceradoc-adoc/lib/ceradoc/asciidoc/model/`) — ~40+ model classes inheriting from `Model::Base`, built with `lutaml-model`
+- **Model** (`ceradoc-adoc/lib/ceradoc/asciidoc/model/`) — ~40+ model classes inheriting from `Model::Base`, built with `lutaml`
 - **Serializer** (`ceradoc-adoc/lib/ceradoc/asciidoc/serializer/`) — Converts AsciiDoc models back to `.adoc` strings via element-specific serializer classes
 - **Transformer** (`ceradoc-adoc/lib/ceradoc/asciidoc/transformer.rb`) — Parslet `Transform` subclass with rule modules (HeaderRules, InlineRules, etc.)
 - **Transform** (`ceradoc-adoc/lib/ceradoc/asciidoc/transform/`) — `ToCoreModel` and `FromCoreModel` with registration-based dispatch
 
 ### Key Dependencies
 
-- `lutaml-model` — serialization framework for model classes (used by CoreModel and AsciiDoc model)
+- `lutaml` — serialization framework for model classes (used by CoreModel and AsciiDoc model)
 - `parslet` — PEG parser (used by AsciiDoc and Markdown parsers; Parsanol migration in flight — see the `wip/parsanol-migration` branch and parsanol-ruby#67)
 - `leptris` — Leptris::XML FFI binding: HTML parsing + DOM + serialization (used by the HTML gem). Parse via the `Leptris::HTML` facade (`Leptris::HTML.parse` = html4/Nokogiri-parity lane, `Leptris::HTML5.parse` = WHATWG; selected with the `html_version:` input option). Native binaries are signed as of leptris 1.9.334; set `LEPTRIS_NO_NATIVE=1` only to force the pure-Ruby fallback
 - `thor` — CLI framework
@@ -79,7 +79,7 @@ Format gems register via `Ceradoc.register_format(:name, Module)` and must imple
 
 - **Release only on user request**: Never trigger gem releases or version bumps autonomously. Only release when the user explicitly asks for it.
 - **NO HASHES IN MODELS**: CoreModel classes must NEVER use `:hash` as an attribute type. Every attribute must be a typed model, string, integer, or array of typed models. No hash bags, no generic key-value stores. This enforces the model-driven architecture.
-- **NO SERIALIZATION IN MODELS**: CoreModel classes must NEVER contain `to_hash`, `to_json`, `serialize`, or any custom serialization methods. Models are pure data structures. Serialization is handled by dedicated serializer classes (lutaml-model handles this automatically).
+- **NO SERIALIZATION IN MODELS**: CoreModel classes must NEVER contain `to_hash`, `to_json`, `serialize`, or any custom serialization methods. Models are pure data structures. Serialization is handled by dedicated serializer classes (lutaml handles this automatically).
 - **NO RAW HTML STRINGS**: The HTML gem must use Leptris::XML as both the model layer AND the HTML builder. Never concatenate raw HTML strings. Never manually construct HTML in text. Use `Ceradoc::Html::Builder` or `Leptris::XML` node methods to construct HTML output. ALL non-model-driven HTML construction code must be converted to the Builder.
 - **Model classes own only their native format**: No `to_adoc` in Markdown models, no `to_md` in AsciiDoc models. Cross-format conversion always routes through CoreModel transformers (ToCoreModel / FromCoreModel). This enforces SRP, OCP, and DIP.
 - **Autoload over require_relative**: Use `autoload` with `#{__dir__}` paths (see `core_model.rb` for pattern). Exception: files with load-time side effects (registrations, `apply` calls) use `require_relative`.

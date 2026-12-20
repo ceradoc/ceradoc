@@ -25,7 +25,7 @@ RSpec.describe Ceradoc::CoreModel::ElementAttribute do
     end
   end
 
-  describe 'lutaml-model serialization' do
+  describe 'lutaml serialization' do
     it 'serializes to hash' do
       attr = described_class.new(name: 'data-type', value: 'example')
 

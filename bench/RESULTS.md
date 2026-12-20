@@ -9,7 +9,7 @@ backtracking (>8-30 s on a ~1-2 KB file) in OLD and NEW alike; a 15 s (8 s in th
 runs) hard per-file limit marks them `timeout`.
 
 OLD = 0a72e73 (parent of #316). NEW = 0ad2aff (PR #324). Ruby 3.4.8, same gem
-set for both (`lutaml-model 0.8.164`, `parsanol 1.3.133`, `leptris 1.9.406.1`),
+set for both (`lutaml 0.8.164`, `parsanol 1.3.133`, `leptris 1.9.406.1`),
 single process, files run one at a time in a forked child, OLD and NEW
 interleaved, 3 runs, median of per-run totals. Machine was shared, so absolute
 times are noisy.

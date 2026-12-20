@@ -24,7 +24,7 @@ module Ceradoc
 
           # Splice before assignment: nested dispatch may hand back
           # arrays-within-arrays (a block child whose handler returns
-          # several nodes, some of them arrays) and lutaml-model rejects
+          # several nodes, some of them arrays) and lutaml rejects
           # nested arrays in typed collections. Inline content is a FLAT
           # run list by contract.
           children.flat_map do |child|

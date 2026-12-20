@@ -45,7 +45,7 @@ module Ceradoc
 
         attribute :id, :string
         # NOTE: Content uses polymorphic collection supporting both String and TextElement
-        # types via lutaml-model's polymorphic attribute feature.
+        # types via lutaml's polymorphic attribute feature.
         attribute :content,
                   Lutaml::Model::Serializable,
                   collection: true,

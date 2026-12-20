@@ -5,7 +5,7 @@ module Ceradoc
     module Behaviors
       # Hand-written behavior for Admonition. Prepended (not included) so
       # that the setter can call `super` into the attribute setter that
-      # lutaml-model defines on the class itself.
+      # lutaml defines on the class itself.
       module Admonition
         ALLOWED_TYPES = %w[note tip warning important caution].freeze
 
