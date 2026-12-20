@@ -24,9 +24,17 @@ RbSys::ExtensionTask.new('ceradoc_native', gemspec) do |ext|
 
     # ceradoc-rs depends on yeptris with `vendored` (libyeptris built by
     # the cc crate), so the child cargo build needs the cross C compiler
-    # the rb-sys-dock image provides for this platform.
+    # the rb-sys-dock image provides for this platform. Two toolchain-table
+    # names are stale against the current images: x86_64-linux builds on
+    # the host gcc (no override), and x64-mingw-ucrt uses the
+    # x86_64-w64-mingw32-gcc the image's mkmf finds.
+    cc = case plat
+         when 'x86_64-linux' then nil
+         when 'x64-mingw-ucrt' then 'x86_64-w64-mingw32-gcc'
+         else info.dig('rake-compiler-dock', 'cc')
+         end
     env = {}
-    if (cc = info.dig('rake-compiler-dock', 'cc'))
+    if cc
       env["CC_#{triple.tr('-', '_')}"] = cc
       env['TARGET_CC'] = cc
     end
