@@ -73,3 +73,44 @@ jobs:
       - name: AsciiDoc suite on the native default parse lane
         working-directory: ceradoc-adoc
         run: bundle exec rspec --format progress
+
+  native-ruby-windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.3', '3.4', '4.0']
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ceradoc
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - name: Install the standalone gem bundle
+        working-directory: ceradoc
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/ceradoc/Gemfile
+        run: bundle install --jobs 4 --retry 3
+      - name: Build the native extension
+        working-directory: ceradoc
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/ceradoc/Gemfile
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+        run: bundle exec rake compile
+      - name: Shadow-lane parity (magnus)
+        working-directory: ceradoc
+        env:
+          REQUIRE_NATIVE: '1'
+        run: bundle exec rspec spec/ceradoc/native_shadow_spec.rb --format progress
+      - name: AsciiDoc suite on the native default parse lane
+        working-directory: ceradoc-adoc
+        env:
+          REQUIRE_NATIVE: '1'
+        run: bundle exec rspec --format progress
