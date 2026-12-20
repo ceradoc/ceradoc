@@ -1,16 +1,21 @@
 # frozen_string_literal: true
 
 require 'bundler/gem_tasks'
-require 'rspec/core/rake_task'
 require 'rubygems/package_task'
 
-RSpec::Core::RakeTask.new(:spec)
+begin
+  require 'rspec/core/rake_task'
+  RSpec::Core::RakeTask.new(:spec)
+rescue LoadError
+  # RSpec is a dev/test dependency; gem builds inside rb-sys-dock run
+  # without it, and the task only needs the extension/packaging tasks.
+end
 
 # Load rake tasks from rakelib/ (compile.rake defines the Rust extension
 # tasks used by cross-gem).
 Dir.glob('rakelib/*.rake').each { |r| load r }
 
-task default: :spec
+task default: :spec if Rake::Task.task_defined?(:spec)
 
 namespace :gem do
   desc 'Build source gem (compile on install)'
