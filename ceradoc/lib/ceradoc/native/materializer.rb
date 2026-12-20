@@ -1,97 +1,60 @@
 # frozen_string_literal: true
 
 require 'json'
+require 'lutaml/model'
 
 module Ceradoc
   module Native
     # Materializes the native engine's wire JSON back into Ruby model
-    # objects through the generated lutaml-model classes (#543).
+    # objects through the lutaml-model generated mappings (#543).
     #
-    # `from_json` is the lutaml loader lane, but loading a partial wire
-    # document re-applies omitted attribute defaults on the next
-    # serialization (e.g. a Document without a header gains the default
-    # empty Header). The native parse lane's wire shape is the parse's
-    # explicit shape, so the materializer constructs each model from the
-    # attributes the wire actually carries (`klass.new(**present)`),
-    # preserving both the values and the lxml serialization shape.
-    #
-    # The class roots and discriminators come from the shared model
-    # schema layers:
-    #   adoc -> Ceradoc::AsciiDoc::Model, wire key "model"
-    #   md   -> Ceradoc::Markdown,        wire key "model"
-    #   core -> Ceradoc::CoreModel,       wire key "type"
+    # The wire carries the explicit parse shape, while lutaml-model's
+    # loader re-applies defaults for attributes omitted from the input.
+    # After the framework loads the tree (including polymorphic dispatch
+    # through the models' generated mappings), attributes absent from the
+    # source wire are marked as using their default so a round-trip
+    # serialization preserves the wire shape.
     module Materializer
       ROOTS = {
-        'adoc' => ['Ceradoc::AsciiDoc::Model', 'model'].freeze,
-        'md' => ['Ceradoc::Markdown', 'model'].freeze,
-        'core' => ['Ceradoc::CoreModel', 'type'].freeze
-      }.freeze
-
-      # Reference edge option subclasses live under Ceradoc::Reference::Edge
-      # (core wire `type` discriminator) rather than Ceradoc::CoreModel.
-      REFERENCE_TYPES = {
-        'NavigationOptions' => 'Ceradoc::Reference::Edge::NavigationOptions',
-        'CitationOptions' => 'Ceradoc::Reference::Edge::CitationOptions',
-        'LinkOptions' => 'Ceradoc::Reference::Edge::LinkOptions',
-        'IncludeOptions' => 'Ceradoc::Reference::Edge::IncludeOptions',
-        'ImageRefOptions' => 'Ceradoc::Reference::Edge::ImageRefOptions',
-        'FootnoteRefOptions' => 'Ceradoc::Reference::Edge::FootnoteRefOptions',
-        'FrontmatterValue' => 'Ceradoc::CoreModel::FrontmatterBlock::FrontmatterValue',
-        'FrontmatterEntry' => 'Ceradoc::CoreModel::FrontmatterBlock::FrontmatterEntry'
+        'adoc' => 'Ceradoc::AsciiDoc::Model::Document',
+        'md' => 'Ceradoc::Markdown::Document',
+        'core' => 'Ceradoc::CoreModel::DocumentElement'
       }.freeze
 
       module_function
 
       # Parse wire JSON text and materialize the model tree for +layer+.
       def from_json(layer, text)
-        build(layer, JSON.parse(text))
-      end
-
-      # Recursively materialize a wire value: arrays map, discriminator
-      # maps become model instances, scalars pass through.
-      def build(layer, value)
-        root, discriminator = ROOTS.fetch(layer.to_s) do
+        root = ROOTS.fetch(layer.to_s) do
           raise ArgumentError, "unknown materializer layer #{layer.inspect}"
         end
-        case value
-        when Array
-          value.map { |item| build(layer, item) }
-        when Hash
-          type = value[discriminator]
-          return value.transform_values { |item| build(layer, item) } unless type.is_a?(String)
+        raw = JSON.parse(text)
+        model = Object.const_get(root).from_hash(raw)
+        preserve_omitted_defaults(model, raw)
+        model
+      end
 
-          attrs = {}
-          value.each do |attribute, item|
-            next if attribute == discriminator
+      def preserve_omitted_defaults(model, raw)
+        return unless model.is_a?(Lutaml::Model::Serializable)
 
-            attrs[attribute.to_sym] = build(layer, item)
+        raw_hash = raw.is_a?(Hash) ? raw : {}
+        model.class.attributes.each_key do |name|
+          key = name.to_s
+          unless raw_hash.key?(key)
+            model.using_default_for(name)
+            next
           end
-          resolve_for(root, type, value).new(**attrs)
-        else
-          value
+
+          value = model.public_send(name)
+          raw_value = raw_hash[key]
+          if value.is_a?(Array)
+            value.each_with_index do |item, index|
+              preserve_omitted_defaults(item, raw_value[index])
+            end
+          elsif value.is_a?(Lutaml::Model::Serializable)
+            preserve_omitted_defaults(value, raw_value)
+          end
         end
-      end
-
-      def resolve_for(root, type, value)
-        # The wire name "IncludeOptions" is shared: the CoreModel include
-        # options carry the selector fields directly, while the Reference
-        # edge wrapper nests them under `include_options`.
-        if root == 'Ceradoc::CoreModel' && type == 'IncludeOptions' &&
-           value.is_a?(Hash) && !value.key?('include_options')
-          return resolve('Ceradoc::CoreModel', '__CoreIncludeOptions')
-        end
-
-        resolve(root, type)
-      end
-
-      def resolve(root, type)
-        path = if type == '__CoreIncludeOptions'
-                 'Ceradoc::CoreModel::IncludeOptions'
-               else
-                 REFERENCE_TYPES.fetch(type) { "#{root}::#{type}" }
-               end
-        @classes ||= {}
-        @classes[path] ||= Object.const_get(path)
       end
     end
   end

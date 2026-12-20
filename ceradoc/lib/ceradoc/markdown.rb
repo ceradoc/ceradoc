@@ -150,7 +150,7 @@ module Ceradoc
         return nil if ENV['CERADOC_NATIVE'] == '0'
         return nil unless Native.available?
 
-        Native::Materializer.from_json('md', Native.parse_markdown(content))
+        Native.parse_markdown_model(content)
       rescue StandardError
         nil
       end
@@ -204,13 +204,13 @@ module Ceradoc
         return nil unless Native.available?
 
         if document.is_a?(Ceradoc::CoreModel::Base)
-          format_model_json = Native.md_from_core(document.to_json)
+          format_model = Native.md_from_core_model(document)
         elsif document.is_a?(Ceradoc::Markdown::Base)
-          format_model_json = document.to_json
+          format_model = document
         else
           return nil
         end
-        Native.serialize_markdown_model(format_model_json)
+        Native.serialize_markdown_document(format_model)
       rescue StandardError
         nil
       end
@@ -259,7 +259,7 @@ module Ceradoc
         return nil if ENV['CERADOC_NATIVE'] == '0'
         return nil unless Native.available?
 
-        Native::Materializer.from_json('core', Native.md_to_core(Native.parse_markdown(content)))
+        Native.md_to_core_model(Native.parse_markdown_model(content))
       rescue StandardError
         nil
       end
