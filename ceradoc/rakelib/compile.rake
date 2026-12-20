@@ -10,7 +10,7 @@ RbSys::ExtensionTask.new('ceradoc_native', gemspec) do |ext|
 
   # Vendor the portable C ABI cdylib into platform gems (the Fiddle/FFI
   # fallback tier): the ruby (source) gem stays binary-free; each
-  # cross-gem carries its own target's libceradoc_rs next to the
+  # cross-gem carries its own target's libceradoc next to the
   # extension. Mirrors parsanol-ruby's rakelib/compile.rake: derive the
   # Rust triple from rb_sys's own platform table and declare the file.
   ext.cross_compiling do |spec|
@@ -39,9 +39,9 @@ RbSys::ExtensionTask.new('ceradoc_native', gemspec) do |ext|
       env['TARGET_CC'] = cc
     end
 
-    sh env, 'cargo', 'build', '--release', '-p', 'ceradoc-rs', '--target', triple
-    art = Dir["target/#{triple}/release/libceradoc_rs.{so,dylib}",
-              "target/#{triple}/release/ceradoc_rs.dll"].first
+    sh env, 'cargo', 'build', '--release', '-p', 'ceradoc_cdylib', '--target', triple
+    art = Dir["target/#{triple}/release/libceradoc.{so,dylib}",
+              "target/#{triple}/release/ceradoc.dll"].first
     raise "cdylib artifact not found for #{plat} (#{triple})" unless art
 
     cp art, 'lib/ceradoc/native/'

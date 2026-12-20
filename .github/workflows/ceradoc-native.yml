@@ -8,7 +8,6 @@ on:
     branches: [main]
     paths:
       - 'ceradoc/ext/ceradoc_native/**'
-      - 'ceradoc/ext/ceradoc_rs/**'
       - 'ceradoc/Cargo.toml'
       - 'ceradoc/Cargo.lock'
       - 'ceradoc/lib/ceradoc/native.rb'
@@ -17,7 +16,6 @@ on:
   pull_request:
     paths:
       - 'ceradoc/ext/ceradoc_native/**'
-      - 'ceradoc/ext/ceradoc_rs/**'
       - 'ceradoc/Cargo.toml'
       - 'ceradoc/Cargo.lock'
       - 'ceradoc/lib/ceradoc/native.rb'
@@ -53,13 +51,13 @@ jobs:
           CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
       - name: Build the C ABI fallback library
         working-directory: ceradoc
-        run: cargo build --release -p ceradoc-rs
+        run: cargo build --release -p ceradoc_cdylib
       - name: Install the built libraries
         run: |
           dlext=$(ruby -rrbconfig -e 'print RbConfig::CONFIG["DLEXT"]')
           case "$(uname)" in
-            Darwin) lib=libceradoc_native.dylib; ffi_lib=libceradoc_rs.dylib ;;
-            *) lib=libceradoc_native.so; ffi_lib=libceradoc_rs.so ;;
+            Darwin) lib=libceradoc_native.dylib; ffi_lib=libceradoc.dylib ;;
+            *) lib=libceradoc_native.so; ffi_lib=libceradoc.so ;;
           esac
           mkdir -p ceradoc/lib/ceradoc/native
           cp "ceradoc/target/release/$lib" "ceradoc/lib/ceradoc/native/ceradoc_native.${dlext}"

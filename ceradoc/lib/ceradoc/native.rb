@@ -6,7 +6,7 @@ module Ceradoc
   # Two backends implement the same extension surface:
   # - the magnus/rb-sys extension (`CeradocNative`, preferred when built);
   # - a C ABI fallback loaded through Ruby's stdlib Fiddle, backed by the
-  #   `ceradoc-rs` cdylib (`libceradoc_rs`).
+  #   `ceradoc-rs` cdylib (`libceradoc`).
   #
   # When neither is available `available?` is false and callers keep the
   # pure-Ruby lane. `Engine` is the handle-backed entry point — the
@@ -15,7 +15,7 @@ module Ceradoc
   module Native
     autoload :Materializer, "#{__dir__}/native/materializer"
     EXTENSION_PATH = 'ceradoc/native/ceradoc_native'
-    FFI_LIBRARY_NAME = 'libceradoc_rs'
+    FFI_LIBRARY_NAME = 'libceradoc'
     FFI_ENV = 'CERADOC_NATIVE_FFI_LIB'
 
     # Fiddle-backed C ABI backend (the FFI fallback tier).
@@ -32,7 +32,7 @@ module Ceradoc
         candidates = exts.flat_map do |ext|
           [
             File.join(dir, "#{FFI_LIBRARY_NAME}.#{ext}"),
-            File.join(dir, "ceradoc_rs.#{ext}")
+            File.join(dir, "ceradoc.#{ext}")
           ]
         end
         candidates.find { |path| File.exist?(path) }
@@ -47,68 +47,68 @@ module Ceradoc
         @size_t = Fiddle::SIZEOF_SIZE_T
         @unpack = @size_t == 8 ? 'Q<' : 'L<'
         @library_path = library_path || self.class.library_path
-        raise LoadError, 'libceradoc_rs C ABI library is not built' unless @library_path
+        raise LoadError, 'libceradoc C ABI library is not built' unless @library_path
 
         library = Fiddle.dlopen(@library_path)
-        @engine_new = ffi(library, 'ceradoc_rs_engine_new',
+        @engine_new = ffi(library, 'ceradoc_engine_new',
                           [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T], Fiddle::TYPE_SIZE_T)
-        @engine_free = ffi(library, 'ceradoc_rs_engine_free',
+        @engine_free = ffi(library, 'ceradoc_engine_free',
                            [Fiddle::TYPE_SIZE_T], Fiddle::TYPE_INT)
-        @engine_count = ffi(library, 'ceradoc_rs_engine_count',
+        @engine_count = ffi(library, 'ceradoc_engine_count',
                             [], Fiddle::TYPE_SIZE_T)
-        @engine_parse_document = ffi(library, 'ceradoc_rs_engine_parse_document',
+        @engine_parse_document = ffi(library, 'ceradoc_engine_parse_document',
                                      [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                       Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
                                      Fiddle::TYPE_VOIDP)
-        @engine_parse_shape = ffi(library, 'ceradoc_rs_engine_parse_shape',
+        @engine_parse_shape = ffi(library, 'ceradoc_engine_parse_shape',
                                   [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                    Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                    Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
                                   Fiddle::TYPE_VOIDP)
-        @engine_parse_to_core = ffi(library, 'ceradoc_rs_engine_parse_to_core',
+        @engine_parse_to_core = ffi(library, 'ceradoc_engine_parse_to_core',
                                     [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                      Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
                                     Fiddle::TYPE_VOIDP)
-        @engine_inflate = ffi(library, 'ceradoc_rs_engine_inflate',
+        @engine_inflate = ffi(library, 'ceradoc_engine_inflate',
                               [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
                               Fiddle::TYPE_VOIDP)
         @engine_serialize_core_to_adoc = ffi(
-          library, 'ceradoc_rs_engine_serialize_core_to_adoc',
+          library, 'ceradoc_engine_serialize_core_to_adoc',
           [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
            Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
           Fiddle::TYPE_VOIDP
         )
-        @engine_to_adoc = ffi(library, 'ceradoc_rs_engine_to_adoc',
+        @engine_to_adoc = ffi(library, 'ceradoc_engine_to_adoc',
                               [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
                               Fiddle::TYPE_VOIDP)
         @engine_convert_asciidoc_to_markdown = ffi(
-          library, 'ceradoc_rs_engine_convert_asciidoc_to_markdown',
+          library, 'ceradoc_engine_convert_asciidoc_to_markdown',
           [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
            Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
           Fiddle::TYPE_VOIDP
         )
-        @parse_markdown = ffi(library, 'ceradoc_rs_parse_markdown',
+        @parse_markdown = ffi(library, 'ceradoc_parse_markdown',
                               [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
-        @serialize_markdown_model = ffi(library, 'ceradoc_rs_serialize_markdown_model',
+        @serialize_markdown_model = ffi(library, 'ceradoc_serialize_markdown_model',
                                         [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                          Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
-        @md_to_core = ffi(library, 'ceradoc_rs_md_to_core',
+        @md_to_core = ffi(library, 'ceradoc_md_to_core',
                           [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                            Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
-        @md_from_core = ffi(library, 'ceradoc_rs_md_from_core',
+        @md_from_core = ffi(library, 'ceradoc_md_from_core',
                             [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                              Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
-        @compile_artifact = ffi(library, 'ceradoc_rs_compile_artifact',
+        @compile_artifact = ffi(library, 'ceradoc_compile_artifact',
                                 [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                  Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                  Fiddle::TYPE_VOIDP],
                                 Fiddle::TYPE_VOIDP)
-        @string_free = ffi(library, 'ceradoc_rs_string_free',
+        @string_free = ffi(library, 'ceradoc_string_free',
                            [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T], Fiddle::TYPE_VOID)
-        @last_error = ffi(library, 'ceradoc_rs_last_error', [], Fiddle::TYPE_VOIDP)
+        @last_error = ffi(library, 'ceradoc_last_error', [], Fiddle::TYPE_VOIDP)
       end
 
       def register_engine(artifact_json)

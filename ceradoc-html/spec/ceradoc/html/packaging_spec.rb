@@ -58,12 +58,11 @@ RSpec.describe 'ceradoc packaging' do
       ext/ceradoc_native/Cargo.toml
       ext/ceradoc_native/extconf.rb
       ext/ceradoc_native/build.rs
-      ext/ceradoc_rs/Cargo.toml
-      ext/ceradoc_rs/src/lib.rs
-      ext/ceradoc_rs/schema/model_schema.json
+      ext/ceradoc_native/src/lib.rs
+      ext/ceradoc_cdylib/Cargo.toml
+      ext/ceradoc_cdylib/src/lib.rs
     ].each { |path| expect(files).to include(path) }
 
-    expect(files.grep(%r{\Aext/ceradoc_rs/tests/})).to be_empty
     expect(files.grep(/\.(bundle|so|dylib|dll)\z/)).to be_empty
   end
 

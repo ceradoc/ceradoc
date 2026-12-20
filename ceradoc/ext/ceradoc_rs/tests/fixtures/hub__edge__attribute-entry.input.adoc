@@ -1,3 +1,0 @@
-:author: Someone
-
-text {author}

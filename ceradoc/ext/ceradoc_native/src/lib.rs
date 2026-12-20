@@ -14,7 +14,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use magnus::{function, Error, Ruby};
 use serde_json::Value;
 
-type Engine = ceradoc_rs::Engine;
+type Engine = ceradoc::Engine;
 
 extern "C" {
     fn rb_thread_call_without_gvl(
@@ -228,7 +228,7 @@ fn ruby_parse_shape(
     input: String,
 ) -> Result<String, Error> {
     without_gvl(move || {
-        let value = ceradoc_rs::parse_shape(&artifact_json, &entry, &input)?;
+        let value = ceradoc::parse_shape(&artifact_json, &entry, &input)?;
         json_text(&value)
     })
     .map_err(runtime_error)
@@ -252,14 +252,14 @@ fn ruby_compile_artifact(source: String, bindings_json: Option<String>) -> Resul
             ),
             None => None,
         };
-        ceradoc_rs::compile_artifact(&source, bindings.as_ref())
+        ceradoc::compile_artifact(&source, bindings.as_ref())
     })
     .map_err(runtime_error)
 }
 
 fn ruby_parse_markdown(input: String) -> Result<String, Error> {
     without_gvl(move || {
-        let value = ceradoc_rs::parse_markdown(&input)?;
+        let value = ceradoc::parse_markdown(&input)?;
         json_text(&value)
     })
     .map_err(runtime_error)
@@ -269,7 +269,7 @@ fn ruby_serialize_markdown_model(format_model_json: String) -> Result<String, Er
     without_gvl(move || {
         let format_model: Value = serde_json::from_str(&format_model_json)
             .map_err(|e| format!("format model json: {e}"))?;
-        ceradoc_rs::serialize_md_model(&format_model)
+        ceradoc::serialize_md_model(&format_model)
     })
     .map_err(runtime_error)
 }
@@ -278,7 +278,7 @@ fn ruby_md_to_core(format_model_json: String) -> Result<String, Error> {
     without_gvl(move || {
         let format_model: Value = serde_json::from_str(&format_model_json)
             .map_err(|e| format!("format model json: {e}"))?;
-        let value = ceradoc_rs::md_to_core(&format_model)?;
+        let value = ceradoc::md_to_core(&format_model)?;
         json_text(&value)
     })
     .map_err(runtime_error)
@@ -288,7 +288,7 @@ fn ruby_md_from_core(core_json: String) -> Result<String, Error> {
     without_gvl(move || {
         let core: Value = serde_json::from_str(&core_json)
             .map_err(|e| format!("core json: {e}"))?;
-        let value = ceradoc_rs::md_from_core(&core)?;
+        let value = ceradoc::md_from_core(&core)?;
         json_text(&value)
     })
     .map_err(runtime_error)
