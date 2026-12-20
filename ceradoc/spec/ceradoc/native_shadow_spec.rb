@@ -127,6 +127,22 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     end
   end
 
+  it 'converts Markdown to AsciiDoc bytes-in/bytes-out identically to Ruby' do
+    input = "# Title\n\n## Section\n\nHello **world** and *em*.\n\n- one\n- two\n"
+    previous = ENV.fetch('CERADOC_NATIVE', nil)
+    expected = begin
+      ENV['CERADOC_NATIVE'] = '0'
+      Ceradoc.convert(input, from: :markdown, to: :asciidoc)
+    ensure
+      ENV['CERADOC_NATIVE'] = previous
+    end
+
+    with_engine(artifact) do |engine|
+      expect(engine.convert_markdown_to_asciidoc(input)).to eq(expected)
+    end
+    expect(Ceradoc.convert(input, from: :markdown, to: :asciidoc)).to eq(expected)
+  end
+
   it 'exposes the raw tree and inflate surfaces from the handle-backed engine' do
     input = "= Title\n\nhello world\n"
     with_engine(artifact) do |engine|

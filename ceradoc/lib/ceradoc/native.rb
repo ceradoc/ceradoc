@@ -294,6 +294,8 @@ module Ceradoc
       CONVERTERS = {
         %i[asciidoc markdown] => :convert_asciidoc_to_markdown,
         %i[adoc markdown] => :convert_asciidoc_to_markdown,
+        %i[markdown asciidoc] => :convert_markdown_to_asciidoc,
+        %i[markdown adoc] => :convert_markdown_to_asciidoc,
         %i[asciidoc asciidoc] => :to_adoc,
         %i[adoc adoc] => :to_adoc
       }.freeze
@@ -305,6 +307,7 @@ module Ceradoc
       def convert(text, from:, to:, artifact_json: nil)
         target = CONVERTERS[[from.to_sym, to.to_sym]]
         return nil unless target
+        return nil if ENV['CERADOC_NATIVE'] == '0'
         return nil unless available?
 
         artifact = artifact_json || shared_artifact_json
@@ -464,6 +467,11 @@ module Ceradoc
 
       def convert_asciidoc_to_markdown(input)
         @extension.engine_convert_asciidoc_to_markdown(open_handle!, input)
+      end
+
+      def convert_markdown_to_asciidoc(input)
+        core_json = Native.md_to_core(Native.parse_markdown(input))
+        serialize_core_to_adoc(core_json)
       end
 
       def parse_shape(entry, input)
