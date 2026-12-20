@@ -4,17 +4,6 @@ name: release
 on:
   workflow_dispatch:
     inputs:
-      gem_name:
-        description: Select gem to release
-        required: true
-        type: choice
-        options:
-          - ceradoc
-          - ceradoc-adoc
-          - ceradoc-html
-          - ceradoc-markdown
-          - ceradoc-docx
-          - ceradoc-mirror
       next_version:
         description: >-
           Next release version. Possible values: x.y.z, major, minor,
@@ -33,10 +22,6 @@ on:
         default: false
   workflow_call:
     inputs:
-      gem_name:
-        required: false
-        type: string
-        default: ceradoc
       next_version:
         required: false
         type: string
@@ -74,40 +59,25 @@ jobs:
     name: Route release
     runs-on: ubuntu-22.04
     outputs:
-      gem: ${{ steps.route.outputs.gem }}
+      run: ${{ steps.route.outputs.run }}
     steps:
-      - name: Resolve target gem
+      - name: Resolve whether this event is a ceradoc release
         id: route
         env:
           EVENT_NAME: ${{ github.event_name }}
-          INPUT_GEM: ${{ inputs.gem_name }}
-          DISPATCH_GEM: ${{ github.event.client_payload.gem-name }}
           PR_MERGED: ${{ github.event.pull_request.merged }}
           PR_BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
-          GEM="$INPUT_GEM"
-          if [ -z "$GEM" ] && [ "$EVENT_NAME" = "repository_dispatch" ]; then
-            GEM="$DISPATCH_GEM"
-          fi
-          if [ -z "$GEM" ] && [ "$EVENT_NAME" = "pull_request" ]; then
-            if [ "$PR_MERGED" != "true" ]; then
-              GEM="none"
-            else
+          RUN=true
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            RUN=false
+            if [ "$PR_MERGED" = "true" ]; then
               case "$PR_BRANCH" in
-                release/bump-*|release/ceradoc-v*) GEM="ceradoc" ;;
-                release/ceradoc-adoc-*) GEM="ceradoc-adoc" ;;
-                release/ceradoc-html-*) GEM="ceradoc-html" ;;
-                release/ceradoc-markdown-*) GEM="ceradoc-markdown" ;;
-                release/ceradoc-docx-*) GEM="ceradoc-docx" ;;
-                release/ceradoc-mirror-*) GEM="ceradoc-mirror" ;;
+                release/bump-*|release/ceradoc-v*) RUN=true ;;
               esac
             fi
           fi
-          if [ -z "$GEM" ] && [ "$EVENT_NAME" != "pull_request" ]; then
-            GEM="ceradoc"
-          fi
-          if [ -z "$GEM" ]; then GEM="none"; fi
-          echo "gem=$GEM" >> "$GITHUB_OUTPUT"
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
 
   # ------------------------------------------------------------------
   # ceradoc: precompiled platform gems (parsanol-ruby release flow)
@@ -116,7 +86,7 @@ jobs:
     name: Prepare version (ceradoc)
     runs-on: ubuntu-22.04
     needs: route
-    if: needs.route.outputs.gem == 'ceradoc'
+    if: needs.route.outputs.run == 'true'
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
@@ -563,28 +533,3 @@ jobs:
                 contains(needs.prepare-version.outputs.version, 'pre') ||
                 contains(needs.prepare-version.outputs.version, 'beta') ||
                 contains(needs.prepare-version.outputs.version, 'alpha') }}
-
-  # ------------------------------------------------------------------
-  # Shim gems: pure-Ruby compatibility gems keep the metanorma/ci path
-  # ------------------------------------------------------------------
-  shim-release:
-    name: Release shim gem
-    needs: route
-    if: needs.route.outputs.gem != 'ceradoc' && needs.route.outputs.gem != 'none'
-    uses: metanorma/ci/.github/workflows/monorepo-rubygems-release.yml@main
-    with:
-      gated: false
-      gem_name: ${{ needs.route.outputs.gem }}
-      gem_directory: '.'
-      next_version: ${{ inputs.next_version || 'skip' }}
-      version_file: >-
-        ${{
-          (needs.route.outputs.gem == 'ceradoc-adoc' && '../ceradoc/lib/ceradoc/asciidoc/version.rb') ||
-          (needs.route.outputs.gem == 'ceradoc-html' && '../ceradoc/lib/ceradoc/html/version.rb') ||
-          (needs.route.outputs.gem == 'ceradoc-markdown' && '../ceradoc/lib/ceradoc/markdown/version.rb') ||
-          (needs.route.outputs.gem == 'ceradoc-docx' && '../ceradoc/lib/ceradoc/docx/version.rb') ||
-          (needs.route.outputs.gem == 'ceradoc-mirror' && '../ceradoc/lib/ceradoc/mirror/version.rb') ||
-          ''
-        }}
-    secrets:
-      pat_token: ${{ secrets.CERADOC_CI_PAT_TOKEN }}
