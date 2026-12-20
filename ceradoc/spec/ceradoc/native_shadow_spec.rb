@@ -202,7 +202,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     expect(core.to_json).to eq(Ceradoc::AsciiDoc.parse_to_core(input, native: false).to_json)
   end
 
-  context 'Markdown' do
+  context 'with the Markdown engine' do
     md_root = File.expand_path(
       '../../../roundtrip/vectors/markdown/format-model', __dir__
     )
