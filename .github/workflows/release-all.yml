@@ -22,34 +22,63 @@ permissions:
   id-token: write
   pull-requests: write
 
-# Fan out to the same reusable the per-gem release.yml uses: the
-# release-PR flow authenticates as the ceradoc-ci account
-# (CERADOC_CI_PAT_TOKEN), which the org allows to open and merge
-# release PRs — a direct `git push origin main` with GITHUB_TOKEN is
-# rejected by branch protection (GH006), which stranded this workflow.
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      ceradoc: ${{ steps.plan.outputs.ceradoc }}
+      has_shims: ${{ steps.plan.outputs.has_shims }}
     steps:
       - id: plan
+        env:
+          INPUT: ${{ inputs.gems }}
         run: |
-          ALL='[{"gem":"ceradoc","version_file":""},{"gem":"ceradoc-adoc","version_file":"../ceradoc/lib/ceradoc/asciidoc/version.rb"},{"gem":"ceradoc-html","version_file":"../ceradoc/lib/ceradoc/html/version.rb"},{"gem":"ceradoc-markdown","version_file":"../ceradoc/lib/ceradoc/markdown/version.rb"},{"gem":"ceradoc-docx","version_file":"../ceradoc/lib/ceradoc/docx/version.rb"},{"gem":"ceradoc-mirror","version_file":"../ceradoc/lib/ceradoc/mirror/version.rb"}]'
-          INPUT="${{ inputs.gems }}"
-          if [ -z "$INPUT" ]; then
-            echo "matrix=$ALL" >> "$GITHUB_OUTPUT"
-            echo "Releasing all gems"
-          else
-            FILTERED=$(echo "$ALL" | jq -c --arg gems "$INPUT" '
-              map(select(.gem == ($gems | split(",") | map(gsub("^ +| +$"; "")) | .[])))
-              | if length == 0 then error("no matching gems in " + $gems) else . end')
-            echo "matrix=$FILTERED" >> "$GITHUB_OUTPUT"
-            echo "Releasing: $FILTERED"
-          fi
+          ruby -rjson -e '
+            input = ENV["INPUT"].to_s.strip
+            shims = [
+              { "gem" => "ceradoc-adoc",
+                "version_file" => "../ceradoc/lib/ceradoc/asciidoc/version.rb" },
+              { "gem" => "ceradoc-html",
+                "version_file" => "../ceradoc/lib/ceradoc/html/version.rb" },
+              { "gem" => "ceradoc-markdown",
+                "version_file" => "../ceradoc/lib/ceradoc/markdown/version.rb" },
+              { "gem" => "ceradoc-docx",
+                "version_file" => "../ceradoc/lib/ceradoc/docx/version.rb" },
+              { "gem" => "ceradoc-mirror",
+                "version_file" => "../ceradoc/lib/ceradoc/mirror/version.rb" }
+            ]
+            if input.empty?
+              selected = shims
+              ceradoc = true
+            else
+              names = input.split(",").map(&:strip).reject(&:empty?)
+              selected = shims.select { |s| names.include?(s["gem"]) }
+              ceradoc = names.include?("ceradoc")
+              unknown = names - selected.map { |s| s["gem"] } - ["ceradoc"]
+              abort("no matching gems in #{input}") unless unknown.empty?
+            end
+            File.write(ENV["GITHUB_OUTPUT"],
+              "matrix=#{JSON.generate(selected)}\n" \
+              "ceradoc=#{ceradoc}\n" \
+              "has_shims=#{!selected.empty?}\n", mode: "a")
+          '
 
+  # ceradoc is the Rust-engine gem: its release workflow builds and
+  # publishes the precompiled platform gems (this repo's release.yml).
+  ceradoc-release:
+    needs: plan
+    if: needs.plan.outputs.ceradoc == 'true'
+    uses: ./.github/workflows/release.yml
+    with:
+      gem_name: ceradoc
+      next_version: ${{ inputs.next_version }}
+    secrets: inherit
+
+  # Pure-Ruby compatibility shims keep the metanorma/ci reusable flow.
   release:
     needs: plan
+    if: needs.plan.outputs.has_shims == 'true'
     strategy:
       fail-fast: false
       matrix:

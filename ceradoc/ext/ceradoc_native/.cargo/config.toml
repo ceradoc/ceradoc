@@ -1,0 +1,3 @@
+# macOS link flags for the Ruby extension live in build.rs so they apply
+# regardless of the directory cargo is invoked from. Kept as a placeholder
+# so the config path remains documented.

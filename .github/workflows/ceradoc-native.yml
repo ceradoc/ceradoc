@@ -7,15 +7,19 @@ on:
   push:
     branches: [main]
     paths:
-      - 'rust/ceradoc-ruby/**'
-      - 'rust/ceradoc-rs/**'
+      - 'ceradoc/ext/ceradoc_native/**'
+      - 'ceradoc/ext/ceradoc_rs/**'
+      - 'ceradoc/Cargo.toml'
+      - 'ceradoc/Cargo.lock'
       - 'ceradoc/lib/ceradoc/native.rb'
       - 'ceradoc/spec/ceradoc/native_shadow_spec.rb'
       - '.github/workflows/ceradoc-native.yml'
   pull_request:
     paths:
-      - 'rust/ceradoc-ruby/**'
-      - 'rust/ceradoc-rs/**'
+      - 'ceradoc/ext/ceradoc_native/**'
+      - 'ceradoc/ext/ceradoc_rs/**'
+      - 'ceradoc/Cargo.toml'
+      - 'ceradoc/Cargo.lock'
       - 'ceradoc/lib/ceradoc/native.rb'
       - 'ceradoc/spec/ceradoc/native_shadow_spec.rb'
       - '.github/workflows/ceradoc-native.yml'
@@ -30,23 +34,26 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
     steps:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust/ceradoc-ruby
+          workspaces: ceradoc
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
       - name: Build the native extension
-        working-directory: rust/ceradoc-ruby
-        run: cargo build --release
+        working-directory: ceradoc
+        run: cargo build --release -p ceradoc_native
         env:
           CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
       - name: Build the C ABI fallback library
-        run: cargo build --release --manifest-path rust/ceradoc-rs/Cargo.toml
+        working-directory: ceradoc
+        run: cargo build --release -p ceradoc-rs
       - name: Install the built libraries
         run: |
           dlext=$(ruby -rrbconfig -e 'print RbConfig::CONFIG["DLEXT"]')
@@ -55,8 +62,8 @@ jobs:
             *) lib=libceradoc_native.so; ffi_lib=libceradoc_rs.so ;;
           esac
           mkdir -p ceradoc/lib/ceradoc/native
-          cp "rust/ceradoc-ruby/target/release/$lib" "ceradoc/lib/ceradoc/native/ceradoc_native.${dlext}"
-          cp "rust/target/release/$ffi_lib" ceradoc/lib/ceradoc/native/
+          cp "ceradoc/target/release/$lib" "ceradoc/lib/ceradoc/native/ceradoc_native.${dlext}"
+          cp "ceradoc/target/release/$ffi_lib" ceradoc/lib/ceradoc/native/
       - name: Shadow-lane parity (magnus)
         working-directory: ceradoc
         run: REQUIRE_NATIVE=1 bundle exec rspec spec/ceradoc/native_shadow_spec.rb --format progress

@@ -1,0 +1,256 @@
+---
+name: Build gems
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main, master, "cross-gem/*", "pkg/*"]
+    paths:
+      - 'ceradoc/**'
+      - '.github/workflows/gem-build.yml'
+      - '.github/platforms.json'
+      - '.github/scripts/test_installed_gem.rb'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci-data:
+    runs-on: ubuntu-22.04
+    outputs:
+      result: ${{ steps.fetch.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Assert the gem workspace lock is consistent with the manifests
+        run: cargo metadata --locked --manifest-path ceradoc/Cargo.toml --format-version 1 > /dev/null
+
+      - id: fetch
+        uses: oxidize-rb/actions/fetch-ci-data@v1
+        with:
+          supported-ruby-platforms: |
+            exclude: [x64-mingw32]
+          stable-ruby-versions: |
+            only: [3.3, 3.4, 4.0]
+
+  native:
+    name: Build native gems
+    needs: ci-data
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby-platform: ${{ fromJSON(needs.ci-data.outputs.result).supported-ruby-platforms }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      # Pinned to the exact release (parsanol-ruby#337): the floating major
+      # tag moves its rake-compiler-dock image, and one runner/toolchain
+      # drift re-broke every consumer's windows leg at once.
+      - uses: oxidize-rb/actions/cross-gem@v1.5.0
+        id: cross-gem
+        with:
+          platform: ${{ matrix.ruby-platform }}
+          ruby-versions: "3.3,3.4,4.0"
+          working-directory: ceradoc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-gem-${{ matrix.ruby-platform }}
+          path: ${{ steps.cross-gem.outputs.gem-path }}
+          if-no-files-found: error
+
+  # Smoke test Linux x86_64 gem
+  smoke-linux:
+    name: Smoke test Linux x86_64
+    needs: native
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-x86_64-linux
+          path: pkg/
+
+      - name: Install and test gem
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test Linux ARM64 gem
+  smoke-linux-arm:
+    name: Smoke test Linux ARM64
+    needs: native
+    runs-on: ubuntu-22.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-aarch64-linux
+          path: pkg/
+
+      - name: Install and test gem
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test macOS Apple Silicon gem
+  smoke-macos-arm:
+    name: Smoke test macOS ARM64
+    needs: native
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-arm64-darwin
+          path: pkg/
+
+      - name: Install and test gem
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test macOS Intel gem
+  smoke-macos-intel:
+    name: Smoke test macOS x86_64
+    needs: native
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-x86_64-darwin
+          path: pkg/
+
+      - name: Install and test gem
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test Windows x64 gem
+  smoke-windows:
+    name: Smoke test Windows x64
+    needs: native
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-x64-mingw-ucrt
+          path: pkg/
+
+      - name: Install and test gem
+        shell: bash
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test Windows ARM64 gem (cross-compiled via Docker)
+  smoke-windows-arm:
+    name: Smoke test Windows ARM64
+    needs: native
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-aarch64-mingw-ucrt
+          path: pkg/
+
+      - name: Install and test gem
+        shell: bash
+        env:
+          REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  source:
+    name: Build source gem
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          cargo-cache: true
+          cache-version: v2
+          working-directory: ceradoc
+
+      - name: Build source gem
+        working-directory: ceradoc
+        run: bundle exec rake gem:native:any
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-gem-any
+          path: ceradoc/pkg/*.gem
+          if-no-files-found: error
+
+  # Validation-only mirror of release.yml's stub-x64-mingw32 job.
+  stub-x64-mingw32:
+    name: Build stub gem (x64-mingw32)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - name: Build lib-only platform stub
+        working-directory: ceradoc
+        run: |
+          ruby build_mingw32_stub.rb
+          mkdir -p pkg
+          mv ceradoc-*-x64-mingw32.gem pkg/
+          ls -l pkg/

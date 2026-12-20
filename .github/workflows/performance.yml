@@ -11,7 +11,9 @@ on:
       - 'ceradoc/lib/**'
       - 'ceradoc/lib/ceradoc/html/**'
       - 'ceradoc/spec/**'
-      - 'rust/ceradoc-rs/**'
+      - 'ceradoc/ext/ceradoc_rs/**'
+      - 'ceradoc/Cargo.toml'
+      - 'ceradoc/Cargo.lock'
       - '.github/workflows/performance.yml'
 
 permissions:
@@ -95,9 +97,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust
+          workspaces: ceradoc
       - name: Rust engine performance smoke gate
-        run: cargo test --manifest-path rust/ceradoc-rs/Cargo.toml --release --test perf_gate -- --nocapture
+        run: cargo test --manifest-path ceradoc/Cargo.toml -p ceradoc-rs --release --test perf_gate -- --nocapture
         env:
           CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
 

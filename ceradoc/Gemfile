@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+
+gemspec
+
+# Development dependencies live here, not in the gemspec: consumers of the
+# published gem should never resolve or install dev-only gems. This Gemfile
+# is what the cross-gem workflow's rb-sys-dock `bundle install` sees.
+gem 'benchmark'
+gem 'fiddle'
+gem 'rake', '~> 13.0'
+gem 'rake-compiler', '~> 1.2.0'
+gem 'rspec', '~> 3.0'
+gem 'rspec-its'
+gem 'rubocop', '~> 1.75.2', require: false
+gem 'rubocop-packaging', require: false
+gem 'rubocop-performance', require: false
+gem 'rubocop-rake', require: false
+gem 'rubocop-rspec', require: false
+gem 'simplecov'

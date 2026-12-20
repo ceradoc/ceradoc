@@ -6,9 +6,19 @@ permissions:
 on:
   push:
     branches: [main]
-    paths: ['rust/**', '.github/workflows/rust.yml']
+    paths:
+      - 'ceradoc/ext/ceradoc_rs/**'
+      - 'ceradoc/ext/ceradoc_native/**'
+      - 'ceradoc/Cargo.toml'
+      - 'ceradoc/Cargo.lock'
+      - '.github/workflows/rust.yml'
   pull_request:
-    paths: ['rust/**', '.github/workflows/rust.yml']
+    paths:
+      - 'ceradoc/ext/ceradoc_rs/**'
+      - 'ceradoc/ext/ceradoc_native/**'
+      - 'ceradoc/Cargo.toml'
+      - 'ceradoc/Cargo.lock'
+      - '.github/workflows/rust.yml'
   workflow_dispatch:
 
 jobs:
@@ -20,9 +30,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust
+          workspaces: ceradoc
       - name: Cross-runtime parity (Rust raw tree vs Ruby fixtures)
-        run: cargo test --manifest-path rust/ceradoc-rs/Cargo.toml
+        run: cargo test --manifest-path ceradoc/Cargo.toml -p ceradoc-rs
         env:
           CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
 
@@ -36,7 +46,7 @@ jobs:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust
+          workspaces: ceradoc
       # Pinned to the version verified locally (0.13.1): newer wasm-pack
       # releases change the build-flag parsing (`--features` placement).
       - uses: jetli/wasm-pack-action@v0.4.0
@@ -46,12 +56,12 @@ jobs:
         with:
           node-version: 20
       - name: Build the wasm32 projection
-        working-directory: rust/ceradoc-rs
+        working-directory: ceradoc/ext/ceradoc_rs
         run: wasm-pack build --target web --features wasm
         env:
           CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
       - name: Full-vector parity (WASM vs Ruby fixtures)
-        run: node rust/ceradoc-rs/examples/parity-node.mjs
+        run: node ceradoc/ext/ceradoc_rs/examples/parity-node.mjs
 
   parity-python:
     runs-on: ubuntu-latest
@@ -61,12 +71,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust
+          workspaces: ceradoc
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
       - name: Build the Python wheel
-        working-directory: rust/ceradoc-rs
+        working-directory: ceradoc/ext/ceradoc_rs
         run: |
           pip install maturin
           maturin build --release --out dist
@@ -74,4 +84,4 @@ jobs:
         env:
           CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
       - name: Full-vector parity (Python vs Ruby fixtures)
-        run: python3 rust/ceradoc-rs/tests/test_python_parity.py
+        run: python3 ceradoc/ext/ceradoc_rs/tests/test_python_parity.py
