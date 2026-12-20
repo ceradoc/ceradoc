@@ -201,4 +201,96 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     expect(core.class).to eq(Ceradoc::CoreModel::DocumentElement)
     expect(core.to_json).to eq(Ceradoc::AsciiDoc.parse_to_core(input, native: false).to_json)
   end
+
+  context 'Markdown' do
+    md_root = File.expand_path(
+      '../../../roundtrip/vectors/markdown/format-model', __dir__
+    )
+    md_hub_root = File.expand_path('../../../roundtrip/vectors/markdown/hub', __dir__)
+
+    it 'matches the sealed Markdown format-model vectors' do
+      files = vector_files(md_root)
+      expect(files.size).to eq(239)
+
+      mismatches = files.filter_map do |json_path|
+        input = File.read(json_path.sub(/\.json\z/, '.input'))
+        expected = JSON.parse(File.read(json_path))
+        actual = JSON.parse(Ceradoc::Native.parse_markdown(input))
+        json_path unless actual == expected
+      end
+      expect(mismatches).to be_empty, mismatches.first(5).join("\n")
+    end
+
+    it 'materializes byte-identical Markdown model trees' do
+      files = vector_files(md_root)
+      mismatches = files.filter_map do |json_path|
+        input = File.read(json_path.sub(/\.json\z/, '.input'))
+        expected = JSON.parse(File.read(json_path))
+        actual = Ceradoc::Native::Materializer.from_json(
+          'md', Ceradoc::Native.parse_markdown(input)
+        )
+        json_path unless JSON.parse(actual.to_json) == expected
+      end
+      expect(mismatches).to be_empty, mismatches.first(5).join("\n")
+    end
+
+    it 'serializes every sealed Markdown format-model vector identically' do
+      fixture = File.expand_path(
+        '../../../rust/ceradoc-rs/tests/fixtures/markdown_serialized.json', __dir__
+      )
+      expected = JSON.parse(File.read(fixture))
+      failures = expected.filter_map do |rel, want|
+        model_json = File.read(File.join(md_root, rel))
+        actual = Ceradoc::Native.serialize_markdown_model(model_json)
+        rel unless actual == want
+      end
+      expect(failures).to be_empty, failures.first(5).join("\n")
+    end
+
+    it 'matches the Ruby Markdown -> CoreModel transform for every sealed hub vector' do
+      files = vector_files(md_root)
+      mismatches = files.filter_map do |json_path|
+        rel = json_path.delete_prefix("#{md_root}/")
+        expected = JSON.parse(File.read(File.join(md_hub_root, rel)))
+        actual = JSON.parse(Ceradoc::Native.md_to_core(File.read(json_path)))
+        rel unless actual == expected
+      end
+      expect(mismatches).to be_empty, mismatches.first(5).join("\n")
+    end
+
+    it 'matches the Ruby CoreModel -> Markdown transform for every sealed hub vector' do
+      fixture = File.expand_path(
+        '../../../rust/ceradoc-rs/tests/fixtures/markdown_from_core.json', __dir__
+      )
+      expected = JSON.parse(File.read(fixture))
+      failures = expected.filter_map do |rel, want|
+        core_json = File.read(File.join(md_hub_root, rel))
+        actual = JSON.parse(Ceradoc::Native.md_from_core(core_json))
+        rel unless actual == want
+      end
+      expect(failures).to be_empty, failures.first(5).join("\n")
+    end
+
+    it 'routes the default Markdown parse, serialize, and parse_to_core lanes through the native engine' do
+      input = "# Title\n\nhello *world*\n"
+      split = Ceradoc::Markdown::Parser::FrontmatterParser.call(input)
+      ast = Ceradoc::Markdown::Parser::Grammar.parse(split.body)
+      expected_doc = Ceradoc::Markdown::Transformer.with_bindings(nil) do
+        Ceradoc::Markdown::Transformer.transform_document(ast)
+      end
+
+      parsed = Ceradoc::Markdown.parse(input)
+      expect(parsed.class).to eq(Ceradoc::Markdown::Document)
+      expect(parsed.to_json).to eq(expected_doc.to_json)
+      expect(Ceradoc::Markdown.serialize(parsed)).to eq(
+        Ceradoc::Markdown::Serializer.serialize(parsed, {})
+      )
+
+      core = Ceradoc::Markdown.parse_to_core(input)
+      expect(core.class).to eq(Ceradoc::CoreModel::DocumentElement)
+      expect(core.to_json).to eq(
+        Ceradoc::Markdown.parse_to_core(input, native: false).to_json
+      )
+    end
+  end
 end

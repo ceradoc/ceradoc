@@ -131,11 +131,28 @@ module Ceradoc
       #   the regular Transformer path
       # @return [Ceradoc::Markdown::Document] The parsed document model
       def parse(content, options = {})
+        if options.empty?
+          native = native_parse_document(content)
+          return native if native
+        end
+
         split = Parser::FrontmatterParser.call(content)
         ast = Parser::Grammar.parse(split.body)
         doc = Transformer.with_bindings(options[:bindings]) { Transformer.transform_document(ast) }
         doc.frontmatter = split.frontmatter if split.frontmatter?
         doc
+      end
+
+      # Shared-engine parse lane (#541): Rust Markdown parser + wire
+      # materializer when the native binding is available; falls back to
+      # the pure-Ruby grammar on any error. `CERADOC_NATIVE=0` disables it.
+      def native_parse_document(content)
+        return nil if ENV['CERADOC_NATIVE'] == '0'
+        return nil unless Native.available?
+
+        Native::Materializer.from_json('md', Native.parse_markdown(content))
+      rescue StandardError
+        nil
       end
 
       # Parse raw AST (for debugging)
@@ -170,8 +187,32 @@ module Ceradoc
       # @param options [Hash] Serialization options
       # @return [String] The Markdown output
       def serialize(document, options = {})
+        if options.empty?
+          native = native_serialize_document(document)
+          return native if native
+        end
+
         document = Transform::FromCoreModel.transform(document) if document.is_a?(Ceradoc::CoreModel::Base)
         Serializer.serialize(document, options)
+      end
+
+      # Shared-engine serialization lane (#542/#543): format-model JSON ->
+      # Markdown text through the Rust serializer; CoreModel goes through
+      # the Rust FromCoreModel first. Falls back on any native failure.
+      def native_serialize_document(document)
+        return nil if ENV['CERADOC_NATIVE'] == '0'
+        return nil unless Native.available?
+
+        if document.is_a?(Ceradoc::CoreModel::Base)
+          format_model_json = Native.md_from_core(document.to_json)
+        elsif document.is_a?(Ceradoc::Markdown::Base)
+          format_model_json = document.to_json
+        else
+          return nil
+        end
+        Native.serialize_markdown_model(format_model_json)
+      rescue StandardError
+        nil
       end
 
       # Markdown preserves unresolved include edges as HTML comments
@@ -202,9 +243,25 @@ module Ceradoc
       #
       # @param content [String] The Markdown content
       # @return [Ceradoc::CoreModel::StructuralElement] The CoreModel document
-      def parse_to_core(content)
+      def parse_to_core(content, native: true)
+        native_core = native_parse_to_core_document(content) if native
+        return native_core if native_core
+
         doc = parse(content)
         to_core_model(doc)
+      end
+
+      # Shared-engine CoreModel lane (#542): parse + transform run in Rust,
+      # and the materializer rebuilds the CoreModel tree. Falls back to the
+      # pure-Ruby transform on any native failure; `CERADOC_NATIVE=0`
+      # disables it.
+      def native_parse_to_core_document(content)
+        return nil if ENV['CERADOC_NATIVE'] == '0'
+        return nil unless Native.available?
+
+        Native::Materializer.from_json('core', Native.md_to_core(Native.parse_markdown(content)))
+      rescue StandardError
+        nil
       end
 
       # Transform CoreModel to Markdown model
