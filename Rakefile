@@ -113,15 +113,13 @@ namespace :install do
 end
 
 namespace :release do
-  for_each_gem do |gem_name, task, dir|
-    desc "Release #{gem_name} to RubyGems"
-    task task => "build:#{task}" do
-      Dir.chdir(dir) { sh "gem push #{Dir['*.gem'].first}" }
-    end
+  desc 'Release ceradoc to RubyGems'
+  task :ceradoc => 'build:ceradoc' do
+    Dir.chdir('ceradoc') { sh "gem push #{Dir['*.gem'].first}" }
   end
 
-  desc 'Release all gems to RubyGems in dependency order'
-  task all: GEMS.map { |g| "release:#{task_name(g)}" }
+  desc 'Release ceradoc to RubyGems (single gem, single version)'
+  task all: 'release:ceradoc'
 end
 
 namespace :native do
