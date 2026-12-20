@@ -160,6 +160,7 @@ PATH
       marcel (~> 2.1.0)
       parsanol (~> 1.8)
       plurimath (~> 0.12.18)
+      rb_sys (~> 0.9.39)
       thor (~> 1.5)
       uniword (~> 1.7)
 
