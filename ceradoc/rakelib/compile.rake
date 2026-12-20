@@ -17,13 +17,21 @@ RbSys::ExtensionTask.new('ceradoc_native', gemspec) do |ext|
     next if spec.platform == Gem::Platform::RUBY
 
     plat = spec.platform.to_s
-    triple = begin
-      RbSys::ToolchainInfo::DATA.fetch(plat).fetch('rust-target')
-    rescue KeyError
-      { 'arm-linux-musl' => 'arm-unknown-linux-musleabihf' }.fetch(plat)
+    info = RbSys::ToolchainInfo::DATA.fetch(plat) do
+      { 'rust-target' => { 'arm-linux-musl' => 'arm-unknown-linux-musleabihf' }.fetch(plat) }
+    end
+    triple = info.fetch('rust-target')
+
+    # ceradoc-rs depends on yeptris with `vendored` (libyeptris built by
+    # the cc crate), so the child cargo build needs the cross C compiler
+    # the rb-sys-dock image provides for this platform.
+    env = {}
+    if (cc = info.dig('rake-compiler-dock', 'cc'))
+      env["CC_#{triple.tr('-', '_')}"] = cc
+      env['TARGET_CC'] = cc
     end
 
-    sh 'cargo', 'build', '--release', '-p', 'ceradoc-rs', '--target', triple
+    sh env, 'cargo', 'build', '--release', '-p', 'ceradoc-rs', '--target', triple
     art = Dir["target/#{triple}/release/libceradoc_rs.{so,dylib}",
               "target/#{triple}/release/ceradoc_rs.dll"].first
     raise "cdylib artifact not found for #{plat} (#{triple})" unless art

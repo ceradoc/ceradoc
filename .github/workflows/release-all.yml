@@ -34,35 +34,24 @@ jobs:
         env:
           INPUT: ${{ inputs.gems }}
         run: |
-          ruby -rjson -e '
-            input = ENV["INPUT"].to_s.strip
-            shims = [
-              { "gem" => "ceradoc-adoc",
-                "version_file" => "../ceradoc/lib/ceradoc/asciidoc/version.rb" },
-              { "gem" => "ceradoc-html",
-                "version_file" => "../ceradoc/lib/ceradoc/html/version.rb" },
-              { "gem" => "ceradoc-markdown",
-                "version_file" => "../ceradoc/lib/ceradoc/markdown/version.rb" },
-              { "gem" => "ceradoc-docx",
-                "version_file" => "../ceradoc/lib/ceradoc/docx/version.rb" },
-              { "gem" => "ceradoc-mirror",
-                "version_file" => "../ceradoc/lib/ceradoc/mirror/version.rb" }
-            ]
-            if input.empty?
-              selected = shims
-              ceradoc = true
-            else
-              names = input.split(",").map(&:strip).reject(&:empty?)
-              selected = shims.select { |s| names.include?(s["gem"]) }
-              ceradoc = names.include?("ceradoc")
-              unknown = names - selected.map { |s| s["gem"] } - ["ceradoc"]
-              abort("no matching gems in #{input}") unless unknown.empty?
-            end
-            File.write(ENV["GITHUB_OUTPUT"],
-              "matrix=#{JSON.generate(selected)}\n" \
-              "ceradoc=#{ceradoc}\n" \
-              "has_shims=#{!selected.empty?}\n", mode: "a")
-          '
+          ALL_SHIMS='[{"gem":"ceradoc-adoc","version_file":"../ceradoc/lib/ceradoc/asciidoc/version.rb"},{"gem":"ceradoc-html","version_file":"../ceradoc/lib/ceradoc/html/version.rb"},{"gem":"ceradoc-markdown","version_file":"../ceradoc/lib/ceradoc/markdown/version.rb"},{"gem":"ceradoc-docx","version_file":"../ceradoc/lib/ceradoc/docx/version.rb"},{"gem":"ceradoc-mirror","version_file":"../ceradoc/lib/ceradoc/mirror/version.rb"}]'
+          if [ -z "$INPUT" ]; then
+            SELECTED="$ALL_SHIMS"
+            CERADOC=true
+          else
+            NAMES=$(echo "$INPUT" | jq -Rc 'split(",") | map(gsub("^ +| +$"; "")) | map(select(length > 0))')
+            SELECTED=$(echo "$ALL_SHIMS" | jq -c --argjson names "$NAMES" 'map(select(.gem as $g | $names | index($g)))')
+            CERADOC=$(echo "$NAMES" | jq -r 'index("ceradoc") != null')
+            UNKNOWN=$(echo "$NAMES" | jq -r --argjson all "$ALL_SHIMS" 'map(select(. != "ceradoc")) - ($all | map(.gem)) | join(",")')
+            if [ -n "$UNKNOWN" ]; then
+              echo "::error::no matching gems in $INPUT: $UNKNOWN"
+              exit 1
+            fi
+          fi
+          HAS_SHIMS=$(echo "$SELECTED" | jq -r 'length > 0')
+          echo "matrix=$SELECTED" >> "$GITHUB_OUTPUT"
+          echo "ceradoc=$CERADOC" >> "$GITHUB_OUTPUT"
+          echo "has_shims=$HAS_SHIMS" >> "$GITHUB_OUTPUT"
 
   # ceradoc is the Rust-engine gem: its release workflow builds and
   # publishes the precompiled platform gems (this repo's release.yml).
