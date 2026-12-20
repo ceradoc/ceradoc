@@ -114,7 +114,7 @@ end
 
 namespace :release do
   desc 'Release ceradoc to RubyGems'
-  task :ceradoc => 'build:ceradoc' do
+  task ceradoc: 'build:ceradoc' do
     Dir.chdir('ceradoc') { sh "gem push #{Dir['*.gem'].first}" }
   end
 
