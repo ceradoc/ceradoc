@@ -78,17 +78,22 @@ jobs:
     steps:
       - name: Resolve target gem
         id: route
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_GEM: ${{ inputs.gem_name }}
+          DISPATCH_GEM: ${{ github.event.client_payload.gem-name }}
+          PR_MERGED: ${{ github.event.pull_request.merged }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
-          GEM="${{ inputs.gem_name }}"
-          if [ -z "$GEM" ] && [ "${{ github.event_name }}" = "repository_dispatch" ]; then
-            GEM="${{ github.event.client_payload.gem-name }}"
+          GEM="$INPUT_GEM"
+          if [ -z "$GEM" ] && [ "$EVENT_NAME" = "repository_dispatch" ]; then
+            GEM="$DISPATCH_GEM"
           fi
-          if [ -z "$GEM" ] && [ "${{ github.event_name }}" = "pull_request" ]; then
-            if [ "${{ github.event.pull_request.merged }}" != "true" ]; then
+          if [ -z "$GEM" ] && [ "$EVENT_NAME" = "pull_request" ]; then
+            if [ "$PR_MERGED" != "true" ]; then
               GEM="none"
             else
-              BRANCH="${{ github.event.pull_request.head.ref }}"
-              case "$BRANCH" in
+              case "$PR_BRANCH" in
                 release/bump-*|release/ceradoc-v*) GEM="ceradoc" ;;
                 release/ceradoc-adoc-*) GEM="ceradoc-adoc" ;;
                 release/ceradoc-html-*) GEM="ceradoc-html" ;;
@@ -98,7 +103,7 @@ jobs:
               esac
             fi
           fi
-          if [ -z "$GEM" ] && [ "${{ github.event_name }}" != "pull_request" ]; then
+          if [ -z "$GEM" ] && [ "$EVENT_NAME" != "pull_request" ]; then
             GEM="ceradoc"
           fi
           if [ -z "$GEM" ]; then GEM="none"; fi
@@ -139,11 +144,13 @@ jobs:
         id: version
         env:
           GH_TOKEN: ${{ secrets.CERADOC_CI_PAT_TOKEN || github.token }}
+          BUMP_INPUT: ${{ inputs.next_version }}
+          CUSTOM_VERSION_INPUT: ${{ inputs.custom_version }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          BUMP="${{ inputs.next_version }}"
+          BUMP="$BUMP_INPUT"
           if [ -z "$BUMP" ] || [ "$BUMP" = "skip" ]; then
             echo "release=true" >> $GITHUB_OUTPUT
             VERSION=$(ruby -Iceradoc/lib -rceradoc/version -e 'puts Ceradoc::VERSION')
@@ -162,7 +169,7 @@ jobs:
           else
             echo "release=false" >> $GITHUB_OUTPUT
             if [ "$BUMP" = "custom" ]; then
-              VERSION_ARG="${{ inputs.custom_version }}"
+              VERSION_ARG="$CUSTOM_VERSION_INPUT"
             else
               VERSION_ARG="$BUMP"
             fi
@@ -174,7 +181,7 @@ jobs:
             git push origin "$BRANCH"
 
             {
-              echo "Version bump to ${VERSION} for release (dispatched with next_version=${{ inputs.next_version }})."
+              echo "Version bump to ${VERSION} for release (dispatched with next_version=${BUMP})."
               echo ""
               echo "Merging publishes: the merge triggers the release workflow's pull_request recovery path, which tags this commit and builds the platform gems."
             } > /tmp/bump-pr-body.md
