@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["ext/ceradoc_native", "ext/ceradoc_rs"]
+members = ["ext/ceradoc_native", "ext/ceradoc_cdylib"]
 
 [profile.release]
 opt-level = 3

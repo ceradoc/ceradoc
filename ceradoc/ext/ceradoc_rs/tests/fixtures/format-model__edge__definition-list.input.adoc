@@ -1,2 +1,0 @@
-term:: definition
-other:: more

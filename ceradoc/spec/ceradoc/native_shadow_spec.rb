@@ -111,7 +111,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
 
   it 'converts AsciiDoc to Markdown bytes-in/bytes-out identically to Ruby' do
     fixture_path = File.expand_path(
-      '../../../ceradoc/ext/ceradoc_rs/tests/fixtures/adoc_to_markdown_expected.json',
+      '../fixtures/adoc_to_markdown_expected.json',
       __dir__
     )
     expected = JSON.parse(File.read(fixture_path))
@@ -237,7 +237,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
 
     it 'serializes every sealed Markdown format-model vector identically' do
       fixture = File.expand_path(
-        '../../../ceradoc/ext/ceradoc_rs/tests/fixtures/markdown_serialized.json', __dir__
+        '../fixtures/markdown_serialized.json', __dir__
       )
       expected = JSON.parse(File.read(fixture))
       failures = expected.filter_map do |rel, want|
@@ -261,7 +261,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
 
     it 'matches the Ruby CoreModel -> Markdown transform for every sealed hub vector' do
       fixture = File.expand_path(
-        '../../../ceradoc/ext/ceradoc_rs/tests/fixtures/markdown_from_core.json', __dir__
+        '../fixtures/markdown_from_core.json', __dir__
       )
       expected = JSON.parse(File.read(fixture))
       failures = expected.filter_map do |rel, want|

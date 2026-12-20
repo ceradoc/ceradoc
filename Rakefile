@@ -141,11 +141,11 @@ namespace :native do
     FileUtils.cp(src, dest)
     puts "installed #{dest}"
 
-    Dir.chdir(dir) { sh 'cargo build --release -p ceradoc-rs' }
+    Dir.chdir(dir) { sh 'cargo build --release -p ceradoc_cdylib' }
     ffi_lib = case RbConfig::CONFIG['host_os']
-              when /darwin/ then 'libceradoc_rs.dylib'
-              when /mswin|mingw/ then 'ceradoc_rs.dll'
-              else 'libceradoc_rs.so'
+              when /darwin/ then 'libceradoc.dylib'
+              when /mswin|mingw/ then 'ceradoc.dll'
+              else 'libceradoc.so'
               end
     ffi_src = File.join(dir, 'target', 'release', ffi_lib)
     ffi_dest = File.join(dest_dir, ffi_lib)

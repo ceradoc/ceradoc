@@ -1,0 +1,16 @@
+[package]
+name = "ceradoc_cdylib"
+version = "0.1.0"
+edition = "2021"
+authors = ["Ribose Inc. <open.source@ribose.com>"]
+license = "MIT"
+description = "Vendored cdylib for ceradoc platform gems: the portable C ABI (no magnus) for the FFI tier"
+repository = "https://github.com/ceradoc/ceradoc-ruby"
+publish = false
+
+[lib]
+name = "ceradoc"
+crate-type = ["cdylib"]
+
+[dependencies]
+ceradoc = { git = "https://github.com/ceradoc/ceradoc-rs", rev = "d398a543e2e0ee92c8c7a3a1a68e836473516e26" }

@@ -1,1 +1,0 @@
-Some *bold*, _italic_, `mono`, and ^sup^ ~sub~.

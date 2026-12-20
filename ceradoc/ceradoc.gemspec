@@ -13,7 +13,7 @@ Gem::Specification.new do |spec|
                      'document transformations. The CoreModel serves as the ' \
                      'canonical, format-agnostic representation, enabling ' \
                      'transformations between AsciiDoc, HTML, Markdown, and more.'
-  spec.homepage = 'https://github.com/ceradoc/ceradoc'
+  spec.homepage = 'https://github.com/ceradoc/ceradoc-ruby'
   spec.license = 'MIT'
   spec.required_ruby_version = '>= 3.3.0'
 
@@ -40,9 +40,7 @@ Gem::Specification.new do |spec|
     end
     tracked.reject do |f|
       (f == __FILE__) ||
-        f.match(%r{\A(?:(?:test|spec|features)/|\.(?:git|travis|circleci)|appveyor)}) ||
-        f.match(%r{\Aext/ceradoc_rs/(?:tests|examples|codegen|ts)/}) ||
-        ['ext/ceradoc_rs/pyproject.toml', 'ext/ceradoc_rs/.gitignore'].include?(f)
+        f.match(%r{\A(?:(?:test|spec|features)/|\.(?:git|travis|circleci)|appveyor)})
     end
   end
   spec.bindir = 'exe'
