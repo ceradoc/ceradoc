@@ -74,7 +74,7 @@ def main() -> int:
     inflated_failures = []
     for json_path in vector_files:
         input_path = json_path.with_suffix(".input")
-        name = str(json_path.relative_to(vectors_root))
+        name = json_path.relative_to(vectors_root).as_posix()
         try:
             actual = json.loads(core.parse("document", input_path.read_text(encoding="utf-8")))
             expected = json.loads(json_path.read_text(encoding="utf-8"))
@@ -107,7 +107,7 @@ def main() -> int:
     assert len(hub_files) == 109, f"expected 109 hub vectors, found {len(hub_files)}"
     pipeline_failures = []
     for hub_path in hub_files:
-        rel = str(hub_path.relative_to(hub_root)).removesuffix(".json")
+        rel = hub_path.relative_to(hub_root).as_posix().removesuffix(".json")
         input_text = hub_path.with_suffix(".input").read_text(encoding="utf-8")
         expected_hub = json.loads(hub_path.read_text(encoding="utf-8"))
         try:
