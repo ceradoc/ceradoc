@@ -289,6 +289,67 @@ pub extern "C" fn ceradoc_rs_compile_artifact(
     })
 }
 
+/// Parse Markdown input to its format-model wire JSON text.
+#[no_mangle]
+pub extern "C" fn ceradoc_rs_parse_markdown(
+    input_ptr: *const u8,
+    input_len: usize,
+    out_len: *mut usize,
+) -> *mut u8 {
+    guard(out_len, || {
+        let input = parse_input(input_ptr, input_len)?;
+        let value = crate::parse_markdown(&input)?;
+        json_text(&value)
+    })
+}
+
+/// Serialize Markdown format-model wire JSON text to Markdown text.
+#[no_mangle]
+pub extern "C" fn ceradoc_rs_serialize_markdown_model(
+    model_ptr: *const u8,
+    model_len: usize,
+    out_len: *mut usize,
+) -> *mut u8 {
+    guard(out_len, || {
+        let text = parse_input(model_ptr, model_len)?;
+        let model: Value =
+            serde_json::from_str(&text).map_err(|e| format!("format model json: {e}"))?;
+        crate::serialize_md_model(&model)
+    })
+}
+
+/// Transform Markdown format-model wire JSON text to CoreModel hub JSON text.
+#[no_mangle]
+pub extern "C" fn ceradoc_rs_md_to_core(
+    model_ptr: *const u8,
+    model_len: usize,
+    out_len: *mut usize,
+) -> *mut u8 {
+    guard(out_len, || {
+        let text = parse_input(model_ptr, model_len)?;
+        let model: Value =
+            serde_json::from_str(&text).map_err(|e| format!("format model json: {e}"))?;
+        let value = crate::md_to_core(&model)?;
+        json_text(&value)
+    })
+}
+
+/// Transform CoreModel hub JSON text to Markdown format-model wire JSON text.
+#[no_mangle]
+pub extern "C" fn ceradoc_rs_md_from_core(
+    core_ptr: *const u8,
+    core_len: usize,
+    out_len: *mut usize,
+) -> *mut u8 {
+    guard(out_len, || {
+        let text = parse_input(core_ptr, core_len)?;
+        let core: Value =
+            serde_json::from_str(&text).map_err(|e| format!("core json: {e}"))?;
+        let value = crate::md_from_core(&core)?;
+        json_text(&value)
+    })
+}
+
 /// Release a result buffer returned by any FFI function.
 #[no_mangle]
 pub extern "C" fn ceradoc_rs_string_free(ptr: *mut u8, len: usize) {

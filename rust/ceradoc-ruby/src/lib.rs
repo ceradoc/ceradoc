@@ -257,6 +257,43 @@ fn ruby_compile_artifact(source: String, bindings_json: Option<String>) -> Resul
     .map_err(runtime_error)
 }
 
+fn ruby_parse_markdown(input: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let value = ceradoc_rs::parse_markdown(&input)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_serialize_markdown_model(format_model_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let format_model: Value = serde_json::from_str(&format_model_json)
+            .map_err(|e| format!("format model json: {e}"))?;
+        ceradoc_rs::serialize_md_model(&format_model)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_md_to_core(format_model_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let format_model: Value = serde_json::from_str(&format_model_json)
+            .map_err(|e| format!("format model json: {e}"))?;
+        let value = ceradoc_rs::md_to_core(&format_model)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_md_from_core(core_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let core: Value = serde_json::from_str(&core_json)
+            .map_err(|e| format!("core json: {e}"))?;
+        let value = ceradoc_rs::md_from_core(&core)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
 #[magnus::init]
 fn init(ruby: &Ruby) -> Result<(), Error> {
     unsafe { rb_ext_ractor_safe(true) };
@@ -300,5 +337,12 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
         function!(ruby_convert_asciidoc_to_markdown, 2),
     )?;
     module.define_module_function("compile_artifact", function!(ruby_compile_artifact, 2))?;
+    module.define_module_function("parse_markdown", function!(ruby_parse_markdown, 1))?;
+    module.define_module_function(
+        "serialize_markdown_model",
+        function!(ruby_serialize_markdown_model, 1),
+    )?;
+    module.define_module_function("md_to_core", function!(ruby_md_to_core, 1))?;
+    module.define_module_function("md_from_core", function!(ruby_md_from_core, 1))?;
     Ok(())
 }

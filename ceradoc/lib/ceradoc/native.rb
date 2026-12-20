@@ -89,6 +89,18 @@ module Ceradoc
            Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
           Fiddle::TYPE_VOIDP
         )
+        @parse_markdown = ffi(library, 'ceradoc_rs_parse_markdown',
+                              [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                               Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @serialize_markdown_model = ffi(library, 'ceradoc_rs_serialize_markdown_model',
+                                        [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                                         Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @md_to_core = ffi(library, 'ceradoc_rs_md_to_core',
+                          [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                           Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @md_from_core = ffi(library, 'ceradoc_rs_md_from_core',
+                            [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                             Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
         @compile_artifact = ffi(library, 'ceradoc_rs_compile_artifact',
                                 [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                  Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
@@ -174,6 +186,23 @@ module Ceradoc
 
       def parse_shape(artifact_json, entry, input)
         with_engine(artifact_json) { |handle| engine_parse_shape(handle, entry, input) }
+      end
+
+      def parse_markdown(input)
+        output(@parse_markdown, [input, bytesize(input), out_len])
+      end
+
+      def serialize_markdown_model(format_model_json)
+        output(@serialize_markdown_model,
+               [format_model_json, bytesize(format_model_json), out_len])
+      end
+
+      def md_to_core(format_model_json)
+        output(@md_to_core, [format_model_json, bytesize(format_model_json), out_len])
+      end
+
+      def md_from_core(core_json)
+        output(@md_from_core, [core_json, bytesize(core_json), out_len])
       end
 
       def compile_artifact(source, bindings_json = nil)
@@ -308,6 +337,22 @@ module Ceradoc
 
       def compile_artifact(source, bindings_json = nil)
         extension!.compile_artifact(source, bindings_json)
+      end
+
+      def parse_markdown(input)
+        extension!.parse_markdown(input)
+      end
+
+      def serialize_markdown_model(format_model_json)
+        extension!.serialize_markdown_model(format_model_json)
+      end
+
+      def md_to_core(format_model_json)
+        extension!.md_to_core(format_model_json)
+      end
+
+      def md_from_core(core_json)
+        extension!.md_from_core(core_json)
       end
 
       def release_engine(handle)
