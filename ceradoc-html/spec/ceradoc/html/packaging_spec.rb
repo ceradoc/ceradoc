@@ -50,6 +50,23 @@ RSpec.describe 'ceradoc packaging' do
     ].each { |path| expect(files).to include(path) }
   end
 
+  it 'packages the Rust engine sources and the extension build entry point' do
+    files = packaged_files(gemspec_path)
+    %w[
+      Cargo.toml
+      Cargo.lock
+      ext/ceradoc_native/Cargo.toml
+      ext/ceradoc_native/extconf.rb
+      ext/ceradoc_native/build.rs
+      ext/ceradoc_rs/Cargo.toml
+      ext/ceradoc_rs/src/lib.rs
+      ext/ceradoc_rs/schema/model_schema.json
+    ].each { |path| expect(files).to include(path) }
+
+    expect(files.grep(%r{\Aext/ceradoc_rs/tests/})).to be_empty
+    expect(files.grep(/\.(bundle|so|dylib|dll)\z/)).to be_empty
+  end
+
   it 'packages every library Ruby file' do
     files = packaged_files(gemspec_path)
     missing = Dir.chdir(gem_root) { Dir['lib/**/*.rb'] } - files
