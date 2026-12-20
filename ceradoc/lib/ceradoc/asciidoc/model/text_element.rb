@@ -20,7 +20,7 @@ module Ceradoc
 
         attribute :id, :string
         # Stored as a collection (scalars wrap); the data lanes still
-        # reject String values here on lutaml 0.8.19x — lutaml-model#1292
+        # reject String values here on lutaml 0.8.19x — lutaml#1292
         # tracks the resolver-side fix.
         attribute :content,
                   Lutaml::Model::Serializable,

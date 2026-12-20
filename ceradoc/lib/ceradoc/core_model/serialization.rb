@@ -7,14 +7,14 @@ module Ceradoc
     # Polymorphic data-serialization registry (issue #384).
     #
     # CoreModel trees carry heterogeneous children (every `children`-style
-    # collection is typed `Base`), so lutaml-model cannot rebuild them from
+    # collection is typed `Base`), so lutaml cannot rebuild them from
     # their own JSON/YAML/XML serializations without a class discriminator.
     # This file wires the pieces the framework needs:
     #
     # 1. `TYPE_TO_CLASS` — demodulized class name → full class name. The
     #    discriminator value on the wire is the demodulized name (the same
     #    convention ceradoc-mirror uses for its `type` field).
-    # 2. `POLYMORPHIC` — the lutaml-model polymorphic config shared by
+    # 2. `POLYMORPHIC` — the lutaml polymorphic config shared by
     #    every heterogeneous-collection mapping: reads the wire `type`
     #    discriminator and resolves it through `TYPE_TO_CLASS`.
     # 3. Generated `key_value` (json/yaml/hash) and `xml` mappings for
@@ -35,7 +35,7 @@ module Ceradoc
     # it (any file, autoloaded) — the walker picks it up with no edits
     # here (OCP), the same contract as ceradoc-mirror's Node registry.
     #
-    # Mappings are framework-generated through the lutaml-model DSL only
+    # Mappings are framework-generated through the lutaml DSL only
     # (repo law: no hand-rolled to_h/to_json/to_xml anywhere).
     #
     # Wire shapes:
@@ -47,7 +47,7 @@ module Ceradoc
     #
     #   Collection items repeat under their element name (attribute name,
     #   or the irregular override in XML_ITEM_NAMES), discriminated by the
-    #   `type` attribute — the same convention as lutaml-model's
+    #   `type` attribute — the same convention as lutaml's
     #   polymorphic collection spec.
     TYPE_TO_CLASS = {} # rubocop:disable Style/MutableConstant -- populated by the walker, frozen after
     POLYMORPHIC = { attribute: 'type', class_map: TYPE_TO_CLASS }.freeze
@@ -56,7 +56,7 @@ module Ceradoc
     TYPE_WIRE_KEY = 'type'
 
     # Irregular attribute name → XML item element name. Collections
-    # otherwise repeat items under the attribute's own name (lutaml-model
+    # otherwise repeat items under the attribute's own name (lutaml
     # spells repeated items that way, e.g. `<references>` in its
     # polymorphic collection spec).
     XML_ITEM_NAMES = { 'children' => 'child' }.freeze
@@ -108,7 +108,7 @@ module Ceradoc
       # - polymorphic: collections marked `polymorphic_class: true` at
       #   declaration dispatch through POLYMORPHIC on every lane;
       #   everything else uses the declared element type as-is.
-      # - render_empty: lutaml-model drops ""/[]/empty-model values from
+      # - render_empty: lutaml drops ""/[]/empty-model values from
       #   the wire by default, so a parsed "" title or an empty children
       #   array would come back as nil and break round-trip equality.
       #   Rendering empties keeps every set value on the wire.

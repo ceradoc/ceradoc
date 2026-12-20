@@ -6,7 +6,7 @@ module Ceradoc
       # Utility for iterating paragraph content in document order.
       #
       # OOXML paragraphs have separate arrays for runs, hyperlinks, SDTs, etc.
-      # but `element_order` (from lutaml-model mixed_content) preserves the
+      # but `element_order` (from lutaml mixed_content) preserves the
       # interleaved sequence. This module provides a single method to walk
       # paragraph content in the correct order.
       #

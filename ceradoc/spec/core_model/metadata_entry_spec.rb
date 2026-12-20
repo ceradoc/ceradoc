@@ -19,7 +19,7 @@ RSpec.describe Ceradoc::CoreModel::MetadataEntry do
     end
   end
 
-  describe 'lutaml-model serialization' do
+  describe 'lutaml serialization' do
     it 'serializes to hash' do
       entry = described_class.new(key: 'parser_version', value: '1.0.0')
 

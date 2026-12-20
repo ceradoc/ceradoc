@@ -6,9 +6,9 @@ require 'lutaml/model'
 module Ceradoc
   module Native
     # Materializes the native engine's wire JSON back into Ruby model
-    # objects through the lutaml-model generated mappings (#543).
+    # objects through the lutaml generated mappings (#543).
     #
-    # The wire carries the explicit parse shape, while lutaml-model's
+    # The wire carries the explicit parse shape, while lutaml's
     # loader re-applies defaults for attributes omitted from the input.
     # After the framework loads the tree (including polymorphic dispatch
     # through the models' generated mappings), attributes absent from the

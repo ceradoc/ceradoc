@@ -13,7 +13,7 @@ module Ceradoc
         # ---------------------------------------
         #
         # Semantically meaningful image attributes (`alt`, `role`, `width`,
-        # `height`, `link`) are declared as typed lutaml-model fields on
+        # `height`, `link`) are declared as typed lutaml fields on
         # `Core` itself — not as validators on a generic bag. The class-level
         # {promoted_positional} and {promoted_named} methods are the single
         # source of truth for which slots get lifted into typed fields and in

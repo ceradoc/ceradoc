@@ -4,7 +4,7 @@ module Ceradoc
   module Lint
     module Channel
       # JSON channel (#378): generated serialization of the visible
-      # findings as one Diagnostics document — lutaml-model machinery
+      # findings as one Diagnostics document — lutaml machinery
       # only, no hand-rolled shapes. The output parses back into
       # Diagnostic models (round-trip property, spec-tested).
       class Json

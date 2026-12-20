@@ -6,7 +6,7 @@ module Ceradoc
     # attributes (IAL key="value" pairs, extension options, etc.).
     #
     # Replaces raw Hash attributes so that every attribute on a model is
-    # a typed lutaml-model declaration.
+    # a typed lutaml declaration.
     #
     # @example
     #   NamedValue.new(name: "data-role", value: "main")

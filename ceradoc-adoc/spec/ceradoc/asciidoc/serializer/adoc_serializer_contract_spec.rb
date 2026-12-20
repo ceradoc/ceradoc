@@ -13,9 +13,9 @@ RSpec.describe Ceradoc::AsciiDoc::Serializer::AdocSerializer do
       end
 
       it 'raises ArgumentError for Lutaml::Model objects without to_adoc' do
-        lutaml_model = Class.new(Lutaml::Model::Serializable).new
+        lutaml_object = Class.new(Lutaml::Model::Serializable).new
 
-        expect { described_class.serialize(lutaml_model) }.to raise_error(
+        expect { described_class.serialize(lutaml_object) }.to raise_error(
           ArgumentError,
           /Cannot serialize.*to AsciiDoc/
         )

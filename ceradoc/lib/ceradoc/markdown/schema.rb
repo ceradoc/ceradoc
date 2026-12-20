@@ -5,8 +5,8 @@ require 'yaml'
 module Ceradoc
   module Markdown
     # Declarative schemas (ceradoc-markdown/schemas/*.yml) for the Markdown
-    # model set, and the machinery that turns them into lutaml-model classes
-    # through lutaml-model's schema pipeline.
+    # model set, and the machinery that turns them into lutaml classes
+    # through lutaml's schema pipeline.
     #
     #   Schema.load_generated(namespace: 'Ceradoc::Markdown::Generated')
     #

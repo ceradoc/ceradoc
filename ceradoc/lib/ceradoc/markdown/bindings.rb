@@ -23,7 +23,7 @@ module Ceradoc
     # their table groups.
     #
     # The binding machinery proper (codegen-ed bindings, typed capture
-    # assignment) is lutaml-model#1033. The table ships inside the
+    # assignment) is lutaml#1033. The table ships inside the
     # compiled artifact, so the inflater needs no side file at runtime.
     module Bindings
       Binding = Ceradoc::BindingInflater::Binding

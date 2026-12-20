@@ -10,7 +10,7 @@ module Ceradoc
     # Markdown::Serialization::POLYMORPHIC. Collections opt in at their
     # declaration with `polymorphic_class: true`.
     #
-    # Framework-generated through the lutaml-model DSL only (repo law:
+    # Framework-generated through the lutaml DSL only (repo law:
     # no hand-rolled to_h/to_json anywhere). Adding a model = defining
     # it — the walker picks it up.
     module Serialization

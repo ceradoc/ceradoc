@@ -130,7 +130,7 @@ errors:
   - paragraph
 ```
 
-The `Report` and `ReportError` classes use [lutaml-model](https://github.com/lutaml/lutaml-model)
+The `Report` and `ReportError` classes use [lutaml](https://github.com/lutaml/lutaml)
 for serialization, so `#to_yaml`, `#to_json`, `.from_yaml`, and `.from_json`
 are all framework-supplied.
 
