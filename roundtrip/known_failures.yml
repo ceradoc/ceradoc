@@ -13,10 +13,6 @@ asciidoc:docs/_references/markdown-syntax.adoc: 'triaged: shape-gap (text-partit
   adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:docs/_tutorials/html-conversion.adoc: 'triaged: shape-gap (text-partition:
   adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-en/ae-annex-e.adoc: 'triaged: shape-gap
-  (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:roundtrip/corpus/iso/rice2023/sections-fr/ae-annex-e.adoc: 'triaged: shape-gap
-  (text-partition: adjacent TextContent split/join boundaries differ after re-parse)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/mixed.text: 'triaged:
   engine-blocked (grammar-gap: `*\t` tab-marker list items don''t split — the whole
   run parses as one paragraph text)'
