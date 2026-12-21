@@ -73,5 +73,3 @@ module Ceradoc
 
   extend Facade
 end
-
-Ceradoc::Oscal
