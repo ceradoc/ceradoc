@@ -29,6 +29,7 @@ module Ceradoc
         html: %i[Html],
         htm: %i[Html],
         docx: %i[Docx],
+        oscal: %i[Oscal],
         mirror_json: %i[Mirror MirrorJsonFormat],
         mirror_yaml: %i[Mirror MirrorYamlFormat]
       }.freeze
@@ -53,10 +54,11 @@ module Ceradoc
       end
 
       def detect_format(filename)
-        ext = File.extname(filename).downcase
+        downcase_name = filename.to_s.downcase
         registry.each_key do |name|
           opts = registry.options_for(name)
-          return name if opts[:extensions]&.include?(ext)
+          extensions = opts[:extensions] || []
+          return name if extensions.any? { |ext| downcase_name.end_with?(ext.to_s.downcase) }
         end
         nil
       end

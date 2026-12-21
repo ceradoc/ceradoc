@@ -66,9 +66,12 @@ module Ceradoc
   autoload :AsciiDoc, "#{__dir__}/ceradoc/asciidoc"
   autoload :Markdown, "#{__dir__}/ceradoc/markdown"
   autoload :Docx, "#{__dir__}/ceradoc/docx"
+  autoload :Oscal, "#{__dir__}/ceradoc/oscal"
   autoload :Mirror, "#{__dir__}/ceradoc/mirror"
   autoload :Html, "#{__dir__}/ceradoc/html"
   autoload :Native, "#{__dir__}/ceradoc/native"
 
   extend Facade
 end
+
+Ceradoc.const_get(:Oscal)
