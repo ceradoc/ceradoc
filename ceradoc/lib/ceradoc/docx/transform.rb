@@ -14,6 +14,7 @@ module Ceradoc
       autoload :NumberingAccess, 'ceradoc/docx/transform/numbering_access'
       autoload :OrderedContent, 'ceradoc/docx/transform/ordered_content'
       autoload :FrontmatterCoreProperties, 'ceradoc/docx/transform/frontmatter_core_properties'
+      autoload :SymbolFont, 'ceradoc/docx/transform/symbol_font'
 
       # Element transform rules
       module Rules
