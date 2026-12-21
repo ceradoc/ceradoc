@@ -1,27 +1,10 @@
 ---
-asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2018-12-05-intro-to-metanorma.adoc: 'triaged:
-  shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
-  re-parse)'
-asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2019-10-08-metanorma-with-latex-support-alpha.adoc: 'triaged:
-  shape-gap (text-partition: adjacent TextContent split/join boundaries differ after
-  re-parse)'
-asciidoc:docs/_references/asciidoc-syntax.adoc: 'triaged: shape-gap (text-partition:
-  adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:docs/_references/markdown-serialization-spec.adoc: 'triaged: flip-blocking
-  (constraint-roundtrip: constrained/unconstrained flips on re-parse)'
-asciidoc:docs/_tutorials/html-conversion.adoc: 'triaged: shape-gap (text-partition:
-  adjacent TextContent split/join boundaries differ after re-parse)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/mixed.text: 'triaged:
-  engine-blocked (grammar-gap: `*\t` tab-marker list items don''t split — the whole
-  run parses as one paragraph text)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/comment.text: 'triaged:
-  engine-blocked (grammar-gap: the comment rule only matches when the content carries
-  an inline `{:/}` close and spills an empty trailing paragraph, so no clean `{::comment}…{:/comment}`
-  block form reparses to a lone CommentBlock)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/backlink_inline.text: 'triaged:
-  engine-blocked (grammar-gap: an empty footnote definition folds the following indented
-  block into a paragraph at parse; the identical serialized text reparses as definition
-  + block — parse is context-dependent across the document)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/definitions.text: 'triaged:
-  engine-blocked (grammar-gap: same empty-definition fold as backlink_inline — parse
-  result depends on preceding serialized context)'
+asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2018-12-05-intro-to-metanorma.adoc: 'engine-independent: malformed block metadata ordering (see docs/_references/known-failures-triage.md#asciidoc-metanorma-2018)'
+asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2019-10-08-metanorma-with-latex-support-alpha.adoc: 'engine-independent: malformed block metadata ordering (see docs/_references/known-failures-triage.md#asciidoc-metanorma-2019)'
+asciidoc:docs/_references/asciidoc-syntax.adoc: 'engine-independent: malformed nested listing fences (see docs/_references/known-failures-triage.md#asciidoc-syntax)'
+asciidoc:docs/_references/markdown-serialization-spec.adoc: 'engine-independent: unsupported bibliography-anchor list syntax (see docs/_references/known-failures-triage.md#asciidoc-markdown-serialization-spec)'
+asciidoc:docs/_tutorials/html-conversion.adoc: 'engine-independent: malformed nested listing fences (see docs/_references/known-failures-triage.md#asciidoc-html-conversion)'
+markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/mixed.text: 'engine-independent: kramdown tab-marker conflict with sealed vectors (see docs/_references/known-failures-triage.md#markdown-mixed-list-tabs)'
+markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/comment.text: 'engine-independent: serializer suppress_comments policy (see docs/_references/known-failures-triage.md#markdown-comment-extension)'
+markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/backlink_inline.text: 'engine-independent: kramdown empty-footnote context fold (see docs/_references/known-failures-triage.md#markdown-footnote-backlink-inline)'
+markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/definitions.text: 'engine-independent: kramdown empty-footnote context fold (see docs/_references/known-failures-triage.md#markdown-footnote-definitions)'
