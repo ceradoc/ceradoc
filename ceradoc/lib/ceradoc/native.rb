@@ -69,6 +69,12 @@ module Ceradoc
                                     [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                      Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
                                     Fiddle::TYPE_VOIDP)
+        @engine_parse_to_core_rich = ffi(
+          library, 'ceradoc_engine_parse_to_core_rich',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+          Fiddle::TYPE_VOIDP
+        )
         @engine_inflate = ffi(library, 'ceradoc_engine_inflate',
                               [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
                                Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
@@ -101,6 +107,12 @@ module Ceradoc
         @md_from_core = ffi(library, 'ceradoc_md_from_core',
                             [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                              Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @adoc_to_core = ffi(library, 'ceradoc_adoc_transform_value',
+                            [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                             Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @adoc_from_core = ffi(library, 'ceradoc_adoc_from_core',
+                              [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                               Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
         @compile_artifact = ffi(library, 'ceradoc_compile_artifact',
                                 [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                  Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
@@ -138,6 +150,11 @@ module Ceradoc
 
       def engine_parse_to_core(handle, input)
         output(@engine_parse_to_core,
+               [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_parse_to_core_rich(handle, input)
+        output(@engine_parse_to_core_rich,
                [handle, input, bytesize(input), out_len])
       end
 
@@ -203,6 +220,14 @@ module Ceradoc
 
       def md_from_core(core_json)
         output(@md_from_core, [core_json, bytesize(core_json), out_len])
+      end
+
+      def adoc_to_core(format_model_json)
+        output(@adoc_to_core, [format_model_json, bytesize(format_model_json), out_len])
+      end
+
+      def adoc_from_core(core_json)
+        output(@adoc_from_core, [core_json, bytesize(core_json), out_len])
       end
 
       def compile_artifact(source, bindings_json = nil)
@@ -359,7 +384,11 @@ module Ceradoc
 
       def md_from_core_model(core_model)
         json = core_model.is_a?(String) ? core_model : core_model.to_json
-        Materializer.from_json('md', md_from_core(json))
+        raw = md_from_core(json)
+        # Inline TextContent transforms to a bare Markdown text run.
+        return JSON.parse(raw) if raw.lstrip.start_with?('"')
+
+        Materializer.from_json('md', raw)
       end
 
       def serialize_markdown_document(document)
@@ -377,6 +406,24 @@ module Ceradoc
 
       def md_from_core(core_json)
         extension!.md_from_core(core_json)
+      end
+
+      def adoc_to_core(format_model_json)
+        extension!.adoc_to_core(format_model_json)
+      end
+
+      def adoc_from_core(core_json)
+        extension!.adoc_from_core(core_json)
+      end
+
+      def adoc_to_core_model(format_model)
+        json = format_model.is_a?(String) ? format_model : format_model.to_json
+        Materializer.from_json('core', adoc_to_core(json))
+      end
+
+      def adoc_from_core_model(core_model)
+        json = core_model.is_a?(String) ? core_model : core_model.to_json
+        Materializer.from_json('adoc', adoc_from_core(json))
       end
 
       def release_engine(handle)
@@ -453,8 +500,16 @@ module Ceradoc
         @extension.engine_parse_to_core(open_handle!, input)
       end
 
+      def parse_to_core_rich(input)
+        @extension.engine_parse_to_core_rich(open_handle!, input)
+      end
+
       def parse_to_core_model(input)
         Materializer.from_json('core', parse_to_core(input))
+      end
+
+      def parse_to_core_rich_model(input)
+        Materializer.from_json('core', parse_to_core_rich(input))
       end
 
       def to_adoc(input)

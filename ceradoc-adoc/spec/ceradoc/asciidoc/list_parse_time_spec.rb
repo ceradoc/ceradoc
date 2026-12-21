@@ -11,7 +11,7 @@ RSpec.describe 'List parse time (#308)' do
   # fork is unavailable on Windows, so the child is a fresh ruby process.
   def parsed_within?(text, seconds)
     script = "require 'bundler/setup'; require 'ceradoc'; require 'ceradoc/asciidoc'; " \
-             'Ceradoc::AsciiDoc::Parser::Base.new.parse($stdin.binmode.read); exit!(0)'
+             'Ceradoc::AsciiDoc.parse($stdin.binmode.read); exit!(0)'
     reader, writer = IO.pipe
     pid = Process.spawn(RbConfig.ruby, '-I', File.expand_path('../../../lib', __dir__),
                         '-e', script, in: reader)
@@ -54,8 +54,9 @@ RSpec.describe 'List parse time (#308)' do
   end
 
   it 'still stops a definition body at the next definition' do
-    ast = Ceradoc::AsciiDoc::Parser::Base.new.parse("a:: one\nb:: two\n")
-    items = ast[:document].first[:list][:definition_list]
-    expect(items.size).to eq(2)
+    doc = Ceradoc::AsciiDoc.parse("a:: one\nb:: two\n")
+    list = doc.sections.first
+    expect(list).to be_a(Ceradoc::AsciiDoc::Model::List::Definition)
+    expect(list.items.size).to eq(2)
   end
 end

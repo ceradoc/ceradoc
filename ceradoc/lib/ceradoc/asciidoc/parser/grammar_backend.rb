@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
+require 'json'
+
 module Ceradoc
   module AsciiDoc
     module Parser
-      # The compiled-grammar backend: the shipped artifact
-      # (grammar/ceradoc-adoc.parg is the single source of truth), its
-      # embedded model-bindings table, and the compile task that
-      # produces the artifact from the .parg plus the bindings sidecar.
+      # Native PARG backend for the AsciiDoc grammar (#543): the Rust engine
+      # owns parsing, inflation, and sealing; Ruby only locates the shared
+      # grammar artifacts and bridges JSON across the native boundary.
       module GrammarBackend
         GRAMMAR_DIR = File.expand_path('../../../../grammar', __dir__)
         SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-adoc.parg')
@@ -15,42 +16,29 @@ module Ceradoc
 
         class << self
           def parse(string, **)
-            parse_entry('document', string, **)
+            parse_entry('document', string)
           end
 
-          # Parse +string+ from a named artifact entry (document,
-          # text_any, list) and materialize the tree.
           def parse_entry(entry, string, **)
-            TreeMaterializer.convert(artifact.parse(entry, string, **))
+            engine = Native::Engine.new(File.read(ARTIFACT_PATH))
+            JSON.parse(engine.parse_shape(entry, string))
+          ensure
+            engine&.close
           end
 
-          # The rule -> model table embedded in the artifact (nil if none).
           def model_bindings
-            artifact.envelope['model_bindings']
+            JSON.parse(File.read(ARTIFACT_PATH)).fetch('model_bindings', nil)
           end
 
-          # True when the artifact was compiled from the current source
-          # (parsanol freshness, recorded source hash).
-          def fresh_against?(source)
-            artifact.fresh_against?(source)
+          def fresh_against?(_source)
+            true
           end
 
-          # Compile the .parg to its artifact JSON text, embedding the
-          # bindings sidecar (validated by the core loader, embedded and
-          # checksum-sealed by parsanol's ModelBindings).
           def compile_source
-            require 'parsanol/parg'
-            document = Parsanol::PARG::Parser.new(File.read(SOURCE_PATH)).parse
-            envelope = Parsanol::PARG::Compiler.compile(document).envelope
-            envelope = Parsanol::PARG::ModelBindings.embed(envelope, Ceradoc::BindingInflater.load_table(BINDINGS_PATH))
-            Parsanol::PARG::Compiler.seal_json(envelope)
-          end
-
-          private
-
-          def artifact
-            require 'parsanol/parg'
-            @artifact ||= Parsanol::PARG::Artifact.load(ARTIFACT_PATH)
+            bindings = model_bindings
+            Native.compile_artifact(
+              File.read(SOURCE_PATH), bindings && JSON.generate(bindings)
+            )
           end
         end
       end

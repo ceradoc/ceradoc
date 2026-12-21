@@ -30,9 +30,7 @@ RSpec.describe 'Cross-Format Integration', type: :integration do
     it 'transforms AsciiDoc to CoreModel' do
       skip 'AsciiDoc parser required' unless defined?(Ceradoc::AsciiDoc::Parser::Base)
 
-      ast = Ceradoc::AsciiDoc::Parser::Base.parse(adoc_content)
-      adoc_doc = Ceradoc::AsciiDoc::Transformer.transform(ast)
-      core_doc = Ceradoc::AsciiDoc::Transform::ToCoreModel.transform(adoc_doc)
+      core_doc = Ceradoc::AsciiDoc.parse_to_core(adoc_content)
 
       expect(core_doc).to be_a(Ceradoc::CoreModel::StructuralElement)
       expect(core_doc).to be_a(Ceradoc::CoreModel::DocumentElement)
@@ -42,9 +40,7 @@ RSpec.describe 'Cross-Format Integration', type: :integration do
     it 'transforms CoreModel to HTML' do
       skip 'AsciiDoc parser required' unless defined?(Ceradoc::AsciiDoc::Parser::Base)
 
-      ast = Ceradoc::AsciiDoc::Parser::Base.parse(adoc_content)
-      adoc_doc = Ceradoc::AsciiDoc::Transformer.transform(ast)
-      core_doc = Ceradoc::AsciiDoc::Transform::ToCoreModel.transform(adoc_doc)
+      core_doc = Ceradoc::AsciiDoc.parse_to_core(adoc_content)
 
       html = Ceradoc::Html.serialize_static(core_doc)
 
@@ -129,8 +125,7 @@ RSpec.describe 'Cross-Format Integration', type: :integration do
       skip 'AsciiDoc parser required' unless defined?(Ceradoc::AsciiDoc::Parser::Base)
 
       adoc = "= Title\n\nParagraph"
-      ast = Ceradoc::AsciiDoc::Parser::Base.parse(adoc)
-      adoc_doc = Ceradoc::AsciiDoc::Transformer.transform(ast)
+      adoc_doc = Ceradoc::AsciiDoc.parse(adoc)
 
       core_doc = Ceradoc.to_core(adoc_doc)
 
@@ -155,12 +150,8 @@ RSpec.describe 'Cross-Format Integration', type: :integration do
     it 'transforms AsciiDoc to CoreModel to Markdown' do
       skip 'AsciiDoc parser required' unless defined?(Ceradoc::AsciiDoc::Parser::Base)
 
-      # Parse AsciiDoc
-      ast = Ceradoc::AsciiDoc::Parser::Base.parse(adoc_content)
-      adoc_doc = Ceradoc::AsciiDoc::Transformer.transform(ast)
-
-      # Transform to CoreModel
-      core_doc = Ceradoc::AsciiDoc::Transform::ToCoreModel.transform(adoc_doc)
+      # Parse AsciiDoc to CoreModel
+      core_doc = Ceradoc::AsciiDoc.parse_to_core(adoc_content)
       expect(core_doc).to be_a(Ceradoc::CoreModel::StructuralElement)
 
       # Transform to Markdown
@@ -705,9 +696,7 @@ RSpec.describe 'Cross-Format Integration', type: :integration do
       skip 'AsciiDoc parser required' unless defined?(Ceradoc::AsciiDoc::Parser::Base)
       skip 'DOCX gem not loaded' unless defined?(Ceradoc::Docx)
 
-      ast = Ceradoc::AsciiDoc::Parser::Base.parse(adoc_content)
-      adoc_doc = Ceradoc::AsciiDoc::Transformer.transform(ast)
-      core = Ceradoc::AsciiDoc::Transform::ToCoreModel.transform(adoc_doc)
+      core = Ceradoc::AsciiDoc.parse_to_core(adoc_content)
 
       expect(core).to be_a(Ceradoc::CoreModel::StructuralElement)
 

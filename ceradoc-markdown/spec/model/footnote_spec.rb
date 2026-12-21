@@ -32,25 +32,6 @@ RSpec.describe Ceradoc::Markdown::FootnoteReference do
 end
 
 RSpec.describe 'Footnote Parsing' do
-  let(:parser) { Ceradoc::Markdown::Parser::BlockParser.new }
-
-  describe 'footnote definition' do
-    it 'parses a simple footnote definition' do
-      result = parser.parse("[^fn]: Some footnote text\n")
-
-      expect(result).to be_an(Array)
-      expect(result.first).to have_key(:fn_id)
-      expect(result.first).to have_key(:fn_content)
-    end
-
-    it 'parses a footnote definition with continuation' do
-      result = parser.parse("[^fn]: First line\n    Second line\n")
-
-      expect(result).to be_an(Array)
-      expect(result.first).to have_key(:fn_id)
-    end
-  end
-
   describe 'footnote model transformation' do
     it 'transforms AST to Footnote model' do
       doc = Ceradoc::Markdown.parse("Some text\n\n[^fn]: A footnote\n")
@@ -68,52 +49,6 @@ RSpec.describe 'Footnote Parsing' do
 
       expect(doc.blocks.first).to be_a(Ceradoc::Markdown::Footnote)
       expect(doc.blocks.first.content).to include('First line')
-    end
-  end
-end
-
-RSpec.describe 'AstProcessor footnote references' do
-  describe '.extract_inline_elements' do
-    it 'extracts footnote references from text' do
-      result = Ceradoc::Markdown::Parser::AstProcessor.extract_inline_elements('See [^1] for details')
-
-      expect(result).to be_an(Array)
-      expect(result.length).to eq(3)
-      expect(result[0]).to eq('See ')
-      expect(result[1]).to eq({ fn_ref: '1' })
-      expect(result[2]).to eq(' for details')
-    end
-
-    it 'handles multiple footnote references' do
-      result = Ceradoc::Markdown::Parser::AstProcessor.extract_inline_elements('See [^1] and [^2]')
-
-      expect(result).to be_an(Array)
-      expect(result.length).to eq(4)
-      expect(result[1]).to eq({ fn_ref: '1' })
-      expect(result[3]).to eq({ fn_ref: '2' })
-    end
-
-    it 'returns original text if no references' do
-      result = Ceradoc::Markdown::Parser::AstProcessor.extract_inline_elements('No references here')
-
-      expect(result).to eq('No references here')
-    end
-  end
-
-  describe '.apply_typography' do
-    it 'converts -- to en-dash' do
-      result = Ceradoc::Markdown::Parser::AstProcessor.apply_typography('pages 10--20')
-      expect(result).to eq('pages 10–20')
-    end
-
-    it 'converts --- to em-dash' do
-      result = Ceradoc::Markdown::Parser::AstProcessor.apply_typography('Yes---that is correct')
-      expect(result).to eq('Yes—that is correct')
-    end
-
-    it 'converts ... to ellipsis' do
-      result = Ceradoc::Markdown::Parser::AstProcessor.apply_typography('And then...')
-      expect(result).to eq('And then…')
     end
   end
 end

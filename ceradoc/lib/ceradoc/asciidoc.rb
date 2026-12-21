@@ -28,7 +28,6 @@ module Ceradoc
     autoload :TypographicQuotes, "#{__dir__}/asciidoc/typographic_quotes"
     autoload :Model, "#{__dir__}/asciidoc/model"
     autoload :Parser, "#{__dir__}/asciidoc/parser"
-    autoload :Bindings, "#{__dir__}/asciidoc/bindings"
     autoload :Transformer, "#{__dir__}/asciidoc/transformer"
     # Registration side effect: loading registers rules into Ceradoc::Lint.registry.
     autoload :Lint, "#{__dir__}/asciidoc/lint"
@@ -50,64 +49,20 @@ module Ceradoc
       #
       # @param text [String] AsciiDoc content to parse
       # @return [Ceradoc::AsciiDoc::Model::Document] Parsed document model
-      def parse(text, native: true)
-        native_document = native_parse_document(text) if native
-        return native_document if native_document
+      def parse(text, **)
+        raise LoadError, 'ceradoc native extension is required' unless Native.available?
 
-        split = Parser::FrontmatterParser.call(text)
-        ast = Ceradoc::AsciiDoc::Parser::Base.parse(split.body)
-        doc = Ceradoc::AsciiDoc::Transformer.transform(ast)
-        doc.frontmatter = split.frontmatter if split.frontmatter?
-        doc
-      end
-
-      # The shared-engine parse lane (#543): when the native binding is
-      # available the Rust engine parses the document and the materializer
-      # rebuilds the Ruby model tree from the wire attributes; any native
-      # failure falls back to the pure-Ruby lane. `CERADOC_NATIVE=0`
-      # disables it.
-      def native_parse_document(text)
-        return nil if ENV['CERADOC_NATIVE'] == '0'
-        return nil unless Native.available?
-        return nil if custom_admonition_styles?
-
-        engine = Native::Engine.shared(Parser::GrammarBackend::ARTIFACT_PATH)
-        Native::Materializer.from_json('adoc', engine.parse_document(text))
-      rescue StandardError
-        nil
+        Native::Engine.shared(Parser::GrammarBackend::ARTIFACT_PATH).parse_document_model(text)
       end
 
       # Parse AsciiDoc text and convert to CoreModel
       #
       # @param text [String] AsciiDoc content to parse
       # @return [Ceradoc::CoreModel::Document] CoreModel document
-      def parse_to_core(text, native: true)
-        native_core = native_parse_to_core_document(text) if native
-        return native_core if native_core
+      def parse_to_core(text, **)
+        raise LoadError, 'ceradoc native extension is required' unless Native.available?
 
-        doc = parse(text)
-        Ceradoc::AsciiDoc::Transform::ToCoreModel.transform(doc)
-      end
-
-      # Shared-engine CoreModel lane (#542): parse + transform run in Rust,
-      # and the materializer rebuilds the CoreModel tree. Falls back to the
-      # pure-Ruby transform on any native failure; `CERADOC_NATIVE=0`
-      # disables it.
-      def native_parse_to_core_document(text)
-        return nil if ENV['CERADOC_NATIVE'] == '0'
-        return nil unless Native.available?
-        return nil if custom_admonition_styles?
-
-        engine = Native::Engine.shared(Parser::GrammarBackend::ARTIFACT_PATH)
-        json = engine.parse_to_core(text)
-        # DefinitionItem carries in-memory term_children/definition_children
-        # that are not part of the serialized wire; keep the Ruby transform
-        # as the source of those in-memory structures.
-        return nil if json.include?('"type":"DefinitionList"')
-
-        Native::Materializer.from_json('core', json)
-      rescue StandardError
-        nil
+        Native::Engine.shared(Parser::GrammarBackend::ARTIFACT_PATH).parse_to_core_rich_model(text)
       end
 
       def custom_admonition_styles?

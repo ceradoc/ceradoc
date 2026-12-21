@@ -82,85 +82,41 @@ module Ceradoc
 
     # Serializer
     autoload :Serializer, 'ceradoc/markdown/serializer'
+    autoload :ParserUtil, 'ceradoc/markdown/parser_util'
 
     # TOC Generator
     autoload :TocGenerator, 'ceradoc/markdown/toc_generator'
 
-    # Transformer (AST to Model)
-    autoload :Transformer, 'ceradoc/markdown/transformer'
-
+    autoload :Parser, 'ceradoc/markdown/parser'
     autoload :MetanormaInlineParser, 'ceradoc/markdown/metanorma_inline_parser'
     autoload :MetanormaInput, 'ceradoc/markdown/metanorma_input'
     autoload :Serialization, 'ceradoc/markdown/serialization'
 
     # CoreModel transformers
     module Transform
-      autoload :Correspondence, 'ceradoc/markdown/transform/correspondence'
       autoload :TextExtraction, 'ceradoc/markdown/transform/text_extraction'
       autoload :ToCoreModel, 'ceradoc/markdown/transform/to_core_model'
       autoload :FromCoreModel, 'ceradoc/markdown/transform/from_core_model'
     end
 
-    # Parser module namespace
-    module Parser
-      autoload :BlockParser, 'ceradoc/markdown/parser/block_parser'
-      autoload :InlineParser, 'ceradoc/markdown/parser/inline_parser'
-      autoload :InlinePostProcessor, 'ceradoc/markdown/parser/inline_post_processor'
-      autoload :HTML_ENTITIES, 'ceradoc/markdown/parser/html_entities'
-      autoload :AstProcessor, 'ceradoc/markdown/parser/ast_processor'
-      autoload :FrontmatterParser, 'ceradoc/markdown/parser/frontmatter_parser'
-      autoload :Grammar, 'ceradoc/markdown/parser/grammar'
-      autoload :GrammarAtom, 'ceradoc/markdown/parser/grammar_runtime'
-      autoload :Ign, 'ceradoc/markdown/parser/grammar_runtime'
-      autoload :Const, 'ceradoc/markdown/parser/grammar_runtime'
-      autoload :Nesting, 'ceradoc/markdown/parser/grammar_runtime'
-      autoload :Inline, 'ceradoc/markdown/parser/grammar_runtime'
-    end
-
-    # Shared parser utilities
-    autoload :ParserUtil, 'ceradoc/markdown/parser_util'
-    autoload :Bindings, 'ceradoc/markdown/bindings'
-
     class << self
       # Parse Markdown content into a Document model
       #
       # @param content [String] The Markdown content to parse
-      # @param options [Hash] Parsing options
-      # @option options [Ceradoc::BindingInflater] :bindings inflate bound
-      #   rules straight to model classes (see Bindings); unbound rules take
-      #   the regular Transformer path
       # @return [Ceradoc::Markdown::Document] The parsed document model
-      def parse(content, options = {})
-        if options.empty?
-          native = native_parse_document(content)
-          return native if native
-        end
-
-        split = Parser::FrontmatterParser.call(content)
-        ast = Parser::Grammar.parse(split.body)
-        doc = Transformer.with_bindings(options[:bindings]) { Transformer.transform_document(ast) }
-        doc.frontmatter = split.frontmatter if split.frontmatter?
-        doc
-      end
-
-      # Shared-engine parse lane (#541): Rust Markdown parser + wire
-      # materializer when the native binding is available; falls back to
-      # the pure-Ruby grammar on any error. `CERADOC_NATIVE=0` disables it.
-      def native_parse_document(content)
-        return nil if ENV['CERADOC_NATIVE'] == '0'
-        return nil unless Native.available?
+      def parse(content, _options = {})
+        raise LoadError, 'ceradoc native extension is required' unless Native.available?
 
         Native.parse_markdown_model(content)
-      rescue StandardError
-        nil
       end
 
-      # Parse raw AST (for debugging)
-      #
-      # @param content [String] The Markdown content to parse
-      # @return [Array] The raw AST
+      def native_parse_document(content)
+        parse(content)
+      end
+
+      # Parse raw AST (for debugging) through the native engine.
       def parse_ast(content)
-        Parser::Grammar.parse(content)
+        parse(content)
       end
 
       # Parse Markdown from a file
@@ -173,12 +129,9 @@ module Ceradoc
         parse(content, **)
       end
 
-      # Parse inline Markdown content
-      #
-      # @param content [String] The inline Markdown content to parse
-      # @return [Array] The parsed inline elements
+      # Parse inline Markdown content through the native engine.
       def parse_inline(content)
-        Parser::Grammar.parse_inline(content)
+        parse(content)
       end
 
       # Serialize a document model to Markdown string
@@ -198,10 +151,9 @@ module Ceradoc
 
       # Shared-engine serialization lane (#542/#543): format-model JSON ->
       # Markdown text through the Rust serializer; CoreModel goes through
-      # the Rust FromCoreModel first. Falls back on any native failure.
+      # the Rust FromCoreModel first.
       def native_serialize_document(document)
-        return nil if ENV['CERADOC_NATIVE'] == '0'
-        return nil unless Native.available?
+        raise LoadError, 'ceradoc native extension is required' unless Native.available?
 
         if document.is_a?(Ceradoc::CoreModel::Base)
           format_model = Native.md_from_core_model(document)
@@ -211,8 +163,6 @@ module Ceradoc
           return nil
         end
         Native.serialize_markdown_document(format_model)
-      rescue StandardError
-        nil
       end
 
       # Markdown preserves unresolved include edges as HTML comments
@@ -243,25 +193,14 @@ module Ceradoc
       #
       # @param content [String] The Markdown content
       # @return [Ceradoc::CoreModel::StructuralElement] The CoreModel document
-      def parse_to_core(content, native: true)
-        native_core = native_parse_to_core_document(content) if native
-        return native_core if native_core
-
-        doc = parse(content)
-        to_core_model(doc)
-      end
-
-      # Shared-engine CoreModel lane (#542): parse + transform run in Rust,
-      # and the materializer rebuilds the CoreModel tree. Falls back to the
-      # pure-Ruby transform on any native failure; `CERADOC_NATIVE=0`
-      # disables it.
-      def native_parse_to_core_document(content)
-        return nil if ENV['CERADOC_NATIVE'] == '0'
-        return nil unless Native.available?
+      def parse_to_core(content, **)
+        raise LoadError, 'ceradoc native extension is required' unless Native.available?
 
         Native.md_to_core_model(Native.parse_markdown_model(content))
-      rescue StandardError
-        nil
+      end
+
+      def native_parse_to_core_document(content)
+        parse_to_core(content)
       end
 
       # Transform CoreModel to Markdown model

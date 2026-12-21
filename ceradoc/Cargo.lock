@@ -89,7 +89,7 @@ dependencies = [
 [[package]]
 name = "ceradoc"
 version = "0.1.0"
-source = "git+https://github.com/ceradoc/ceradoc-rs?rev=d398a543e2e0ee92c8c7a3a1a68e836473516e26#d398a543e2e0ee92c8c7a3a1a68e836473516e26"
+source = "git+https://github.com/ceradoc/ceradoc-rs?rev=a3b3089aa8377ac72aee9eab1ba1c45b66176fe2#a3b3089aa8377ac72aee9eab1ba1c45b66176fe2"
 dependencies = [
  "parsanol",
  "regex",

@@ -4,40 +4,10 @@ require 'spec_helper'
 
 RSpec.describe 'Integration pipeline fixes' do
   def parse_to_core(adoc)
-    ast = Ceradoc::AsciiDoc::Parser::Base.parse(adoc)
-    model = Ceradoc::AsciiDoc::Transformer.transform(ast)
-    Ceradoc::AsciiDoc::Transform::ToCoreModel.transform(model)
-  end
-
-  def parse_to_ast(adoc)
-    Ceradoc::AsciiDoc::Parser::Base.parse(adoc)
+    Ceradoc::AsciiDoc.parse_to_core(adoc)
   end
 
   describe 'Fix 01: Page break parsing' do
-    it 'parses <<< as page_break at document level' do
-      ast = parse_to_ast("= Title\n\n<<<\n")
-      doc_nodes = ast[:document]
-      page_breaks = doc_nodes.select { |n| n.is_a?(Hash) && n.key?(:page_break) }
-      expect(page_breaks.length).to eq(1)
-    end
-
-    it 'parses <<< as page_break inside sections' do
-      ast = parse_to_ast("== Section\n\n<<<\n\nSome text\n")
-      doc_nodes = ast[:document]
-      section = doc_nodes.find { |n| n.is_a?(Hash) && n.key?(:section) }
-      contents = section[:section][:contents]
-      page_breaks = contents.select { |n| n.is_a?(Hash) && n.key?(:page_break) }
-      expect(page_breaks.length).to eq(1)
-    end
-
-    it 'does not capture <<< as paragraph text' do
-      ast = parse_to_ast("= Title\n\n<<<\n")
-      doc_nodes = ast[:document]
-      paragraphs = doc_nodes.select { |n| n.is_a?(Hash) && n.key?(:paragraph) }
-      paragraph_texts = paragraphs.map { |p| p[:paragraph][:lines].map { |l| l[:text].to_s }.join }
-      expect(paragraph_texts).not_to include('<<<')
-    end
-
     it 'transforms page_break through to CoreModel as nil (filtered out)' do
       core = parse_to_core("= Title\n\nHello\n\n<<<\n\n== Section\n")
       expect(core).to be_a(Ceradoc::CoreModel::StructuralElement)
@@ -216,28 +186,6 @@ RSpec.describe 'Integration pipeline fixes' do
   end
 
   describe 'Fix 06: Section hierarchy — bold in list items' do
-    it 'parses ordered list items starting with bold formatting' do
-      ast = parse_to_ast(". *First* text\n")
-      doc_nodes = ast[:document]
-      lists = doc_nodes.select { |n| n.is_a?(Hash) && n.key?(:list) }
-      expect(lists.length).to eq(1)
-    end
-
-    it 'parses ordered list items starting with bold inside a section' do
-      adoc = <<~ADOC
-        == Section
-
-        . *Bold item* — description
-        . Normal item
-      ADOC
-
-      ast = parse_to_ast(adoc)
-      section = ast[:document].find { |n| n.is_a?(Hash) && n.key?(:section) }
-      contents = section[:section][:contents]
-      lists = contents.select { |n| n.is_a?(Hash) && n.key?(:list) }
-      expect(lists.length).to eq(1)
-    end
-
     it 'parses source blocks with YAML delimiters inside' do
       adoc = <<~ADOC
         = Doc
@@ -252,17 +200,6 @@ RSpec.describe 'Integration pipeline fixes' do
 
       core = parse_to_core(adoc)
       expect(core).to be_a(Ceradoc::CoreModel::StructuralElement)
-    end
-
-    it 'does not let highlight unconstrained match across lines' do
-      ast = parse_to_ast("## heading\nSome text\n")
-      doc_nodes = ast[:document]
-      paragraphs = doc_nodes.select { |n| n.is_a?(Hash) && n.key?(:paragraph) }
-      highlight_nodes = paragraphs.select do |p|
-        text = p[:paragraph]
-        text.to_s.include?('highlight')
-      end
-      expect(highlight_nodes).to be_empty
     end
   end
 

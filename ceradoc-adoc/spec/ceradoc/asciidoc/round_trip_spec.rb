@@ -5,17 +5,8 @@ require 'spec_helper'
 RSpec.describe 'Round-Trip Conversion' do
   # Helper to parse, transform to CoreModel, transform back, and serialize
   def round_trip(adoc_text)
-    # Parse to AsciiDoc model
-    ast = Ceradoc::AsciiDoc::Parser::Base.parse(adoc_text)
-    asciidoc_doc = Ceradoc::AsciiDoc::Transformer.transform(ast)
-
-    # Transform to CoreModel
-    core_doc = Ceradoc::AsciiDoc::Transform::ToCoreModel.transform(asciidoc_doc)
-
-    # Transform back to AsciiDoc model
+    core_doc = Ceradoc::AsciiDoc.parse_to_core(adoc_text)
     back_to_adoc = Ceradoc::AsciiDoc::Transform::FromCoreModel.transform(core_doc)
-
-    # Serialize to AsciiDoc string
     back_to_adoc.to_adoc
   end
 
