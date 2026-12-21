@@ -28,19 +28,9 @@ markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/comment.text
   engine-blocked (grammar-gap: the comment rule only matches when the content carries
   an inline `{:/}` close and spills an empty trailing paragraph, so no clean `{::comment}…{:/comment}`
   block form reparses to a lone CommentBlock)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/ignored.text: 'triaged:
-  engine-blocked (grammar-gap: `{::comment … /}` self-closing and option forms unparsed
-  — they land as paragraph content)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/nomarkdown.text: 'triaged:
   engine-blocked (grammar-gap: option/attribute forms of `{::nomarkdown}` unparsed;
   the plain form parses but option-bearing positions do not)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/options.text: 'triaged:
-  engine-blocked (grammar-gap: extension option lines reparse as section/paragraph
-  structure instead of extension blocks)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/options2.text: 'triaged:
-  engine-blocked (grammar-gap: extension option lines reparse as paragraph content)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/options3.text: 'triaged:
-  engine-blocked (grammar-gap: extension option lines reparse as source blocks)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/auto_ids.text: 'triaged:
   engine-blocked (grammar-gap: term-level IAL `{:#prefix-}` is leaked into the term
   text at parse; the serialized IAL line then reparses as a new definition item)'
@@ -50,9 +40,6 @@ markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/item_i
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/02_emphasis/normal.text: 'triaged:
   engine-blocked (serializer-padding: same nested-delimiter collision — `**compli*cated
   ***` reparses with shifted emphasis boundaries)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/span/03_codespan/normal.text: 'triaged:
-  engine-blocked (grammar-gap: a fenced-code line inside a list item is folded into
-  the item text at parse; the re-emitted fence reparses as a sibling source block)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/backlink_inline.text: 'triaged:
   engine-blocked (grammar-gap: an empty footnote definition folds the following indented
   block into a paragraph at parse; the identical serialized text reparses as definition

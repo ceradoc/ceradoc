@@ -145,6 +145,12 @@ namespace :native do
     dest = File.join(dest_dir, "ceradoc_native.#{RbConfig::CONFIG['DLEXT']}")
     FileUtils.cp(src, dest)
     puts "installed #{dest}"
+    lib_root = File.expand_path('ceradoc/lib', __dir__)
+    ["ceradoc/#{RbConfig::CONFIG['ruby_version']}/ceradoc_native",
+     'ceradoc/ceradoc_native'].each do |prefix|
+      shadow = File.join(lib_root, "#{prefix}.#{RbConfig::CONFIG['DLEXT']}")
+      FileUtils.cp(dest, shadow) if File.exist?(shadow)
+    end
 
     ffi_cargo = ['cargo', 'build', '--release', '-p', 'ceradoc_cdylib']
     ffi_cargo += ['--target', target] if target
