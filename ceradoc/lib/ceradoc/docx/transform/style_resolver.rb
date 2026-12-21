@@ -134,6 +134,18 @@ module Ceradoc
           end
         end
 
+        # Resolve the font family of a run's character style chain.
+        # @param run [Uniword::Wordprocessingml::Run]
+        # @return [String, nil]
+        def run_style_font_name(run)
+          return nil unless @config.is_a?(Uniword::Wordprocessingml::StylesConfiguration)
+
+          style_id = Array(run.properties&.style).filter_map(&:value).first.to_s
+          return nil if style_id.empty?
+
+          font_from_style_chain(style_id)
+        end
+
         private
 
         def resolve_style_name(paragraph)
@@ -155,6 +167,22 @@ module Ceradoc
 
           mapped = @style_map[value]
           mapped || value
+        end
+
+        def font_from_style_chain(style_id)
+          visited = Set.new
+          current_id = style_id
+          while current_id && !visited.include?(current_id)
+            visited << current_id
+            style = @config.style_by_id(current_id)
+            return nil unless style
+
+            font = SymbolFont.font_name(style.rPr&.fonts)
+            return font if font
+
+            current_id = style.basedOn&.val
+          end
+          nil
         end
 
         def find_style_for_paragraph(paragraph)

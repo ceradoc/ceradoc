@@ -33,6 +33,8 @@ module Ceradoc
             return '' if text.empty? && non_text.empty?
 
             props = effective_props(run)
+            font_name = run_font_name(run, props, context)
+            text = SymbolFont.map_text(text, font_name) if font_name && !text.empty?
             return text if plain_run?(props)
 
             fmt = format_type(props, run, context)
@@ -51,6 +53,18 @@ module Ceradoc
             return ep if ep
 
             run.properties
+          end
+
+          def run_font_name(run, props, context)
+            direct = SymbolFont.font_name(run.properties&.fonts)
+            return direct if direct
+
+            if context.style_resolver.is_a?(Ceradoc::Docx::Transform::StyleResolver)
+              style_font = context.style_resolver.run_style_font_name(run)
+              return style_font if style_font
+            end
+
+            SymbolFont.font_name(props&.fonts)
           end
 
           def extract_non_text_children(run, context)
@@ -81,8 +95,8 @@ module Ceradoc
             end
 
             if run.sym
-              char = run.sym.char
-              result << char.to_s if char && !char.empty?
+              mapped = SymbolFont.map_char_code(run.sym.char, run.sym.font)
+              result << mapped unless mapped.empty?
             end
 
             result << "\u2011" if run.no_break_hyphen
