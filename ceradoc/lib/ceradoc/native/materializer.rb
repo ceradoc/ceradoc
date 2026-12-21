@@ -41,15 +41,16 @@ module Ceradoc
         model
       end
 
-      # Markdown from_core wire carries bare text runs in `children`
-      # collections; wrap them as Text model records before lutaml loads.
+      # Markdown from_core wire carries bare text runs in `children` and
+      # `blocks` collections; wrap them as Text model records before
+      # lutaml loads.
       def normalize_markdown_children(value)
         case value
         when Array
           value.map { |item| normalize_markdown_children(item) }
         when Hash
           value.each_with_object({}) do |(k, v), out|
-            out[k] = if k == 'children' && v.is_a?(Array)
+            out[k] = if %w[children blocks].include?(k) && v.is_a?(Array)
                        v.map do |child|
                          child.is_a?(String) ? { 'model' => 'Text', 'attributes' => [], 'content' => child } : normalize_markdown_children(child)
                        end

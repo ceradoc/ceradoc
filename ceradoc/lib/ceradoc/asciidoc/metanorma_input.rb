@@ -7,8 +7,8 @@ module Ceradoc
     module MetanormaInput
       module_function
 
-      def transform(document)
-        core = Transform::ToCoreModel.transform(document)
+      def transform(document, core: nil)
+        core ||= Transform::ToCoreModel.transform(document)
         sections(document, core)
         cross_references(document, core)
         core

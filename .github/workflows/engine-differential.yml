@@ -59,6 +59,8 @@ jobs:
         run: bundle exec parsanol parg test ceradoc/grammar/ceradoc-adoc.parg
 
       - name: Run native shadow parity specs
+        working-directory: ceradoc
         env:
           REQUIRE_NATIVE: '1'
-        run: bundle exec rspec ceradoc/spec/ceradoc/native_shadow_spec.rb --format progress
+          BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
+        run: bundle exec rspec spec/ceradoc/native_shadow_spec.rb --format progress

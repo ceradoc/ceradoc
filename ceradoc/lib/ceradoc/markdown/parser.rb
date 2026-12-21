@@ -8,6 +8,11 @@ module Ceradoc
     module Parser
       autoload :InlinePostProcessor, "#{__dir__}/parser/inline_post_processor"
       autoload :HTML_ENTITIES, "#{__dir__}/parser/html_entities"
+      autoload :GrammarAtom, "#{__dir__}/parser/grammar_runtime"
+      autoload :Ign, "#{__dir__}/parser/grammar_runtime"
+      autoload :Const, "#{__dir__}/parser/grammar_runtime"
+      autoload :Nesting, "#{__dir__}/parser/grammar_runtime"
+      autoload :Inline, "#{__dir__}/parser/grammar_runtime"
 
       # Compatibility namespace for the removed Ruby-side Markdown grammar
       # (#543). Parsing is native-first; custom semantic inline parsing is
@@ -41,7 +46,12 @@ module Ceradoc
         end
 
         def self.artifact
+          Parser.const_get(:Nesting)
           @artifact ||= Parsanol::PARG::Artifact.load(ARTIFACT_PATH)
+        end
+
+        def self.atom(rule)
+          (@atoms ||= {})[rule] ||= artifact.send(:compiler).atom_for(rule)
         end
 
         def self.model_bindings
