@@ -43,11 +43,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: dtolnay/rust-toolchain@stable
+      - name: Clone ceradoc-rs
+        run: git clone --depth 1 https://github.com/ceradoc/ceradoc-rs.git
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: ceradoc-rs
-      - name: Clone ceradoc-rs
-        run: git clone --depth 1 https://github.com/ceradoc/ceradoc-rs.git
       - name: Full-pipeline vector parity (Rust)
         working-directory: ceradoc-rs
         run: cargo test --release
