@@ -16,6 +16,10 @@ asciidoc:docs/_tutorials/html-conversion.adoc: 'triaged: shape-gap (text-partiti
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/mixed.text: 'triaged:
   engine-blocked (grammar-gap: `*\t` tab-marker list items don''t split — the whole
   run parses as one paragraph text)'
+markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/comment.text: 'triaged:
+  engine-blocked (grammar-gap: the comment rule only matches when the content carries
+  an inline `{:/}` close and spills an empty trailing paragraph, so no clean `{::comment}…{:/comment}`
+  block form reparses to a lone CommentBlock)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/nomarkdown.text: 'triaged:
   engine-blocked (grammar-gap: option/attribute forms of `{::nomarkdown}` unparsed;
   the plain form parses but option-bearing positions do not)'
