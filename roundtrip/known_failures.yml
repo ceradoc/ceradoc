@@ -7,10 +7,6 @@ asciidoc:ceradoc/spec/fixtures/metanorma_org_posts/2019-10-08-metanorma-with-lat
   re-parse)'
 asciidoc:docs/_references/asciidoc-syntax.adoc: 'triaged: shape-gap (text-partition:
   adjacent TextContent split/join boundaries differ after re-parse)'
-asciidoc:docs/_references/markdown-serialization-spec.adoc: 'triaged: flip-blocking
-  (constraint-roundtrip: constrained/unconstrained flips on re-parse)'
-asciidoc:docs/_references/markdown-syntax.adoc: 'triaged: shape-gap (text-partition:
-  adjacent TextContent split/join boundaries differ after re-parse)'
 asciidoc:docs/_tutorials/html-conversion.adoc: 'triaged: shape-gap (text-partition:
   adjacent TextContent split/join boundaries differ after re-parse)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/08_list/mixed.text: 'triaged:
