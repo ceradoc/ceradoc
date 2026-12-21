@@ -13,4 +13,4 @@ name = "ceradoc"
 crate-type = ["cdylib"]
 
 [dependencies]
-ceradoc = { git = "https://github.com/ceradoc/ceradoc-rs", rev = "a3b3089aa8377ac72aee9eab1ba1c45b66176fe2" }
+ceradoc = { git = "https://github.com/ceradoc/ceradoc-rs", rev = "4fe2841fe1699b5c344903433cb61714115b7f97" }
