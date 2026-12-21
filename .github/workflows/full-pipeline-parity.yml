@@ -1,0 +1,93 @@
+name: full-pipeline-parity
+
+# Full-pipeline differential parity across runtimes: runs the sealed
+# vector corpus through the Ruby native engine, the Rust engine, the
+# WASM/TypeScript package and the Python wheel.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ruby:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - name: Build native extension
+        run: bundle exec rake native:build
+        env:
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      - name: Ruby native shadow parity (full sealed vectors)
+        working-directory: ceradoc
+        env:
+          REQUIRE_NATIVE: '1'
+        run: bundle exec rspec spec/ceradoc/native_shadow_spec.rb --format progress
+      - name: Ruby roundtrip harness (full corpus)
+        run: bundle exec rspec roundtrip/spec --format progress
+
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ceradoc-rs
+      - name: Clone ceradoc-rs
+        run: git clone --depth 1 https://github.com/ceradoc/ceradoc-rs.git
+      - name: Full-pipeline vector parity (Rust)
+        working-directory: ceradoc-rs
+        run: cargo test --release
+
+  wasm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: 'v0.13.1'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Clone ceradoc-ts
+        run: git clone --depth 1 https://github.com/ceradoc/ceradoc-ts.git
+      - name: Build WASM package and run full-vector parity
+        working-directory: ceradoc-ts
+        run: |
+          npm install
+          npm run build
+          node examples/parity-node.mjs
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Clone ceradoc-py
+        run: git clone --depth 1 https://github.com/ceradoc/ceradoc-py.git
+      - name: Build wheel and run full-vector parity
+        working-directory: ceradoc-py
+        run: |
+          python -m pip install --upgrade pip maturin
+          maturin build --release --out dist
+          python -m pip install dist/*.whl
+          python tests/test_python_parity.py
