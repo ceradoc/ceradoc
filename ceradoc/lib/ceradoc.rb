@@ -74,4 +74,4 @@ module Ceradoc
   extend Facade
 end
 
-Ceradoc.const_get(:Oscal)
+Ceradoc::Oscal
