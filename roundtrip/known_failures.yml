@@ -21,12 +21,6 @@ markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/comment.text
 markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/nomarkdown.text: 'triaged:
   engine-blocked (grammar-gap: option/attribute forms of `{::nomarkdown}` unparsed;
   the plain form parses but option-bearing positions do not)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/auto_ids.text: 'triaged:
-  engine-blocked (grammar-gap: term-level IAL `{:#prefix-}` is leaked into the term
-  text at parse; the serialized IAL line then reparses as a new definition item)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/13_definition_list/item_ial.text: 'triaged:
-  engine-blocked (grammar-gap: term-level IAL `{:.class}` is leaked into the term
-  text at parse; the serialized IAL line then reparses as a new definition item)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/backlink_inline.text: 'triaged:
   engine-blocked (grammar-gap: an empty footnote definition folds the following indented
   block into a paragraph at parse; the identical serialized text reparses as definition
