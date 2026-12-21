@@ -153,6 +153,14 @@ fn ruby_engine_parse_to_core(handle: u64, input: String) -> Result<String, Error
     .map_err(runtime_error)
 }
 
+fn ruby_engine_parse_to_core_rich(handle: u64, input: String) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        let value = engine.parse_to_core_rich(&input)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
 fn ruby_parse_to_core(artifact_json: String, input: String) -> Result<String, Error> {
     without_gvl(move || {
         let engine = Engine::new(&artifact_json)?;
@@ -294,6 +302,26 @@ fn ruby_md_from_core(core_json: String) -> Result<String, Error> {
     .map_err(runtime_error)
 }
 
+fn ruby_adoc_to_core(format_model_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let format_model: Value = serde_json::from_str(&format_model_json)
+            .map_err(|e| format!("format model json: {e}"))?;
+        let value = ceradoc::adoc_core::adoc_element_to_core(&format_model)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_adoc_from_core(core_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let core: Value = serde_json::from_str(&core_json)
+            .map_err(|e| format!("core json: {e}"))?;
+        let value = ceradoc::adoc_serialize::from_core_model(&core)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
 #[magnus::init]
 fn init(ruby: &Ruby) -> Result<(), Error> {
     unsafe { rb_ext_ractor_safe(true) };
@@ -311,6 +339,10 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
     module.define_module_function(
         "engine_parse_to_core",
         function!(ruby_engine_parse_to_core, 2),
+    )?;
+    module.define_module_function(
+        "engine_parse_to_core_rich",
+        function!(ruby_engine_parse_to_core_rich, 2),
     )?;
     module.define_module_function("parse_to_core", function!(ruby_parse_to_core, 2))?;
     module.define_module_function(
@@ -344,5 +376,7 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
     )?;
     module.define_module_function("md_to_core", function!(ruby_md_to_core, 1))?;
     module.define_module_function("md_from_core", function!(ruby_md_from_core, 1))?;
+    module.define_module_function("adoc_to_core", function!(ruby_adoc_to_core, 1))?;
+    module.define_module_function("adoc_from_core", function!(ruby_adoc_from_core, 1))?;
     Ok(())
 }

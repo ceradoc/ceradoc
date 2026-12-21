@@ -31,7 +31,7 @@ Gem::Specification.new do |spec|
   # inside rb-sys-dock containers, where the git index may be unavailable
   # (or blocked by safe.directory): fall back to globbing the tree.
   spec.files = Dir.chdir(__dir__) do
-    tracked = `git -c safe.directory="*" ls-files -z 2>/dev/null`.split("\x0")
+    tracked = `git -c safe.directory="*" ls-files -z 2>#{File::NULL}`.split("\x0")
     if tracked.empty?
       tracked = Dir['lib/**/*', 'exe/*', 'grammar/*', 'schemas/**/*',
                     'ext/**/*', 'rakelib/**/*', 'Cargo.toml', 'Cargo.lock',
@@ -40,7 +40,8 @@ Gem::Specification.new do |spec|
     end
     tracked.reject do |f|
       (f == __FILE__) ||
-        f.match(%r{\A(?:(?:test|spec|features)/|\.(?:git|travis|circleci)|appveyor)})
+        f.match(%r{\A(?:(?:test|spec|features)/|\.(?:git|travis|circleci)|appveyor)}) ||
+        f.match(%r{\Alib/ceradoc/native/.*\.(?:bundle|so|dylib|dll)\z})
     end
   end
   spec.bindir = 'exe'

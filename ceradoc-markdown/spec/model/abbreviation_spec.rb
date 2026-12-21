@@ -14,24 +14,6 @@ RSpec.describe Ceradoc::Markdown::Abbreviation do
 end
 
 RSpec.describe 'Abbreviation Parsing' do
-  let(:parser) { Ceradoc::Markdown::Parser::BlockParser.new }
-
-  describe 'abbreviation definition' do
-    it 'parses a simple abbreviation definition' do
-      result = parser.parse("*[HTML]: HyperText Markup Language\n")
-
-      expect(result).to be_an(Array)
-      expect(result.first).to have_key(:abbr_term)
-      expect(result.first).to have_key(:abbr_def)
-    end
-
-    it 'parses abbreviation with spaces in term' do
-      result = parser.parse("*[foo bar]: baz\n")
-
-      expect(result.first[:abbr_term].to_s).to eq('foo bar')
-    end
-  end
-
   describe 'abbreviation model transformation' do
     it 'transforms AST to Abbreviation model' do
       doc = Ceradoc::Markdown.parse("Some text\n\n*[HTML]: HyperText Markup Language\n")

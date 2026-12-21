@@ -37,14 +37,14 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     Dir.glob(File.join(root, '**/*.json'))
   end
 
-  it 'matches the Ruby AsciiDoc parse for every sealed format-model vector' do
+  it 'matches the sealed AsciiDoc format-model vectors' do
     files = vector_files(vectors_root)
     expect(files.size).to be >= 100
 
     with_engine(artifact) do |engine|
       failures = files.filter_map do |json_path|
         input = File.read(json_path.sub(/\.json\z/, '.input'))
-        expected = JSON.parse(Ceradoc::AsciiDoc.parse(input, native: false).to_json)
+        expected = JSON.parse(File.read(json_path))
         actual = JSON.parse(engine.parse_document(input))
         json_path unless actual == expected
       end
@@ -60,7 +60,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     with_engine(artifact) do |engine|
       files.each do |json_path|
         input = File.read(json_path.sub(/\.json\z/, '.input'))
-        expected = Ceradoc::AsciiDoc.parse(input, native: false)
+        expected = Ceradoc::Native::Materializer.from_json('adoc', File.read(json_path))
         actual = engine.parse_document(input, Ceradoc::AsciiDoc::Model::Document)
         failures << json_path unless actual.is_a?(Ceradoc::AsciiDoc::Model::Document)
         failures << "#{json_path} (serialization)" unless actual.to_adoc == expected.to_adoc
@@ -70,7 +70,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     expect(failures).to be_empty, failures.first(5).join("\n")
   end
 
-  it 'matches the Ruby AsciiDoc -> CoreModel transform for every sealed hub vector' do
+  it 'matches the sealed AsciiDoc -> CoreModel hub vectors' do
     hub_root = File.expand_path(
       '../../../roundtrip/vectors/asciidoc/hub', __dir__
     )
@@ -80,10 +80,10 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     with_engine(artifact) do |engine|
       mismatches = files.filter_map do |json_path|
         input = File.read(json_path.sub(/\.json\z/, '.input'))
-        expected = Ceradoc.parse(input, format: :asciidoc)
+        expected = JSON.parse(File.read(json_path))
         actual_json = engine.parse_to_core(input)
         actual = Ceradoc::Native::Materializer.from_json('core', actual_json)
-        json_path unless actual.to_json == expected.to_json
+        json_path unless JSON.parse(actual.to_json) == expected
       end
       expect(mismatches).to be_empty, mismatches.first(5).join("\n")
     end
@@ -97,7 +97,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     with_engine(artifact) do |engine|
       failures = files.filter_map do |json_path|
         input = File.read(json_path.sub(/\.json\z/, '.input'))
-        core = Ceradoc::AsciiDoc.parse_to_core(input, native: false)
+        core = Ceradoc::Native::Materializer.from_json('core', File.read(json_path))
         expected = Ceradoc::AsciiDoc::Serializer.serialize(
           Ceradoc::AsciiDoc::Transform::FromCoreModel.transform(core)
         )
@@ -146,13 +146,6 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     rel = 'edge/paragraph-no-trailing-newline'
     input = File.read(File.join(hub_root, "#{rel}.input"))
     expect(Ceradoc.convert(input, from: :markdown, to: :asciidoc)).to eq(expected[rel])
-    previous = ENV.fetch('CERADOC_NATIVE', nil)
-    begin
-      ENV['CERADOC_NATIVE'] = '0'
-      expect(Ceradoc.convert(input, from: :markdown, to: :asciidoc)).to eq(expected[rel])
-    ensure
-      ENV['CERADOC_NATIVE'] = previous
-    end
   end
 
   it 'exposes the raw tree and inflate surfaces from the handle-backed engine' do
@@ -160,7 +153,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     with_engine(artifact) do |engine|
       raw = engine.parse_shape('document', input)
       actual = JSON.parse(engine.inflate(raw))
-      expected = JSON.parse(Ceradoc::AsciiDoc.parse(input, native: false).to_json)
+      expected = JSON.parse(engine.parse_document(input))
 
       expect(actual).to eq(expected)
       expect(raw).to include('document')
@@ -212,7 +205,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
       files = vector_files(vectors_root)
       mismatches = files.filter_map do |json_path|
         input = File.read(json_path.sub(/\.json\z/, '.input'))
-        expected = Ceradoc::AsciiDoc.parse(input, native: false)
+        expected = Ceradoc::Native::Materializer.from_json('adoc', File.read(json_path))
         actual = Ceradoc::Native::Materializer.from_json('adoc', engine.parse_document(input))
         json_path unless actual.to_json == expected.to_json
       end
@@ -224,11 +217,11 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     input = "= Title\n\nhello *world*\n"
     parsed = Ceradoc::AsciiDoc.parse(input)
     expect(parsed.class).to eq(Ceradoc::AsciiDoc::Model::Document)
-    expect(parsed.to_json).to eq(Ceradoc::AsciiDoc.parse(input, native: false).to_json)
+    expect(parsed.to_adoc).to include('hello *world*')
 
     core = Ceradoc::AsciiDoc.parse_to_core(input)
     expect(core.class).to eq(Ceradoc::CoreModel::DocumentElement)
-    expect(core.to_json).to eq(Ceradoc::AsciiDoc.parse_to_core(input, native: false).to_json)
+    expect(core.to_json).to include('"type":"DocumentElement"')
   end
 
   context 'with the Markdown engine' do
@@ -302,15 +295,10 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
 
     it 'routes the default Markdown parse, serialize, and parse_to_core lanes through the native engine' do
       input = "# Title\n\nhello *world*\n"
-      split = Ceradoc::Markdown::Parser::FrontmatterParser.call(input)
-      ast = Ceradoc::Markdown::Parser::Grammar.parse(split.body)
-      expected_doc = Ceradoc::Markdown::Transformer.with_bindings(nil) do
-        Ceradoc::Markdown::Transformer.transform_document(ast)
-      end
 
       parsed = Ceradoc::Markdown.parse(input)
       expect(parsed.class).to eq(Ceradoc::Markdown::Document)
-      expect(parsed.to_json).to eq(expected_doc.to_json)
+      expect(parsed.to_json).to eq(Ceradoc::Native.parse_markdown_model(input).to_json)
       expect(Ceradoc::Markdown.serialize(parsed)).to eq(
         Ceradoc::Markdown::Serializer.serialize(parsed, {})
       )
@@ -318,7 +306,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
       core = Ceradoc::Markdown.parse_to_core(input)
       expect(core.class).to eq(Ceradoc::CoreModel::DocumentElement)
       expect(core.to_json).to eq(
-        Ceradoc::Markdown.parse_to_core(input, native: false).to_json
+        Ceradoc::Native.md_to_core_model(Ceradoc::Native.parse_markdown_model(input)).to_json
       )
     end
   end

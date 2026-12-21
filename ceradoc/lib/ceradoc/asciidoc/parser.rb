@@ -4,11 +4,7 @@ module Ceradoc
   module AsciiDoc
     module Parser
       autoload :Base, "#{__dir__}/parser/base"
-      autoload :Cache, "#{__dir__}/parser/cache"
-      autoload :FrontmatterParser, "#{__dir__}/parser/frontmatter_parser"
       autoload :GrammarBackend, "#{__dir__}/parser/grammar_backend"
-      autoload :PositionedString, "#{__dir__}/parser/positioned_string"
-      autoload :TreeMaterializer, "#{__dir__}/parser/tree_materializer"
     end
   end
 end

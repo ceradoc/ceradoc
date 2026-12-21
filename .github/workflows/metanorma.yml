@@ -27,6 +27,11 @@ jobs:
       CERADOC_METANORMA_TEST: '1'
     steps:
       - uses: actions/checkout@v6
+
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Add Windows GNU Rust target
+        if: runner.os == 'Windows'
+        run: rustup target add x86_64-pc-windows-gnu
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
@@ -36,6 +41,15 @@ jobs:
           # frozen mode). Install fresh and let --frozen fail fast on real
           # lock drift instead (same lesson as metanorma/ci#314).
           bundler-cache: false
+
+      - name: Build native extension
+        run: |
+          BUNDLE_GEMFILE="${{ github.workspace }}/Gemfile" bundle install --jobs 4 --retry 3
+          BUNDLE_GEMFILE="${{ github.workspace }}/Gemfile" bundle exec rake native:build
+        env:
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+          RUST_TARGET: ${{ runner.os == 'Windows' && 'x86_64-pc-windows-gnu' || '' }}
+
       - name: Install and detect lock drift
         run: |
           bundle install

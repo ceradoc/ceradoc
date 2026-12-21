@@ -74,7 +74,9 @@ module Ceradoc
         core = if format.to_sym == :markdown
                  Ceradoc::Markdown::MetanormaInput.transform(parsed)
                else
-                 Ceradoc::AsciiDoc::MetanormaInput.transform(parsed)
+                 Ceradoc::AsciiDoc::MetanormaInput.transform(
+                   parsed, core: Ceradoc::AsciiDoc.parse_to_core(source)
+                 )
                end
         if parsed.frontmatter && !parsed.frontmatter.strip.empty?
           frontmatter = Array(core.children).grep(CORE::FrontmatterBlock).first

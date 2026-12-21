@@ -5,7 +5,7 @@ edition = "2021"
 authors = ["Ribose Inc. <open.source@ribose.com>"]
 license = "MIT"
 description = "Ruby native binding for the ceradoc-rs engine (#543)"
-repository = "https://github.com/ceradoc/ceradoc"
+repository = "https://github.com/ceradoc/ceradoc-ruby"
 build = "build.rs"
 
 [lib]
@@ -13,7 +13,7 @@ name = "ceradoc_native"
 crate-type = ["cdylib"]
 
 [dependencies]
-ceradoc = { git = "https://github.com/ceradoc/ceradoc-rs", rev = "d398a543e2e0ee92c8c7a3a1a68e836473516e26" }
+ceradoc = { git = "https://github.com/ceradoc/ceradoc-rs", rev = "a3b3089aa8377ac72aee9eab1ba1c45b66176fe2" }
 magnus = "0.9"
 rb-sys = { version = "0.9", features = ["global-allocator"] }
 serde_json = "1.0"

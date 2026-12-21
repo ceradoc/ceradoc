@@ -5,8 +5,7 @@ require 'spec_helper'
 RSpec.describe 'AsciiDoc List Continuation' do
   # Helper to parse and transform AsciiDoc
   def parse_and_transform(input)
-    ast = Ceradoc::AsciiDoc::Parser::Base.parse(input)
-    Ceradoc::AsciiDoc::Transformer.transform(ast)
+    Ceradoc::AsciiDoc.parse(input)
   end
 
   describe 'single continuation with paragraph' do

@@ -64,28 +64,6 @@ RSpec.describe Ceradoc::Markdown::DefinitionItem do
 end
 
 RSpec.describe 'Definition List Parsing' do
-  let(:parser) { Ceradoc::Markdown::Parser::BlockParser.new }
-
-  describe 'simple definition list' do
-    it 'parses a single term with definition' do
-      result = parser.parse("kram\n: down\n")
-
-      expect(result).to be_an(Array)
-      expect(result.first).to have_key(:dl)
-      dl = result.first[:dl]
-      expect(dl).to be_an(Array)
-      expect(dl.first).to have_key(:def_term)
-      expect(dl[1]).to have_key(:def_content)
-    end
-
-    it 'parses multiple terms with definitions' do
-      result = parser.parse("kram\n: down\n\nanother\n: definition\n")
-
-      expect(result).to be_an(Array)
-      expect(result.first).to have_key(:dl)
-    end
-  end
-
   describe 'definition list model transformation' do
     it 'transforms AST to DefinitionList model' do
       doc = Ceradoc::Markdown.parse("kram\n: down\n")

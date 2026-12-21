@@ -35,8 +35,6 @@ module Ceradoc
   autoload :VERSION, "#{__dir__}/ceradoc/version"
   autoload :CLI, "#{__dir__}/ceradoc/cli"
   autoload :Visitor, "#{__dir__}/ceradoc/visitor"
-  autoload :BindingInflater, "#{__dir__}/ceradoc/binding_inflater"
-  autoload :BindingVerbs, "#{__dir__}/ceradoc/binding_verbs"
   autoload :LinkRewriter, "#{__dir__}/ceradoc/link_rewriter"
   autoload :RelativePath, "#{__dir__}/ceradoc/relative_path"
   autoload :I18n, "#{__dir__}/ceradoc/i18n"
