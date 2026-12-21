@@ -1,0 +1,24 @@
+# Correspondence table (SSOT stage 3, ceradoc#387): the OSCAL forward
+# (CoreModel -> OSCAL) dispatch skeleton. Keys are class short names
+# under Ceradoc::CoreModel; `hook` names the FromCoreModel method that
+# owns the semantics for the pair. Lookup walks the class ancestors, so
+# a subclass entry wins over its parent's.
+version: '1.0'
+
+from_core_model:
+  DocumentElement:
+    hook: project_document
+  SectionElement:
+    hook: project_section
+  DefinitionList:
+    hook: project_definition_list
+  Block:
+    hook: project_block
+  ListBlock:
+    hook: project_list_block
+  ListItem:
+    hook: project_list_item
+  Table:
+    hook: project_table
+  TextContent:
+    hook: project_text_content
