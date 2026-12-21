@@ -98,7 +98,7 @@ dependencies = [
 [[package]]
 name = "ceradoc"
 version = "0.1.1"
-source = "git+https://github.com/ceradoc/ceradoc-rs?rev=c30adebf9093531c96abc2e4743c229badef7ff4#c30adebf9093531c96abc2e4743c229badef7ff4"
+source = "git+https://github.com/ceradoc/ceradoc-rs?rev=f390996b9781a61bf4a31f891744efa031b0275b#f390996b9781a61bf4a31f891744efa031b0275b"
 dependencies = [
  "leptris",
  "moxml",
@@ -372,9 +372,9 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "leptris"
-version = "1.10.4"
+version = "1.10.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc57f9df770351ea1e20fcae96f660c91569ae524db51f3391caa311b0507052"
+checksum = "ccaabc1ee0fe9f02274eb7c842ce9ea9e2a8cbc88650cd44c11a13cefd31aea2"
 dependencies = [
  "cc",
  "js-sys",
