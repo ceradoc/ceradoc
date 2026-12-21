@@ -18,9 +18,6 @@ markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/comment.text
   engine-blocked (grammar-gap: the comment rule only matches when the content carries
   an inline `{:/}` close and spills an empty trailing paragraph, so no clean `{::comment}…{:/comment}`
   block form reparses to a lone CommentBlock)'
-markdown:ceradoc-markdown/spec/fixtures/kramdown/block/12_extension/nomarkdown.text: 'triaged:
-  engine-blocked (grammar-gap: option/attribute forms of `{::nomarkdown}` unparsed;
-  the plain form parses but option-bearing positions do not)'
 markdown:ceradoc-markdown/spec/fixtures/kramdown/span/04_footnote/backlink_inline.text: 'triaged:
   engine-blocked (grammar-gap: an empty footnote definition folds the following indented
   block into a paragraph at parse; the identical serialized text reparses as definition
