@@ -194,6 +194,14 @@ module Ceradoc
             [Model::Block.new(type: 'verbatim', content: node.content.to_s)]
           when Ceradoc::CoreModel::StemBlock
             [Model::Block.new(type: 'math', content: node.content.to_s)]
+          when Ceradoc::CoreModel::Block
+            if node.block_semantic_type == 'table'
+              [Model::Block.new(type: 'table', content: node.content.to_s)]
+            elsif node.content
+              [Model::Block.new(type: 'paragraph', content: node.content.to_s)]
+            else
+              []
+            end
           when Ceradoc::CoreModel::Image
             [Model::Block.new(type: 'image', src: node.src, alt: node.alt, caption: node.caption)]
           when Ceradoc::CoreModel::StructuralElement

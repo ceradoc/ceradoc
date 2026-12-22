@@ -72,6 +72,28 @@ RSpec.describe Ceradoc::Cham do
     expect(diagnostics.map(&:code)).to include('CHAM005')
   end
 
+  it 'preserves text-quoted targets and era metadata through the CoreModel bridge' do
+    text = <<~CHAM
+      ---
+      id: 9
+      title: 題
+      genre: prose
+      ---
+
+      正文。
+
+      ## 注釋
+      @eraCode: SR
+      @[正文] commentary [釋文]
+    CHAM
+    core = Ceradoc.parse(text, format: :cham)
+    expect(core.annotations.first.target).to eq('@[正文]')
+    expect(core.annotations.first.era_code).to eq('SR')
+    rebuilt = described_class.serialize(core)
+    expect(rebuilt).to include('@[正文] commentary [釋文]')
+    expect(rebuilt).to include('@eraCode: SR')
+  end
+
   it 'does not confuse a target-first annotation entry with section metadata' do
     text = <<~CHAM
       ---

@@ -24,6 +24,7 @@ module Ceradoc
       attribute :role, :string
       attribute :dynasty, :string
       attribute :era, :string
+      attribute :era_code, :string
       attribute :era_year, :integer
       attribute :iso, :integer
       attribute :nature, :string

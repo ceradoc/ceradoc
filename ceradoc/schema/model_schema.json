@@ -466,6 +466,14 @@
             "render_nil": false
           },
           {
+            "name": "era_code",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
             "name": "era_year",
             "kind": "scalar",
             "scalar": "integer",
