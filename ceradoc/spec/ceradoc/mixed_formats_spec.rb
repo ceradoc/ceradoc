@@ -66,10 +66,11 @@ RSpec.describe 'mixed-format parsing' do
   end
 
   it 'records embed targets in the source graph' do
+    base = File.expand_path('/tmp')
     graph = Ceradoc::SourceGraph::IncludeEdges.targets(
-      parse("include::a.adoc[]\n\nembed::b.md[]\n", :markdown), base_dir: '/tmp'
+      parse("include::a.adoc[]\n\nembed::b.md[]\n", :markdown), base_dir: base
     )
-    expect(graph).to eq(%w[/tmp/a.adoc /tmp/b.md])
+    expect(graph).to eq([File.expand_path('a.adoc', base), File.expand_path('b.md', base)])
   end
 
   it 'builds a typed information graph with source provenance and edges' do
