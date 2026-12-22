@@ -51,14 +51,24 @@ jobs:
         with:
           ruby-version: "3.4"
 
+      # Ruby 4.1 platform gems: rb_sys 0.9.130 pins rake-compiler-dock 1.12.0,
+      # whose cross-rubies map and image have no Ruby 4.1. The docker-rake-compiler-dock-1.13
+      # image carries 4.1.0. Pass its ruby set via RUBY_CC_VERSION, which
+      # rb-sys-dock reads directly when --ruby-versions is omitted (the
+      # --ruby-versions resolver would read the pinned 1.12.0 map and reject
+      # 4.1), and select the image with tag. Drop this when a stable rb_sys
+      # ships a 4.1-capable dock.
+      #
       # Pinned to the exact release (parsanol-ruby#337): the floating major
       # tag moves its rake-compiler-dock image, and one runner/toolchain
       # drift re-broke every consumer's windows leg at once.
       - uses: oxidize-rb/actions/cross-gem@v1.5.0
         id: cross-gem
+        env:
+          RUBY_CC_VERSION: "4.1.0:4.0.7:3.4.11:3.3.12"
         with:
           platform: ${{ matrix.ruby-platform }}
-          ruby-versions: "3.3,3.4,4.0"
+          tag: "docker-rake-compiler-dock-1.13"
           working-directory: ceradoc
       - uses: actions/upload-artifact@v4
         with:
