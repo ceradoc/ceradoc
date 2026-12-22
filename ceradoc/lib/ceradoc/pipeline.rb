@@ -70,6 +70,28 @@ module Ceradoc
         )
       end
 
+      def information_graph(document, source_format: nil, source_document: nil)
+        CoreModel::InformationGraph.from_document(
+          document, source_format: source_format, source_document: source_document
+        )
+      end
+
+      # Explicit resolution pass for typed {CoreModel::EmbeddedContent}
+      # snippet references (for example typed blocks inside table cells).
+      def resolve_snippets(document, base_dir:, resolver: nil,
+                           allow_unsafe: false,
+                           max_depth: Ceradoc::ResolveSnippets::DEFAULT_MAX_DEPTH,
+                           diagnostics: nil)
+        Ceradoc::ResolveSnippets.call(
+          document,
+          base_dir: base_dir,
+          resolver: resolver,
+          allow_unsafe: allow_unsafe,
+          max_depth: max_depth,
+          diagnostics: diagnostics
+        )
+      end
+
       # Resolve every reference (xref, citation, link, include, image,
       # footnote) in a parsed document using a unified content-graph
       # model. Mirrors +resolve_includes+ in shape: two-step, immutable.
@@ -128,7 +150,10 @@ module Ceradoc
       end
 
       def convert(text, from:, to:, **options)
-        if options.empty? && Hooks.list.none?
+        directive_markdown =
+          %i[markdown md].include?(from.to_s.to_sym) &&
+          text.to_s.match?(/^(?:include|embed)::/m)
+        if options.empty? && Hooks.list.none? && !directive_markdown
           fast = Native.convert(text, from: from, to: to)
           return fast if fast
         end

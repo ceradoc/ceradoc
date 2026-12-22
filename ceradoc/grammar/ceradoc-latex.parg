@@ -1,0 +1,25 @@
+# Ceradoc LaTeX tokenizer/PARG grammar (input parser only).
+# Produces a flat token stream; Ceradoc::Latex::Parser hydrates the typed
+# LaTeX parsing model and target conversion stays generic through CoreModel.
+
+grammar CeradocLatex version "0.1.0" {
+  any_char = %x00-10FFFF
+  line_char = (!("\r" / "\n") any_char)
+  line_ending = ("\r\n" / "\n" / "\r" / !any_char)
+  special = ("\\" / "{" / "}" / "[" / "]" / "%" / "$" / "\n" / "\r")
+
+  text = ((1*(!special any_char)) as text)
+  command = (("\\" ((1*(ALPHA / "@" / "_" / "*")) / any_char) as name))
+  comment = ("%" ((*line_char) as comment) line_ending)
+  lbrace = ("{" as lbrace)
+  rbrace = ("}" as rbrace)
+  lbracket = ("[" as lbracket)
+  rbracket = ("]" as rbracket)
+  dollar = ("$" as dollar)
+  newline = (("\r\n" / "\n" / "\r") as newline)
+
+  token = (comment / command / lbrace / rbrace / lbracket / rbracket / dollar / newline / text)
+  document = (1*token)
+
+  entry document: document
+}

@@ -83,6 +83,7 @@ module Ceradoc
     # Serializer
     autoload :Serializer, 'ceradoc/markdown/serializer'
     autoload :ParserUtil, 'ceradoc/markdown/parser_util'
+    autoload :Directives, 'ceradoc/markdown/directives'
 
     # TOC Generator
     autoload :TocGenerator, 'ceradoc/markdown/toc_generator'
@@ -195,6 +196,8 @@ module Ceradoc
       # @return [Ceradoc::CoreModel::StructuralElement] The CoreModel document
       def parse_to_core(content, **)
         raise LoadError, 'ceradoc native extension is required' unless Native.available?
+
+        return Directives.to_core(content) if Directives.directive_source?(content)
 
         Native.md_to_core_model(Native.parse_markdown_model(content))
       end

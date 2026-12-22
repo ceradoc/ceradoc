@@ -106,6 +106,11 @@ module Ceradoc
 
     # Root document element
     class DocumentElement < StructuralElement
+      # Typed parsing-model annotation layer (for example CHAM annotation
+      # spans). It is separate from block content and has no default, so
+      # documents without annotations keep their existing wire shape.
+      attribute :annotations, AnnotationSpan, collection: true
+
       def document?
         true
       end
