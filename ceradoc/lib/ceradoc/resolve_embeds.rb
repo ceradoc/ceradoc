@@ -143,10 +143,11 @@ module Ceradoc
     end
 
     def format_for(target)
-      case File.extname(target.to_s).downcase
-      when '.md', '.markdown' then :markdown
-      else :asciidoc
-      end
+      detected = FormatCatalog.detect_format(target.to_s)
+      return detected if detected && FormatCatalog.parse_format?(detected) &&
+                         !FormatCatalog.binary_format?(detected)
+
+      :asciidoc
     end
   end
 end

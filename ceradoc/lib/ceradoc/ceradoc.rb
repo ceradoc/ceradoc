@@ -73,6 +73,10 @@ module Ceradoc
 
     def resolve_embeds(document, **) = Pipeline.resolve_embeds(document, **)
 
+    def resolve_snippets(document, **) = Pipeline.resolve_snippets(document, **)
+
+    def information_graph(document, **) = Pipeline.information_graph(document, **)
+
     def resolve_references(document, **) = Pipeline.resolve_references(document, **)
 
     def rewrite_links(...) = Pipeline.rewrite_links(...)

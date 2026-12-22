@@ -26,6 +26,8 @@ module Ceradoc
       FORMAT_LOADERS = {
         asciidoc: %i[AsciiDoc],
         markdown: %i[Markdown],
+        cham: %i[Cham],
+        latex: %i[Latex],
         html: %i[Html],
         htm: %i[Html],
         docx: %i[Docx],
@@ -54,13 +56,30 @@ module Ceradoc
       end
 
       def detect_format(filename)
+        best = detect_registered_format(filename)
+        return best if best
+
+        FORMAT_LOADERS.each_key { |format_name| lazy_load_format(format_name) }
+        detect_registered_format(filename)
+      end
+
+      def detect_registered_format(filename)
         downcase_name = filename.to_s.downcase
+        best = nil
+        best_length = -1
         registry.each_key do |name|
           opts = registry.options_for(name)
           extensions = opts[:extensions] || []
-          return name if extensions.any? { |ext| downcase_name.end_with?(ext.to_s.downcase) }
+          extensions.each do |ext|
+            suffix = ext.to_s.downcase
+            next unless downcase_name.end_with?(suffix)
+            next unless suffix.length > best_length
+
+            best = name
+            best_length = suffix.length
+          end
         end
-        nil
+        best
       end
 
       def binary_format?(format)

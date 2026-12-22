@@ -2,10 +2,10 @@
 
 module Ceradoc
   module SourceGraph
-    # Extracts include edges from a materialized CoreModel: every
-    # {CoreModel::Include} link node contributes one edge. Targets
-    # resolve relative to the including file's directory, matching
-    # ResolveIncludes semantics (SPEC 7.2).
+    # Extracts include and embed edges from a materialized CoreModel: every
+    # {CoreModel::Include} or {CoreModel::Embed} link node contributes one
+    # edge. Targets resolve relative to the including file's directory,
+    # matching ResolveIncludes semantics (SPEC 7.2).
     module IncludeEdges
       module_function
 
@@ -20,7 +20,7 @@ module Ceradoc
       def collect(nodes, acc)
         Array(nodes).flatten.each do |node|
           case node
-          when CoreModel::Include
+          when CoreModel::Include, CoreModel::Embed
             acc << node.target if node.target
           when CoreModel::Base
             collect(node.children, acc) if node.is_a?(CoreModel::HasChildren)
