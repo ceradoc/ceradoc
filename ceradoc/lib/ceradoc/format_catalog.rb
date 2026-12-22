@@ -56,9 +56,6 @@ module Ceradoc
       end
 
       def detect_format(filename)
-        best = detect_registered_format(filename)
-        return best if best
-
         FORMAT_LOADERS.each_key { |format_name| lazy_load_format(format_name) }
         detect_registered_format(filename)
       end
