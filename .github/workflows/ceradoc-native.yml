@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.3', '3.4', '4.0']
+        ruby: ['3.3', '3.4', '4.0', '4.1']
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
@@ -78,6 +78,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Ruby 4.1 has no Windows build in ruby/setup-ruby yet; add it
+        # when the windows-2025 runner ships Ruby 4.1.
         ruby: ['3.3', '3.4', '4.0']
     runs-on: windows-latest
     timeout-minutes: 45

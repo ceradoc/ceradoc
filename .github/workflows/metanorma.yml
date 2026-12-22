@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.3', '4.0']
+        ruby: ['3.3', '4.0', '4.1']
     env:
       BUNDLE_GEMFILE: gemfiles/metanorma.gemfile
       CERADOC_METANORMA_TEST: '1'
