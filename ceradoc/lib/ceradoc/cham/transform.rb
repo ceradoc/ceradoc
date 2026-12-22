@@ -60,6 +60,7 @@ module Ceradoc
                 role: meta&.role,
                 dynasty: meta&.dynasty,
                 era: meta&.era,
+                era_code: meta&.era_code,
                 era_year: meta&.era_year,
                 iso: meta&.iso,
                 nature: meta&.nature
@@ -147,8 +148,8 @@ module Ceradoc
             first = group.first
             meta = Model::AnnotationSectionMeta.new(
               contributor: first.contributor, role: first.role,
-              dynasty: first.dynasty, era: first.era, era_year: first.era_year,
-              iso: first.iso, nature: first.nature
+              dynasty: first.dynasty, era: first.era, era_code: first.era_code,
+              era_year: first.era_year, iso: first.iso, nature: first.nature
             )
             entries = group.map do |span|
               Model::AnnotationEntry.new(
@@ -176,6 +177,11 @@ module Ceradoc
                                         char: match[2].to_i, end_offset: match[3]&.to_i)
           elsif (match = /\A@v:(\d+)\z/.match(raw))
             Model::AnnotationTarget.new(type: 'verse-all', line: match[1].to_i)
+          elsif (match = /\A@(\d*)\[(.*)\]\z/.match(raw))
+            Model::AnnotationTarget.new(
+              type: 'text', quote: match[2],
+              verse_hint: match[1].empty? ? nil : match[1].to_i
+            )
           else
             Model::AnnotationTarget.new(type: 'marker', marker_id: span.marker_id)
           end
