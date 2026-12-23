@@ -18,6 +18,10 @@ gem 'metanorma-ladl', git: 'https://github.com/metanorma/metanorma-ladl.git',
                       ref: 'b5c63d680bf19d04ed032c4ad48724555300340c'
 gem 'metanorma-taste', git: 'https://github.com/metanorma/metanorma-taste.git',
                        ref: 'f100a3ffa15a3e532bcfb44c4ce46ca8166324f3'
+# Single-gem ceradoc: drops the legacy ceradoc-adoc / ceradoc-html
+# dependencies (metanorma/metanorma-plugin-lutaml#506).
+gem 'metanorma-plugin-lutaml', git: 'https://github.com/metanorma/metanorma-plugin-lutaml.git',
+                               ref: 'd2dc37982c977f595ccf526e3c7847a64f556dad'
 
 gem 'amath', '= 0.2.16'
 gem 'bigdecimal', '= 4.1.4'
