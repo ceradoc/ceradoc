@@ -2,6 +2,6 @@
 
 module Ceradoc
   module Html
-    VERSION = '1.1.35'
+    VERSION = '1.1.36'
   end
 end
