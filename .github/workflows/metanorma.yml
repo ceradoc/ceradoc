@@ -48,7 +48,9 @@ jobs:
           BUNDLE_GEMFILE="${{ github.workspace }}/Gemfile" bundle exec rake native:build
         env:
           CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
-          RUST_TARGET: ${{ runner.os == 'Windows' && 'x86_64-pc-windows-gnu' || '' }}
+          # RUST_TARGET stays unset on Linux: an empty RUST_TARGET makes
+          # rb_sys pass --target '' to cargo, breaking the lutaml native
+          # build on Ruby 4.1 (source install; no 4.1 platform gem yet).
 
       - name: Install and detect lock drift
         run: |
