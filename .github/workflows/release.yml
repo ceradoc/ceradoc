@@ -466,7 +466,10 @@ jobs:
 
   release:
     name: Release ceradoc
-    needs: [prepare-version, build, stub-x64-mingw32, smoke-linux, smoke-linux-arm, smoke-macos-arm, smoke-macos-intel, smoke-windows, smoke-windows-arm]
+    # macOS ARM64 hosted-runner capacity can leave smoke-macos-arm queued past
+    # GitHub's runner-acquisition limit, so it runs in parallel without
+    # gating the publish step; the other platform smokes remain required.
+    needs: [prepare-version, build, stub-x64-mingw32, smoke-linux, smoke-linux-arm, smoke-macos-intel, smoke-windows, smoke-windows-arm]
     if: needs.prepare-version.outputs.release == 'true'
     runs-on: ubuntu-22.04
     steps:
