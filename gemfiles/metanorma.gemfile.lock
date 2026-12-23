@@ -187,6 +187,11 @@ GEM
       faraday-net_http_persistent (>= 0.15, < 3)
       multi_json (~> 1.0)
       net-http-persistent
+    amath (0.2.16)
+      asciiunits (~> 0.1.10)
+      lutaml (~> 0.12.0)
+      parsanol (~> 1.7)
+      rb_sys (~> 0.9.39)
     amath (0.2.16-arm64-darwin)
       asciiunits (~> 0.1.10)
       lutaml (~> 0.12.0)
@@ -212,6 +217,11 @@ GEM
     bindata (3.0.1)
     brotli (0.9.3)
     builder (3.3.0)
+    cabriolet (0.3.9)
+      bindata (~> 3.0.1)
+      fractor (~> 0.1.11)
+      rb_sys (~> 0.9.130)
+      thor (~> 1.5.0)
     cabriolet (0.3.9-arm64-darwin)
       bindata (~> 3.0.1)
       fractor (~> 0.1.11)
@@ -259,6 +269,9 @@ GEM
       scanf (~> 1.0)
       sxp (~> 2.0)
       unicode-types (~> 1.8)
+    emf (0.2.1)
+      bindata (~> 3.0.1)
+      yeptris (~> 0.6.36)
     emf (0.2.1-arm64-darwin)
       bindata (~> 3.0.1)
       fiddle (~> 1.1)
@@ -274,6 +287,11 @@ GEM
       fontisan
       leptris (~> 1.10.1)
       libpng (~> 1.6)
+    excavate (1.1.9)
+      cabriolet (~> 0.3.4)
+      omnizip (~> 0.4.17)
+      rb_sys (~> 0.9.130)
+      thor (~> 1.5.0)
     excavate (1.1.9-arm64-darwin)
       cabriolet (~> 0.3.4)
       omnizip (~> 0.4.17)
@@ -282,6 +300,22 @@ GEM
       cabriolet (~> 0.3.4)
       omnizip (~> 0.4.17)
       thor (~> 1.5.0)
+    expressir (2.5.26)
+      base64 (>= 0.1.0)
+      benchmark
+      benchmark-ips
+      csv
+      liquid (~> 5.14)
+      lutaml (~> 0.12.20)
+      moxml (~> 0.6.55)
+      paint
+      parsanol (~> 1.7)
+      rb_sys (~> 0.9.130)
+      ruby-progressbar (~> 1.11)
+      rubyzip (~> 3.7)
+      table_tennis
+      thor (~> 1.0)
+      yeptris (~> 0.6.69)
     expressir (2.5.26-arm64-darwin)
       base64 (>= 0.1.0)
       benchmark
@@ -330,10 +364,21 @@ GEM
       base64 (~> 0.2)
       concurrent-ruby (~> 1.1)
       websocket-driver (~> 0.7)
+    ffi (1.17.4)
     ffi (1.17.4-arm64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     fiber-storage (1.0.1)
     fiddle (1.1.9)
+    fontisan (0.4.61)
+      base64
+      bindata (~> 3.0.1)
+      brotli (~> 0.5)
+      leptris (~> 1.9)
+      logger
+      lutaml (~> 0.12.0)
+      moxml (~> 0.6)
+      rb_sys (~> 0.9)
+      thor (~> 1.3)
     fontisan (0.4.61-arm64-darwin)
       base64
       bindata (~> 3.0.1)
@@ -352,6 +397,24 @@ GEM
       lutaml (~> 0.12.0)
       moxml (~> 0.6)
       thor (~> 1.3)
+    fontist (3.0.56)
+      down (~> 5.0)
+      excavate (~> 1.0, >= 1.0.3)
+      fontisan (~> 0.4, >= 0.4.48)
+      fuzzy_match (~> 2.1)
+      git (~> 6.0)
+      lutaml (~> 0.12.0)
+      marcel (~> 2.1.0)
+      moxml (~> 0.6)
+      octokit (~> 10.0)
+      paint (~> 2.3)
+      parallel (~> 1.24)
+      plist (~> 3.0)
+      rb_sys (~> 0.9.130)
+      socksify (~> 1.7)
+      thor (~> 1.4)
+      unibuf (~> 0.1)
+      yeptris (~> 0.6.55)
     fontist (3.0.56-arm64-darwin)
       down (~> 5.0)
       excavate (~> 1.0, >= 1.0.3)
@@ -473,6 +536,11 @@ GEM
       rhoella (~> 0.3)
       rhoella-cldr (~> 0.2)
     latex-decode (0.5.0)
+    latexmath (1.0.12)
+      htmlentities (~> 4.3)
+      lutaml (~> 0.12.0)
+      parsanol (~> 1.7)
+      rb_sys (~> 0.9.39)
     latexmath (1.0.12-arm64-darwin)
       htmlentities (~> 4.3)
       lutaml (~> 0.12.0)
@@ -482,10 +550,15 @@ GEM
       lutaml (~> 0.12.0)
       parsanol (~> 1.7)
     lens_core (0.1.0)
+    leptris (1.10.3.0)
+      ffi (~> 1.15)
     leptris (1.10.3.0-arm64-darwin)
       ffi (~> 1.15)
     leptris (1.10.3.0-x86_64-linux)
       ffi (~> 1.15)
+    libpng (1.6.58.6)
+      ffi (~> 1.0)
+      mini_portile2 (~> 2.8)
     libpng (1.6.58.6-arm64-darwin)
       ffi (~> 1.0)
     libpng (1.6.58.6-x86_64-linux)
@@ -637,6 +710,9 @@ GEM
       lutaml (~> 0.12.0)
       oasis-etm
     nkf (0.3.0)
+    nokogiri (1.19.7)
+      mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
     nokogiri (1.19.7-arm64-darwin)
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-gnu)
@@ -652,6 +728,14 @@ GEM
     omml (0.2.14)
       lutaml (~> 0.12.0)
       moxml (~> 0.6.1)
+    omnizip (0.4.29)
+      base64 (~> 0.3.0)
+      bindata (~> 3.0.1)
+      cabriolet (~> 0.3.1)
+      ffi (~> 1.17.4)
+      lutaml (~> 0.12.0)
+      marcel (~> 2.1.0)
+      rexml (~> 3.4.5)
     omnizip (0.4.29-arm64-darwin)
       base64 (~> 0.3.0)
       bindata (~> 3.0.1)
@@ -677,6 +761,8 @@ GEM
       bigdecimal (>= 3.0)
     paint (2.3.0)
     parallel (1.28.0)
+    parsanol (1.8.20.6)
+      rb_sys (~> 0.9.39)
     parsanol (1.8.20.6-arm64-darwin)
     parsanol (1.8.20.6-x86_64-linux)
     parslet (2.0.0)
@@ -718,6 +804,7 @@ GEM
       parslet
       postscript (~> 0.2)
       thor
+    prism (2.3.0)
     prism (2.3.0-arm64-darwin)
     prism (2.3.0-x86_64-linux-gnu)
     process_executer (4.1.5)
@@ -800,6 +887,8 @@ GEM
     rexml (3.4.8)
     rfcxml (0.4.9)
       lutaml (~> 0.12.0)
+    rhoella (0.3.75)
+      rb_sys (~> 0.9.130)
     rhoella (0.3.75-arm64-darwin)
     rhoella (0.3.75-x86_64-linux)
     rhoella-cldr (0.2.42)
@@ -828,6 +917,9 @@ GEM
       faraday (>= 0.17.3, < 3)
     scanf (1.0.0)
     securerandom (0.4.1)
+    semalume (0.1.23)
+      parsanol (~> 1.7)
+      rb_sys (~> 0.9.39)
     semalume (0.1.23-arm64-darwin)
       parsanol (~> 1.7)
     semalume (0.1.23-x86_64-linux)
@@ -855,6 +947,8 @@ GEM
     sparql-client (3.3.0)
       net-http-persistent (~> 4.0, >= 4.0.2)
       rdf (~> 3.3)
+    sqlite3 (2.10.2)
+      mini_portile2 (~> 2.8.0)
     sqlite3 (2.10.2-arm64-darwin)
     sqlite3 (2.10.2-x86_64-linux-gnu)
     sterile (1.0.28)
@@ -873,6 +967,8 @@ GEM
       table_tennis
       thor
       yeptris (~> 0.6.36)
+    svgpng (0.1.2)
+      fiddle
     svgpng (0.1.2-arm64-darwin)
       fiddle
     svgpng (0.1.2-x86_64-linux)
@@ -899,12 +995,22 @@ GEM
     tsort (0.2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
+    umath (0.2.13)
+      lutaml (~> 0.12.0)
+      parsanol (~> 1.7)
+      rb_sys (~> 0.9)
     umath (0.2.13-arm64-darwin)
       lutaml (~> 0.12.0)
       parsanol (~> 1.7)
     umath (0.2.13-x86_64-linux)
       lutaml (~> 0.12.0)
       parsanol (~> 1.7)
+    unibuf (0.1.7)
+      bindata (~> 3.0.1)
+      lutaml (~> 0.12.0)
+      parslet (~> 2.0)
+      rb_sys (~> 0.9.130)
+      thor (~> 1.4)
     unibuf (0.1.7-arm64-darwin)
       bindata (~> 3.0.1)
       lutaml (~> 0.12.0)
@@ -960,6 +1066,18 @@ GEM
       svgpng (~> 0.1.0)
       thor (~> 1.0)
       yeptris (~> 0.6.56)
+    vectory (0.13.7-x86_64-linux)
+      base64
+      crass (~> 1.0, >= 1.0.7)
+      emfsvg (~> 0.1, >= 0.1.2)
+      image_size (>= 3.2.0)
+      leptris (~> 1.10.1)
+      marcel (~> 2.1.0)
+      pdfrb (~> 0.8, >= 0.8.13)
+      postsvg (~> 0.3)
+      svgpng (~> 0.1.0)
+      thor (~> 1.0)
+      yeptris (~> 0.6.56)
     w3c_api (0.3.7)
       faraday (~> 2.7)
       faraday-follow_redirects (~> 0.5)
@@ -977,6 +1095,8 @@ GEM
     xmi (0.7.16)
       lutaml (~> 0.12.0)
       moxml (~> 0.6.55)
+    yeptris (0.6.114.0)
+      ffi (~> 1.15)
     yeptris (0.6.114.0-arm64-darwin)
       ffi (~> 1.15)
     yeptris (0.6.114.0-x86_64-linux)
@@ -985,6 +1105,8 @@ GEM
 PLATFORMS
   arm64-darwin-23
   arm64-darwin-25
+  ruby
+  x86_64-linux
   x86_64-linux-gnu
 
 DEPENDENCIES
@@ -1010,6 +1132,7 @@ CHECKSUMS
   activesupport (8.1.4.1) sha256=16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
   algolia (2.3.4) sha256=9ea5c2c309af01a60b900e3f7b9dc232fa3b018bdd2479bfff7cb8ac1b948c9b
+  amath (0.2.16) sha256=ed546aec29e8603d6bf4c3f1fd8fd9df8fc5ff754fa07979d1e9ccf331872560
   amath (0.2.16-arm64-darwin) sha256=9c705bb4975019e1690358cf654116fcbdd298abf09208a3ecc80a8ff13db6ae
   amath (0.2.16-x86_64-linux) sha256=7219d844ae1c5d9971609150272000c1f96ba4d49fc03baf36990c1c15a3492d
   asciidoctor (2.0.26) sha256=16e3accf1fc206bbd6335848649d7fd65f31d2daa60d85af13d47a8ee4b071c1
@@ -1025,6 +1148,7 @@ CHECKSUMS
   brotli (0.9.3) sha256=645eb1ebb7b3776ed4f794f636cc21ab0a0923f6f8e87eff2b111e70bbe02607
   builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
   bundler (4.0.24) sha256=16ca64e20816a0cf151a948fb141d788602996d2b4d73577b74388fe84fa98bc
+  cabriolet (0.3.9) sha256=78c3a595aff78c47ae53d7e3ec260b6b63d8d164949873c599630c14d63a79dc
   cabriolet (0.3.9-arm64-darwin) sha256=f9ab4237df57e1abfd37baba8345b997211010b27b902bb654b26b86daf7b92e
   cabriolet (0.3.9-x86_64-linux) sha256=8d448dfb900986ded97a4d98eb8f87e749f6583ca75ca2b23a3f458595c26b31
   canon (0.3.137) sha256=924bccf3cd59ecd1fbbd7030f26adcfde57f410d0a7747cd0dc13409aa493a4c
@@ -1043,11 +1167,14 @@ CHECKSUMS
   drb (2.3.0) sha256=f9565086a6f73af41499c3ccc051dc5211a8e085816eaae61802105cb42e6118
   ea (0.6.198) sha256=41f47be756b4b01797a65e27dc0bb83e4ede4d07ecf2f1cfac0a633855fe2acd
   ebnf (2.6.0) sha256=e746a316caa885cc45e243dc33efc194943956760bc9bc13948de1732fbcf63e
+  emf (0.2.1) sha256=83e8334a5e50ebb60815bad142828f2dc17cf5c3285933eebcb6077116b9ea31
   emf (0.2.1-arm64-darwin) sha256=c5fc96ee49a740deb0bc2c5773c721eeb07d50f884d910ac55da2c83720bafde
   emf (0.2.1-x86_64-linux-gnu) sha256=7b96d073e62cb6ecbf67869437e80574c5ba32774632b65e4483e3962c9d4cb9
   emfsvg (0.1.6) sha256=f27bf6d33b554aecab5a1d6c25d10d51dd94bbbe8812ae3401d8b96e7627dd95
+  excavate (1.1.9) sha256=45da3e9916022f6987edd25cdfc3ad732eafffacf5c18b01018e5f5127fb203a
   excavate (1.1.9-arm64-darwin) sha256=8cec2921d996d427e5e637c9184f472d115b343462308b73a1a4496eda3e6dd8
   excavate (1.1.9-x86_64-linux) sha256=49fd4b51d39dfe09ab82d37df536d909a89f123bc77a3465f49dac06b0bc2a33
+  expressir (2.5.26) sha256=18b1aa42f5473f5707792f3724f13ce7cb227978a4370f0cef147a56b86a4939
   expressir (2.5.26-arm64-darwin) sha256=537f698ed3725c412fe1158d14aebd5f91f99e8ac34ac8719bcc500469e08981
   expressir (2.5.26-x86_64-linux) sha256=41de7ddd95023786604753bbfd046cb33f3bda36f8edcb7ecc79cdf5be7a2823
   faraday (2.16.0) sha256=61129eff2d33a61d95d659de0abc553f53a9b9cca876495498a8b1ed711666a6
@@ -1056,12 +1183,15 @@ CHECKSUMS
   faraday-net_http_persistent (2.3.1) sha256=23ffba37d6a27807a10f033d01918ec958aa73fa6ff0fccfbcd5ce2d2e68fca3
   faraday-retry (2.4.0) sha256=7b79c48fb7e56526faf247b12d94a680071ff40c9fda7cf1ec1549439ad11ebe
   ferrum (0.22.0) sha256=d7fe234ba6cc677e2b94c012ae98918e9233666e93ab2979ca6f983e00d9b92d
+  ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
   ffi (1.17.4-arm64-darwin) sha256=19071aaf1419251b0a46852abf960e77330a3b334d13a4ab51d58b31a937001b
   ffi (1.17.4-x86_64-linux-gnu) sha256=9d3db14c2eae074b382fa9c083fe95aec6e0a1451da249eab096c34002bc752d
   fiber-storage (1.0.1) sha256=f48e5b6d8b0be96dac486332b55cee82240057065dc761c1ea692b2e719240e1
   fiddle (1.1.9) sha256=1caf25cf1d98005b30de44dc6a5f9db7b3bc599e880a30596b9ecdc1376904e2
+  fontisan (0.4.61) sha256=6d56d75f1822af28c2564b3c441428c531bb8bd0a9085bf4863b7eca5b959a98
   fontisan (0.4.61-arm64-darwin) sha256=6bd1efdce6af02b13978141a0d8bd0996192e05f9738dd7c9d22a25c2c35eff7
   fontisan (0.4.61-x86_64-linux) sha256=dc9b29d424318c274bd18c034e050218e8a59c77cc98011ea4a15c8b08b2ec2c
+  fontist (3.0.56) sha256=9a6f4b96e046423200fc45020fae18ac3ce505d1d3c00bdd78b3b41677744ddd
   fontist (3.0.56-arm64-darwin) sha256=dfe233d31b79b4a853f5082e2a689236e478b5c56c96a5c6e6f6ae7928c1ece3
   fontist (3.0.56-x86_64-linux) sha256=f397f6d2869671e79e959e6e6000fa8c03523463cc1e802b2af81158966ea7e7
   fractor (0.1.11) sha256=8d7bc3c65d95ace546e29d6887fccc61fd69fd0540256e58f0ed758fc6e7d3e2
@@ -1090,11 +1220,14 @@ CHECKSUMS
   json_schemer (2.5.0) sha256=2f01fb4cce721a4e08dd068fc2030cffd0702a7f333f1ea2be6e8991f00ae396
   kaleidl (0.1.22) sha256=da4ca8a3a259b4ae3eb42282f9a3f2a8849f709627962d95e00c1305fef40acd
   latex-decode (0.5.0) sha256=1c16650dd05afc9ce69ef625a0505cf8a9a0331720eea637aae7b6f770191d53
+  latexmath (1.0.12) sha256=c22a9447ff849ebb68d73def368b77d1f19888208b2d1d520e877f9dafeaab21
   latexmath (1.0.12-arm64-darwin) sha256=f62dbea9cfa9c5eb058cad1d5a50e622c8a9790e021bebacad2d15a59b4fbbe8
   latexmath (1.0.12-x86_64-linux) sha256=5dd08aa4b110cff1d2a1285cc871d2d8d996b264e8f13f3f7b123de5823213b9
   lens_core (0.1.0) sha256=9481ce7721be1b9ddb08e0edde349775849614d40a78ff05ec5887de2aa9e2b6
+  leptris (1.10.3.0) sha256=ae2edcff3348b0d2ac8988f745845f40396767e9d788bb624b7e26a16cfd677c
   leptris (1.10.3.0-arm64-darwin) sha256=fe63616b879aa0e1da98ee1798d1066bf95810fc170d97468f2eb1b155c4ac19
   leptris (1.10.3.0-x86_64-linux) sha256=9619bc0dabcbc43747d98f32be4e398a5b903c868f22b7454a5615af1676ca59
+  libpng (1.6.58.6) sha256=6cc9164de9934d91f56f7e106db17ce1965343538f7a725e22d8ba0019616425
   libpng (1.6.58.6-arm64-darwin) sha256=7bb72fe9dae352bd755f423f34501c4c1824e074fc789ba21614c1ed55fc2d08
   libpng (1.6.58.6-x86_64-linux) sha256=50e98e877fae3d7901b1f71906fb4223a4fb3d11413c601561abf0bcbda54b0d
   link_header (0.0.8) sha256=15c65ce43b29f739b30d05e5f25c22c23797e89cf6f905dbb595fb4c70cb55f9
@@ -1141,12 +1274,14 @@ CHECKSUMS
   net-protocol (0.4.0) sha256=f9f90c8c6f64794a45160bf422177a336db12809de3beeeaa26b88fcd2e8c853
   niso-jats (0.3.7) sha256=69f1361c53fd3b0131e518f6832720411c951aed67cb7b4d7a1656e05beafa4f
   nkf (0.3.0) sha256=357a8dbeba38b727b75930f665146546076a394a1c243faf634ff176e3588895
+  nokogiri (1.19.7) sha256=abe94507c54cb18f872777b16bdca4aad32b1abdc4c52fe843f1c80fbdf992b8
   nokogiri (1.19.7-arm64-darwin) sha256=f27d7f25f4873fbc3aa35a2cc2fb680c98555fec1925348da439d0869d541142
   nokogiri (1.19.7-x86_64-linux-gnu) sha256=25865ccb462f714e712fdf8906fde07849cb6704a808e3d629d75baa5af5dd3b
   oasis-etm (0.2.6) sha256=c9d4ebc03861058d0c049458ba15c7b8c69c9761e73a0224ba58fa340a1f3cea
   octokit (10.0.0) sha256=82e99a539b7637b7e905e6d277bb0c1a4bed56735935cc33db6da7eae49a24e8
   ogc-gml (1.2.6) sha256=4724686ffe7808f81ef8703defa78058f36b128e187da152a19b17694b598183
   omml (0.2.14) sha256=54a8f485cc0b585af86005ca700d2aeac53244b0d9481a3efe8815cad61100be
+  omnizip (0.4.29) sha256=ed548059885925a120116e6eb1ac68d97814f9e8359428f3da0bd7ca3f737557
   omnizip (0.4.29-arm64-darwin) sha256=d3ec311d52fddfcef75f2a343eca5d352f81aa4d5daa1080b634bc20c4b14fa7
   omnizip (0.4.29-x86_64-linux) sha256=6fad1bdd62213e6917d091e7111d73bb6aee736a8b8a29a0ae2290376936506e
   openmath (0.2.3) sha256=80de1d23c5cd0c8938ee2df9b0b95c68823a30d35bfefb9c8403efcd6e3bc345
@@ -1154,6 +1289,7 @@ CHECKSUMS
   ox (2.14.30) sha256=c6f621ced5212111a84439c8c2ab3926d908d4789d8bfa74bbec2f1beac745c5
   paint (2.3.0) sha256=327d623e4038619d5bd99ae5db07973859cd78400c7f0329eea283cef8e83be5
   parallel (1.28.0) sha256=33e6de1484baf2524792d178b0913fc8eb94c628d6cfe45599ad4458c638c970
+  parsanol (1.8.20.6) sha256=a9382800dba49db5e1e61e55781b3718e2ae2b6f90b6717988adaeb1ed73b670
   parsanol (1.8.20.6-arm64-darwin) sha256=44746e915db4be9819c566286da1c3149219ac04e63f8c9482caf00124400d63
   parsanol (1.8.20.6-x86_64-linux) sha256=220696edd52f494f3858833b54f2ca38e8fe3583d4e5251d1ce40aeb09552f47
   parslet (2.0.0) sha256=d45130695d39b43d7e6a91f4d2ec66b388a8d822bae38de9b4de9a5fbde1f606
@@ -1164,6 +1300,7 @@ CHECKSUMS
   png_conform (0.1.9) sha256=92880323203759c0cd15b43b2e6f7e2a2f19a1c99e5c1d73ecbbdfffde193c85
   postscript (0.2.2) sha256=a22fc49f727f501c0a799e5d098c036daeaf0447ccaa2cd67be0c7d037c81aca
   postsvg (0.3.1) sha256=303550c9e8d0cff1c522c22d09fc534158f5247e946c70b1ddcf2ea0e6a95446
+  prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
   prism (2.3.0-arm64-darwin) sha256=eb3e9d3553ab777df9551da6f98490b5235f3823ad42dc8704a58c007bd32c04
   prism (2.3.0-x86_64-linux-gnu) sha256=c8773b11d91c60c8dd93d5933fe964cea754b0450dfa968456fa559bb8653839
   process_executer (4.1.5) sha256=e338925b5e82735e17a20c94a625a6d51412b893893a7507816649c2fc47bba9
@@ -1186,6 +1323,7 @@ CHECKSUMS
   reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
   rexml (3.4.8) sha256=bea035564803d2b68ec88d389c0adfc04f425ce1367b10e50b6eda70622ad5ee
   rfcxml (0.4.9) sha256=b711413810e140e45933961654fe4e7e30b690bc06a1000575d7207a2f15f894
+  rhoella (0.3.75) sha256=405735bbf3c529d1785b6a7da92f3f902854cfe01afbbd92f949125cfddc4e3d
   rhoella (0.3.75-arm64-darwin) sha256=f6778a3b68ee60df6aea4303a0df4e2a78160595aad87ac2eaaaebf154c983e8
   rhoella (0.3.75-x86_64-linux) sha256=75542ead69d39f60e2c74e0b044e311c229388bec826de9354ce909aa6c76bd5
   rhoella-cldr (0.2.42) sha256=36546fc5dd83aa216f2c8c2e5552c18cfbd259efb017ac431646eeadde279b67
@@ -1202,6 +1340,7 @@ CHECKSUMS
   sawyer (0.9.3) sha256=0d0f19298408047037638639fe62f4794483fb04320269169bd41af2bdcf5e41
   scanf (1.0.0) sha256=533db7f7e5acafea1a145d6c5329cef667a58fbcb7d64379a808ff1199ee1b00
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
+  semalume (0.1.23) sha256=de054acf264d0ad701aeba5c50a941caaa46888f98604c21087216bfdb303624
   semalume (0.1.23-arm64-darwin) sha256=24a5cb5a34985bc807bc66539593b4147cff647ccd390f607fb1cffbde473fa1
   semalume (0.1.23-x86_64-linux) sha256=62453730a2f26718a3e90a802bc8b1acc3075133ce6aa5bffc6941b6bbae9300
   shacl (0.4.3) sha256=5e907d384d9883edf96264866de788e3340976579944bc8e01e61b76189a7fb8
@@ -1211,12 +1350,14 @@ CHECKSUMS
   socksify (1.8.1) sha256=cf2a01720cc32490cc657b3233730620a03b92e98281726872ebebedfea9a856
   sparql (3.3.2) sha256=20d73a62801fd6d03c834ca5012c11aaf6594ef536f554e92fd94bf9b3ed64dc
   sparql-client (3.3.0) sha256=71225eefad48dc2baab6b7008df8a9bcfffa833e5f25387dbe87ff52a5cad64e
+  sqlite3 (2.10.2) sha256=f1ea68cd3287f8a49f39a088ac9e4bd0ef4e7f394c3d4a60dd4c7e44b0566964
   sqlite3 (2.10.2-arm64-darwin) sha256=5b0d235ea037e6dcd1b8387a19d73be571917db9f93044d35741cf933a21a37d
   sqlite3 (2.10.2-x86_64-linux-gnu) sha256=ca92731ab464df9cae503fa1a439a549e2724f6953c8c05a7769b59366e38f15
   sterile (1.0.28) sha256=25d9b6fe2a9fd5161bd5043fd245567bcc235911d42b7950b1daace11205b1fb
   strscan (3.2.0) sha256=602853681e6952472a74f79f3d50cdaac7dc23bdf658587d9505b8130af2f114
   sts (0.6.21) sha256=b875a1d73bcb148af53e025671489040c883d14024a221f9b6c6988b135e8edc
   svg_conform (0.2.14) sha256=d88137e9abe33bd56e0b2f0cf04e75549813de20ec7ede2309172e8d8527f1bf
+  svgpng (0.1.2) sha256=00604867fc2ede79ef8d0cc80f35f1983a64ab662036414beb67c639a17d7e99
   svgpng (0.1.2-arm64-darwin) sha256=3fc076a86e1cb2ecd059fc4726db22fd74afd401edab5281360a2b6519fe1e20
   svgpng (0.1.2-x86_64-linux) sha256=6d96e52794185d7e2e990f84d80322b0ad75101252ff308a9bdc2c8928b5b7da
   sxp (2.0.0) sha256=79971bbab54a82fe4a861332475eb8c1f33142d70f2b7e830dacbd9082824721
@@ -1230,8 +1371,10 @@ CHECKSUMS
   track_open_instances (0.1.16) sha256=e2ef4bd28cfa149d5b6f5e38b69055a37d1405a7e5d9dfebb98222de18244a1d
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
   tzinfo (2.0.6) sha256=8daf828cc77bcf7d63b0e3bdb6caa47e2272dcfaf4fbfe46f8c3a9df087a829b
+  umath (0.2.13) sha256=dfd1c1fb0e342e9590ef8c22bd788a52a5cf3a20f935619b8420e37cecf1f293
   umath (0.2.13-arm64-darwin) sha256=93512f07959b4dc6767bb61d10b7c3a7109eaea2763091cf9269582d02a80df9
   umath (0.2.13-x86_64-linux) sha256=98507787972020dfcf660cce462ce882a09c23e67e626ab593cc146fedeb220d
+  unibuf (0.1.7) sha256=921d6bdb5eccff24226c011129ca50022f81ed56ed8e180f585c38ed2079d42d
   unibuf (0.1.7-arm64-darwin) sha256=1561ac0e32c32bbb53c4cca0ff5c88826c22a209a1096eb7a02567e702aeec4d
   unibuf (0.1.7-x86_64-linux) sha256=dee4ab52c755f4ae5e87145440389ce5b1c773614a237ecdd9c5fc2ca4d41cc9
   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
@@ -1245,12 +1388,14 @@ CHECKSUMS
   uri (1.1.4) sha256=06e7fcaad4d0798128e6e083cd41f73fcfcc2e287b69bbcdabd8a61b01dc5099
   uuidtools (3.0.0) sha256=47a3d4d20e728f522c675be8bc4e001252db39864c97deb194dc543b153a4be8
   vectory (0.13.7) sha256=09f6d5e2bfea699a8e00a25e2f88f037535250c30fe6fa99f130ea29f14df1c2
+  vectory (0.13.7-x86_64-linux) sha256=69bfc2e0ae6f1acf303cb126ce9c0e8a94fcf280ef788b04b9307b0e702a8009
   w3c_api (0.3.7) sha256=c4189398a64e0b571409b46d3a7403f7f64d595b34267776247ce26ecfda6d20
   webrick (1.9.2) sha256=beb4a15fc474defed24a3bda4ffd88a490d517c9e4e6118c3edce59e45864131
   webrobots (0.1.3) sha256=2e7b96e363bf6a5f700632bc84f260dd521a6c9b26f24f26905b7c71aeb1f8d7
   websocket-driver (0.9.2) sha256=e209b7fc987347ece48aec8ef724f6281ae8d3c540bf018f2cfb84923339f576
   websocket-extensions (0.3.0) sha256=1492aabd79218294b564e67e9ee6a90abdac1a2981d35a49848bbc39754f0752
   xmi (0.7.16) sha256=4b15d60357c88286496c6d0f2606675f7f0882c746fc1029915b9848e850be0d
+  yeptris (0.6.114.0) sha256=d51db952048823561d2972da97564ee7ced85402de235ff5b9dad507475efdc4
   yeptris (0.6.114.0-arm64-darwin) sha256=f1a4284890c0a8556d503be13954fa72bed7c801d2562ea8035fa995350c999d
   yeptris (0.6.114.0-x86_64-linux) sha256=e874caf9207d3ced1f481a84985d61f75027b7ff87a6ec3c43b8f96607993c3c
 
