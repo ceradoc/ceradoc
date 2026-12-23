@@ -77,4 +77,8 @@ module Ceradoc
   autoload :Context, "#{__dir__}/ceradoc/context"
 
   extend Facade
+
+  # Load the native extension on the main Ractor at require time: a
+  # worker Ractor cannot issue its own Kernel#require on Ruby 3.3.
+  Native.preload
 end
