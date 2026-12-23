@@ -241,10 +241,16 @@ module Ceradoc
   end
 end
 
-# Register after all module methods are defined
-Ceradoc.register_format(:html, Ceradoc::Html,
-                        aliases: %w[html htm],
-                        extensions: %w[.html .htm])
+# Declarative registration read by Ceradoc::Context (see FormatCatalog).
+module Ceradoc
+  module Html
+    FORMAT_REGISTRATION = {
+      name: :html,
+      aliases: %w[html htm].freeze,
+      extensions: %w[.html .htm].freeze
+    }.freeze
+  end
+end
 
 # Trigger the reference-materializer registration side effect.
 Ceradoc::Html.const_get(:ReferenceMaterializers)

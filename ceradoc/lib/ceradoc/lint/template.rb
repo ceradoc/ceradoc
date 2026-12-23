@@ -9,11 +9,13 @@ module Ceradoc
     # operator. Semantics are shared, bindings are per-format — the
     # formats keep their own model sets (hub-and-spoke).
     #
-    #   Ceradoc::Lint::Template.register(
+    #   # in <Format>::Lint
+    #   HEADING_ORDER = Template.bind(
     #     :monotonic, id: 'MD001', format: :markdown,
     #     roots: ->(doc) { headings(doc) },
     #     level: :level.to_proc, label: :text.to_proc, order: :sequence
     #   )
+    #   RULES = [HEADING_ORDER, ...].freeze
     #
     # Operators (smallest expressive set first):
     #
@@ -76,10 +78,12 @@ module Ceradoc
         REQUIRED = %i[roots level label].freeze
         OPTIONAL = %i[children order message].freeze
         CONFIG = %i[order].freeze
-        NO_CHILDREN = ->(_node) { [] }
-        DEFAULT_MESSAGE = lambda do |from, to, label|
+        # Shared lambdas are published shareable so the operator (and the
+        # rules bound to it) stay usable inside non-main Ractors.
+        NO_CHILDREN = RactorSupport.shareable_proc(->(_node) { [] })
+        DEFAULT_MESSAGE = RactorSupport.shareable_proc(lambda do |from, to, label|
           "heading level skips from #{from} to #{to}: #{label}"
-        end
+        end)
 
         def initialize(**refs)
           super
@@ -161,30 +165,29 @@ module Ceradoc
         # Bind a format's refs into an operator, yielding a Rule
         # subclass the existing Registry / Runner can use unchanged.
         #
+        # Refs must be Ractor-shareable callables — capture-free lambdas
+        # defined in module scope. `method(:x).to_proc` Procs cannot be
+        # made shareable and would keep the rule main-Ractor-only.
+        #
         # @param operator [Symbol] one of OPERATORS
         # @return [Class<Rule>]
         def bind(operator, id:, format:, **refs)
           klass = OPERATORS.fetch(operator) do
             raise ArgumentError, "unknown template operator #{operator.inspect}"
           end
-          evaluator = klass.new(**refs)
+          # A shareable evaluator lets the rule's check run inside
+          # non-main Ractors; refs that cannot be frozen stay main-only.
+          evaluator = RactorSupport.shareable_copy(klass.new(**refs)) || klass.new(**refs)
 
           Class.new(Rule) do
             rule_id id
             applies_to format
-            define_method(:check) do |document, path|
+            RactorSupport.define_shareable_method(self, :check) do |document, path|
               evaluator.messages(document).map do |message|
                 build_diagnostic(path: path, message: message)
               end
             end
           end
-        end
-
-        # Bind and register in the lint registry.
-        def register(operator, registry: Ceradoc::Lint.registry, **)
-          rule = bind(operator, **)
-          registry.register(rule)
-          rule
         end
       end
     end

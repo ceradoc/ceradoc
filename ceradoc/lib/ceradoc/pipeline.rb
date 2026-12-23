@@ -2,25 +2,22 @@
 
 module Ceradoc
   # Parse / serialize / convert pipeline. Single source of truth for
-  # the document transformation flow, extracted from the top-level
-  # Ceradoc façade so pipeline logic has its own home and its own
-  # spec surface. Public API on +Ceradoc+ delegates here.
+  # the document transformation flow; every step reads formats, hooks
+  # and policy from a {Context} (the default Context, {Ceradoc.context},
+  # unless one is passed in). Public API on +Ceradoc+ delegates here.
   module Pipeline
     class << self
       # Parse text to a document model. Graph mode: +include::+
       # directives survive as +CoreModel::Include+ link nodes — no
       # file I/O happens during parse. Splicing included content is
       # a separate, explicit step (see +Ceradoc.resolve_includes+).
-      def parse(text, format:)
-        format_module = FormatCatalog.get_format(format)
-        unless format_module
-          raise UnsupportedFormatError.new(format,
-                                           available: FormatCatalog.registered_formats)
-        end
+      def parse(text, format:, context: Ceradoc.context)
+        format_module = context.get_format(format)
+        raise UnsupportedFormatError.new(format, available: context.registered_formats) unless format_module
 
-        text = Hooks.invoke(:before_parse, text, format: format)
+        text = context.hooks.invoke(:before_parse, text, format: format)
         result = format_module.parse_to_core(text)
-        Hooks.invoke(:after_parse, result, format: format)
+        context.hooks.invoke(:after_parse, result, format: format)
       end
 
       def resolve_includes(document, base_dir:,
@@ -30,7 +27,8 @@ module Ceradoc
                            resolver: nil,
                            include_formats: nil,
                            source_path: nil,
-                           diagnostics: nil)
+                           diagnostics: nil,
+                           context: Ceradoc.context)
         resolver = Ceradoc::IncludeResolver.coerce(
           resolver,
           base_dir: base_dir,
@@ -44,7 +42,8 @@ module Ceradoc
           max_depth: max_depth,
           include_formats: include_formats,
           source_path: source_path,
-          diagnostics: diagnostics
+          diagnostics: diagnostics,
+          context: context
         )
       end
 
@@ -59,14 +58,16 @@ module Ceradoc
                          policy: CoreModel::AdoptionPolicy.new,
                          resolver: nil,
                          max_depth: Ceradoc::ResolveEmbeds::DEFAULT_MAX_DEPTH,
-                         diagnostics: nil)
+                         diagnostics: nil,
+                         context: Ceradoc.context)
         Ceradoc::ResolveEmbeds.call(
           document,
           base_dir: base_dir,
           policy: policy,
           resolver: resolver,
           max_depth: max_depth,
-          diagnostics: diagnostics
+          diagnostics: diagnostics,
+          context: context
         )
       end
 
@@ -81,14 +82,16 @@ module Ceradoc
       def resolve_snippets(document, base_dir:, resolver: nil,
                            allow_unsafe: false,
                            max_depth: Ceradoc::ResolveSnippets::DEFAULT_MAX_DEPTH,
-                           diagnostics: nil)
+                           diagnostics: nil,
+                           context: Ceradoc.context)
         Ceradoc::ResolveSnippets.call(
           document,
           base_dir: base_dir,
           resolver: resolver,
           allow_unsafe: allow_unsafe,
           max_depth: max_depth,
-          diagnostics: diagnostics
+          diagnostics: diagnostics,
+          context: context
         )
       end
 
@@ -149,23 +152,23 @@ module Ceradoc
         ).call(document)
       end
 
-      def convert(text, from:, to:, **options)
+      def convert(text, from:, to:, context: Ceradoc.context, **options)
         directive_markdown =
           %i[markdown md].include?(from.to_s.to_sym) &&
           text.to_s.match?(/^(?:include|embed)::/m)
-        if options.empty? && Hooks.list.none? && !directive_markdown
+        if options.empty? && context.hooks.list.none? && !directive_markdown
           fast = Native.convert(text, from: from, to: to)
           return fast if fast
         end
 
-        core = parse(text, format: from)
-        serialize(core, to: to, **options)
+        core = parse(text, format: from, context: context)
+        serialize(core, to: to, context: context, **options)
       end
 
-      def to_core(model)
+      def to_core(model, context: Ceradoc.context)
         return model if model.is_a?(CoreModel::Base)
 
-        FormatCatalog.registry.each_value do |format_module|
+        context.registry.each_value do |format_module|
           next unless format_module.handles_model?(model)
 
           return format_module.to_core(model)
@@ -174,49 +177,46 @@ module Ceradoc
         raise TransformationError, "No transformer found for #{model.class}"
       end
 
-      def serialize(model, to:, allow_unresolved_includes: false, **)
-        format_module = FormatCatalog.get_format(to)
-        raise UnsupportedFormatError.new(to, available: FormatCatalog.registered_formats) unless format_module
+      def serialize(model, to:, allow_unresolved_includes: false, context: Ceradoc.context, **)
+        format_module = context.get_format(to)
+        raise UnsupportedFormatError.new(to, available: context.registered_formats) unless format_module
 
         Ceradoc::Validation.guard_unresolved_includes!(model, format_module) unless allow_unresolved_includes
 
-        model = Hooks.invoke(:before_serialize, model, format: to)
+        model = context.hooks.invoke(:before_serialize, model, format: to)
         result = format_module.serialize(model, **)
-        Hooks.invoke(:after_serialize, result, format: to)
+        context.hooks.invoke(:after_serialize, result, format: to)
       end
 
       def build(&)
         CoreModel::DocumentElement.build(children: [], &)
       end
 
-      def parse_file(path, format: nil)
+      def parse_file(path, format: nil, context: Ceradoc.context)
         raise FileNotFoundError, path unless File.exist?(path)
 
-        source_format = format || FormatCatalog.detect_format(path)
+        source_format = format || context.detect_format(path)
         raise UnsupportedFormatError, "Could not detect format for: #{path}" unless source_format
 
-        format_module = FormatCatalog.get_format(source_format)
-        unless format_module
-          raise UnsupportedFormatError.new(source_format,
-                                           available: FormatCatalog.registered_formats)
-        end
+        format_module = context.get_format(source_format)
+        raise UnsupportedFormatError.new(source_format, available: context.registered_formats) unless format_module
 
-        if FormatCatalog.binary_format?(source_format)
+        if context.binary_format?(source_format)
           format_module.parse_to_core(path)
         else
           content = File.read(path)
-          content = Hooks.invoke(:before_parse, content, format: source_format)
+          content = context.hooks.invoke(:before_parse, content, format: source_format)
           result = format_module.parse_file_to_core(path, content)
-          Hooks.invoke(:after_parse, result, format: source_format)
+          context.hooks.invoke(:after_parse, result, format: source_format)
         end
       end
 
-      def convert_file(path, to:, from: nil, **)
-        source_format = from || FormatCatalog.detect_format(path)
+      def convert_file(path, to:, from: nil, context: Ceradoc.context, **)
+        source_format = from || context.detect_format(path)
         raise UnsupportedFormatError, "Could not detect format for: #{path}" unless source_format
 
-        core = parse_file(path, format: source_format)
-        serialize(core, to: to, **)
+        core = parse_file(path, format: source_format, context: context)
+        serialize(core, to: to, context: context, **)
       end
     end
   end

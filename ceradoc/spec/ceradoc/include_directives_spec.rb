@@ -5,7 +5,7 @@ require 'tmpdir'
 require 'pathname'
 require 'json'
 require 'ceradoc/asciidoc'
-require 'ceradoc-mirror'
+require 'ceradoc/mirror'
 
 # Parity spec for the +include::+ directive, validated against
 # SPEC-include-directives-parity.md. Covers both the graph mode

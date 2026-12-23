@@ -285,14 +285,16 @@ module Ceradoc
     end
 
     class << self
+      # The extension is resolved per Ractor: the magnus module is
+      # shareable, a Fiddle Ffi handle is not.
       def extension
-        return @extension if defined?(@extension)
-
-        @extension = case ENV.fetch('CERADOC_NATIVE_BACKEND', nil)
-                     when 'ffi' then load_ffi
-                     when 'magnus' then load_magnus
-                     else load_magnus || load_ffi
-                     end
+        RactorSupport.fetch(:native_extension) do
+          case ENV.fetch('CERADOC_NATIVE_BACKEND', nil)
+          when 'ffi' then load_ffi
+          when 'magnus' then load_magnus
+          else load_magnus || load_ffi
+          end
+        end
       end
 
       def available?
@@ -317,12 +319,12 @@ module Ceradoc
       end
 
       CONVERTERS = {
-        %i[asciidoc markdown] => :convert_asciidoc_to_markdown,
-        %i[adoc markdown] => :convert_asciidoc_to_markdown,
-        %i[markdown asciidoc] => :convert_markdown_to_asciidoc,
-        %i[markdown adoc] => :convert_markdown_to_asciidoc,
-        %i[asciidoc asciidoc] => :to_adoc,
-        %i[adoc adoc] => :to_adoc
+        %i[asciidoc markdown].freeze => :convert_asciidoc_to_markdown,
+        %i[adoc markdown].freeze => :convert_asciidoc_to_markdown,
+        %i[markdown asciidoc].freeze => :convert_markdown_to_asciidoc,
+        %i[markdown adoc].freeze => :convert_markdown_to_asciidoc,
+        %i[asciidoc asciidoc].freeze => :to_adoc,
+        %i[adoc adoc].freeze => :to_adoc
       }.freeze
 
       # Bytes-in -> bytes-out conversion fast path (#543): the engine
@@ -336,15 +338,19 @@ module Ceradoc
         return nil unless available?
 
         artifact = artifact_json || shared_artifact_json
-        @convert_engines ||= {}
-        engine = (@convert_engines[artifact] ||= Engine.new(artifact))
+        engine = (convert_engines[artifact] ||= Engine.new(artifact))
         engine.public_send(target, text)
       end
 
+      # Handles are per Ractor: an engine never crosses a Ractor boundary.
+      def convert_engines
+        RactorSupport.fetch(:native_convert_engines) { {} }
+      end
+
       def shared_artifact_json
-        @shared_artifact_json ||= File.read(
-          File.expand_path('../../grammar/ceradoc-adoc.artifact.json', __dir__)
-        )
+        RactorSupport.fetch(:native_shared_artifact_json) do
+          File.read(File.expand_path('../../grammar/ceradoc-adoc.artifact.json', __dir__)).freeze
+        end
       end
 
       def to_adoc(artifact_json, input)
@@ -469,11 +475,11 @@ module Ceradoc
     # across parses through an integer handle.
     class Engine
       class << self
-        # One process-wide handle per artifact path (used by the default
-        # AsciiDoc parse lane). The handle lives for the process lifetime.
+        # One handle per artifact path per Ractor (used by the default
+        # AsciiDoc parse lane). The handle lives for the Ractor's lifetime.
         def shared(artifact_path)
-          @shared ||= {}
-          @shared[artifact_path] ||= new(File.read(artifact_path))
+          engines = RactorSupport.fetch(:native_shared_engines) { {} }
+          engines[artifact_path] ||= new(File.read(artifact_path))
         end
       end
 

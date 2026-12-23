@@ -15,17 +15,19 @@ module Ceradoc
       # @param paths [Array<String>] root files to track
       # @param sidecar [Sidecar, nil] persistence; defaults to the XDG
       #   cache sidecar
-      def initialize(paths: [], sidecar: Sidecar.default)
+      # @param context [Ceradoc::Context] format registry the nodes parse with
+      def initialize(paths: [], sidecar: Sidecar.default, context: Ceradoc.context)
         @nodes = {}
         @sidecar = sidecar
+        @context = context
         @edges = {} # includer path => [includee paths]
         Array(paths).each { |path| node(path) }
       end
 
       # Build a graph from root files, warming digest levels from the
       # sidecar so a warm rebuild parses only changed files.
-      def self.build(paths, sidecar: Sidecar.default)
-        graph = new(paths: paths, sidecar: sidecar)
+      def self.build(paths, sidecar: Sidecar.default, context: Ceradoc.context)
+        graph = new(paths: paths, sidecar: sidecar, context: context)
         graph.warm
         graph
       end
@@ -147,7 +149,7 @@ module Ceradoc
 
       def load_node(key)
         record = sidecar.record_for(key)
-        FileNode.new(key, id: record && record['id'])
+        FileNode.new(key, id: record && record['id'], context: @context)
       end
 
       def record_edges(node)

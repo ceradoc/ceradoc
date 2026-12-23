@@ -17,8 +17,8 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::FootnoteReference, FootnoteDrop)
-      DropFactory.register(CoreModel::Footnote, FootnoteDrop)
+      FootnoteDrop.for_model CoreModel::FootnoteReference
+      FootnoteDrop.for_model CoreModel::Footnote
     end
   end
 end

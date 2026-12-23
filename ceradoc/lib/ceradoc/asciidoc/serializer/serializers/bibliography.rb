@@ -7,11 +7,14 @@ module Ceradoc
         class Bibliography < Base
           def to_adoc(model, _options = {})
             @model = model
-            adoc = "#{gen_anchor}\n"
-            adoc << '[bibliography]'
+            adoc = +''
+            adoc << "#{gen_anchor}\n" unless gen_anchor.empty?
+            adoc << "[bibliography]\n"
             adoc << "== #{model.title}\n\n"
             model.entries&.each do |entry|
-              adoc << "#{entry.to_adoc}\n"
+              serialized = entry.to_adoc.to_s
+              adoc << serialized
+              adoc << "\n" unless serialized.end_with?("\n")
             end
             adoc
           end

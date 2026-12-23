@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'ceradoc-mirror' if Gem.loaded_specs.key?('ceradoc-mirror')
+require 'ceradoc/mirror'
 require 'json'
 
 # Regression coverage for the AsciiDoc inline passthrough bug
@@ -9,8 +9,7 @@ require 'json'
 # must round-trip through CoreModel into a typed raw_inline node —
 # never a plain text node — so downstream renderers can emit the
 # content verbatim without sniffing.
-RSpec.describe 'AsciiDoc inline passthrough (BUG repro)',
-               if: Gem.loaded_specs.key?('ceradoc-mirror') do
+RSpec.describe 'AsciiDoc inline passthrough (BUG repro)' do
   let(:adoc) do
     'Easy +++<abbr title="What you see is what you mean">WYSIWYM</abbr>+++ semantic.'
   end

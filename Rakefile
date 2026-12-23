@@ -2,20 +2,25 @@
 
 require 'fileutils'
 
-# Monorepo gems listed in dependency order.
-GEMS = %w[ceradoc ceradoc-adoc ceradoc-docx ceradoc-markdown ceradoc-html].freeze
-# Gems with known pre-existing failures (Uniword API incompatibility).
-# Their spec failures won't block CI but are still run individually.
+# Ceradoc ships as one gem. The ceradoc-* directories are not gems any
+# more: they hold the per-format spec suites (their libraries live in
+# ceradoc/lib).
+GEMS = %w[ceradoc].freeze
+SPEC_DIRS = %w[ceradoc ceradoc-adoc ceradoc-docx ceradoc-markdown ceradoc-html ceradoc-mirror].freeze
+# Spec suites with known pre-existing failures (Uniword API incompatibility).
+# Their failures won't block CI but are still run individually.
 KNOWN_FAILING = %w[ceradoc-docx].freeze
 
 def task_name(name) = name.tr('-', '_')
 
 def for_each_gem(&) = GEMS.each { |gem| yield gem, task_name(gem), gem }
 
+def for_each_spec_dir(&) = SPEC_DIRS.each { |dir| yield dir, task_name(dir), dir }
+
 # --- Specs ---
 
 namespace :spec do
-  for_each_gem do |gem_name, task, dir|
+  for_each_spec_dir do |gem_name, task, dir|
     next unless File.directory?("#{dir}/spec")
 
     desc "Run specs for #{gem_name}"
@@ -25,7 +30,7 @@ namespace :spec do
   desc 'Run specs for all gems in the monorepo'
   task :all do
     failures = []
-    for_each_gem do |gem_name, _, dir|
+    for_each_spec_dir do |gem_name, _, dir|
       next unless File.directory?("#{dir}/spec")
 
       puts "\n=== Running specs for #{gem_name} ==="
@@ -64,6 +69,10 @@ namespace :roundtrip do
     task :seal do
       $LOAD_PATH.unshift File.expand_path('roundtrip/lib', __dir__)
       require 'ceradoc/roundtrip'
+      # Sealed vectors are libyaml/Psych-canonical bytes (see
+      # roundtrip/spec/spec_helper.rb): keep the sealer on the standard
+      # adapter so yeptris emitter spelling never enters the seal.
+      Lutaml::Model::Config.yaml_adapter = Lutaml::Yaml::Adapter::StandardAdapter
       Ceradoc::Roundtrip::VectorSealer.seal
     end
 

@@ -9,7 +9,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::Bibliography, BibliographyDrop)
+      BibliographyDrop.for_model CoreModel::Bibliography
     end
   end
 end

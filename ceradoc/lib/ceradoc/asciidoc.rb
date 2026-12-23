@@ -185,11 +185,16 @@ module Ceradoc
   end
 end
 
-# Register the AsciiDoc format with Ceradoc after module is fully defined
-# Use conditional registration to handle load order issues
-Ceradoc.register_format(:asciidoc, Ceradoc::AsciiDoc,
-                        aliases: %w[adoc asciidoc],
-                        extensions: %w[.adoc .asciidoc])
+# Declarative registration read by Ceradoc::Context (see FormatCatalog).
+module Ceradoc
+  module AsciiDoc
+    FORMAT_REGISTRATION = {
+      name: :asciidoc,
+      aliases: %w[adoc asciidoc].freeze,
+      extensions: %w[.adoc .asciidoc].freeze
+    }.freeze
+  end
+end
 
 # Backward-compatibility: Ceradoc::Model is now Ceradoc::AsciiDoc::Model
 # This alias is provided for legacy code that hasn't been updated

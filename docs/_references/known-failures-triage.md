@@ -32,10 +32,10 @@ listing-fence pattern in tutorial code samples.
 
 ## asciidoc-markdown-serialization-spec
 
-`docs/_references/markdown-serialization-spec.adoc` contains AsciiDoc
-bibliography-anchor list lines (`* [[[commonmark,1]]] ...`) whose
-bibliography/list disambiguation is outside the supported AsciiDoc list
-grammar; serialization flattens them into paragraph text.
+Resolved in #585: `docs/_references/markdown-serialization-spec.adoc`
+contains AsciiDoc `[bibliography]` sections with bibliography-anchor list
+lines (`* [[[commonmark,1]]] ...`); the grammar now parses those into
+`Bibliography` / `BibliographyEntry` models and the document round-trips.
 
 ## markdown-mixed-list-tabs
 

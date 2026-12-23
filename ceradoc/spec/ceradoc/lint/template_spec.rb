@@ -124,14 +124,30 @@ RSpec.describe Ceradoc::Lint::Template do
     end
   end
 
-  describe '.register' do
-    it 'adds the bound rule to the given registry' do
-      registry = Ceradoc::Lint::Registry.new
-      rule = described_class.register(:present, registry: registry, id: 'T005', format: :test,
-                                                subjects: :itself.to_proc, present: ->(_) { true },
-                                                message: ->(_) { '' })
+  describe 'declarative rules' do
+    it 'reach a Context registry when the declaring format is registered' do
+      rule = described_class.bind(:present, id: 'T005', format: :probe,
+                                            subjects: :itself.to_proc, present: ->(_) { true },
+                                            message: ->(_) { '' })
+      format_module = Module.new do
+        extend Ceradoc::FormatModule::Interface
 
-      expect(registry.for_format(:test)).to eq([rule])
+        def self.parse_to_core(text)
+          Ceradoc::CoreModel::DocumentElement.new(title: text)
+        end
+
+        def self.serialize(_model, **)
+          ''
+        end
+      end
+      lint_module = Module.new
+      lint_module.const_set(:RULES, [rule].freeze)
+      format_module.const_set(:Lint, lint_module)
+      context = Ceradoc::Context.new
+      context.register_format(:probe, format_module, extensions: ['.probe'])
+
+      expect(context.lint.rule_ids(:probe)).to eq(['T005'])
+      expect(Ceradoc.context.lint.rule_ids(:probe)).to be_empty
     end
   end
 end

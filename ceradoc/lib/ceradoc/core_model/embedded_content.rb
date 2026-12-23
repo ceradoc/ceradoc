@@ -21,7 +21,7 @@ module Ceradoc
       def source_format
         return format unless format.nil? || format.to_s.empty?
 
-        detected = Ceradoc::FormatCatalog.detect_format(source.to_s)
+        detected = Ceradoc.context.detect_format(source.to_s)
         detected || :asciidoc
       end
     end

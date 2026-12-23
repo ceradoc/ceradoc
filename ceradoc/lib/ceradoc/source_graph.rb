@@ -50,8 +50,8 @@ module Ceradoc
     autoload :ModelDigest, "#{__dir__}/source_graph/model_digest"
 
     class << self
-      def build(paths, sidecar: Sidecar.default)
-        Graph.build(paths, sidecar: sidecar)
+      def build(paths, sidecar: Sidecar.default, context: Ceradoc.context)
+        Graph.build(paths, sidecar: sidecar, context: context)
       end
 
       # Stage-boundary content hash of a node's parsed surface model

@@ -3,10 +3,8 @@
 source 'https://rubygems.org'
 
 # Optional feature bundle: frozen native model/presentation integration graph.
+# Ceradoc is one gem; the metanorma stack consumes it directly.
 gem 'ceradoc', path: '../ceradoc'
-gem 'ceradoc-adoc', path: '../ceradoc-adoc'
-gem 'ceradoc-html', path: '../ceradoc-html'
-gem 'ceradoc-markdown', path: '../ceradoc-markdown'
 
 gem 'metanorma', git: 'https://github.com/metanorma/metanorma-standoc.git',
                  ref: '1ec91e6a4a409a088afafc1caf9ef94613d839a4'

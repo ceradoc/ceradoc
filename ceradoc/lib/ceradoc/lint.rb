@@ -5,9 +5,10 @@ module Ceradoc
   #
   # Rules live in the FORMAT gems and check the format-specific model
   # tree — never raw text, never a homogenized CoreModel. Each rule
-  # declares its format and its check; the framework selects rules by
-  # format and runs them against the parsed tree a SourceGraph node
-  # exposes (parsing lazily, only files actually linted).
+  # declares its format and its check; a Context's lint registry holds
+  # the rules of every registered format and the framework selects
+  # rules by format and runs them against the parsed tree a SourceGraph
+  # node exposes (parsing lazily, only files actually linted).
   #
   #   require "ceradoc/asciidoc"          # or any format gem you lint
   #   diagnostics = Ceradoc::Lint.run("doc.adoc")
@@ -16,9 +17,6 @@ module Ceradoc
   # Findings are Diagnostics (#377): identity = namespaced rule code,
   # severity/policy = data layers (Lint::Policy.resolve), channels are
   # generated serializers over the model.
-  #
-  # Format gems must be required (or +format:+ passed) — extension
-  # detection only sees registered formats, like the rest of Ceradoc.
   module Lint
     autoload :Diagnostic, "#{__dir__}/lint/diagnostic"
     autoload :Diagnostics, "#{__dir__}/lint/diagnostics"
@@ -35,10 +33,10 @@ module Ceradoc
     autoload :IncludeRules, "#{__dir__}/lint/include_rules"
 
     class << self
-      # The registry is seeded with the core-side INC family; format
-      # gems add their rules when their lint files load.
+      # The default Context's rule registry: the core INC family plus
+      # the rules every registered format declares in Lint::RULES.
       def registry
-        @registry ||= IncludeRules.register_all(Registry.new)
+        Ceradoc.context.lint
       end
 
       # Lint files (or an existing SourceGraph) with the rules

@@ -43,5 +43,14 @@ module Ceradoc
   end
 end
 
-Ceradoc.register_format(:mirror_yaml, Ceradoc::Mirror::MirrorYamlFormat,
-                        extensions: %w[.mirror.yaml .mirror.yml])
+# Declarative registration read by Ceradoc::Context (see FormatCatalog).
+module Ceradoc
+  module Mirror
+    module MirrorYamlFormat
+      FORMAT_REGISTRATION = {
+        name: :mirror_yaml,
+        extensions: %w[.mirror.yaml .mirror.yml].freeze
+      }.freeze
+    end
+  end
+end

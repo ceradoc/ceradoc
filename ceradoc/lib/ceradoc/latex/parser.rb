@@ -8,9 +8,9 @@ module Ceradoc
     # declared in ceradoc-latex.parg; this class constructs the typed
     # Latex::Model::Document and never emits target formats.
     class Parser
-      GRAMMAR_DIR = File.expand_path('../../../grammar', __dir__)
-      SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-latex.parg')
-      ARTIFACT_PATH = File.join(GRAMMAR_DIR, 'ceradoc-latex.artifact.json')
+      GRAMMAR_DIR = File.expand_path('../../../grammar', __dir__).freeze
+      SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-latex.parg').freeze
+      ARTIFACT_PATH = File.join(GRAMMAR_DIR, 'ceradoc-latex.artifact.json').freeze
 
       Token = Struct.new(:kind, :value)
 

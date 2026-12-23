@@ -55,7 +55,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::DefinitionItem, DefinitionItemDrop)
+      DefinitionItemDrop.for_model CoreModel::DefinitionItem
     end
   end
 end

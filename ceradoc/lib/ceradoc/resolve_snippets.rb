@@ -15,18 +15,21 @@ module Ceradoc
     attr_reader :diagnostics
 
     def self.call(core, base_dir:, resolver: nil, allow_unsafe: false,
-                  max_depth: DEFAULT_MAX_DEPTH, diagnostics: nil)
+                  max_depth: DEFAULT_MAX_DEPTH, diagnostics: nil,
+                  context: Ceradoc.context)
       resolver = IncludeResolver.coerce(resolver, base_dir: base_dir,
                                                   allow_unsafe: allow_unsafe)
       new(resolver: resolver, base_dir: base_dir, max_depth: max_depth,
-          diagnostics: diagnostics).call(core)
+          diagnostics: diagnostics, context: context).call(core)
     end
 
-    def initialize(resolver:, base_dir:, max_depth:, diagnostics:)
+    def initialize(resolver:, base_dir:, max_depth:, diagnostics:,
+                   context: Ceradoc.context)
       @resolver = resolver
       @base_dir = base_dir
       @max_depth = max_depth
       @diagnostics = diagnostics
+      @context = context
     end
 
     def call(core)
@@ -127,13 +130,13 @@ module Ceradoc
     def detected_parse_format(node, target_path)
       format = node.format.to_s
       unless format.empty?
-        normalized = Ceradoc::FormatCatalog.normalize_format(format)
-        return normalized if normalized && Ceradoc::FormatCatalog.get_format(normalized)
+        normalized = @context.normalize_format(format)
+        return normalized if normalized && @context.get_format(normalized)
       end
 
-      detected = Ceradoc::FormatCatalog.detect_format(target_path)
-      return detected if detected && Ceradoc::FormatCatalog.parse_format?(detected) &&
-                         !Ceradoc::FormatCatalog.binary_format?(detected)
+      detected = @context.detect_format(target_path)
+      return detected if detected && @context.parse_format?(detected) &&
+                         !@context.binary_format?(detected)
 
       :asciidoc
     end

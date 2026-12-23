@@ -12,7 +12,17 @@ module Ceradoc
 
       attr_reader :template_dirs, :options
 
+      # Liquid builds its filter strainer as a class carrying instance
+      # variables, which Ruby forbids outside the main Ractor. HTML
+      # rendering is therefore a main-Ractor operation; parsing and
+      # converting between text formats work in any Ractor.
       def initialize(template_dirs: nil, **options)
+        unless Ceradoc::RactorSupport.main_ractor?
+          raise Ceradoc::Error,
+                'HTML rendering uses Liquid, which cannot run in a non-main ' \
+                'Ractor; serialize to HTML from the main Ractor'
+        end
+
         @template_dirs = normalize_dirs(template_dirs)
         @options = options
         @template_cache = {}

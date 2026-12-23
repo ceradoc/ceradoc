@@ -29,7 +29,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::Image, ImageDrop)
+      ImageDrop.for_model CoreModel::Image
     end
   end
 end

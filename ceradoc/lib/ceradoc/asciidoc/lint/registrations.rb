@@ -31,18 +31,18 @@ module Ceradoc
         # its parent.
         HEADING_LEVELS = Ceradoc::Lint::Template.bind(
           :monotonic, id: 'ADOC001', format: :asciidoc,
-                      roots: method(:sections).to_proc,
-                      children: method(:sections).to_proc,
-                      level: method(:level).to_proc,
-                      label: method(:title_text).to_proc
+                      roots: ->(document) { sections(document) },
+                      children: ->(node) { sections(node) },
+                      level: ->(node) { level(node) },
+                      label: ->(node) { title_text(node) }
         )
 
         # ADOC005 — section ids must be unique.
         DUPLICATE_IDS = Ceradoc::Lint::Template.bind(
           :unique, id: 'ADOC005', format: :asciidoc,
-                   roots: method(:sections).to_proc,
-                   children: method(:sections).to_proc,
-                   key: method(:section_id).to_proc,
+                   roots: ->(document) { sections(document) },
+                   children: ->(node) { sections(node) },
+                   key: ->(node) { section_id(node) },
                    message: lambda { |id, count|
                      "duplicate section id #{id.inspect} used #{count} times"
                    }

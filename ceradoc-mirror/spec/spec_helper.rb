@@ -7,7 +7,7 @@ SimpleCov.start do
   minimum_coverage 0
 end
 
-require 'ceradoc-mirror'
+require 'ceradoc/mirror'
 require 'json'
 require 'yaml'
 

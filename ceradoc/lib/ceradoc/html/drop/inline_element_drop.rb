@@ -37,7 +37,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::InlineElement, InlineElementDrop)
+      InlineElementDrop.for_model CoreModel::InlineElement
     end
   end
 end

@@ -44,5 +44,14 @@ module Ceradoc
   end
 end
 
-Ceradoc.register_format(:mirror_json, Ceradoc::Mirror::MirrorJsonFormat,
-                        extensions: %w[.mirror.json])
+# Declarative registration read by Ceradoc::Context (see FormatCatalog).
+module Ceradoc
+  module Mirror
+    module MirrorJsonFormat
+      FORMAT_REGISTRATION = {
+        name: :mirror_json,
+        extensions: %w[.mirror.json].freeze
+      }.freeze
+    end
+  end
+end

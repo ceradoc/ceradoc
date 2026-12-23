@@ -226,8 +226,12 @@ module Ceradoc
   # model autoloads above are registered.
   Markdown.const_get(:Serialization)
 
-  # Register the Markdown format with Ceradoc
-  register_format(:markdown, Markdown,
-                  aliases: %w[md markdown mdown mkd],
-                  extensions: %w[.md .markdown .mdown .mkd])
+  # Declarative registration read by Ceradoc::Context (see FormatCatalog).
+  module Markdown
+    FORMAT_REGISTRATION = {
+      name: :markdown,
+      aliases: %w[md markdown mdown mkd].freeze,
+      extensions: %w[.md .markdown .mdown .mkd].freeze
+    }.freeze
+  end
 end

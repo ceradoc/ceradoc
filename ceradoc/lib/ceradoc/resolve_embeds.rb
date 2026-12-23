@@ -23,18 +23,21 @@ module Ceradoc
     attr_reader :diagnostics
 
     def self.call(core, base_dir:, policy: CoreModel::AdoptionPolicy.new,
-                  resolver: nil, max_depth: DEFAULT_MAX_DEPTH, diagnostics: nil)
+                  resolver: nil, max_depth: DEFAULT_MAX_DEPTH, diagnostics: nil,
+                  context: Ceradoc.context)
       resolver = IncludeResolver.coerce(resolver, base_dir: base_dir, allow_unsafe: false)
       new(resolver: resolver, policy: policy, max_depth: max_depth,
-          base_dir: base_dir, diagnostics: diagnostics).call(core)
+          base_dir: base_dir, diagnostics: diagnostics, context: context).call(core)
     end
 
-    def initialize(resolver:, policy:, max_depth:, base_dir:, diagnostics:)
+    def initialize(resolver:, policy:, max_depth:, base_dir:, diagnostics:,
+                   context: Ceradoc.context)
       @resolver = resolver
       @policy = policy
       @max_depth = max_depth
       @base_dir = base_dir
       @diagnostics = diagnostics
+      @context = context
     end
 
     def call(core)
@@ -143,9 +146,9 @@ module Ceradoc
     end
 
     def format_for(target)
-      detected = FormatCatalog.detect_format(target.to_s)
-      return detected if detected && FormatCatalog.parse_format?(detected) &&
-                         !FormatCatalog.binary_format?(detected)
+      detected = @context.detect_format(target.to_s)
+      return detected if detected && @context.parse_format?(detected) &&
+                         !@context.binary_format?(detected)
 
       :asciidoc
     end

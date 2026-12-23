@@ -71,5 +71,12 @@ module Ceradoc
   end
 end
 
-Ceradoc.register_format(:oscal, Ceradoc::Oscal,
-                        extensions: %w[.oscal .oscal.yaml .oscal.yml .oscal.json .oscal.xml])
+# Declarative registration read by Ceradoc::Context (see FormatCatalog).
+module Ceradoc
+  module Oscal
+    FORMAT_REGISTRATION = {
+      name: :oscal,
+      extensions: %w[.oscal .oscal.yaml .oscal.yml .oscal.json .oscal.xml].freeze
+    }.freeze
+  end
+end

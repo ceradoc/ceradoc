@@ -9,7 +9,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::DefinitionList, DefinitionListDrop)
+      DefinitionListDrop.for_model CoreModel::DefinitionList
     end
   end
 end

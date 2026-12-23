@@ -13,7 +13,7 @@ module Ceradoc
     # Generated classes inherit from the hand-written Ceradoc::Markdown::Base
     # and get their hand-written behavior from Ceradoc::Markdown::Behaviors.
     module Schema
-      SCHEMA_DIR = File.expand_path('../../../schemas', __dir__)
+      SCHEMA_DIR = File.expand_path('../../../schemas', __dir__).freeze
 
       autoload :Definition, 'ceradoc/markdown/schema/definition'
       autoload :Loader, 'ceradoc/markdown/schema/loader'

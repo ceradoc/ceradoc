@@ -72,7 +72,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::Block, BlockDrop)
+      BlockDrop.for_model CoreModel::Block
     end
   end
 end

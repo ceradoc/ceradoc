@@ -14,7 +14,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::ListItem, ListItemDrop)
+      ListItemDrop.for_model CoreModel::ListItem
     end
   end
 end

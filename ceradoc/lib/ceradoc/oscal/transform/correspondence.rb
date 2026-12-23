@@ -9,7 +9,7 @@ module Ceradoc
       # CoreModel class short name -> OSCAL projection hook. Lookup walks
       # the class ancestors, so a subclass entry wins over its parent's.
       module Correspondence
-        TABLE_PATH = File.expand_path('../../../../grammar/ceradoc-oscal.correspondences.yml', __dir__)
+        TABLE_PATH = File.expand_path('../../../../grammar/ceradoc-oscal.correspondences.yml', __dir__).freeze
 
         class << self
           def from_core(klass)

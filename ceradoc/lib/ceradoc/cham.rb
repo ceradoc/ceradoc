@@ -70,6 +70,13 @@ module Ceradoc
   end
 end
 
-Ceradoc.register_format(:cham, Ceradoc::Cham,
-                        aliases: %w[cham],
-                        extensions: %w[.cham .cham.md .cham.adoc])
+# Declarative registration read by Ceradoc::Context (see FormatCatalog).
+module Ceradoc
+  module Cham
+    FORMAT_REGISTRATION = {
+      name: :cham,
+      aliases: %w[cham].freeze,
+      extensions: %w[.cham .cham.md .cham.adoc].freeze
+    }.freeze
+  end
+end

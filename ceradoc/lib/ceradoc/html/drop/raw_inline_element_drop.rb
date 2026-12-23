@@ -13,7 +13,7 @@ module Ceradoc
       # The Liquid template is shared with InlineElementDrop — only the
       # data preparation differs. InlineElementDrop is autoloaded by the
       # Drop namespace shell (drop.rb) and is guaranteed to load before
-      # this class via DropFactory.eager_load! ordering.
+      # this class by the Drop namespace declaration order (DropFactory).
       class RawInlineElementDrop < InlineElementDrop
         def text
           extract_text(@model.content).to_s
@@ -24,7 +24,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::RawInlineElement, RawInlineElementDrop)
+      RawInlineElementDrop.for_model CoreModel::RawInlineElement
     end
   end
 end

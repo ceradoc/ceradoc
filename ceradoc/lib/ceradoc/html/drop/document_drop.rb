@@ -46,7 +46,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::StructuralElement, DocumentDrop)
+      DocumentDrop.for_model CoreModel::StructuralElement
     end
   end
 end

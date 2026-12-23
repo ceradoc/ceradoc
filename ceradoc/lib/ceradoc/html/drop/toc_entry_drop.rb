@@ -26,7 +26,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::TocEntry, TocEntryDrop)
+      TocEntryDrop.for_model CoreModel::TocEntry
     end
   end
 end
