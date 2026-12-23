@@ -159,6 +159,7 @@ module Ceradoc
     class CrossReferenceElement < InlineElement
       prepend Ceradoc::CoreModel::EdgeCarrier
       attribute :edges, Reference::Edge, collection: true
+      attribute :reference_args, ReferenceArg, collection: true
 
       def self.format_type
         'xref'
@@ -168,9 +169,11 @@ module Ceradoc
         :xref
       end
 
-      # The navigation Edge this reference declares. Bare targets are
+      # The Edge this reference declares. Bare targets are
       # document-internal anchors (AsciiDoc xref semantics); only an
       # explicit "document#fragment" shape or a URL leaves the document.
+      # Named reference arguments (`clause=3.1`) make it a citation edge
+      # whose clause locator is carried on Address#fragment.
       def derive_edge
         return if target.nil? || target.empty?
 
@@ -179,12 +182,30 @@ module Ceradoc
         )
         return if address.nil?
 
+        args = Array(reference_args)
+        if args.empty?
+          return Ceradoc::Reference::Edge.build(
+            kind: :navigation,
+            address: address,
+            source_id: id,
+            label: content
+          )
+        end
+
+        address.fragment = locator_from(args)
         Ceradoc::Reference::Edge.build(
-          kind: :navigation,
+          kind: :citation,
           address: address,
           source_id: id,
           label: content
         )
+      end
+
+      private
+
+      def locator_from(args)
+        clause = args.find { |arg| arg.name == 'clause' }
+        (clause || args.first).value
       end
     end
 

@@ -68,6 +68,11 @@ module Ceradoc
         resync_edge
       end
 
+      def reference_args=(value)
+        super
+        resync_edge
+      end
+
       def id=(value)
         super
         resync_edge

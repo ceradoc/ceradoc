@@ -53,6 +53,7 @@ module Ceradoc
     autoload :Image, "#{__dir__}/core_model/image"
     autoload :Term, "#{__dir__}/core_model/term"
     autoload :ElementAttribute, "#{__dir__}/core_model/element_attribute"
+    autoload :ReferenceArg, "#{__dir__}/core_model/reference_arg"
     autoload :Metadata, "#{__dir__}/core_model/metadata"
     autoload :MetadataEntry, "#{__dir__}/core_model/metadata"
 

@@ -322,6 +322,24 @@ fn ruby_adoc_from_core(core_json: String) -> Result<String, Error> {
     .map_err(runtime_error)
 }
 
+fn ruby_needs_provides(core_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let core: Value = serde_json::from_str(&core_json)
+            .map_err(|e| format!("core json: {e}"))?;
+        json_text(&ceradoc::needs_provides::needs_provides(&core))
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_node_needs_provides(node_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let node: Value = serde_json::from_str(&node_json)
+            .map_err(|e| format!("node json: {e}"))?;
+        json_text(&ceradoc::needs_provides::node_needs_provides(&node))
+    })
+    .map_err(runtime_error)
+}
+
 #[magnus::init]
 fn init(ruby: &Ruby) -> Result<(), Error> {
     unsafe { rb_ext_ractor_safe(true) };
@@ -378,5 +396,10 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
     module.define_module_function("md_from_core", function!(ruby_md_from_core, 1))?;
     module.define_module_function("adoc_to_core", function!(ruby_adoc_to_core, 1))?;
     module.define_module_function("adoc_from_core", function!(ruby_adoc_from_core, 1))?;
+    module.define_module_function("needs_provides", function!(ruby_needs_provides, 1))?;
+    module.define_module_function(
+        "node_needs_provides",
+        function!(ruby_node_needs_provides, 1),
+    )?;
     Ok(())
 }

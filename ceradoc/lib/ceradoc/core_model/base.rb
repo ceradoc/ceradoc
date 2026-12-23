@@ -234,6 +234,17 @@ module Ceradoc
         visitor.visit(self)
       end
 
+      # What this node references (anchors + bib citations), aggregated
+      # over its subtree.
+      def needs
+        Reference::NeedsProvides.node_needs(self)
+      end
+
+      # What this node anchors.
+      def provides
+        Reference::NeedsProvides.node_provides(self)
+      end
+
       # True when this node counts as "real body content" for the
       # purposes of empty-document detection and similar structural
       # queries. Default is true; metadata and ephemeral nodes
