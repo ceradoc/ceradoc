@@ -34,7 +34,12 @@ RSpec.describe 'Markdown ruby-vs-native block-engine differential' do
   )
 
   before do
-    skip 'parsanol native extension not available' unless Parsanol::Native.available?
+    # The block grammar uses dynamic atoms, which the native C extension
+    # dispatches through register_callback; the FFI tier has no callback
+    # bridge (parsanol/parsanol-ruby#701), so skip when the extension did
+    # not load (e.g. Ruby 4.1 with a preview-ABI platform binary).
+    skip 'parsanol native extension not loaded' unless
+      Parsanol::Native::Parser.extension_loaded?
   end
 
   corpus.each do |name, input|
