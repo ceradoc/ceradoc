@@ -75,6 +75,25 @@ GIT
       lutaml-lml (>= 0.3.8)
 
 GIT
+  remote: https://github.com/metanorma/metanorma-plugin-lutaml.git
+  revision: d2dc37982c977f595ccf526e3c7847a64f556dad
+  ref: d2dc37982c977f595ccf526e3c7847a64f556dad
+  specs:
+    metanorma-plugin-lutaml (0.7.116)
+      asciidoctor
+      ceradoc (~> 3.0.1)
+      ea (~> 0.6.190)
+      expressir (~> 2.5.17)
+      liquid (~> 5.14)
+      lutaml (~> 0.12.0)
+      lutaml-graphviz
+      lutaml-jsonschema (~> 0.1, >= 0.1.29)
+      lutaml-uml (~> 1.0, >= 1.0.4)
+      metanorma (~> 3.5.54)
+      moxml (~> 0.6.55)
+      ogc-gml (~> 1.1)
+
+GIT
   remote: https://github.com/metanorma/metanorma-standoc.git
   revision: 1ec91e6a4a409a088afafc1caf9ef94613d839a4
   ref: 1ec91e6a4a409a088afafc1caf9ef94613d839a4
@@ -223,16 +242,6 @@ GEM
       thor (~> 1.4)
       unicode-name
       yeptris (~> 0.6.114)
-    ceradoc-adoc (2.0.57)
-      ceradoc (~> 3.0)
-      lutaml (~> 0.12.5)
-      parsanol (~> 1.7)
-    ceradoc-html (1.1.35)
-      ceradoc (~> 3.0)
-      ceradoc-adoc (~> 2.0)
-      leptris (~> 1.10.1)
-      marcel (~> 2.1.0)
-      plurimath (~> 0.12)
     cnccs (0.1.6)
     concurrent-ruby (1.3.8)
     connection_pool (3.0.3)
@@ -640,21 +649,6 @@ GEM
       liquid (~> 5.14)
       metanorma (~> 3.5.54)
       pubid (~> 2.0)
-    metanorma-plugin-lutaml (0.7.116)
-      asciidoctor
-      ceradoc (~> 3.0.1)
-      ceradoc-adoc (~> 2.0.38)
-      ceradoc-html (~> 1.1.24)
-      ea (~> 0.6.190)
-      expressir (~> 2.5.17)
-      liquid (~> 5.14)
-      lutaml (~> 0.12.0)
-      lutaml-graphviz
-      lutaml-jsonschema (~> 0.1, >= 0.1.29)
-      lutaml-uml (~> 1.0, >= 1.0.4)
-      metanorma (~> 3.5.54)
-      moxml (~> 0.6.55)
-      ogc-gml (~> 1.1)
     metanorma-plugin-plantuml (1.0.17)
       asciidoctor
     metanorma-utils (2.0.18)
@@ -1111,6 +1105,7 @@ DEPENDENCIES
   metanorma-document!
   metanorma-iso!
   metanorma-ladl!
+  metanorma-plugin-lutaml!
   metanorma-taste!
   mml (= 2.4.13)
   parsanol (= 1.8.20.6)
@@ -1142,8 +1137,6 @@ CHECKSUMS
   cabriolet (0.3.9-x86_64-linux) sha256=8d448dfb900986ded97a4d98eb8f87e749f6583ca75ca2b23a3f458595c26b31
   canon (0.3.137) sha256=924bccf3cd59ecd1fbbd7030f26adcfde57f410d0a7747cd0dc13409aa493a4c
   ceradoc (3.0.19)
-  ceradoc-adoc (2.0.57) sha256=f149b1cafd323cf8281c2907c33d285cf5ef0a9335abfd85422d6ed58716723a
-  ceradoc-html (1.1.35) sha256=226de12c7527a88c85b75f572f1bf0b85a893b3080a80ff07b67c3662043aa76
   cnccs (0.1.6) sha256=01f47296fb351db9f7b66c330eede6336c5a0a895316ff2153b64c24d2e91344
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
@@ -1242,7 +1235,7 @@ CHECKSUMS
   metanorma-ladl (0.1.0)
   metanorma-mirror (1.0.3) sha256=388c7582b9044e534217f0cf60295891dc07bc394328906277f7373dee3a95ef
   metanorma-plugin-glossarist (0.5.15) sha256=27339367ec93a10d9c9d0bf3a5ba1d2931bd19e2ea78feb620a004c10978b32b
-  metanorma-plugin-lutaml (0.7.116) sha256=8e441f17d854fb2c68f2e5dcf6c641bd8945f15e8c88779be4b18cbaa2f59d2e
+  metanorma-plugin-lutaml (0.7.116)
   metanorma-plugin-plantuml (1.0.17) sha256=932a2d96efd9b993c8d87de3d7d49d017e3f79056962a4d54d88abd5373c38a6
   metanorma-taste (1.1.44)
   metanorma-utils (2.0.18) sha256=30c9903fb7bf6bc4d8a890543b009bef0ff66555f6215d14d317d2a87d92b1fa
