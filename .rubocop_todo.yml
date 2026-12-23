@@ -235,6 +235,10 @@ Metrics/PerceivedComplexity:
 Naming/FileName:
   Exclude:
     - 'Rakefile.rb'
+    - 'ceradoc-adoc/lib/ceradoc-adoc.rb'
+    - 'ceradoc-docx/lib/ceradoc-docx.rb'
+    - 'ceradoc-html/lib/ceradoc-html.rb'
+    - 'ceradoc-markdown/lib/ceradoc-markdown.rb'
     - 'ceradoc-mirror/lib/ceradoc-mirror.rb'
 
 # Offense count: 2
