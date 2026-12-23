@@ -67,7 +67,7 @@ RSpec.describe 'CoreModel needs/provides interface (#590)' do
     doc = Ceradoc::AsciiDoc.parse(source)
     core = Ceradoc::AsciiDoc::MetanormaInput.transform(doc)
     bib = core.children.first.children.first.children
-                .grep(Ceradoc::CoreModel::CrossReferenceElement).last
+              .grep(Ceradoc::CoreModel::CrossReferenceElement).last
 
     expect(bib.content).to be_nil
     expect(bib.reference_args.map { |arg| [arg.name, arg.value] }).to eq([%w[clause 123]])
