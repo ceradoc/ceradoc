@@ -63,6 +63,18 @@ RSpec.describe 'CoreModel needs/provides interface (#590)' do
     expect(text).to include('<<bib,clause=123>>')
   end
 
+  it 'keeps structured args through the AsciiDoc semantic adapter' do
+    doc = Ceradoc::AsciiDoc.parse(source)
+    core = Ceradoc::AsciiDoc::MetanormaInput.transform(doc)
+    bib = core.children.first.children.first.children
+                .grep(Ceradoc::CoreModel::CrossReferenceElement).last
+
+    expect(bib.content).to be_nil
+    expect(bib.reference_args.map { |arg| [arg.name, arg.value] }).to eq([%w[clause 123]])
+    expect(bib.edge.kind).to eq('citation')
+    expect(bib.edge.address.fragment).to eq('123')
+  end
+
   it 'derives edges and needs for Markdown internal xrefs' do
     model = Ceradoc::Markdown.parse("[see anchor](#anchor)\n")
     core = Ceradoc::Markdown::MetanormaInput.transform(model)
