@@ -24,9 +24,7 @@ module Ceradoc
           attr_reader :model
 
           def gen_anchor
-            return '' unless @model.anchor
-
-            @model.anchor.to_adoc
+            @model.anchor.to_s
           end
         end
       end

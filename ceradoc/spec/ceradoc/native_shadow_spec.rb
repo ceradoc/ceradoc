@@ -75,7 +75,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
       '../../../roundtrip/vectors/asciidoc/hub', __dir__
     )
     files = vector_files(hub_root)
-    expect(files.size).to eq(109)
+    expect(files.size).to eq(113)
 
     with_engine(artifact) do |engine|
       mismatches = files.filter_map do |json_path|
@@ -92,7 +92,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
   it 'round-trips AsciiDoc text through the Rust FromCoreModel + serializer' do
     hub_root = File.expand_path('../../../roundtrip/vectors/asciidoc/hub', __dir__)
     files = vector_files(hub_root)
-    expect(files.size).to eq(109)
+    expect(files.size).to eq(113)
 
     with_engine(artifact) do |engine|
       failures = files.filter_map do |json_path|
@@ -232,7 +232,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
 
     it 'matches the sealed Markdown format-model vectors' do
       files = vector_files(md_root)
-      expect(files.size).to eq(239)
+      expect(files.size).to eq(249)
 
       mismatches = files.filter_map do |json_path|
         input = File.read(json_path.sub(/\.json\z/, '.input'))
