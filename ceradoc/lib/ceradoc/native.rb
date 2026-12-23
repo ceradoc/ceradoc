@@ -285,6 +285,16 @@ module Ceradoc
     end
 
     class << self
+      # Load the extension on the main Ractor at require time so worker
+      # Ractors find the shareable extension module without issuing a
+      # require themselves (unavailable off the main Ractor on Ruby 3.3).
+      def preload
+        extension if RactorSupport.main_ractor?
+        nil
+      rescue StandardError
+        nil
+      end
+
       # The extension is resolved per Ractor: the magnus module is
       # shareable, a Fiddle Ffi handle is not.
       def extension
@@ -447,7 +457,15 @@ module Ceradoc
       #    (lib/ceradoc/<ruby>/ceradoc_native.*);
       # 2. the `rake compile` output (lib/ceradoc/ceradoc_native.*);
       # 3. the legacy in-tree install path (lib/ceradoc/native/).
+      # Load the magnus extension from the main Ractor. On Ruby 3.3
+      # RubyGems' Kernel#require cannot run off the main Ractor
+      # (RUBYGEMS_ACTIVATION_MONITOR is not shareable); once the
+      # extension is loaded its module is a shareable global, so a
+      # worker Ractor only needs to find the constant.
       def load_magnus
+        return ::CeradocNative if defined?(::CeradocNative)
+        return nil unless RactorSupport.main_ractor?
+
         ruby_version = RUBY_VERSION.split('.').take(2).join('.')
         ["ceradoc/#{ruby_version}/ceradoc_native",
          'ceradoc/ceradoc_native',
@@ -461,6 +479,7 @@ module Ceradoc
       end
 
       def load_ffi
+        require 'fiddle' unless defined?(::Fiddle)
         Ffi.new
       rescue LoadError
         nil
