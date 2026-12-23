@@ -13,7 +13,7 @@ name = "ceradoc_native"
 crate-type = ["cdylib"]
 
 [dependencies]
-ceradoc = { git = "https://github.com/ceradoc/ceradoc-rs", rev = "b42a62c692564ddbe080580780ff631183958878" }
+ceradoc = { git = "https://github.com/ceradoc/ceradoc-rs", rev = "a1667a34b1e44392f05028cfc05339edc04e23ad" }
 magnus = "0.9"
 rb-sys = { version = "0.9", features = ["global-allocator"] }
 serde_json = "1.0"
