@@ -1,127 +1,51 @@
 # frozen_string_literal: true
 
 module Ceradoc
-  # Format registry, detection, and capability introspection. Single
-  # source of truth for "what formats exist and what can they do?",
-  # extracted from the top-level Ceradoc façade. Public API on
-  # +Ceradoc+ delegates here.
+  # The static catalog of built-in formats: which module implements each
+  # format and how to load it. This table is read-only and shared by
+  # every Ractor. Operating state — which formats are registered, with
+  # what options — lives in a {Context}; nothing here is mutated at load
+  # time. Format modules declare their registration data in a frozen
+  # FORMAT_REGISTRATION constant.
   module FormatCatalog
+    # Built-in format name → autoload chain under Ceradoc.
+    FORMAT_LOADERS = {
+      asciidoc: %i[AsciiDoc].freeze,
+      markdown: %i[Markdown].freeze,
+      cham: %i[Cham].freeze,
+      latex: %i[Latex].freeze,
+      html: %i[Html].freeze,
+      htm: %i[Html].freeze,
+      docx: %i[Docx].freeze,
+      oscal: %i[Oscal].freeze,
+      mirror_json: %i[Mirror MirrorJsonFormat].freeze,
+      mirror_yaml: %i[Mirror MirrorYamlFormat].freeze
+    }.freeze
+
     class << self
-      def registry
-        @registry ||= Registry.new
+      # Load every built-in format into +context+.
+      def load_builtin_formats(context)
+        FORMAT_LOADERS.each_key { |format_name| load_format(format_name, context) }
+        context
       end
 
-      def register_format(format_name, format_module, **options)
-        format_module.extend(FormatModule::Interface) unless format_module.is_a?(FormatModule::Interface)
-        registry.register(format_name, format_module, options)
-        FormatModule.validate!(format_module, format_name)
-      end
-
-      def get_format(format_name)
-        registry.get(format_name) || lazy_load_format(format_name)
-      end
-
-      # Load a format module lazily on first lookup when the user only
-      # required "ceradoc" (autoload targets in ceradoc.rb).
-      FORMAT_LOADERS = {
-        asciidoc: %i[AsciiDoc],
-        markdown: %i[Markdown],
-        cham: %i[Cham],
-        latex: %i[Latex],
-        html: %i[Html],
-        htm: %i[Html],
-        docx: %i[Docx],
-        oscal: %i[Oscal],
-        mirror_json: %i[Mirror MirrorJsonFormat],
-        mirror_yaml: %i[Mirror MirrorYamlFormat]
-      }.freeze
-
-      def lazy_load_format(format_name)
+      # Load a built-in format module and register it into +context+
+      # from its FORMAT_REGISTRATION declaration.
+      #
+      # @return [Module, nil] the format module, nil when +format_name+
+      #   is not built in or its module cannot load
+      def load_format(format_name, context)
         return nil if format_name.nil? || format_name.to_s.empty?
 
         loader = FORMAT_LOADERS[format_name.to_sym]
         return nil unless loader
 
-        begin
-          loader.reduce(Ceradoc) { |mod, const| mod.const_get(const) }
-        rescue NameError, LoadError
-          return nil
-        end
-
-        registry.get(format_name)
-      end
-
-      def registered_formats
-        registry.list
-      end
-
-      def detect_format(filename)
-        FORMAT_LOADERS.each_key { |format_name| lazy_load_format(format_name) }
-        detect_registered_format(filename)
-      end
-
-      def detect_registered_format(filename)
-        downcase_name = filename.to_s.downcase
-        best = nil
-        best_length = -1
-        registry.each_key do |name|
-          opts = registry.options_for(name)
-          extensions = opts[:extensions] || []
-          extensions.each do |ext|
-            suffix = ext.to_s.downcase
-            next unless downcase_name.end_with?(suffix)
-            next unless suffix.length > best_length
-
-            best = name
-            best_length = suffix.length
-          end
-        end
-        best
-      end
-
-      def binary_format?(format)
-        opts = registry.options_for(format)
-        opts&.fetch(:binary, false) == true
-      end
-
-      def normalize_format(name)
-        return nil unless name
-
-        key = name.to_s.downcase
-        registry.each_key do |fmt_name|
-          opts = registry.options_for(fmt_name)
-          return fmt_name if opts[:aliases]&.include?(key)
-        end
-        key.to_sym
-      end
-
-      def serialize_format?(format)
-        mod = get_format(format)
-        return false unless mod
-
-        mod.serialize?
-      end
-
-      def parse_format?(format)
-        mod = get_format(format)
-        return false unless mod
-
-        mod.public_methods.include?(:parse_to_core) || mod.public_methods.include?(:parse)
-      end
-
-      def capabilities
-        registered_formats.each_with_object({}) do |name, caps|
-          caps[name] = {
-            parse: parse_format?(name),
-            serialize: serialize_format?(name)
-          }
-        end
-      end
-
-      def resolve_output_format(output_file, default: :html)
-        return default unless output_file
-
-        detect_format(output_file) || default
+        format_module = loader.reduce(Ceradoc) { |mod, const| mod.const_get(const) }
+        registration = format_module.const_get(:FORMAT_REGISTRATION)
+        context.register_format(registration[:name], format_module, **registration.except(:name))
+        format_module
+      rescue NameError, LoadError
+        nil
       end
     end
   end

@@ -499,13 +499,6 @@ jobs:
       - name: Collect source gem into pkg/
         run: cp ceradoc/pkg/*.gem pkg/
 
-      - name: Package deprecated shim gems
-        run: |
-          for gem in ceradoc-adoc ceradoc-docx ceradoc-html ceradoc-markdown ceradoc-mirror; do
-            (cd "$gem" && gem build "$gem.gemspec")
-            mv "$gem"/"$gem"-*.gem pkg/
-          done
-
       - name: List built gems
         run: ls -la pkg/
 

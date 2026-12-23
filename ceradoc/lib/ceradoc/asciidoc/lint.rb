@@ -3,9 +3,9 @@
 module Ceradoc
   module AsciiDoc
     # AsciiDoc lint rules (#165). Each rule checks the AsciiDoc model
-    # tree in a model-driven way — no text scanning. Rules self-register
-    # into Ceradoc::Lint.registry when this file is loaded; adding a
-    # rule is adding one file under lint/ plus its autoload here.
+    # tree in a model-driven way — no text scanning. RULES is a
+    # declaration a Context's lint registry picks up; adding a rule is
+    # adding one file under lint/ plus its autoload here.
     #
     # NOTE: a "list starts deeper than level 1" rule is structurally
     # unobservable here — the parser canonicalizes depth markers
@@ -19,8 +19,6 @@ module Ceradoc
 
       RULES = [DocumentTitle, EmptySection,
                *Registrations::RULES].freeze
-
-      RULES.each { |rule| Ceradoc::Lint.registry.register(rule) }
     end
   end
 end

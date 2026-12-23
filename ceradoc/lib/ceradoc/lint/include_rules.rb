@@ -56,14 +56,6 @@ module Ceradoc
             severity: severity
           )
         end
-
-        # Register the family with the lint registry. Called when the
-        # registry is first created so the INC codes are discoverable
-        # through +Ceradoc::Lint.registry+ without resolving anything.
-        def register_all(registry)
-          RULES.each { |rule| registry.register(rule) }
-          registry
-        end
       end
     end
   end

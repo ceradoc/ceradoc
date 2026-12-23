@@ -6,6 +6,23 @@ module Ceradoc
   module Html
     module Drop
       class Base < Liquid::Drop
+        # Drop classes with no model binding (Base itself).
+        NO_MODELS = [].freeze
+        private_constant :NO_MODELS
+
+        class << self
+          # Declare the CoreModel class(es) this drop presents. DropFactory
+          # derives the model → drop table from these declarations.
+          def for_model(*model_classes)
+            @model_classes = (@model_classes || NO_MODELS) + model_classes
+            @model_classes.freeze
+          end
+
+          def model_classes
+            @model_classes || NO_MODELS
+          end
+        end
+
         attr_reader :model
 
         def initialize(model)

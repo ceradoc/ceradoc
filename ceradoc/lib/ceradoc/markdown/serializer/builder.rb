@@ -24,7 +24,7 @@ module Ceradoc
         end
 
         Config::ATTRIBUTES.each do |attr|
-          define_method("#{attr}=") do |value|
+          RactorSupport.define_shareable_method(self, "#{attr}=") do |value|
             @overrides[attr] = value
           end
         end

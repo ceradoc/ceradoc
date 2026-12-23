@@ -61,6 +61,3 @@ module Ceradoc
     end
   end
 end
-
-# Register filters with Liquid
-Liquid::Environment.default.register_filter(Ceradoc::Html::TemplateFilters)

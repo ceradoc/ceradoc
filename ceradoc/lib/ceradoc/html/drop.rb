@@ -3,9 +3,9 @@
 # Drop namespace — Liquid drop layer for template rendering.
 #
 # Each drop class is autoloaded from its own file (one class per file,
-# mirroring the mirror/ReverseBuilder pattern). Eager loading is delegated
-# to DropFactory.eager_load!, which triggers each autoload in dependency
-# order so drops self-register with DropFactory at load time.
+# mirroring the mirror/ReverseBuilder pattern). Drops declare the model
+# class they present with `for_model`; DropFactory derives the model →
+# drop table from those declarations when it is first used.
 module Ceradoc
   module Html
     module Drop
@@ -35,6 +35,3 @@ module Ceradoc
     end
   end
 end
-
-# Trigger eager load so every drop class body evaluates and self-registers.
-Ceradoc::Html::Drop::DropFactory.eager_load!

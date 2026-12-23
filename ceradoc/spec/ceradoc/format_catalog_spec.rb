@@ -3,68 +3,50 @@
 require 'spec_helper'
 require 'ceradoc'
 
+# FormatCatalog is the static, read-only table of built-in formats; the
+# registry operations (get_format, detect_format, ...) live on
+# Ceradoc::Context and are covered in context_spec.rb.
 RSpec.describe Ceradoc::FormatCatalog do
-  describe '.register_format / .get_format / .registered_formats' do
-    it 'maintains the format registry' do
-      expect(described_class.registered_formats).to include(:asciidoc)
-      expect(described_class.get_format(:asciidoc)).to be(Ceradoc::AsciiDoc)
+  describe '.load_format' do
+    it 'registers a built-in format into the given context from its declaration' do
+      context = Ceradoc::Context.new
+
+      expect(described_class.load_format(:latex, context)).to be(Ceradoc::Latex)
+      expect(context.registry.options_for(:latex)[:extensions]).to include('.tex')
+    end
+
+    it 'returns nil for unknown, nil or empty format names' do
+      context = Ceradoc::Context.new
+
+      expect(described_class.load_format(:nonexistent_format_xyz, context)).to be_nil
+      expect(described_class.load_format(nil, context)).to be_nil
+      expect(described_class.load_format('', context)).to be_nil
+    end
+
+    it 'registers the format under its declared name, not the loader key' do
+      context = Ceradoc::Context.new
+      described_class.load_format(:htm, context)
+
+      expect(context.registry.registered?(:html)).to be(true)
+      expect(context.registry.registered?(:htm)).to be(false)
+      expect(context.get_format(:htm)).to be(Ceradoc::Html)
     end
   end
 
-  describe '.detect_format' do
-    it 'maps file extensions to format symbols' do
-      expect(described_class.detect_format('foo.adoc')).to eq(:asciidoc)
-    end
+  describe '.load_builtin_formats' do
+    it 'registers every built-in format whose module loads' do
+      context = Ceradoc::Context.new
+      described_class.load_builtin_formats(context)
 
-    it 'returns nil for unknown extensions' do
-      expect(described_class.detect_format('foo.unknown')).to be_nil
-    end
-  end
-
-  describe '.binary_format?' do
-    it 'returns false for text formats' do
-      expect(described_class.binary_format?(:asciidoc)).to be(false)
+      expect(context.registered_formats).to include(:asciidoc, :markdown, :html, :cham, :latex)
     end
   end
 
-  describe '.capabilities' do
-    it 'lists parse/serialize flags per format' do
-      caps = described_class.capabilities
-      expect(caps[:asciidoc]).to include(parse: true, serialize: true)
-    end
-  end
-
-  describe '.resolve_output_format' do
-    it 'returns the detected format' do
-      expect(described_class.resolve_output_format('out.html')).to eq(:html)
-    end
-
-    it 'returns the default when detection fails' do
-      expect(described_class.resolve_output_format(nil, default: :html)).to eq(:html)
-    end
-  end
-
-  describe '.lazy_load_format / .get_format (TODO 30)' do
-    # When the user requires only `ceradoc` (not `ceradoc/asciidoc`),
-    # the format gem may be in the bundle but not yet loaded. The
-    # registry miss triggers a `require "ceradoc/<format>"` retry so
-    # users don't need to know the require path of every format gem
-    # they depend on.
-    it 'returns nil for an unresolvable format name' do
-      expect(described_class.lazy_load_format(:nonexistent_format_xyz)).to be_nil
-    end
-
-    it 'returns nil for nil or empty format names' do
-      expect(described_class.lazy_load_format(nil)).to be_nil
-      expect(described_class.lazy_load_format('')).to be_nil
-    end
-
-    it 'loads a registered format gem on first lookup' do
-      # ceradoc-adoc is required by spec_helper, so :asciidoc is already
-      # registered. We verify the lazy-load path doesn't break the
-      # happy case — calling get_format on an already-loaded format
-      # returns it without re-requiring.
-      expect(described_class.get_format(:asciidoc)).to be(Ceradoc::AsciiDoc)
+  describe 'FORMAT_LOADERS' do
+    it 'is a frozen table of loader chains' do
+      expect(described_class::FORMAT_LOADERS).to be_frozen
+      expect(described_class::FORMAT_LOADERS[:asciidoc]).to eq(%i[AsciiDoc])
+      expect(described_class::FORMAT_LOADERS[:mirror_json]).to be_frozen
     end
   end
 end

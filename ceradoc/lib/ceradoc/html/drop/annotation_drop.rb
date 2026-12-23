@@ -25,7 +25,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::AnnotationBlock, AnnotationDrop)
+      AnnotationDrop.for_model CoreModel::AnnotationBlock
     end
   end
 end

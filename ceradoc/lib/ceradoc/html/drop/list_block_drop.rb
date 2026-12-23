@@ -13,7 +13,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::ListBlock, ListBlockDrop)
+      ListBlockDrop.for_model CoreModel::ListBlock
     end
   end
 end

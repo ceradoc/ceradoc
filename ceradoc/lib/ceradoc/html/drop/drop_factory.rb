@@ -3,59 +3,54 @@
 module Ceradoc
   module Html
     module Drop
+      # Creates drops for CoreModel objects. The model → drop binding is
+      # derived from each drop class's {Base.for_model} declaration —
+      # read-only class data shared by every Ractor — and the derived
+      # table is cached per Ractor. Nothing is registered at load time.
       module DropFactory
-        @registry = []
-
-        def self.register(model_class, drop_class)
-          @registry << [model_class, drop_class]
-          sort_registry!
-        end
-
-        def self.create(obj)
-          return nil if obj.nil?
-          return obj.map { |o| create(o) } if obj.is_a?(Array)
-          return Escape.escape_html(obj) if obj.is_a?(String)
-          return obj.to_s if obj.is_a?(Numeric) || obj.is_a?(TrueClass) || obj.is_a?(FalseClass)
-
-          pair = lookup_pair(obj)
-          return pair.last.new(obj) if pair
-
-          Escape.escape_html(obj.to_s)
-        end
-
-        def self.drop_class_for(model)
-          pair = lookup_pair(model)
-          pair&.last
-        end
-
-        def self.template_type_for(model)
-          drop = drop_class_for(model)
-          drop&.new(model)&.template_type
-        end
-
-        # Walk the Drop namespace and trigger each declared autoload so the
-        # drop class body evaluates and self-registers. Called eagerly from
-        # drop.rb after autoloads are declared.
-        EAGER_LOAD_ORDER = %i[Base DropFactory AnnotationDrop BlockDrop ListBlockDrop ListItemDrop
+        # Drop autoloads in dependency order (bases before subclasses).
+        EAGER_LOAD_ORDER = %i[Base AnnotationDrop BlockDrop ListBlockDrop ListItemDrop
                               TableDrop TableRowDrop TableCellDrop ImageDrop InlineElementDrop RawInlineElementDrop
                               BibliographyEntryDrop BibliographyDrop TocEntryDrop TocDrop DefinitionItemDrop
                               DefinitionListDrop TermDrop FootnoteDrop TextContentDrop DocumentDrop].freeze
         private_constant :EAGER_LOAD_ORDER
 
-        def self.eager_load!
-          EAGER_LOAD_ORDER.each { |sym| Drop.const_get(sym) }
-          true
-        end
-
         class << self
-          private
+          def create(obj)
+            return nil if obj.nil?
+            return obj.map { |o| create(o) } if obj.is_a?(Array)
+            return Escape.escape_html(obj) if obj.is_a?(String)
+            return obj.to_s if obj.is_a?(Numeric) || obj.is_a?(TrueClass) || obj.is_a?(FalseClass)
 
-          def lookup_pair(obj)
-            @registry.find { |klass, _drop_class| obj.is_a?(klass) }
+            pair = lookup_pair(obj)
+            return pair.last.new(obj) if pair
+
+            Escape.escape_html(obj.to_s)
           end
 
-          def sort_registry!
-            @registry.sort_by! { |klass, _| -klass.ancestors.length }
+          def drop_class_for(model)
+            lookup_pair(model)&.last
+          end
+
+          def template_type_for(model)
+            drop_class_for(model)&.new(model)&.template_type
+          end
+
+          private
+
+          # [model class, drop class] pairs, most specific model first.
+          def registry
+            RactorSupport.fetch(:html_drop_registry) do
+              pairs = EAGER_LOAD_ORDER.flat_map do |sym|
+                drop_class = Drop.const_get(sym)
+                drop_class.model_classes.map { |model_class| [model_class, drop_class] }
+              end
+              pairs.sort_by { |klass, _| -klass.ancestors.length }
+            end
+          end
+
+          def lookup_pair(obj)
+            registry.find { |klass, _drop_class| obj.is_a?(klass) }
           end
         end
       end

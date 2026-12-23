@@ -5,8 +5,8 @@ require 'ceradoc'
 require 'ceradoc/asciidoc'
 require 'ceradoc/html'
 require 'ceradoc/markdown'
-require 'ceradoc/docx' if Gem.loaded_specs.key?('ceradoc-docx')
-require 'ceradoc/mirror' if Gem.loaded_specs.key?('ceradoc-mirror')
+require 'ceradoc/docx'
+require 'ceradoc/mirror'
 
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure

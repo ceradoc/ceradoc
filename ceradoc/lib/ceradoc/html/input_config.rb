@@ -47,7 +47,7 @@ module Ceradoc
         attr_accessor option
 
         original_reader = instance_method(option)
-        define_method(option) do
+        RactorSupport.define_shareable_method(self, option) do
           @inline_options[option] || original_reader.bind_call(self)
         end
       end

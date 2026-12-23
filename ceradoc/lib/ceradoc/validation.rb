@@ -666,21 +666,20 @@ module Ceradoc
         default_schema.validate(document)
       end
 
-      # Get the default validation schema
+      # Get the default validation schema of the default Context
       #
       # @return [Schema]
       def default_schema
-        @default_schema ||= Schema.define do
-          optional :id, type: String
-          optional :title, type: String
-        end
+        Ceradoc.context.validation_schema
       end
 
-      # Set the default validation schema
+      # Set the default validation schema of the default Context
       #
       # @param schema [Schema] The schema to use
       # @return [void]
-      attr_writer :default_schema
+      def default_schema=(schema)
+        Ceradoc.context.validation_schema = schema
+      end
     end
   end
 end

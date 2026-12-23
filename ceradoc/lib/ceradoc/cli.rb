@@ -133,7 +133,7 @@ module Ceradoc
         exit 1
       end
 
-      formatted = FormatCatalog.get_format(source_format).format(File.read(file))
+      formatted = Ceradoc.context.get_format(source_format).format(File.read(file))
       if formatted.nil?
         error "Error: No formatter available for #{source_format}"
         exit 1

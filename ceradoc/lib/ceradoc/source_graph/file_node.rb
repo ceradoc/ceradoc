@@ -25,15 +25,17 @@ module Ceradoc
       # @param id [String] sidecar-minted identity
       # @param format [Symbol, nil] registered format name; nil means
       #   detect from the extension
-      def initialize(path, id: nil, format: nil)
+      # @param context [Ceradoc::Context] format registry this node uses
+      def initialize(path, id: nil, format: nil, context: Ceradoc.context)
         @path = File.expand_path(path)
         @id = id
         @format = format
+        @context = context
         clear_parsed
       end
 
       def format
-        @format ||= FormatCatalog.detect_format(@path)
+        @format ||= @context.detect_format(@path)
       end
 
       # Level 0. Raises if the file is gone — a missing file is a
@@ -116,10 +118,10 @@ module Ceradoc
       private
 
       def format_module
-        mod = FormatCatalog.get_format(format) unless format.nil?
+        mod = @context.get_format(format) unless format.nil?
         if mod.nil?
           raise(Ceradoc::UnsupportedFormatError.new(format || File.extname(@path),
-                                                    available: FormatCatalog.registered_formats))
+                                                    available: @context.registered_formats))
         end
 
         mod

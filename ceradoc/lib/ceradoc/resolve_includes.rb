@@ -55,8 +55,8 @@ module Ceradoc
     attr_reader :diagnostics
 
     class << self
-      def call(core, resolver:, base_dir:, **)
-        new(resolver: resolver, base_dir: base_dir, **).call(core)
+      def call(core, resolver:, base_dir:, context: Ceradoc.context, **)
+        new(resolver: resolver, base_dir: base_dir, context: context, **).call(core)
       end
     end
 
@@ -72,19 +72,22 @@ module Ceradoc
     #   as the diagnostic anchor for top-level includes
     # @param diagnostics [Array, nil] caller-owned array the INC
     #   diagnostics are appended to
+    # @param context [Ceradoc::Context] formats and policy source
     def initialize(resolver:, base_dir:,
                    missing_include: :error,
                    max_depth: DEFAULT_MAX_DEPTH,
                    parse_format: :asciidoc,
                    include_formats: nil,
                    source_path: nil,
-                   diagnostics: nil)
+                   diagnostics: nil,
+                   context: Ceradoc.context)
       @resolver = Ceradoc::IncludeResolver.coerce(resolver, base_dir: base_dir)
+      @context = context
       @base_dir = base_dir
       @missing_policy = missing_include
       @max_depth = max_depth
       @parse_format = parse_format
-      @include_formats = include_formats && Array(include_formats).map { |f| FormatCatalog.normalize_format(f) }
+      @include_formats = include_formats && Array(include_formats).map { |f| @context.normalize_format(f) }
       @source_path = source_path && File.expand_path(source_path)
       @diagnostics = diagnostics || []
     end
@@ -209,7 +212,7 @@ module Ceradoc
     # include_formats policy rejects the target (INC003 emitted, the
     # directive stays in place).
     def dispatch_format(include_node, full_target:, anchor:)
-      detected = FormatCatalog.detect_format(full_target)
+      detected = @context.detect_format(full_target)
 
       if @include_formats
         return policy_mismatch(include_node, anchor: anchor, detected: detected) unless policy_allows?(detected)
@@ -278,7 +281,7 @@ module Ceradoc
     def parseable_format?(format)
       return false if format.nil?
 
-      FormatCatalog.parse_format?(format) && !FormatCatalog.binary_format?(format)
+      @context.parse_format?(format) && !@context.binary_format?(format)
     end
 
     def apply_text_selectors(text, options)

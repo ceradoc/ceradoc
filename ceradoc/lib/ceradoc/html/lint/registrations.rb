@@ -20,7 +20,7 @@ module Ceradoc
         # previous heading.
         HEADING_LEVELS = Ceradoc::Lint::Template.bind(
           :monotonic, id: 'HTML001', format: :html, order: :sequence,
-                      roots: method(:headings).to_proc,
+                      roots: ->(document) { headings(document) },
                       level: :level.to_proc,
                       label: :title.to_proc
         )
@@ -28,7 +28,7 @@ module Ceradoc
         # HTML002 — images must carry alt text.
         IMAGE_ALT = Ceradoc::Lint::Template.bind(
           :present, id: 'HTML002', format: :html,
-                    subjects: method(:images).to_proc,
+                    subjects: ->(document) { images(document) },
                     present: ->(image) { image.alt && !image.alt.strip.empty? },
                     message: ->(image) { "image without alt text: #{image.src}" }
         )

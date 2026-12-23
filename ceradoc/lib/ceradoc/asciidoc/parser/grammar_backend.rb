@@ -9,10 +9,10 @@ module Ceradoc
       # owns parsing, inflation, and sealing; Ruby only locates the shared
       # grammar artifacts and bridges JSON across the native boundary.
       module GrammarBackend
-        GRAMMAR_DIR = File.expand_path('../../../../grammar', __dir__)
-        SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-adoc.parg')
-        ARTIFACT_PATH = File.join(GRAMMAR_DIR, 'ceradoc-adoc.artifact.json')
-        BINDINGS_PATH = File.join(GRAMMAR_DIR, 'ceradoc-adoc.bindings.yml')
+        GRAMMAR_DIR = File.expand_path('../../../../grammar', __dir__).freeze
+        SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-adoc.parg').freeze
+        ARTIFACT_PATH = File.join(GRAMMAR_DIR, 'ceradoc-adoc.artifact.json').freeze
+        BINDINGS_PATH = File.join(GRAMMAR_DIR, 'ceradoc-adoc.bindings.yml').freeze
 
         class << self
           def parse(string, **)

@@ -17,7 +17,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::TableRow, TableRowDrop)
+      TableRowDrop.for_model CoreModel::TableRow
     end
   end
 end

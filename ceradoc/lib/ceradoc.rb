@@ -73,6 +73,8 @@ module Ceradoc
   autoload :Mirror, "#{__dir__}/ceradoc/mirror"
   autoload :Html, "#{__dir__}/ceradoc/html"
   autoload :Native, "#{__dir__}/ceradoc/native"
+  autoload :RactorSupport, "#{__dir__}/ceradoc/ractor_support"
+  autoload :Context, "#{__dir__}/ceradoc/context"
 
   extend Facade
 end

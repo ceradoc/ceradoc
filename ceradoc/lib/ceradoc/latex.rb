@@ -48,6 +48,13 @@ module Ceradoc
   end
 end
 
-Ceradoc.register_format(:latex, Ceradoc::Latex,
-                        aliases: %w[latex tex],
-                        extensions: %w[.tex .latex])
+# Declarative registration read by Ceradoc::Context (see FormatCatalog).
+module Ceradoc
+  module Latex
+    FORMAT_REGISTRATION = {
+      name: :latex,
+      aliases: %w[latex tex].freeze,
+      extensions: %w[.tex .latex].freeze
+    }.freeze
+  end
+end

@@ -29,7 +29,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::TableCell, TableCellDrop)
+      TableCellDrop.for_model CoreModel::TableCell
     end
   end
 end

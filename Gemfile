@@ -2,13 +2,9 @@
 
 source 'https://rubygems.org'
 
-# Load all monorepo gems
+# Ceradoc ships as one gem (the ceradoc-* directories hold the format
+# spec suites only).
 gem 'ceradoc', path: './ceradoc'
-gem 'ceradoc-adoc', path: './ceradoc-adoc'
-gem 'ceradoc-docx', path: './ceradoc-docx'
-gem 'ceradoc-html', path: './ceradoc-html'
-gem 'ceradoc-markdown', path: './ceradoc-markdown'
-gem 'ceradoc-mirror', path: './ceradoc-mirror'
 
 gem 'lutaml', '~> 0.12.20'
 gem 'lutaml-xsd'

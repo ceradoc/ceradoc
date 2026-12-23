@@ -88,10 +88,14 @@ module Ceradoc
   end
 end
 
-# Auto-register :docx format with Ceradoc when both gems are loaded
-unless Ceradoc.registered_formats.include?(:docx)
-  Ceradoc.register_format(:docx, Ceradoc::Docx,
-                          aliases: %w[docx],
-                          extensions: %w[.docx],
-                          binary: true)
+# Declarative registration read by Ceradoc::Context (see FormatCatalog).
+module Ceradoc
+  module Docx
+    FORMAT_REGISTRATION = {
+      name: :docx,
+      aliases: %w[docx].freeze,
+      extensions: %w[.docx].freeze,
+      binary: true
+    }.freeze
+  end
 end

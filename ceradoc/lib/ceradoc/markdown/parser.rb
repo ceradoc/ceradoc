@@ -24,10 +24,10 @@ module Ceradoc
       end
 
       module Grammar
-        GRAMMAR_DIR = File.expand_path('../../../grammar', __dir__)
-        SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-markdown.parg')
-        ARTIFACT_PATH = File.join(GRAMMAR_DIR, 'ceradoc-markdown.artifact.json')
-        BINDINGS_PATH = File.join(GRAMMAR_DIR, 'ceradoc-markdown.bindings.yml')
+        GRAMMAR_DIR = File.expand_path('../../../grammar', __dir__).freeze
+        SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-markdown.parg').freeze
+        ARTIFACT_PATH = File.join(GRAMMAR_DIR, 'ceradoc-markdown.artifact.json').freeze
+        BINDINGS_PATH = File.join(GRAMMAR_DIR, 'ceradoc-markdown.bindings.yml').freeze
 
         def self.parse(input, **)
           Ceradoc::Markdown.parse(input)
@@ -47,11 +47,16 @@ module Ceradoc
 
         def self.artifact
           Parser.const_get(:Nesting)
-          @artifact ||= Parsanol::PARG::Artifact.load(ARTIFACT_PATH)
+          # Parsed grammar state is per Ractor: the artifact carries
+          # mutable caches that cannot cross a Ractor boundary.
+          RactorSupport.fetch(:markdown_grammar_artifact) do
+            Parsanol::PARG::Artifact.load(ARTIFACT_PATH)
+          end
         end
 
         def self.atom(rule)
-          (@atoms ||= {})[rule] ||= artifact.send(:compiler).atom_for(rule)
+          atoms = RactorSupport.fetch(:markdown_grammar_atoms) { {} }
+          atoms[rule] ||= artifact.send(:compiler).atom_for(rule)
         end
 
         def self.model_bindings

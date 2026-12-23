@@ -10,7 +10,10 @@ module Ceradoc
             adoc = "* [[[#{model.anchor_name}"
             adoc << ",#{model.document_id}" if model.document_id
             adoc << ']]]'
-            adoc << text.to_s if model.ref_text
+            if model.ref_text && !text.to_s.empty?
+              adoc << ', '
+              adoc << text.to_s
+            end
             adoc << (model.line_break || "\n")
             adoc
           end

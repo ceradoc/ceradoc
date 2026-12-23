@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 require 'ceradoc/asciidoc'
-require 'ceradoc-mirror'
+require 'ceradoc/mirror'
 
 RSpec.describe 'Code-block variants (source / literal / pass / stem)', :asciidoc do
   def first_node_type(adoc)

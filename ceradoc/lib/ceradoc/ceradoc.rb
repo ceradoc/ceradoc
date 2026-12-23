@@ -18,6 +18,11 @@ require 'lutaml/model'
 # Source Format → Source Model → CoreModel → Target Model → Target Format
 # ```
 #
+# Every operation runs on a {Ceradoc::Context}, which owns the format
+# registry, hooks, configuration and lint rules. The module-level API uses
+# a default Context per Ractor ({Ceradoc.context}); pass `context:` or
+# hold your own Context for isolated state.
+#
 # ## Quick Start
 #
 # @example Parsing documents
@@ -39,6 +44,12 @@ require 'lutaml/model'
 #     content
 #   end
 #
+# @example Working inside a Ractor
+#   Ractor.new do
+#     Ceradoc.parse("# Title", format: :markdown) # its own default Context
+#   end
+#
+# @see Ceradoc::Context The operating environment (formats, hooks, config)
 # @see Ceradoc::CoreModel The canonical document model
 # @see Ceradoc::Hooks Plugin lifecycle hooks system
 # @see Ceradoc::FormatModule Interface contract for format modules
@@ -53,27 +64,22 @@ module Ceradoc
 
   # Facade module extended onto Ceradoc by lib/ceradoc.rb.
   module Facade
-    # ---- Format registry (delegates to FormatCatalog) ----
-
-    def registry = FormatCatalog.registry
-
-    def register_format(format_name, format_module, **)
-      FormatCatalog.register_format(format_name, format_module, **)
+    # The default Context of the current Ractor, created on first use.
+    #
+    # @return [Ceradoc::Context]
+    def context
+      RactorSupport.fetch(:ceradoc_default_context) { Context.new }
     end
-
-    def get_format(format_name) = FormatCatalog.get_format(format_name)
-
-    def registered_formats = FormatCatalog.registered_formats
 
     # ---- Pipeline (delegates to Pipeline) ----
 
-    def parse(text, format:) = Pipeline.parse(text, format: format)
+    def parse(text, format:, context: Ceradoc.context) = Pipeline.parse(text, format: format, context: context)
 
-    def resolve_includes(document, **) = Pipeline.resolve_includes(document, **)
+    def resolve_includes(document, context: Ceradoc.context, **) = Pipeline.resolve_includes(document, context: context, **)
 
-    def resolve_embeds(document, **) = Pipeline.resolve_embeds(document, **)
+    def resolve_embeds(document, context: Ceradoc.context, **) = Pipeline.resolve_embeds(document, context: context, **)
 
-    def resolve_snippets(document, **) = Pipeline.resolve_snippets(document, **)
+    def resolve_snippets(document, context: Ceradoc.context, **) = Pipeline.resolve_snippets(document, context: context, **)
 
     def information_graph(document, **) = Pipeline.information_graph(document, **)
 
@@ -81,33 +87,49 @@ module Ceradoc
 
     def rewrite_links(...) = Pipeline.rewrite_links(...)
 
-    def convert(text, **) = Pipeline.convert(text, **)
+    def convert(text, context: Ceradoc.context, **) = Pipeline.convert(text, context: context, **)
 
-    def to_core(model) = Pipeline.to_core(model)
+    def to_core(model, context: Ceradoc.context) = Pipeline.to_core(model, context: context)
 
-    def serialize(model, **) = Pipeline.serialize(model, **)
+    def serialize(model, context: Ceradoc.context, **) = Pipeline.serialize(model, context: context, **)
 
     def build(...) = Pipeline.build(...)
 
-    def parse_file(path, **) = Pipeline.parse_file(path, **)
+    def parse_file(path, context: Ceradoc.context, **) = Pipeline.parse_file(path, context: context, **)
 
-    def convert_file(path, **) = Pipeline.convert_file(path, **)
+    def convert_file(path, context: Ceradoc.context, **) = Pipeline.convert_file(path, context: context, **)
 
-    # ---- Format detection (delegates to FormatCatalog) ----
+    # ---- Formats (delegates to the Context) ----
 
-    def detect_format(filename) = FormatCatalog.detect_format(filename)
+    def registry = context.registry
 
-    def binary_format?(format) = FormatCatalog.binary_format?(format)
+    def register_format(format_name, format_module, context: Ceradoc.context, **)
+      context.register_format(format_name, format_module, **)
+    end
 
-    def normalize_format(name) = FormatCatalog.normalize_format(name)
+    def get_format(format_name, context: Ceradoc.context) = context.get_format(format_name)
 
-    def serialize_format?(format) = FormatCatalog.serialize_format?(format)
+    def registered_formats = context.registered_formats
 
-    def parse_format?(format) = FormatCatalog.parse_format?(format)
+    def detect_format(filename) = context.detect_format(filename)
 
-    def format_capabilities = FormatCatalog.capabilities
+    def binary_format?(format) = context.binary_format?(format)
 
-    def resolve_output_format(output_file, **) = FormatCatalog.resolve_output_format(output_file, **)
+    def normalize_format(name) = context.normalize_format(name)
+
+    def serialize_format?(format) = context.serialize_format?(format)
+
+    def parse_format?(format) = context.parse_format?(format)
+
+    def format_capabilities = context.capabilities
+
+    def resolve_output_format(output_file, **) = context.resolve_output_format(output_file, **)
+
+    # ---- Configuration (delegates to Configurable) ----
+
+    def config = Configurable.configuration
+
+    def configure(&) = Configurable.configure(&)
 
     # ---- Introspection (delegates to Introspection) ----
 
@@ -141,7 +163,7 @@ module Ceradoc
   end
 end
 
-# Format gems self-register via Ceradoc.register_format when they are required.
-# No hardcoded registration needed here — each gem's entry file handles its own
-# registration (e.g., ceradoc-adoc/lib/ceradoc/asciidoc.rb calls
-# Ceradoc.register_format(:asciidoc, Ceradoc::AsciiDoc)).
+# Format gems declare their registration in a frozen FORMAT_REGISTRATION
+# constant; Ceradoc::Context registers every built-in format from those
+# declarations (see FormatCatalog). No format mutates shared state at
+# load time.

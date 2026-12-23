@@ -9,7 +9,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::Toc, TocDrop)
+      TocDrop.for_model CoreModel::Toc
     end
   end
 end

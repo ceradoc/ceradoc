@@ -19,11 +19,12 @@ module Ceradoc
       include HasChildren
       # Override the children= setter to auto-wrap strings as TextContent.
       # This is defined via define_method so it always overrides the
-      # lutaml-generated setter, regardless of include order.
+      # lutaml-generated setter, regardless of include order. The Proc is
+      # made shareable so models materialize inside non-main Ractors.
       def self.included(base)
         super
 
-        base.define_method(:children=) do |value|
+        RactorSupport.define_shareable_method(base, :children=) do |value|
           wrapped = Array(value).map do |item|
             next nil if item.nil?
             next item if item.is_a?(CoreModel::Base)

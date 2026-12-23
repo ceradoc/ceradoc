@@ -9,15 +9,15 @@ module Ceradoc
     autoload :ElementCounter, "#{__dir__}/introspection/element_counter"
 
     class << self
-      def file_info(path)
-        fmt = FormatCatalog.detect_format(path)
+      def file_info(path, context: Ceradoc.context)
+        fmt = context.detect_format(path)
         info = { size: File.size(path), format: fmt }
-        info[:lines] = File.foreach(path).count unless FormatCatalog.binary_format?(fmt)
+        info[:lines] = File.foreach(path).count unless context.binary_format?(fmt)
         info
       end
 
-      def validate_file(path, format: nil)
-        doc = Pipeline.parse_file(path, format: format)
+      def validate_file(path, format: nil, context: Ceradoc.context)
+        doc = Pipeline.parse_file(path, format: format, context: context)
 
         schema = Validation::SchemaGenerator.generate(doc.class)
         return schema.validate(doc) if schema

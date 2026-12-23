@@ -627,7 +627,7 @@ RSpec.describe 'Integration pipeline fixes' do
     end
 
     it 'round-trips through mirror_json with image as direct child of example' do
-      require 'ceradoc-mirror'
+      require 'ceradoc/mirror'
 
       adoc = "====\nimage::foo.png[Alt text]\n====\n"
       core = parse_to_core(adoc)
@@ -692,7 +692,7 @@ RSpec.describe 'Integration pipeline fixes' do
     end
 
     it 'round-trips through mirror_json as a sourcecode node' do
-      require 'ceradoc-mirror'
+      require 'ceradoc/mirror'
 
       adoc = "```ruby\nputs 'hi'\n```\n"
       core = parse_to_core(adoc)

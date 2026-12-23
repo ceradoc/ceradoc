@@ -4,51 +4,49 @@ require 'spec_helper'
 require 'liquid'
 
 RSpec.describe Ceradoc::Html::TemplateFilters do
-  let(:filter_module) { described_class }
+  # Filters register into the renderer's own Liquid environment (see
+  # Ceradoc::Html::TemplateCaching), never the shared default environment,
+  # so each example renders through its own environment.
+  def render(template, assigns)
+    environment = Liquid::Environment.new
+    environment.register_filter(described_class)
+    Liquid::Template.parse(template, environment: environment).render(assigns)
+  end
 
   describe '#escape_html' do
     it 'escapes HTML special characters' do
-      template = Liquid::Template.parse('{{ content | escape_html }}')
-      result = template.render('content' => '<b>Bold</b>')
-      expect(result).to eq('&lt;b&gt;Bold&lt;/b&gt;')
+      expect(render('{{ content | escape_html }}', 'content' => '<b>Bold</b>'))
+        .to eq('&lt;b&gt;Bold&lt;/b&gt;')
     end
 
     it 'handles nil input' do
-      template = Liquid::Template.parse('{{ content | escape_html }}')
-      result = template.render('content' => nil)
-      expect(result).to eq('')
+      expect(render('{{ content | escape_html }}', 'content' => nil)).to eq('')
     end
   end
 
   describe '#escape_attr' do
     it 'escapes attribute values' do
-      template = Liquid::Template.parse('{{ value | escape_attr }}')
-      result = template.render('value' => '"quoted"')
-      expect(result).to eq('&quot;quoted&quot;')
+      expect(render('{{ value | escape_attr }}', 'value' => '"quoted"'))
+        .to eq('&quot;quoted&quot;')
     end
   end
 
   describe '#safe_json' do
     it 'produces valid JSON' do
-      template = Liquid::Template.parse('{{ data | safe_json }}')
-      data = { 'key' => 'value' }
-      result = template.render('data' => data)
+      result = render('{{ data | safe_json }}', 'data' => { 'key' => 'value' })
       parsed = JSON.parse(result)
       expect(parsed['key']).to eq('value')
     end
 
     it 'escapes script tags' do
-      template = Liquid::Template.parse('{{ data | safe_json }}')
-      result = template.render('data' => '</script><script>alert(1)')
+      result = render('{{ data | safe_json }}', 'data' => '</script><script>alert(1)')
       expect(result).not_to include('</script>')
     end
   end
 
   describe '#render_element' do
     it 'returns empty string for nil' do
-      template = Liquid::Template.parse('{{ content | render_element }}')
-      result = template.render('content' => nil)
-      expect(result).to eq('')
+      expect(render('{{ content | render_element }}', 'content' => nil)).to eq('')
     end
   end
 end

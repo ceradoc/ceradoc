@@ -9,7 +9,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::TextContent, TextContentDrop)
+      TextContentDrop.for_model CoreModel::TextContent
     end
   end
 end

@@ -473,16 +473,22 @@ module Ceradoc
     class << self
       # Get current global configuration
       #
+      # Configuration belongs to a Context: the module-level API reads
+      # the default Context ({Ceradoc.context}), so each Ractor (or
+      # each explicitly held Context) carries its own configuration.
+      #
       # @return [Configuration]
       def configuration
-        @configuration ||= Configuration.new
+        Ceradoc.context.config
       end
 
       # Set global configuration
       #
       # @param config [Configuration] Configuration to set
       # @return [void]
-      attr_writer :configuration
+      def configuration=(config)
+        Ceradoc.context.config = config
+      end
 
       # Configure Ceradoc
       #
@@ -496,7 +502,7 @@ module Ceradoc
       #
       # @return [void]
       def reset_configuration!
-        @configuration = Configuration.new
+        self.configuration = Configuration.new
       end
 
       # Load configuration from file
@@ -510,21 +516,8 @@ module Ceradoc
     end
   end
 
-  # Include Configurable in main module for easy access
+  # Include Configurable in main module for easy access. The
+  # +config+ / +configure+ shortcuts live on the Ceradoc facade
+  # (ceradoc/ceradoc.rb).
   extend Configurable
-
-  # Shortcut to configuration
-  #
-  # @return [Configuration]
-  def self.config
-    Configurable.configuration
-  end
-
-  # Shortcut to configure
-  #
-  # @yield [Configuration]
-  # @return [void]
-  def self.configure(&)
-    Configurable.configure(&) if block_given?
-  end
 end

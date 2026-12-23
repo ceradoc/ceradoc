@@ -18,7 +18,7 @@ module Ceradoc
         end
       end
 
-      DropFactory.register(CoreModel::Term, TermDrop)
+      TermDrop.for_model CoreModel::Term
     end
   end
 end

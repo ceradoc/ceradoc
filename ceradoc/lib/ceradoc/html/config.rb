@@ -146,7 +146,9 @@ module Ceradoc
       ].freeze
 
       ASSET_METHODS.each do |method|
-        define_method(method) { |*args, **kwargs, &blk| AssetResolver.public_send(method, *args, **kwargs, &blk) }
+        RactorSupport.define_shareable_method(self, method) do |*args, **kwargs, &blk|
+          AssetResolver.public_send(method, *args, **kwargs, &blk)
+        end
       end
       module_function(*ASSET_METHODS)
     end

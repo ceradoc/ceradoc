@@ -12,7 +12,7 @@ module Ceradoc
       # wins over its parent's — the same precedence the case/when
       # encoded with its arm order.
       module Correspondence
-        TABLE_PATH = File.expand_path('../../../../grammar/ceradoc-docx.correspondences.yml', __dir__)
+        TABLE_PATH = File.expand_path('../../../../grammar/ceradoc-docx.correspondences.yml', __dir__).freeze
 
         class << self
           # @return [Symbol, nil] the FromCoreModel hook for the class or
