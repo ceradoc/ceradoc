@@ -53,9 +53,22 @@ module Ceradoc
       end
 
       def edge_from_cross_reference(node)
+        address = parse_address(node.target, hint: xref_hint(node.target))
+        args = Array(node.reference_args)
+        if args.empty?
+          return Edge.build(
+            kind: :navigation,
+            address: address,
+            source_id: node.id,
+            label: node.content
+          )
+        end
+
+        clause = args.find { |arg| arg.name == 'clause' }
+        address.fragment = (clause || args.first).value
         Edge.build(
-          kind: :navigation,
-          address: parse_address(node.target, hint: xref_hint(node.target)),
+          kind: :citation,
+          address: address,
           source_id: node.id,
           label: node.content
         )

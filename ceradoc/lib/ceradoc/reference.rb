@@ -60,6 +60,12 @@ module Ceradoc
     autoload :EdgeSearch, "#{__dir__}/reference/edge_search"
     autoload :Resolution, "#{__dir__}/reference/resolution"
     autoload :Validation, "#{__dir__}/reference/validation"
+    autoload :BibNeed, "#{__dir__}/reference/bib_need"
+    autoload :Needs, "#{__dir__}/reference/needs"
+    autoload :ProvidesClause, "#{__dir__}/reference/provides_clause"
+    autoload :Provides, "#{__dir__}/reference/provides"
+    autoload :NeedsProvidesEntry, "#{__dir__}/reference/needs_provides_entry"
+    autoload :NeedsProvides, "#{__dir__}/reference/needs_provides"
 
     class << self
       # Validate every Edge in +document+ against +catalog+ and report

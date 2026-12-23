@@ -113,6 +113,12 @@ module Ceradoc
         @adoc_from_core = ffi(library, 'ceradoc_adoc_from_core',
                               [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @needs_provides = ffi(library, 'ceradoc_needs_provides',
+                              [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                               Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @node_needs_provides = ffi(library, 'ceradoc_node_needs_provides',
+                                   [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                                    Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
         @compile_artifact = ffi(library, 'ceradoc_compile_artifact',
                                 [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                  Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
@@ -228,6 +234,14 @@ module Ceradoc
 
       def adoc_from_core(core_json)
         output(@adoc_from_core, [core_json, bytesize(core_json), out_len])
+      end
+
+      def needs_provides(core_json)
+        output(@needs_provides, [core_json, bytesize(core_json), out_len])
+      end
+
+      def node_needs_provides(node_json)
+        output(@node_needs_provides, [node_json, bytesize(node_json), out_len])
       end
 
       def compile_artifact(source, bindings_json = nil)
@@ -440,6 +454,14 @@ module Ceradoc
       def adoc_from_core_model(core_model)
         json = core_model.is_a?(String) ? core_model : core_model.to_json
         Materializer.from_json('adoc', adoc_from_core(json))
+      end
+
+      def needs_provides(core_json)
+        extension!.needs_provides(core_json)
+      end
+
+      def node_needs_provides(node_json)
+        extension!.node_needs_provides(node_json)
       end
 
       def release_engine(handle)

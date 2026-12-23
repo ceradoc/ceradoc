@@ -13,5 +13,6 @@ use ceradoc::capi::{
     ceradoc_engine_parse_to_core, ceradoc_engine_parse_to_core_rich,
     ceradoc_engine_serialize_core_to_adoc,
     ceradoc_engine_to_adoc, ceradoc_last_error, ceradoc_md_from_core, ceradoc_md_to_core,
-    ceradoc_parse_markdown, ceradoc_serialize_markdown_model, ceradoc_string_free,
+    ceradoc_needs_provides, ceradoc_node_needs_provides, ceradoc_parse_markdown,
+    ceradoc_serialize_markdown_model, ceradoc_string_free,
 };
