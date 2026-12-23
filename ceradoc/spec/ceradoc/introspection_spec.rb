@@ -19,6 +19,19 @@ RSpec.describe Ceradoc::Introspection do
       expect(stats[:element_counts]).to be_a(Hash)
     end
 
+    it 'counts structural children with no children of their own (header element)' do
+      doc = Ceradoc::CoreModel::DocumentElement.new(
+        title: 'A title',
+        children: [
+          Ceradoc::CoreModel::HeaderElement.new(title: 'A title'),
+          Ceradoc::CoreModel::ParagraphBlock.new(content: 'Some text.')
+        ]
+      )
+      stats = described_class.document_stats(doc)
+      expect(stats[:child_count]).to eq(2)
+      expect(stats[:element_counts]).to be_a(Hash)
+    end
+
     it 'returns title-only stats for non-structural models' do
       block = Ceradoc::CoreModel::ParagraphBlock.new(content: 'para')
       stats = described_class.document_stats(block)

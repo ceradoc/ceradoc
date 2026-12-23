@@ -288,6 +288,17 @@ RSpec.describe Ceradoc::Mirror::CoreModelToMirror do
       expect(dd.content.size).to eq(1)
       expect(dd.content.first.text).to eq('Bathymetric Publications')
     end
+
+    it 'flattens nested inline markup in a definition term' do
+      core = Ceradoc.parse("= T\n\n*_Unit of force_*.:: The unit of force.\n", format: :asciidoc)
+      result = transformer.call(core)
+      dl = result.content.find { |node| node.is_a?(Ceradoc::Mirror::Node::DefinitionList) }
+      term = dl.content.first
+
+      expect(term).to be_a(Ceradoc::Mirror::Node::DefinitionTerm)
+      expect(term.content.flatten).to eq(term.content)
+      expect(term.content.map(&:text).join).to include('Unit of force')
+    end
   end
 
   describe 'table transformation' do
