@@ -357,7 +357,9 @@ jobs:
     name: Smoke test macOS ARM64
     needs: [prepare-version, build]
     if: needs.prepare-version.outputs.release == 'true'
-    runs-on: macos-15
+    # macos-15 arm64 capacity can leave this job queued past GitHub's
+    # runner-acquisition limit; macos-26 is the current arm64 standard image.
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
         with:
