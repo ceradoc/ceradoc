@@ -61,7 +61,7 @@ module Ceradoc
             if term_children && !term_children.empty?
               inline_nodes = term_children.flat_map do |child|
                 Handlers::Inline.process_child(child, context)
-              end
+              end.flatten
               return Node::DefinitionTerm.new(content: inline_nodes) unless inline_nodes.empty?
             end
 

@@ -57,7 +57,7 @@ module Ceradoc
       def count_elements(doc)
         return 0 unless doc.is_a?(CoreModel::StructuralElement)
 
-        doc.children.sum do |child|
+        Array(doc.children).sum do |child|
           1 + (child.is_a?(CoreModel::StructuralElement) ? count_elements(child) : 0)
         end
       end
