@@ -59,6 +59,7 @@ module Ceradoc
     autoload :AttributeList, 'ceradoc/markdown/model/attribute_list'
     autoload :Math, 'ceradoc/markdown/model/math'
     autoload :Extension, 'ceradoc/markdown/model/extension'
+    autoload :ExtensionBlock, 'ceradoc/markdown/model/extension_block'
     autoload :Strikethrough, 'ceradoc/markdown/model/strikethrough'
     autoload :Highlight, 'ceradoc/markdown/model/highlight'
     autoload :Subscript, 'ceradoc/markdown/model/subscript'

@@ -30,6 +30,11 @@ classes:
       options: { type: NamedValue, collection: true, default: [] }
       content: { type: string }
       body: { type: string }
+  ExtensionBlock:
+    parent: Base
+    attributes:
+      name: { type: string }
+      content: { type: string }
   Comment:
     parent: Base
     attributes:

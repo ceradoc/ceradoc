@@ -51,6 +51,8 @@ module Ceradoc
                                         children: Array(model.children).map { |child| transform(child) })
           when Extension
             CoreModel::Block.new(block_semantic_type: "markdown_extension:#{model.name}", content: model.content)
+          when ExtensionBlock
+            CoreModel::Block.new(block_semantic_type: model.name, content: model.content)
           when Blockquote
             inner = transform(Markdown.parse(model.content.to_s))
             CoreModel::QuoteBlock.new(children: inner.children)
@@ -73,21 +75,40 @@ module Ceradoc
 
         def transform_document(doc)
           children = []
+          pending = nil
           Array(doc.blocks).each do |block|
             if block.is_a?(AttributeList)
-              meaningful = Array(block.attributes).any? { |item| item.name || item.value }
-              raise Ceradoc::Metanorma::UnsupportedNode, 'Only an ID on the preceding Markdown block is representable at markdown/attributes' if !block.id || block.name || !Array(block.classes).empty? || meaningful || children.empty?
+              raise Ceradoc::Metanorma::UnsupportedNode, 'Attribute list definitions are not representable at markdown/attributes' if block.name
 
-              previous = children.last
-              raise Ceradoc::Metanorma::UnsupportedNode, 'Conflicting Markdown block IDs at markdown/attributes' if previous.id && previous.id != block.id
-
-              previous.id = block.id
+              if (previous = children.last)
+                apply_attribute_list(previous, block)
+              else
+                pending = pending ? pending.merge(block) : block
+              end
             else
-              children << transform(block)
+              node = transform(block)
+              if pending
+                apply_attribute_list(node, pending)
+                pending = nil
+              end
+              children << node
             end
           end
           CoreModel::DocumentElement.new(id: doc.id, title: extract_title(doc),
                                          children: prepend_frontmatter(children, doc.frontmatter))
+        end
+
+        def apply_attribute_list(target, block)
+          if block.id && !block.id.to_s.empty?
+            raise Ceradoc::Metanorma::UnsupportedNode, 'Conflicting Markdown block IDs at markdown/attributes' if target.id && target.id != block.id
+
+            target.id = block.id
+          end
+          attrs = Array(block.attributes).map { |nv| CoreModel::ElementAttribute.new(name: nv.name, value: nv.value) }
+          attrs += Array(block.classes).map { |cls| CoreModel::ElementAttribute.new(name: 'class', value: cls) }
+          return if attrs.empty?
+
+          target.element_attributes = Array(target.element_attributes) + attrs
         end
 
         def captured_text(value)
