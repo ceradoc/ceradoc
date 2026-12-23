@@ -22,7 +22,7 @@ module Ceradoc
               def url_eql_text?(url, text)
                 return false unless url && text
 
-                url.to_s.strip == text.to_s.strip
+                url.to_s.strip == text.to_s.strip && !url.to_s.include?('_')
               end
             end
           end

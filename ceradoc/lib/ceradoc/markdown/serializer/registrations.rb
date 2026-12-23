@@ -33,6 +33,7 @@ module Ceradoc
           Serializers::AttributeList,
           Serializers::Math,
           Serializers::Extension,
+          Serializers::ExtensionBlock,
           Serializers::DefinitionList,
           Serializers::Footnote,
           Serializers::FootnoteReference,

@@ -8,7 +8,7 @@ module Ceradoc
           handles_type ::Ceradoc::Markdown::Emphasis
 
           def call(element, _ctx)
-            "*#{element.text}*"
+            "*#{Escaping.escape_stars(element.text.to_s)}*"
           end
         end
       end

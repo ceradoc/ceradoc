@@ -175,7 +175,7 @@ if ENV['CERADOC_METANORMA_TEST'] == '1'
       expect(out.xpath('//sections/clause/@id').map(&:value)).to eq(%w[scope method])
       expect(out.xpath('//xref/@target').map(&:value)).to eq(%w[method method])
       expect(out.xpath('//xref').map(&:text)).to eq(['', 'chosen label'])
-      expect { described_class.parse("# Example\n\n## Scope\n{: .hidden}\n", format: :markdown) }.to raise_error(Ceradoc::Metanorma::UnsupportedNode, /Markdown block/)
+      expect { described_class.parse("# Example\n\n## Scope\n{: .hidden}\n", format: :markdown) }.to raise_error(Ceradoc::Metanorma::UnsupportedNode, /element attributes/)
     end
 
     it 'preserves authored Markdown IDs and ordered-list starts in the optional adapter' do

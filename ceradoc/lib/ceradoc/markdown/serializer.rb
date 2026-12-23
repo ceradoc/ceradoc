@@ -19,6 +19,7 @@ module Ceradoc
     # as a thin alias for `call` so existing callers don't break.
     class Serializer
       autoload :Builder, "#{__dir__}/serializer/builder"
+      autoload :Escaping, "#{__dir__}/serializer/escaping"
       autoload :Config, "#{__dir__}/serializer/config"
       autoload :Context, "#{__dir__}/serializer/context"
       autoload :ElementSerializer, "#{__dir__}/serializer/element_serializer"
@@ -41,6 +42,7 @@ module Ceradoc
         autoload :Emphasis, "#{__dir__}/serializer/serializers/emphasis"
         autoload :ExampleBlock, "#{__dir__}/serializer/serializers/example_block"
         autoload :Extension, "#{__dir__}/serializer/serializers/extension"
+        autoload :ExtensionBlock, "#{__dir__}/serializer/serializers/extension_block"
         autoload :Footnote, "#{__dir__}/serializer/serializers/footnote"
         autoload :FootnoteReference, "#{__dir__}/serializer/serializers/footnote_reference"
         autoload :HardLineBreak, "#{__dir__}/serializer/serializers/hard_line_break"

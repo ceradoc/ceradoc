@@ -12132,6 +12132,56 @@
             "render_nil": false
           }
         ],
+        "ExtensionBlock": [
+          {
+            "name": "id",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "attribute_list",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "classes",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          },
+          {
+            "name": "attributes",
+            "kind": "model",
+            "scalar": null,
+            "model_wire": "NamedValue",
+            "collection": true,
+            "render_nil": false
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "content",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
         "Footnote": [
           {
             "name": "id",
@@ -13395,6 +13445,10 @@
           "model": "Extension",
           "attributes": [],
           "options": []
+        },
+        "ExtensionBlock": {
+          "model": "ExtensionBlock",
+          "attributes": []
         },
         "Footnote": {
           "model": "Footnote",

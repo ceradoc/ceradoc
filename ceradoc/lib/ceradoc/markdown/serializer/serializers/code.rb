@@ -8,7 +8,7 @@ module Ceradoc
           handles_type ::Ceradoc::Markdown::Code
 
           def call(element, _ctx)
-            "`#{element.text}`"
+            Escaping.code_span(element.text.to_s)
           end
         end
       end
