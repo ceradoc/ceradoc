@@ -76,6 +76,8 @@ module Ceradoc
     autoload :Pass, 'ceradoc/markdown/model/pass'
     autoload :Literal, 'ceradoc/markdown/model/literal'
     autoload :HardLineBreak, 'ceradoc/markdown/model/hard_line_break'
+    autoload :Include, 'ceradoc/markdown/model/include'
+    autoload :Embed, 'ceradoc/markdown/model/embed'
 
     # Declarative schemas + generated classes; hand-written behavior modules
     autoload :Schema, 'ceradoc/markdown/schema'
@@ -142,6 +144,7 @@ module Ceradoc
       # @param options [Hash] Serialization options
       # @return [String] The Markdown output
       def serialize(document, options = {})
+        guard_nested_table_cell_content!(document, options)
         if options.empty?
           native = native_serialize_document(document)
           return native if native
@@ -149,6 +152,48 @@ module Ceradoc
 
         document = Transform::FromCoreModel.transform(document) if document.is_a?(Ceradoc::CoreModel::Base)
         Serializer.serialize(document, options)
+      end
+
+      # GFM table cells can only carry inline content. Nested typed blocks
+      # (paragraphs, lists, sections, tables) in a cell are refused with an
+      # explicit policy error instead of silently flattening them away.
+      def guard_nested_table_cell_content!(document, options)
+        return unless document.is_a?(Ceradoc::CoreModel::Base)
+        return unless nested_table_cell_content?(document)
+
+        message = 'MDTBL001: Markdown table cells cannot represent nested block content'
+        diagnostics = options[:diagnostics]
+        if diagnostics.is_a?(Array)
+          diagnostics << Ceradoc::Lint::Diagnostic.new(
+            code: 'MDTBL001', anchor: 'table', severity: 'error', message: message
+          )
+        end
+        raise Errors::UnsupportedFeatureError, message
+      end
+
+      def nested_table_cell_content?(node, seen = {}.compare_by_identity)
+        return false unless node.is_a?(Ceradoc::CoreModel::Base)
+        return false if seen[node]
+
+        seen[node] = true
+        if node.is_a?(Ceradoc::CoreModel::Table)
+          return Array(node.rows).any? do |row|
+            Array(row.cells).any? do |cell|
+              Array(cell.children).any? { |child| block_cell_child?(child) }
+            end
+          end
+        end
+        return false unless node.is_a?(Ceradoc::CoreModel::HasChildren)
+
+        Array(node.children).any? { |child| nested_table_cell_content?(child, seen) }
+      end
+
+      def block_cell_child?(child)
+        child.is_a?(Ceradoc::CoreModel::StructuralElement) ||
+          child.is_a?(Ceradoc::CoreModel::Block) ||
+          child.is_a?(Ceradoc::CoreModel::ListBlock) ||
+          child.is_a?(Ceradoc::CoreModel::Table) ||
+          child.is_a?(Ceradoc::CoreModel::Image)
       end
 
       # Shared-engine serialization lane (#542/#543): format-model JSON ->

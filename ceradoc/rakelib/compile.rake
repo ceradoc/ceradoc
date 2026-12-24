@@ -17,8 +17,13 @@ RbSys::ExtensionTask.new('ceradoc_native', gemspec) do |ext|
     next if spec.platform == Gem::Platform::RUBY
 
     plat = spec.platform.to_s
-    info = RbSys::ToolchainInfo::DATA.fetch(plat) do
-      { 'rust-target' => { 'arm-linux-musl' => 'arm-unknown-linux-musleabihf' }.fetch(plat) }
+    toolchain_platform = {
+      'x86_64-linux-gnu' => 'x86_64-linux',
+      'aarch64-linux-gnu' => 'aarch64-linux',
+      'arm-linux-gnu' => 'arm-linux'
+    }.fetch(plat, plat)
+    info = RbSys::ToolchainInfo::DATA.fetch(toolchain_platform) do
+      { 'rust-target' => { 'arm-linux-musl' => 'arm-unknown-linux-musleabihf' }.fetch(toolchain_platform) }
     end
     triple = info.fetch('rust-target')
 
@@ -29,7 +34,7 @@ RbSys::ExtensionTask.new('ceradoc_native', gemspec) do |ext|
     # the host gcc (no override), and x64-mingw-ucrt uses the
     # x86_64-w64-mingw32-gcc the image's mkmf finds.
     cc = case plat
-         when 'x86_64-linux' then nil
+         when 'x86_64-linux', 'x86_64-linux-gnu' then nil
          when 'x64-mingw-ucrt' then 'x86_64-w64-mingw32-gcc'
          else info.dig('rake-compiler-dock', 'cc')
          end

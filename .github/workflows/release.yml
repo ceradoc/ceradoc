@@ -209,7 +209,7 @@ jobs:
     needs: prepare-version
     if: needs.prepare-version.outputs.release == 'true'
     outputs:
-      result: ${{ steps.fetch.outputs.result }}
+      platforms: ${{ steps.gnu-platforms.outputs.platforms }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -227,15 +227,34 @@ jobs:
           stable-ruby-versions: |
             only: [3.3, 3.4, 4.0]
 
+      # rake-compiler-dock: never ship -linux (glibc) alongside
+      # -linux-musl; RubyGems matches bare -linux on musl. Rename the
+      # glibc builds to -linux-gnu. rbsys/arm-linux-gnu has no image, so
+      # the arm gnu leg reuses the alias image rbsys/arm-linux.
+      - id: gnu-platforms
+        name: Build platform matrix with -linux-gnu glibc targets
+        run: |
+          platforms="$(echo '${{ steps.fetch.outputs.result }}' | jq -c '
+            .["supported-ruby-platforms"]
+            | map(if . == "x86_64-linux" or . == "aarch64-linux" or . == "arm-linux" then . + "-gnu" else . end)
+            | map({
+                "ruby-platform": .,
+                "image": (if . == "arm-linux-gnu"
+                          then "rbsys/arm-linux:docker-rake-compiler-dock-1.13"
+                          else "rbsys/" + . + ":docker-rake-compiler-dock-1.13" end)
+              })
+          ')"
+          echo "platforms=$platforms" >> "$GITHUB_OUTPUT"
+
   build:
-    name: Build native gems
+    name: Build native gems (${{ matrix.ruby-platform }})
     needs: [prepare-version, ci-data]
     if: needs.prepare-version.outputs.release == 'true'
     runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
-        ruby-platform: ${{ fromJSON(needs.ci-data.outputs.result).supported-ruby-platforms }}
+        include: ${{ fromJSON(needs.ci-data.outputs.platforms) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -256,6 +275,7 @@ jobs:
         id: cross-gem
         env:
           RUBY_CC_VERSION: "4.1.0:4.0.7:3.4.11:3.3.12"
+          RCD_IMAGE: ${{ matrix.image }}
         with:
           platform: ${{ matrix.ruby-platform }}
           tag: "docker-rake-compiler-dock-1.13"
@@ -315,7 +335,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: cross-gem-x86_64-linux
+          name: cross-gem-x86_64-linux-gnu
           path: pkg/
 
       - name: Install and test gem
@@ -342,7 +362,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: cross-gem-aarch64-linux
+          name: cross-gem-aarch64-linux-gnu
           path: pkg/
 
       - name: Install and test gem

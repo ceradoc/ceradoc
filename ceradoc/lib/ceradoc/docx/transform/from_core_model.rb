@@ -221,7 +221,13 @@ module Ceradoc
                   )
                 end
                 row.cells.each do |cell|
-                  r.cell(text: cell.flat_text)
+                  if nested_cell_blocks?(cell)
+                    r.cell do |c|
+                      append_cell_blocks_to_builder(c, cell.children)
+                    end
+                  else
+                    r.cell(text: cell.flat_text)
+                  end
                 end
               end
             end
@@ -360,11 +366,15 @@ module Ceradoc
             row.cells.each do |cell|
               tc = Uniword::Wordprocessingml::TableCell.new
 
-              para = Uniword::Wordprocessingml::Paragraph.new
-              run = Uniword::Wordprocessingml::Run.new
-              run.text = Uniword::Wordprocessingml::Text.new(content: cell.flat_text)
-              para.runs << run
-              tc.paragraphs << para
+              if nested_cell_blocks?(cell)
+                append_cell_blocks(tc, cell.children)
+              else
+                para = Uniword::Wordprocessingml::Paragraph.new
+                run = Uniword::Wordprocessingml::Run.new
+                run.text = Uniword::Wordprocessingml::Text.new(content: cell.flat_text)
+                para.runs << run
+                tc.paragraphs << para
+              end
 
               tc.column_span = cell.colspan if cell.colspan && cell.colspan > 1
               tc.row_span = cell.rowspan if cell.rowspan && cell.rowspan > 1
@@ -375,6 +385,60 @@ module Ceradoc
           end
 
           tbl
+        end
+
+        def nested_cell_blocks?(cell)
+          Array(cell.children).any? do |child|
+            child.is_a?(Ceradoc::CoreModel::StructuralElement) ||
+              child.is_a?(Ceradoc::CoreModel::Block) ||
+              child.is_a?(Ceradoc::CoreModel::ListBlock) ||
+              child.is_a?(Ceradoc::CoreModel::Table) ||
+              child.is_a?(Ceradoc::CoreModel::Image)
+          end
+        end
+
+        def append_cell_blocks(tc, children)
+          Array(children).each do |child|
+            case child
+            when Ceradoc::CoreModel::ListBlock
+              build_ooxml_list(child).each { |para| tc.paragraphs << para }
+            when Ceradoc::CoreModel::Table
+              tc.tables << build_ooxml_table(child)
+            when Ceradoc::CoreModel::Image
+              tc.paragraphs << build_ooxml_image(child)
+            when Ceradoc::CoreModel::StructuralElement
+              append_heading_paragraph(tc, child.title) if child.title
+              append_cell_blocks(tc, child.children)
+            when Ceradoc::CoreModel::Block
+              tc.paragraphs << build_ooxml_paragraph(child)
+            end
+          end
+        end
+
+        def append_heading_paragraph(tc, title)
+          para = Uniword::Wordprocessingml::Paragraph.new
+          run = Uniword::Wordprocessingml::Run.new
+          run.text = Uniword::Wordprocessingml::Text.new(content: title.to_s)
+          para.runs << run
+          tc.paragraphs << para
+        end
+
+        def append_cell_blocks_to_builder(cell_builder, children)
+          Array(children).each do |child|
+            case child
+            when Ceradoc::CoreModel::ListBlock
+              build_ooxml_list(child).each { |para| cell_builder << para }
+            when Ceradoc::CoreModel::Table
+              cell_builder << build_ooxml_table(child)
+            when Ceradoc::CoreModel::Image
+              cell_builder << build_ooxml_image(child)
+            when Ceradoc::CoreModel::StructuralElement
+              cell_builder << build_heading(child.title, level: child.heading_level) if child.title
+              append_cell_blocks_to_builder(cell_builder, child.children)
+            when Ceradoc::CoreModel::Block
+              cell_builder << build_ooxml_paragraph(child)
+            end
+          end
         end
 
         def build_ooxml_image(image)

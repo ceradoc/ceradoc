@@ -50,7 +50,7 @@
     ],
     "linux_x86_64": [
       {
-        "platform": "x86_64-linux",
+        "platform": "x86_64-linux-gnu",
         "os": "ubuntu-22.04",
         "ruby": "3.4",
         "ruby_versions": ["3.3", "3.4", "4.0"],
@@ -71,7 +71,7 @@
     ],
     "linux_aarch64": [
       {
-        "platform": "aarch64-linux",
+        "platform": "aarch64-linux-gnu",
         "os": "ubuntu-22.04-arm",
         "ruby": "3.4",
         "ruby_versions": ["3.3", "3.4", "4.0"],
@@ -107,9 +107,9 @@
     "arm64-mingw-ucrt",
     "x86_64-darwin",
     "arm64-darwin",
-    "x86_64-linux",
+    "x86_64-linux-gnu",
     "x86_64-linux-musl",
-    "aarch64-linux",
+    "aarch64-linux-gnu",
     "aarch64-linux-musl",
     "any"
   ],
@@ -118,8 +118,8 @@
     "arm64-mingw-ucrt",
     "x86_64-darwin",
     "arm64-darwin",
-    "x86_64-linux",
-    "aarch64-linux"
+    "x86_64-linux-gnu",
+    "aarch64-linux-gnu"
   ],
   "ruby_versions": ["3.3", "3.4", "4.0"]
 }

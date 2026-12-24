@@ -111,6 +111,11 @@ module Ceradoc
       # documents without annotations keep their existing wire shape.
       attribute :annotations, AnnotationSpan, collection: true
 
+      # CHAM marker ranges and structural text-section boundaries carried
+      # through the CoreModel bridge for round-trip fidelity.
+      attribute :annotation_markers, AnnotationMarker, collection: true
+      attribute :annotation_text_sections, AnnotationTextSection, collection: true
+
       def document?
         true
       end

@@ -12,9 +12,11 @@ module Ceradoc
     autoload :Model, "#{__dir__}/cham/model"
     autoload :MarkupProfile, "#{__dir__}/cham/markup_profile"
     autoload :Parser, "#{__dir__}/cham/parser"
+    autoload :MarkerScanner, "#{__dir__}/cham/marker_scanner"
     autoload :Serializer, "#{__dir__}/cham/serializer"
     autoload :Validator, "#{__dir__}/cham/validator"
     autoload :Transform, "#{__dir__}/cham/transform"
+    autoload :Resolver, "#{__dir__}/cham/resolver"
 
     class << self
       def parse(text, representation: nil, markup_profile: nil, **)
@@ -61,6 +63,11 @@ module Ceradoc
 
       def validate(model)
         Validator.validate(model)
+      end
+
+      # Explicit book/part/layer/lexicon/registry resolution pass.
+      def resolve(document, **)
+        Resolver.resolve(document, **)
       end
 
       def preserves_unresolved_includes?

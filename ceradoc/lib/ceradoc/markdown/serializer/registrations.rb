@@ -46,7 +46,9 @@ module Ceradoc
           Serializers::Verse,
           Serializers::Pass,
           Serializers::Literal,
-          Serializers::HardLineBreak
+          Serializers::HardLineBreak,
+          Serializers::Include,
+          Serializers::Embed
         ].freeze
 
         @mutex = Mutex.new
