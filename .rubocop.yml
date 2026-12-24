@@ -6,7 +6,13 @@ inherit_from: .rubocop_todo.yml
 AllCops:
   TargetRubyVersion: 3.3
   NewCops: enable
+  # Restates RuboCop's defaults (which an Exclude here replaces) plus the
+  # gem build output, whose staged copies of lib/ phantom-offend.
   Exclude:
+    - '.git/**/*'
+    - 'node_modules/**/*'
+    - 'tmp/**/*'
+    - 'vendor/**/*'
     - '**/pkg/**/*'
     - '**/target/**/*'
     - '**/tmp/**/*'
