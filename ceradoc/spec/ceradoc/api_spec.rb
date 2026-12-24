@@ -545,10 +545,13 @@ RSpec.describe 'Ceradoc API' do
       end
     end
 
-    it 'all registered formats support serialize' do
+    it 'all output formats support serialize (ODT is input-only)' do
       caps = Ceradoc.format_capabilities
 
+      expect(caps[:odt][:serialize]).to be(false)
       caps.each do |name, cap|
+        next if name == :odt
+
         expect(cap[:serialize]).to be(true), "Expected #{name} to support serialization"
       end
     end

@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
+require 'json'
 
 RSpec.describe Ceradoc::Latex do
+  let(:fixture_dir) { File.expand_path('../fixtures/latex', __dir__) }
   let(:source) do
     <<~TEX
       \\documentclass{article}
@@ -20,6 +22,24 @@ RSpec.describe Ceradoc::Latex do
       Math: $E = mc^2$.
       \\end{document}
     TEX
+  end
+
+  def deep_find(node, klass, seen = {}.compare_by_identity)
+    return nil unless node.is_a?(Ceradoc::CoreModel::Base)
+    return nil if seen[node]
+
+    seen[node] = true
+    return node if node.is_a?(klass)
+
+    node.class.attributes.each_key do |name|
+      value = node.public_send(name)
+      items = value.is_a?(Array) ? value : [value]
+      items.each do |item|
+        found = deep_find(item, klass, seen)
+        return found if found
+      end
+    end
+    nil
   end
 
   it 'parses through the sealed PARG artifact into the typed LaTeX model' do
@@ -96,5 +116,96 @@ RSpec.describe Ceradoc::Latex do
     expect(images.length).to eq(1)
     core = described_class.to_core(model)
     expect(core.children.grep(Ceradoc::CoreModel::Image).length).to eq(1)
+  end
+
+  it 'parses article and report fixtures into the typed LaTeX model' do
+    article = described_class.parse_file(File.join(fixture_dir, 'article.tex'))
+    table = article.blocks.find { |block| block.type == 'table' }
+    expect(table.rows.map { |row| row.cells.map(&:content) })
+      .to eq([%w[Name Value], %w[Alpha 1], %w[Beta 2]])
+    figure = article.blocks.find { |block| block.type == 'figure' }
+    expect(figure.caption).to eq('Plot caption')
+    expect(figure.label).to eq('fig:plot')
+    paragraph = article.blocks.find do |block|
+      block.type == 'paragraph' && block.inlines.any? { |i| i.type == 'xref' }
+    end
+    expect(paragraph).not_to be_nil
+    expect(paragraph.inlines.map(&:type)).to include('xref', 'citation', 'link')
+
+    report = described_class.parse_file(File.join(fixture_dir, 'report.tex'))
+    expect(report.title).to eq('Report Fixture')
+    expect(report.blocks.map(&:type))
+      .to include('section', 'ordered_list', 'quote', 'verbatim', 'paragraph')
+  end
+
+  it 'lifts article fixtures to CoreModel with typed tables, figures and references' do
+    core = Ceradoc.parse_file(File.join(fixture_dir, 'article.tex'), format: :latex)
+    expect(core).to be_a(Ceradoc::CoreModel::DocumentElement)
+    expect(core.title).to eq('Article Fixture')
+
+    table = deep_find(core, Ceradoc::CoreModel::Table)
+    expect(table).not_to be_nil
+    expect(table.rows.first.cells.map(&:content)).to eq(%w[Name Value])
+
+    image = deep_find(core, Ceradoc::CoreModel::Image)
+    expect(image.caption).to eq('Plot caption')
+    expect(image.id).to eq('fig:plot')
+
+    xref = deep_find(core, Ceradoc::CoreModel::CrossReferenceElement)
+    expect(xref.target).to eq('sec:methods')
+    expect(deep_find(core, Ceradoc::CoreModel::LinkElement)).not_to be_nil
+    expect(deep_find(core, Ceradoc::CoreModel::Footnote)).not_to be_nil
+
+    asciidoc = Ceradoc.convert(File.read(File.join(fixture_dir, 'article.tex')),
+                               from: :latex, to: :asciidoc)
+    expect(asciidoc).to include('= Article Fixture')
+    expect(asciidoc).to include('== Introduction')
+    expect(asciidoc).to include('First item')
+    expect(asciidoc).to include('Alpha')
+  end
+
+  it 'round-trips typed tables and figure captions through the model' do
+    article = described_class.parse_file(File.join(fixture_dir, 'article.tex'))
+    reparsed = described_class.parse(described_class.serialize(article))
+    table = reparsed.blocks.find { |block| block.type == 'table' }
+    expect(table.rows.map { |row| row.cells.map(&:content) })
+      .to eq([%w[Name Value], %w[Alpha 1], %w[Beta 2]])
+    figure = reparsed.blocks.find { |block| block.type == 'figure' }
+    expect(figure.caption).to eq('Plot caption')
+    expect(figure.label).to eq('fig:plot')
+  end
+
+  it 'preserves unsupported commands and environments as raw nodes' do
+    tex = <<~'TEX'
+      \begin{document}
+      \unknowncmd{x} text.
+
+      \begin{mystery}inner text\end{mystery}
+      \end{document}
+    TEX
+    model = described_class.parse(tex)
+    paragraph = model.blocks.find { |block| block.type == 'paragraph' }
+    expect(paragraph.inlines.map(&:type)).to include('raw')
+    raw_env = model.blocks.find { |block| block.type == 'raw_environment' }
+    expect(raw_env.title).to eq('mystery')
+
+    serialized = described_class.serialize(model)
+    expect(serialized).to include('\unknowncmd{x}')
+    expect(serialized).to include('\begin{mystery}')
+
+    core = described_class.to_core(model)
+    expect(deep_find(core, Ceradoc::CoreModel::RawInlineElement)).not_to be_nil
+    expect(deep_find(core, Ceradoc::CoreModel::PassBlock)).not_to be_nil
+  end
+
+  it 'keeps the sealed PARG artifact in sync with the grammar source' do
+    skip 'native extension unavailable' unless Ceradoc::Native.available?
+
+    compiled = JSON.parse(
+      Ceradoc::Native.compile_artifact(File.read(described_class::Parser::SOURCE_PATH), nil)
+    )
+    committed = JSON.parse(File.read(described_class::Parser::ARTIFACT_PATH))
+    expect(compiled['semantics_hash']).to eq(committed['semantics_hash'])
+    expect(compiled['source_hash']).to eq(committed['source_hash'])
   end
 end

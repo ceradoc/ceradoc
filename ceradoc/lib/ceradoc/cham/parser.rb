@@ -1,33 +1,47 @@
 # frozen_string_literal: true
 
+require 'parsanol/parg'
 require 'yaml'
 
 module Ceradoc
   module Cham
     # Parses CHAM's two native syntax representations into one typed model.
-    # The syntax is line-oriented (frontmatter, blank-line block semantics,
-    # zero-width markers, annotation sections/entries); model hydration and
-    # serialization are kept out of the model classes.
+    # Tokenization is declared in ceradoc-cham.parg (consumed through the
+    # sealed PARG artifact); the line-oriented typed model hydration
+    # (frontmatter, blank-line block semantics, zero-width markers,
+    # annotation sections/entries) stays here and never emits formats.
     class Parser
+      include MarkerScanner
+
+      GRAMMAR_DIR = File.expand_path('../../../grammar', __dir__).freeze
+      SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-cham.parg').freeze
+      ARTIFACT_PATH = File.join(GRAMMAR_DIR, 'ceradoc-cham.artifact.json').freeze
       ANNOTATION_HEADING = /\A(?:##|==)\s+(.*)\z/
       STRUCTURAL_HEADING = /\A(?:###|===)\s+(.*)\z/
       METADATA_LINE = /\A@([A-Za-z0-9_]+):\s*(.*)\z/
       ANNOTATION_TARGET_LINE = /\A@(?:title(?:\s|\z)|full(?:\s|\z)|verse:|position:|v:|\d+\[|\[)/
+      CONFIG_KEYS = %w[book layers lexicon lexicons registry registries].freeze
 
       def initialize(representation: nil, markup_profile: nil)
         @representation = representation
         @markup_profile = MarkupProfile.resolve(markup_profile)
+        @diagnostics = []
       end
 
       def parse(source)
-        text = source.to_s.sub(/\A﻿/, '')
+        text = tokenized_source(source.to_s)
+        text = text.sub(/\A﻿/, '')
         text = @markup_profile.normalize_markers(text) if @markup_profile
-        meta_text, body = split_frontmatter(text)
+        @diagnostics = []
+        meta_text, body, body_start_line = split_frontmatter(text)
         representation = normalize_representation(@representation, body)
-        frontmatter = build_frontmatter(meta_text)
-        text_body, annotation_body = split_body_and_annotations(body, representation)
-        blocks, markers, sections = parse_text_body(text_body, representation)
-        annotation_sections = parse_annotation_sections(annotation_body, representation)
+        frontmatter, config = build_frontmatter(meta_text)
+        text_body, annotation_body, annotation_line = split_body_and_annotations(
+          body, representation, body_start_line
+        )
+        blocks, markers, sections = parse_text_body(text_body, representation, body_start_line)
+        annotation_sections = parse_annotation_sections(annotation_body, representation,
+                                                        annotation_line)
 
         Model::Document.new(
           frontmatter: frontmatter,
@@ -35,11 +49,39 @@ module Ceradoc
           markers: markers,
           text_sections: sections,
           sections: annotation_sections,
-          representation: representation
+          representation: representation,
+          book: config[:book],
+          layers: config[:layers],
+          lexicons: config[:lexicons],
+          registries: config[:registries],
+          diagnostics: @diagnostics
         )
       end
 
       private
+
+      def artifact
+        @artifact ||= Parsanol::PARG::Artifact.load(ARTIFACT_PATH)
+      end
+
+      # Re-join the PARG line tokens into the exact source text: the
+      # artifact is the tokenizer/gate, the typed hydration below reads the
+      # re-joined lines.
+      def tokenized_source(source)
+        return '' if source.empty?
+
+        raw = artifact.parse('document', source)
+        Array(raw).map { |entry| entry.is_a?(Hash) ? entry.values.first.to_s : entry.to_s }.join
+      rescue StandardError
+        source
+      end
+
+      def add_diagnostic(code, message, line:, column: nil, severity: 'error')
+        @diagnostics << Ceradoc::Lint::Diagnostic.new(
+          code: code, anchor: 'cham', line: line, column: column,
+          severity: severity, message: message
+        )
+      end
 
       def normalize_representation(representation, body)
         return representation.to_s if representation
@@ -50,19 +92,19 @@ module Ceradoc
       end
 
       def split_frontmatter(source)
-        return ['', source] unless source.start_with?('---')
+        return ['', source, 1] unless source.start_with?('---')
 
         # Frontmatter delimiter must be a line of exactly three dashes.
         lines = source.lines
-        return ['', source] unless lines.first.to_s.strip == '---'
+        return ['', source, 1] unless lines.first.to_s.strip == '---'
 
         end_index = lines[1..].index { |line| line.strip == '---' }
-        return ['', source] unless end_index
+        return ['', source, 1] unless end_index
 
         end_index += 1
         meta = lines[1...end_index].join
         body = lines[(end_index + 1)..].to_a.join
-        [meta, body]
+        [meta, body, end_index + 2]
       end
 
       def build_frontmatter(meta_text)
@@ -74,6 +116,7 @@ module Ceradoc
               end
         raw = {} unless raw.is_a?(Hash)
         normalized = normalize_frontmatter_hash(raw)
+        config = extract_configuration(normalized)
         model = Model::Frontmatter.from_hash(normalized)
         model.type = if raw.key?('base')
                        'secondary'
@@ -82,9 +125,44 @@ module Ceradoc
                      else
                        'primary'
                      end
-        model
+        [model, config]
       rescue Psych::SyntaxError => e
         raise ParseError, "invalid CHAM frontmatter: #{e.message}"
+      end
+
+      def extract_configuration(hash)
+        book_raw = hash.delete('book')
+        layers_raw = hash.delete('layers')
+        lexicons_raw = hash.delete('lexicons') || hash.delete('lexicon')
+        registries_raw = hash.delete('registries') || hash.delete('registry')
+        {
+          book: build_book_configuration(book_raw),
+          layers: build_layers(layers_raw),
+          lexicons: build_collection(lexicons_raw, Model::Lexicon),
+          registries: build_collection(registries_raw, Model::Registry)
+        }
+      end
+
+      def build_book_configuration(raw)
+        return nil unless raw.is_a?(Hash)
+
+        Model::BookConfiguration.from_hash(stringify_keys(raw))
+      end
+
+      def build_layers(raw)
+        Array(raw).filter_map do |entry|
+          next unless entry.is_a?(Hash)
+
+          Model::Layer.from_hash(stringify_keys(entry))
+        end
+      end
+
+      def build_collection(raw, klass)
+        Array(raw).filter_map do |entry|
+          next unless entry.is_a?(Hash)
+
+          klass.from_hash(stringify_keys(entry))
+        end
       end
 
       def normalize_frontmatter_hash(raw)
@@ -154,19 +232,19 @@ module Ceradoc
         nil
       end
 
-      def split_body_and_annotations(body, representation)
+      def split_body_and_annotations(body, representation, base_line = 1)
         lines = body.lines
         split_index = lines.index do |line|
           representation == 'adoc' ? line.start_with?('== ') : line.start_with?('## ')
         end
-        return [body, ''] unless split_index
+        return [body, '', base_line] unless split_index
 
-        [lines[0...split_index].join, lines[split_index..].join]
+        [lines[0...split_index].join, lines[split_index..].join, base_line + split_index]
       end
 
       # ---- text blocks and markers -------------------------------------
 
-      def parse_text_body(body, _representation)
+      def parse_text_body(body, _representation, base_line = 1)
         blocks = []
         markers = []
         text_sections = []
@@ -175,7 +253,7 @@ module Ceradoc
         section_block_counts = Hash.new(0)
         active_text_section_index = nil
         section_counter = 0
-        current_line = 1
+        current_line = base_line
 
         section_parts.each_with_index do |section_text, section_index|
           trimmed_section = section_text.strip
@@ -207,7 +285,7 @@ module Ceradoc
 
             block_index_in_section = section_block_counts[section_index]
             section_block_counts[section_index] += 1
-            clean, positions = parse_markers(trimmed)
+            clean, positions = parse_markers(trimmed, line_start: block_line_start)
             flat_text = clean.delete("\n")
             block = Model::TextBlock.new(
               section_index: section_index,
@@ -221,7 +299,7 @@ module Ceradoc
             )
             blocks << block
             markers.concat(extract_markers(positions, clean, flat_text, section_index,
-                                           global_block_index))
+                                           global_block_index, block_index_in_section))
             global_block_index += 1
             block_line_start += lines_in_block + 1
           end
@@ -252,83 +330,28 @@ module Ceradoc
         end
       end
 
-      def parse_markers(source)
-        positions = []
-        chars = []
-        index = 0
-        while index < source.length
-          if source[index] == '{' && (close_index = source.index('}', index))
-            inner = source[(index + 1)...close_index]
-            parsed = marker_token(inner)
-            if parsed
-              positions << { id: parsed[:id], type: parsed[:type], offset: chars.length }
-              index = close_index + 1
-              next
-            end
-          end
-          chars << source[index]
-          index += 1
-        end
-        [chars.join, positions]
-      end
-
-      def marker_token(inner)
-        if inner.start_with?('/')
-          number = inner[1..]
-          return { id: number.to_i, type: :close } if number.match?(/\A\d+\z/)
-        elsif inner.match?(/\A\d+\z/)
-          return { id: inner.to_i, type: :open }
-        end
-        nil
-      end
-
-      def extract_markers(positions, clean, flat_text, section_index, block_index)
-        open_positions = {}
-        close_positions = {}
-        positions.each do |pos|
-          if pos[:type] == :open
-            open_positions[pos[:id]] = pos[:offset]
-          else
-            close_positions[pos[:id]] = pos[:offset]
-          end
-        end
-
-        (open_positions.keys | close_positions.keys).filter_map do |id|
-          open_offset = open_positions[id]
-          close_offset = close_positions[id]
-          if open_offset && close_offset
-            flat_open = clean[0, open_offset].to_s.delete("\n").length
-            flat_close = clean[0, close_offset].to_s.delete("\n").length
-            Model::Marker.new(
-              id: id, section_index: section_index, block_index: block_index,
-              offset: flat_open, length: flat_close - flat_open,
-              text: flat_text[flat_open, flat_close - flat_open]
-            )
-          elsif close_offset
-            flat_close = clean[0, close_offset].to_s.delete("\n").length
-            Model::Marker.new(id: id, section_index: section_index,
-                              block_index: block_index, offset: flat_close,
-                              length: 0)
-          end
-        end
-      end
-
       # ---- annotation sections and entries ------------------------------
 
-      def parse_annotation_sections(body, representation)
+      def parse_annotation_sections(body, representation, base_line = 1)
         lines = body.lines.map(&:chomp)
         sections = []
         index = 0
         while index < lines.length
           line = lines[index]
+          line_number = base_line + index
           if (heading = annotation_heading(line, representation))
             index += 1
             meta, index = parse_section_meta(lines, index)
-            entries, index = parse_section_entries(lines, index, representation)
+            entries, index = parse_section_entries(lines, index, representation, base_line)
             sections << Model::AnnotationSection.new(
-              name: heading, meta: meta, entries: entries
+              name: heading, meta: meta, entries: entries,
+              line: line_number, column: 1
             )
           else
+            if line.start_with?('@', '{')
+              add_diagnostic('CHAM009', 'malformed CHAM annotation content',
+                             line: line_number, column: 1)
+            end
             index += 1
           end
         end
@@ -371,17 +394,22 @@ module Ceradoc
         [meta, index]
       end
 
-      def parse_section_entries(lines, index, representation)
+      def parse_section_entries(lines, index, representation, base_line = 1)
         entries = []
         pending = nil
+        pending_line = nil
+        pending_column = nil
         while index < lines.length
           line = lines[index]
+          line_number = base_line + index
           break if annotation_heading(line, representation)
 
           if pending
             if line.strip == ']'
               pending += "\n]"
-              entry = parse_annotation_entry(pending)
+              entry = parse_annotation_entry(pending,
+                                             line_number: pending_line,
+                                             column: pending_column || 1)
               entries << entry if entry
               pending = nil
             else
@@ -399,13 +427,18 @@ module Ceradoc
 
           if unbalanced_brackets?(trimmed)
             pending = trimmed
+            pending_line = line_number
+            pending_column = 1
           else
-            entry = parse_annotation_entry(trimmed)
+            entry = parse_annotation_entry(trimmed, line_number: line_number, column: 1)
             entries << entry if entry
           end
           index += 1
         end
-        raise ParseError, 'unclosed annotation bracket value' if pending
+        if pending
+          add_diagnostic('CHAM008', 'unclosed annotation bracket value',
+                         line: pending_line, column: pending_column)
+        end
 
         [entries, index]
       end
@@ -414,21 +447,32 @@ module Ceradoc
         line.count('[') > line.count(']')
       end
 
-      def parse_annotation_entry(line)
+      def parse_annotation_entry(line, line_number: nil, column: nil)
         target, consumed = parse_target(line)
-        return nil unless target
+        if target.nil?
+          if line.start_with?('@', '{')
+            add_diagnostic('CHAM009', 'malformed CHAM annotation target',
+                           line: line_number, column: column)
+          end
+          return nil
+        end
 
         rest = line[consumed..].to_s.lstrip
         kind_match = /\A([\w-]+)\s*/.match(rest)
-        return nil unless kind_match
+        unless kind_match
+          add_diagnostic('CHAM006', 'annotation entry missing kind',
+                         line: line_number, column: column)
+          return nil
+        end
 
         kind = kind_match[1]
         rest = rest[kind_match[0].length..].to_s
         params, rest = parse_params(rest)
-        bracket = parse_bracket_value(rest)
+        bracket = parse_bracket_value(rest, line_number: line_number, column: column)
         Model::AnnotationEntry.new(
           target: target, kind: kind, params: params,
-          headword: bracket[:headword], value: bracket[:value]
+          headword: bracket[:headword], value: bracket[:value],
+          line: line_number, column: column
         )
       end
 
@@ -505,18 +549,26 @@ module Ceradoc
         [params, rest]
       end
 
-      def parse_bracket_value(text)
+      def parse_bracket_value(text, line_number: nil, column: nil)
         text = text.to_s.lstrip
         return { value: '' } unless text.start_with?('[')
 
         first_end = find_matching_bracket(text, 0)
-        return { value: '' } if first_end.negative?
+        if first_end.negative?
+          add_diagnostic('CHAM008', 'unclosed annotation bracket value',
+                         line: line_number, column: column)
+          return { value: '' }
+        end
 
         first = text[1...first_end]
         after_first = text[(first_end + 1)..].to_s.lstrip
         if after_first.start_with?('[')
           second_end = find_matching_bracket(after_first, 0)
-          return { headword: first, value: '' } if second_end.negative?
+          if second_end.negative?
+            add_diagnostic('CHAM008', 'unclosed annotation bracket value',
+                           line: line_number, column: column)
+            return { headword: first, value: '' }
+          end
 
           { headword: first, value: after_first[1...second_end] }
         else

@@ -55,6 +55,37 @@ module Ceradoc
         Array(nodes).each(&)
       end
 
+      # Nodes whose native CoreModel kind matches +kind+ (demodulized
+      # class name, e.g. "Include", "SectionElement").
+      def nodes_of_kind(kind)
+        Array(nodes).select { |item| item.kind.to_s == kind.to_s }
+      end
+
+      # First node with the given id or address.
+      def find(node_id)
+        Array(nodes).find do |item|
+          item.node_id.to_s == node_id.to_s || item.address.to_s == node_id.to_s
+        end
+      end
+
+      def edges_of_kind(kind)
+        Array(edges).select { |edge| edge.kind.to_s == kind.to_s }
+      end
+
+      def edges_to(node_id)
+        id = node_id.to_s
+        Array(edges).select do |edge|
+          edge.address&.target.to_s == id || edge.address&.target.to_s.split('#').first == id
+        end
+      end
+
+      # Resolve one graph edge through a Reference catalog.
+      def resolve_edge(edge, catalog:, ambiguous: :disambiguate, missing: :warn)
+        Ceradoc::Reference::Resolver::Catalog.new(
+          catalog: catalog, ambiguous: ambiguous, missing: missing
+        ).resolve(edge)
+      end
+
       # Builds a graph from a CoreModel tree without mutating it. Edge source
       # IDs are the graph node IDs (the CoreModel id when present, otherwise
       # a deterministic path-derived identity).

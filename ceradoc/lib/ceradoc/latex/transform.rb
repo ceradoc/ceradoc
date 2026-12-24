@@ -82,13 +82,54 @@ module Ceradoc
             Ceradoc::CoreModel::StemBlock.new(content: block.content.to_s, language: 'latex')
           when 'image'
             Ceradoc::CoreModel::Image.new(src: block.src, alt: block.alt, caption: block.caption)
-          when 'figure', 'environment'
+          when 'figure'
+            converted = Array(block.blocks).flat_map { |b| Array(convert_block(b)) }
+            apply_figure_caption(converted, block.caption, block.label)
+
+          when 'environment'
             Array(block.blocks).flat_map { |b| Array(convert_block(b)) }
+          when 'raw_environment'
+            raw = "\\begin{#{block.title}}\n#{block.content}\n\\end{#{block.title}}"
+            Ceradoc::CoreModel::PassBlock.new(content: raw)
           when 'table'
-            Ceradoc::CoreModel::Block.new(block_semantic_type: 'table', content: block.content.to_s)
+            if block.rows && !block.rows.empty?
+              convert_table(block)
+            else
+              Ceradoc::CoreModel::Block.new(block_semantic_type: 'table', content: block.content.to_s)
+            end
+          when 'raw'
+            Ceradoc::CoreModel::PassBlock.new(content: block.content.to_s)
           else
             Array(block.blocks).flat_map { |b| Array(convert_block(b)) }
           end
+        end
+
+        def apply_figure_caption(converted, caption, label)
+          return converted if caption.to_s.empty?
+
+          images = converted.select { |node| node.is_a?(Ceradoc::CoreModel::Image) }
+          if images.empty?
+            converted + [Ceradoc::CoreModel::ParagraphBlock.new(content: caption)]
+          else
+            images.each do |image|
+              image.caption = caption if image.caption.to_s.empty?
+              image.id ||= label if label
+            end
+            converted
+          end
+        end
+
+        def convert_table(block)
+          rows = Array(block.rows).map do |row|
+            cells = Array(row.cells).map do |cell|
+              Ceradoc::CoreModel::TableCell.new(
+                content: cell.content,
+                children: convert_inlines(cell.inlines)
+              )
+            end
+            Ceradoc::CoreModel::TableRow.new(cells: cells)
+          end
+          Ceradoc::CoreModel::Table.new(rows: rows)
         end
 
         def convert_inlines(inlines)
@@ -123,6 +164,8 @@ module Ceradoc
                                                inline_content: [plain_text(inline.children)])
             when 'linebreak'
               Ceradoc::CoreModel::HardLineBreakElement.new
+            when 'raw'
+              Ceradoc::CoreModel::RawInlineElement.new(content: inline.content.to_s)
             else
               Ceradoc::CoreModel::TextContent.new(text: plain_text([inline]))
             end
@@ -132,7 +175,7 @@ module Ceradoc
         def plain_text(inlines)
           Array(inlines).map do |inline|
             case inline.type
-            when 'text' then inline.content.to_s
+            when 'text', 'raw' then inline.content.to_s
             when 'xref', 'citation', 'link'
               child = plain_text(inline.children)
               child.empty? ? inline.target.to_s : child
@@ -203,7 +246,12 @@ module Ceradoc
               []
             end
           when Ceradoc::CoreModel::Image
-            [Model::Block.new(type: 'image', src: node.src, alt: node.alt, caption: node.caption)]
+            [Model::Block.new(type: 'image', src: node.src, alt: node.alt,
+                              caption: node.caption, label: node.id)]
+          when Ceradoc::CoreModel::Table
+            [latex_table_block(node)]
+          when Ceradoc::CoreModel::PassBlock
+            [Model::Block.new(type: 'raw', content: node.content.to_s)]
           when Ceradoc::CoreModel::StructuralElement
             Array(node.children).flat_map { |child| convert_node(child) }
           when Ceradoc::CoreModel::TextContent
@@ -216,6 +264,21 @@ module Ceradoc
         def paragraph_text(node)
           text = node.content.to_s
           text.empty? ? plain_text(convert_inlines(node.children)) : text
+        end
+
+        def latex_table_block(node)
+          rows = Array(node.rows).map do |row|
+            cells = Array(row.cells).map do |cell|
+              inlines = convert_inlines(cell.children)
+              inlines = [Model::Inline.new(type: 'text', content: cell.content.to_s)] if inlines.empty? && !cell.content.to_s.empty?
+              content = cell.content.to_s
+              content = plain_text(inlines) if content.empty?
+              Model::TableCell.new(content: content, inlines: inlines)
+            end
+            Model::TableRow.new(cells: cells)
+          end
+          columns = Array(node.cols).empty? ? nil : Array(node.cols).join
+          Model::Block.new(type: 'table', rows: rows, columns: columns)
         end
 
         def convert_inlines(nodes)
@@ -246,6 +309,8 @@ module Ceradoc
               [Model::Inline.new(type: 'footnote', children: [Model::Inline.new(type: 'text', content: node.content.to_s)])]
             when Ceradoc::CoreModel::HardLineBreakElement
               [Model::Inline.new(type: 'linebreak')]
+            when Ceradoc::CoreModel::RawInlineElement
+              [Model::Inline.new(type: 'raw', content: node.content.to_s)]
             when Ceradoc::CoreModel::InlineElement
               [Model::Inline.new(type: 'text', content: node.content.to_s)]
             else

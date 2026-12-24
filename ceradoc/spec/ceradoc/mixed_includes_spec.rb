@@ -297,7 +297,7 @@ RSpec.describe 'mixed adoc/markdown include trees', :asciidoc do
 
     it 'exposes the INC rule family through the lint registry' do
       ids = Ceradoc::Lint.registry.for_format(:include).map(&:id)
-      expect(ids).to contain_exactly('INC001', 'INC002', 'INC003')
+      expect(ids).to contain_exactly('INC001', 'INC002', 'INC003', 'INC004')
     end
   end
 

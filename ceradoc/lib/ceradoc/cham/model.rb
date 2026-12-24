@@ -155,9 +155,12 @@ module Ceradoc
         attribute :id, :integer
         attribute :section_index, :integer
         attribute :block_index, :integer
+        attribute :block_index_in_section, :integer
         attribute :offset, :integer
         attribute :length, :integer
         attribute :text, :string
+        attribute :line, :integer
+        attribute :column, :integer
       end
 
       class TextSection < Base
@@ -171,6 +174,7 @@ module Ceradoc
       class AnnotationParam < Base
         attribute :key, :string
         attribute :value, :string
+        attribute :resolved_value, :string
       end
 
       class AnnotationTarget < Base
@@ -201,12 +205,107 @@ module Ceradoc
         attribute :params, AnnotationParam, collection: true
         attribute :headword, :string
         attribute :value, :string
+        attribute :resolved_value, :string
+        attribute :line, :integer
+        attribute :column, :integer
       end
 
       class AnnotationSection < Base
         attribute :name, :string
         attribute :meta, AnnotationSectionMeta
         attribute :entries, AnnotationEntry, collection: true
+        attribute :line, :integer
+        attribute :column, :integer
+      end
+
+      class Layer < Base
+        attribute :name, :string
+        attribute :label, :string
+        attribute :order, :integer
+        attribute :parent, :string
+        attribute :base, :string
+
+        key_value do
+          map 'name', to: :name
+          map 'label', to: :label
+          map 'order', to: :order
+          map 'parent', to: :parent
+          map 'base', to: :base
+        end
+      end
+
+      class RegistryEntry < Base
+        attribute :key, :string
+        attribute :value, :string
+        attribute :target, :string
+
+        key_value do
+          map 'key', to: :key
+          map 'value', to: :value
+          map 'target', to: :target
+        end
+      end
+
+      class Lexicon < Base
+        attribute :id, :string
+        attribute :name, :string
+        attribute :entries, RegistryEntry, collection: true
+
+        key_value do
+          map 'id', to: :id
+          map 'name', to: :name
+          map 'entries', to: :entries
+        end
+      end
+
+      class Registry < Base
+        attribute :id, :string
+        attribute :name, :string
+        attribute :kind, :string
+        attribute :entries, RegistryEntry, collection: true
+
+        key_value do
+          map 'id', to: :id
+          map 'name', to: :name
+          map 'kind', to: :kind
+          map 'entries', to: :entries
+        end
+      end
+
+      class PartConfiguration < Base
+        attribute :id, :string
+        attribute :part, :integer
+        attribute :group, :string
+        attribute :title, :string
+        attribute :order, :integer
+        attribute :base, :string
+
+        key_value do
+          map 'id', to: :id
+          map 'part', to: :part
+          map 'group', to: :group
+          map 'title', to: :title
+          map 'order', to: :order
+          map 'base', to: :base
+        end
+      end
+
+      class BookConfiguration < Base
+        attribute :id, :string
+        attribute :title, :string
+        attribute :parts, PartConfiguration, collection: true
+        attribute :layers, Layer, collection: true
+        attribute :lexicons, Lexicon, collection: true
+        attribute :registries, Registry, collection: true
+
+        key_value do
+          map 'id', to: :id
+          map 'title', to: :title
+          map 'parts', to: :parts
+          map 'layers', to: :layers
+          map 'lexicons', to: :lexicons
+          map 'registries', to: :registries
+        end
       end
 
       class Document < Base
@@ -217,6 +316,11 @@ module Ceradoc
         attribute :sections, AnnotationSection, collection: true
         attribute :representation, :string, default: -> { 'markdown' }
         attribute :parts, Document, collection: true
+        attribute :book, BookConfiguration
+        attribute :layers, Layer, collection: true
+        attribute :lexicons, Lexicon, collection: true
+        attribute :registries, Registry, collection: true
+        attribute :diagnostics, Ceradoc::Lint::Diagnostic, collection: true
       end
     end
   end

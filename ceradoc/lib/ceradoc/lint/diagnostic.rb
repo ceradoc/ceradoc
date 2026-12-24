@@ -32,6 +32,7 @@ module Ceradoc
       attribute :code, :string
       attribute :anchor, :string
       attribute :line, :integer
+      attribute :column, :integer
       attribute :severity, :string
       attribute :message_ref, :string
       attribute :message, :string

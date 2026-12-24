@@ -25,51 +25,128 @@ module Ceradoc
 
       def append_block(lines, block)
         case block.type
-        when 'section'
-          command = { 1 => 'section', 2 => 'subsection', 3 => 'subsubsection' }[block.level.to_i] || 'paragraph'
-          lines << "\\#{command}{#{inline_text(block.inlines)}}"
-          lines << ''
-        when 'paragraph'
-          text = block.inlines && !block.inlines.empty? ? inline_text(block.inlines) : escape(block.content.to_s)
-          lines << text
-          lines << ''
-        when 'ordered_list', 'unordered_list'
-          env = block.type == 'ordered_list' ? 'enumerate' : 'itemize'
-          lines << "\\begin{#{env}}"
-          Array(block.items).each do |item|
-            append_list_item(lines, item)
-          end
-          lines << "\\end{#{env}}"
-          lines << ''
-        when 'quote'
-          lines << '\begin{quote}'
-          Array(block.blocks).each { |b| append_block(lines, b) }
-          lines << '\end{quote}'
-          lines << ''
-        when 'verbatim'
-          lines << '\begin{verbatim}'
+        when 'section' then append_section(lines, block)
+        when 'paragraph' then append_paragraph(lines, block)
+        when 'ordered_list', 'unordered_list' then append_list_block(lines, block)
+        when 'quote' then append_quoted_block(lines, block, 'quote')
+        when 'verbatim' then append_verbatim(lines, block)
+        when 'math' then append_math(lines, block)
+        when 'image' then append_image(lines, block)
+        when 'figure' then append_figure(lines, block)
+        when 'environment' then append_children(lines, block)
+        when 'raw_environment' then append_raw_environment(lines, block)
+        when 'table' then append_table_block(lines, block)
+        when 'raw'
           lines << block.content.to_s
-          lines << '\end{verbatim}'
           lines << ''
-        when 'math'
-          lines << "\\[#{block.content}\\]"
-          lines << ''
-        when 'image'
-          lines << "\\includegraphics{#{escape(block.src)}}"
-          lines << ''
-        when 'figure'
+        end
+      end
+
+      def append_section(lines, block)
+        command = { 1 => 'section', 2 => 'subsection', 3 => 'subsubsection' }[block.level.to_i] || 'paragraph'
+        lines << "\\#{command}{#{inline_text(block.inlines)}}"
+        lines << ''
+      end
+
+      def append_paragraph(lines, block)
+        text = block.inlines && !block.inlines.empty? ? inline_text(block.inlines) : escape(block.content.to_s)
+        lines << text
+        lines << ''
+      end
+
+      def append_list_block(lines, block)
+        env = block.type == 'ordered_list' ? 'enumerate' : 'itemize'
+        lines << "\\begin{#{env}}"
+        Array(block.items).each { |item| append_list_item(lines, item) }
+        lines << "\\end{#{env}}"
+        lines << ''
+      end
+
+      def append_quoted_block(lines, block, env)
+        lines << "\\begin{#{env}}"
+        append_children(lines, block)
+        lines << "\\end{#{env}}"
+        lines << ''
+      end
+
+      def append_verbatim(lines, block)
+        lines << '\begin{verbatim}'
+        lines << block.content.to_s
+        lines << '\end{verbatim}'
+        lines << ''
+      end
+
+      def append_math(lines, block)
+        lines << "\\[#{block.content}\\]"
+        lines << ''
+      end
+
+      def append_image(lines, block)
+        if block.caption
           lines << '\begin{figure}'
-          Array(block.blocks).each { |b| append_block(lines, b) }
+          lines << "\\includegraphics{#{escape(block.src)}}"
+          lines << "\\caption{#{escape(block.caption)}}"
+          lines << "\\label{#{escape(block.label)}}" if block.label
           lines << '\end{figure}'
-          lines << ''
-        when 'environment'
-          Array(block.blocks).each { |b| append_block(lines, b) }
-        when 'table'
+        else
+          lines << "\\includegraphics{#{escape(block.src)}}"
+          lines << "\\label{#{escape(block.label)}}" if block.label
+        end
+        lines << ''
+      end
+
+      def append_figure(lines, block)
+        lines << '\begin{figure}'
+        append_children(lines, block)
+        lines << "\\caption{#{escape(block.caption)}}" if block.caption
+        lines << "\\label{#{escape(block.label)}}" if block.label
+        lines << '\end{figure}'
+        lines << ''
+      end
+
+      def append_children(lines, block)
+        Array(block.blocks).each { |child| append_block(lines, child) }
+      end
+
+      def append_raw_environment(lines, block)
+        lines << "\\begin{#{block.title}}"
+        if block.content.to_s.empty?
+          append_children(lines, block)
+        else
+          lines << block.content.to_s
+        end
+        lines << "\\end{#{block.title}}"
+        lines << ''
+      end
+
+      def append_table_block(lines, block)
+        if block.rows && !block.rows.empty?
+          append_table(lines, block)
+        else
           lines << '\begin{verbatim}'
           lines << block.content.to_s
           lines << '\end{verbatim}'
           lines << ''
         end
+      end
+
+      def append_table(lines, block)
+        max_columns = Array(block.rows).map { |row| Array(row.cells).size }.max.to_i
+        columns = block.columns.to_s
+        columns = 'l' * [max_columns, 1].max if columns.empty?
+        lines << "\\begin{tabular}{#{columns}}"
+        Array(block.rows).each do |row|
+          cells = Array(row.cells).map do |cell|
+            if cell.inlines && !cell.inlines.empty?
+              inline_text(cell.inlines)
+            else
+              escape(cell.content.to_s)
+            end
+          end
+          lines << "#{cells.join(' & ')} \\\\"
+        end
+        lines << '\end{tabular}'
+        lines << ''
       end
 
       def append_list_item(lines, item)
@@ -104,6 +181,7 @@ module Ceradoc
       def inline_latex(inline)
         case inline.type
         when 'text' then escape(inline.content.to_s)
+        when 'raw' then inline.content.to_s
         when 'bold' then "\\textbf{#{inline_text(inline.children)}}"
         when 'italic' then "\\emph{#{inline_text(inline.children)}}"
         when 'monospace' then "\\texttt{#{inline_text(inline.children)}}"

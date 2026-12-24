@@ -14,6 +14,7 @@ module Ceradoc
       markdown: %i[Markdown].freeze,
       cham: %i[Cham].freeze,
       latex: %i[Latex].freeze,
+      odt: %i[Odt].freeze,
       html: %i[Html].freeze,
       htm: %i[Html].freeze,
       docx: %i[Docx].freeze,

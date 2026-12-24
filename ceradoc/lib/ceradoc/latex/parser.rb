@@ -8,6 +8,8 @@ module Ceradoc
     # declared in ceradoc-latex.parg; this class constructs the typed
     # Latex::Model::Document and never emits target formats.
     class Parser
+      include TableParser
+
       GRAMMAR_DIR = File.expand_path('../../../grammar', __dir__).freeze
       SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-latex.parg').freeze
       ARTIFACT_PATH = File.join(GRAMMAR_DIR, 'ceradoc-latex.artifact.json').freeze
@@ -226,14 +228,17 @@ module Ceradoc
           [Model::Block.new(type: 'verbatim', content: raw_text(content))]
         when 'equation', 'equation*', 'align', 'align*', 'displaymath', 'math'
           [Model::Block.new(type: 'math', content: raw_text(content), language: 'latex')]
-        when 'figure', 'figure*', 'center', 'flushleft', 'flushright'
-          blocks = parse_blocks(content)
-          [Model::Block.new(type: env.downcase.start_with?('figure') ? 'figure' : 'environment',
-                            blocks: blocks)]
+        when 'figure', 'figure*'
+          cleaned, caption, label = extract_caption_and_label(content)
+          [Model::Block.new(type: 'figure', blocks: parse_blocks(cleaned),
+                            caption: caption, label: label)]
+        when 'center', 'flushleft', 'flushright'
+          [Model::Block.new(type: 'environment', blocks: parse_blocks(content))]
         when 'tabular', 'tabular*', 'longtable'
-          [Model::Block.new(type: 'table', content: raw_text(content))]
+          [parse_table(content)]
         else
-          parse_blocks(content)
+          [Model::Block.new(type: 'raw_environment', title: env,
+                            content: raw_text(content), blocks: parse_blocks(content))]
         end
       end
 
@@ -400,7 +405,7 @@ module Ceradoc
                 raw << "{#{raw_text(group)}}"
                 following = after
               end
-              inlines << Model::Inline.new(type: 'text', content: raw)
+              inlines << Model::Inline.new(type: 'raw', content: raw)
               index = following
             end
           else
@@ -530,7 +535,7 @@ module Ceradoc
 
       def plain_text(inlines)
         Array(inlines).map do |inline|
-          if inline.type == 'text'
+          if %w[text raw].include?(inline.type)
             inline.content.to_s
           elsif %w[xref citation link].include?(inline.type)
             children = plain_text(inline.children)

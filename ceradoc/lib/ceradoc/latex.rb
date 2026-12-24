@@ -9,6 +9,7 @@ module Ceradoc
 
     autoload :Model, "#{__dir__}/latex/model"
     autoload :Parser, "#{__dir__}/latex/parser"
+    autoload :TableParser, "#{__dir__}/latex/table_parser"
     autoload :Serializer, "#{__dir__}/latex/serializer"
     autoload :Transform, "#{__dir__}/latex/transform"
 

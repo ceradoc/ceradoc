@@ -15,7 +15,7 @@ module Ceradoc
       def serialize(document)
         model = document.is_a?(Ceradoc::CoreModel::Base) ? Transform::FromCoreModel.transform(document) : document
         representation = normalize_representation(@representation || model.representation)
-        parts = [frontmatter(model.frontmatter)]
+        parts = [frontmatter(model.frontmatter, model)]
         text = serialize_text_blocks(model)
         parts << text unless text.empty?
 
@@ -33,11 +33,24 @@ module Ceradoc
         value.to_s == 'adoc' ? 'adoc' : 'markdown'
       end
 
-      def frontmatter(meta)
+      def frontmatter(meta, document = nil)
         meta ||= Model::Frontmatter.new
         data = meta.to_hash
+        add_configuration(data, document)
         yaml = YAML.dump(data).sub(/\A---\s*\n/, '').rstrip
         "---\n#{yaml}\n---"
+      end
+
+      def add_configuration(data, document)
+        return unless document
+
+        data['book'] = document.book.to_hash if document.book
+        layers = Array(document.layers)
+        data['layers'] = layers.map(&:to_hash) unless layers.empty?
+        lexicons = Array(document.lexicons)
+        data['lexicons'] = lexicons.map(&:to_hash) unless lexicons.empty?
+        registries = Array(document.registries)
+        data['registries'] = registries.map(&:to_hash) unless registries.empty?
       end
 
       def serialize_text_blocks(document)

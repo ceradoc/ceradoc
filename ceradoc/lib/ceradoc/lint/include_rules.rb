@@ -42,7 +42,15 @@ module Ceradoc
         applies_to :include
       end
 
-      RULES = [MissingInclude, CircularInclude, FormatPolicyMismatch].freeze
+      # Include recursion depth cap reached; emitted before the resolver
+      # raises IncludeDepthExceededError.
+      class IncludeDepthExceeded < Rule
+        rule_id 'INC004'
+        applies_to :include
+      end
+
+      RULES = [MissingInclude, CircularInclude, FormatPolicyMismatch,
+               IncludeDepthExceeded].freeze
 
       class << self
         # Build one finding in the diagnostic currency. +anchor+ is the

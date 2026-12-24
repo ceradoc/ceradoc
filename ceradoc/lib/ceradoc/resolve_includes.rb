@@ -317,6 +317,13 @@ module Ceradoc
     def enforce_depth!(include_node, depth)
       return if depth < @max_depth
 
+      message = "include depth exceeded (#{depth} >= #{@max_depth}) for #{include_node.target}"
+      Lint::IncludeRules.diagnostic(
+        Lint::IncludeRules::IncludeDepthExceeded,
+        include_node: include_node,
+        anchor: anchor_for(nil),
+        message: message
+      ).tap { |d| @diagnostics << d }
       raise Ceradoc::IncludeDepthExceededError.new(
         target: include_node.target,
         depth: depth,

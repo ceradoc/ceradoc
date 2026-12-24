@@ -14,6 +14,15 @@ module Ceradoc
         attribute :children, Inline, collection: true
       end
 
+      class TableCell < Base
+        attribute :content, :string
+        attribute :inlines, Inline, collection: true
+      end
+
+      class TableRow < Base
+        attribute :cells, TableCell, collection: true
+      end
+
       class Block < Base
         attribute :type, :string
         attribute :content, :string
@@ -23,9 +32,12 @@ module Ceradoc
         attribute :src, :string
         attribute :alt, :string
         attribute :caption, :string
+        attribute :label, :string
+        attribute :columns, :string
         attribute :inlines, Inline, collection: true
         attribute :blocks, Block, collection: true
         attribute :items, Block, collection: true
+        attribute :rows, TableRow, collection: true
       end
 
       class Document < Base

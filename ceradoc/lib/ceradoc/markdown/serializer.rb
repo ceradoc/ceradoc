@@ -50,6 +50,8 @@ module Ceradoc
         autoload :Highlight, "#{__dir__}/serializer/serializers/highlight"
         autoload :HorizontalRule, "#{__dir__}/serializer/serializers/horizontal_rule"
         autoload :Image, "#{__dir__}/serializer/serializers/image"
+        autoload :Include, "#{__dir__}/serializer/serializers/include"
+        autoload :Embed, "#{__dir__}/serializer/serializers/embed"
         autoload :Link, "#{__dir__}/serializer/serializers/link"
         autoload :List, "#{__dir__}/serializer/serializers/list"
         autoload :Literal, "#{__dir__}/serializer/serializers/literal"

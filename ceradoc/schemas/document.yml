@@ -58,3 +58,13 @@ classes:
     attributes:
       text: { type: string }
       target: { type: string }
+  Include:
+    parent: Base
+    attributes:
+      target: { type: string }
+      raw_options: { type: string, default: '' }
+  Embed:
+    parent: Base
+    attributes:
+      target: { type: string }
+      raw_options: { type: string, default: '' }

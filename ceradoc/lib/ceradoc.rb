@@ -68,6 +68,7 @@ module Ceradoc
   autoload :Markdown, "#{__dir__}/ceradoc/markdown"
   autoload :Cham, "#{__dir__}/ceradoc/cham"
   autoload :Latex, "#{__dir__}/ceradoc/latex"
+  autoload :Odt, "#{__dir__}/ceradoc/odt"
   autoload :Docx, "#{__dir__}/ceradoc/docx"
   autoload :Oscal, "#{__dir__}/ceradoc/oscal"
   autoload :Mirror, "#{__dir__}/ceradoc/mirror"
