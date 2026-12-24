@@ -112,6 +112,9 @@ module Ceradoc
     Lutaml::Xml::XmlAttribute.name
     Lutaml::Xml::EncodingNormalizer.name
     Lutaml::Xml::ParseSession.name
+    Markdown::Schema.name
+    Markdown::Schema::Definition.name
+    Markdown::Schema::Loader.name
     Docx.name
     Docx::Transform::ToCoreModel.name
     Uniword::DocumentFactory.name

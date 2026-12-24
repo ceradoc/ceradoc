@@ -144,6 +144,13 @@ module RactorConformanceProbe
       rescue Ceradoc::Error => e
         e.message
       end
+    when :schema_generated
+      begin
+        Ceradoc::Markdown::Schema.generated_class('Paragraph')
+        'generated'
+      rescue Ceradoc::Error => e
+        e.message
+      end
     end
   end
 end
@@ -259,6 +266,10 @@ RSpec.describe 'Ractor conformance',
 
     it 'reports DOCX save-to-file as a main-Ractor operation' do
       expect(in_ractor(:save_docx, markdown)).to include('lutaml/lutaml#1927')
+    end
+
+    it 'reports Markdown schema generation as a main-Ractor operation' do
+      expect(in_ractor(:schema_generated)).to include('lutaml/lutaml#1927')
     end
   end
 
