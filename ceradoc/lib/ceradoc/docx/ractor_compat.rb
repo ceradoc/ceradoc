@@ -28,7 +28,7 @@ module Ceradoc
           return unless RactorSupport.main_ractor?
           return unless defined?(::Uniword)
 
-          preload_transform
+          preload_constants
           patch_rubyzip
           patch_uniword_boolean_setters
           patch_uniword_constants
@@ -38,17 +38,24 @@ module Ceradoc
 
         private
 
-        # Ruby 3.3 refuses autoload from a non-main Ractor and the DOCX
-        # transform reaches every rule class while it parses. Load the
-        # whole namespace here so a worker never autoloads, and a new
-        # rule file needs no extra line.
-        def preload_transform
-          [
-            ::Ceradoc::Docx::Transform,
-            ::Ceradoc::Docx::Transform::Rules
-          ].each do |namespace|
-            namespace.constants.each { |name| namespace.const_get(name) }
+        # Ruby 3.3 refuses autoload from a non-main Ractor. The DOCX lane
+        # loads Ceradoc's transform and rule classes while it parses, and
+        # Lutaml's XML types through Uniword's builders — Lutaml::Xml::Element
+        # is autoloaded the first time a builder orders elements. Load the
+        # namespaces once here so a worker never autoloads and a new rule
+        # file or Lutaml XML type needs no extra line.
+        #
+        # Not Lutaml::Model: walking it pulls in the whole model graph from
+        # scratch, which measured 20s of require time.
+        def preload_constants
+          [::Ceradoc::Docx::Transform,
+           ::Ceradoc::Docx::Transform::Rules].each do |namespace|
+            2.times { walk_namespace(namespace, {}.compare_by_identity) }
           end
+          # One level only: Lutaml::Xml declares its types as autoloads
+          # directly on the module, and walking deeper drags in the
+          # adapter stack (measured ~1s of CPU at require time).
+          2.times { ::Lutaml::Xml.constants(false).each { |name| ::Lutaml::Xml.const_get(name, false) } }
           nil
         end
 
