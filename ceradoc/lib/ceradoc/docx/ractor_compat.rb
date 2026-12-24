@@ -31,10 +31,52 @@ module Ceradoc
           patch_rubyzip
           patch_uniword_boolean_setters
           patch_uniword_constants
+          publish_uniword_models
           nil
         end
 
         private
+
+        def publish_uniword_models
+          [
+            ::Uniword::ContentTypes,
+            ::Uniword::Ooxml::Relationships,
+            ::Uniword::Ooxml::Types,
+            ::Uniword::Wordprocessingml
+          ].each { |namespace| publish_namespace(namespace) }
+          ::Uniword::Ooxml::PartRegistry.loadable.each do |definition|
+            publish_model(definition.loader_model)
+          end
+          nil
+        end
+
+        def publish_namespace(namespace)
+          seen = {}.compare_by_identity
+          walk = lambda do |mod|
+            next if seen[mod]
+
+            seen[mod] = true
+            mod.constants(false).each do |name|
+              candidate = begin
+                mod.const_get(name, false)
+              rescue NameError, LoadError
+                next
+              end
+              publish_model(candidate)
+              walk.call(candidate) if candidate.is_a?(Module) || candidate.is_a?(Class)
+            end
+          end
+          walk.call(namespace)
+        end
+
+        def publish_model(model)
+          return unless model.is_a?(Class)
+          return unless model.public_methods.include?(:publish_ractor_state!)
+
+          model.publish_ractor_state!
+        rescue StandardError
+          nil
+        end
 
         def patch_uniword_constants
           # Uniword 1.7.21 made Profile::CONFIG_DIR shareable but missed

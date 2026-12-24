@@ -119,37 +119,5 @@ module Ceradoc
     Uniword::Docx::Package.name
     Uniword::Docx::PartLoader.name
     Uniword::Docx::PartLoader::LoadContext.name
-    [
-      Uniword::ContentTypes::Types,
-      Uniword::ContentTypes::Default,
-      Uniword::ContentTypes::Override,
-      Uniword::Ooxml::Relationships::PackageRelationships,
-      Uniword::Ooxml::Relationships::PackageRelationship,
-      Uniword::Ooxml::Relationships::Relationships,
-      Uniword::Ooxml::Relationships::Relationship,
-      Uniword::Ooxml::Relationships::OfficeDocumentRelationship,
-      Uniword::Ooxml::Relationships::HyperlinkRelationship,
-      Uniword::Ooxml::Relationships::ImageRelationship
-    ].each do |klass|
-      klass.publish_ractor_state! if klass.public_methods.include?(:publish_ractor_state!)
-    end
-    Uniword::Ooxml::PartRegistry.loadable.each do |definition|
-      model = definition.loader_model
-      next unless model.is_a?(Class)
-      next unless model.public_methods.include?(:publish_ractor_state!)
-
-      model.publish_ractor_state!
-    end
-    Uniword::Ooxml::Types.constants.each do |name|
-      model = begin
-        Uniword::Ooxml::Types.const_get(name)
-      rescue NameError
-        next
-      end
-      next unless model.is_a?(Class)
-      next unless model.public_methods.include?(:publish_ractor_state!)
-
-      model.publish_ractor_state!
-    end
   end
 end
