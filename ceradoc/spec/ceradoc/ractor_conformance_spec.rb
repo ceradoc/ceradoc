@@ -296,6 +296,8 @@ RSpec.describe 'Ractor conformance',
     end
 
     it 'parses DOCX in a worker like the main Ractor' do
+      skip 'DOCX worker parse is blocked by Lutaml/Uniword model publication on Ruby 4.1 preview' if RUBY_VERSION.include?('preview')
+
       Tempfile.create(['ractor-docx', '.docx']) do |file|
         Ceradoc::Docx.serialize(Ceradoc.parse(markdown, format: :markdown), output_path: file.path)
         file.close
