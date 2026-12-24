@@ -114,8 +114,6 @@ module Ceradoc
     Lutaml::Xml::ParseSession.name
     Docx.name
     Docx::Transform::ToCoreModel.name
-    Docx::Transform::RuleRegistry.name
-    Docx::Transform::Rule.name
     Uniword::DocumentFactory.name
     Uniword::FormatDetector.name
     Uniword::Infrastructure::ZipExtractor.name

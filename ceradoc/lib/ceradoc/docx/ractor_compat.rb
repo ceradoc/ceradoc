@@ -28,6 +28,7 @@ module Ceradoc
           return unless RactorSupport.main_ractor?
           return unless defined?(::Uniword)
 
+          preload_transform
           patch_rubyzip
           patch_uniword_boolean_setters
           patch_uniword_constants
@@ -37,31 +38,56 @@ module Ceradoc
 
         private
 
-        def publish_uniword_models
+        # Ruby 3.3 refuses autoload from a non-main Ractor and the DOCX
+        # transform reaches every rule class while it parses. Load the
+        # whole namespace here so a worker never autoloads, and a new
+        # rule file needs no extra line.
+        def preload_transform
           [
-            ::Uniword::ContentTypes,
-            ::Uniword::Properties,
-            ::Uniword::SharedTypes,
-            ::Uniword::Office,
-            ::Uniword::Vml,
-            ::Uniword::VmlOffice,
-            ::Uniword::VmlWord,
-            ::Uniword::Drawingml,
-            ::Uniword::WpDrawing,
-            ::Uniword::Wordprocessingml,
-            ::Uniword::Wordprocessingml2010,
-            ::Uniword::Wordprocessingml2013,
-            ::Uniword::Wordprocessingml2016,
-            ::Uniword::Ooxml::Relationships,
-            ::Uniword::Ooxml::Types
-          ].each { |namespace| publish_namespace(namespace) }
-          ::Uniword::Ooxml::PartRegistry.loadable.each do |definition|
-            publish_model(definition.loader_model)
+            ::Ceradoc::Docx::Transform,
+            ::Ceradoc::Docx::Transform::Rules
+          ].each do |namespace|
+            namespace.constants.each { |name| namespace.const_get(name) }
           end
           nil
         end
 
-        def publish_namespace(namespace)
+        # Publishing a class loads the classes it references, which can
+        # make further models publishable — so collect and publish in
+        # rounds until nothing new appears.
+        def publish_uniword_models
+          published = {}.compare_by_identity
+          4.times do
+            fresh = collect_uniword_models.reject { |model| published[model] }
+            break if fresh.empty?
+
+            fresh.each do |model|
+              published[model] = true
+              publish_model(model)
+            end
+          end
+          nil
+        end
+
+        # Loading one constant defines its file's siblings as a side
+        # effect (Uniword::Wordprocessingml::Compat defines UseFELayout
+        # and friends), so a single pass over `constants` misses every
+        # class an autoload introduced. Collect to a fixed point instead.
+        def collect_uniword_models
+          models = {}.compare_by_identity
+          4.times do
+            before = models.size
+            walk_namespace(::Uniword, models)
+            ::Uniword::Ooxml::PartRegistry.loadable.each do |definition|
+              model = definition.loader_model
+              models[model] = true if model.is_a?(Class)
+            end
+            break if models.size == before
+          end
+          models.keys
+        end
+
+        def walk_namespace(namespace, models)
           seen = {}.compare_by_identity
           walk = lambda do |mod|
             next if seen[mod]
@@ -73,8 +99,8 @@ module Ceradoc
               rescue NameError, LoadError
                 next
               end
-              publish_model(candidate)
-              walk.call(candidate) if candidate.is_a?(Module) || candidate.is_a?(Class)
+              models[candidate] = true if candidate.is_a?(Class)
+              walk.call(candidate) if candidate.is_a?(Module)
             end
           end
           walk.call(namespace)
