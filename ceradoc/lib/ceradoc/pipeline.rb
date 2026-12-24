@@ -11,12 +11,16 @@ module Ceradoc
       # directives survive as +CoreModel::Include+ link nodes — no
       # file I/O happens during parse. Splicing included content is
       # a separate, explicit step (see +Ceradoc.resolve_includes+).
-      def parse(text, format:, context: Ceradoc.context)
+      def parse(text, format:, context: Ceradoc.context, **options)
         format_module = context.get_format(format)
         raise UnsupportedFormatError.new(format, available: context.registered_formats) unless format_module
 
         text = context.hooks.invoke(:before_parse, text, format: format)
-        result = format_module.parse_to_core(text)
+        result = if options.empty?
+                   format_module.parse_to_core(text)
+                 else
+                   format_module.parse_to_core(text, **options)
+                 end
         context.hooks.invoke(:after_parse, result, format: format)
       end
 
@@ -152,16 +156,17 @@ module Ceradoc
         ).call(document)
       end
 
-      def convert(text, from:, to:, context: Ceradoc.context, **options)
+      def convert(text, from:, to:, context: Ceradoc.context, markup_profile: nil, **options)
         directive_markdown =
           %i[markdown md].include?(from.to_s.to_sym) &&
           text.to_s.match?(/^(?:include|embed)::/m)
-        if options.empty? && context.hooks.list.none? && !directive_markdown
+        if options.empty? && markup_profile.nil? && context.hooks.list.none? && !directive_markdown
           fast = Native.convert(text, from: from, to: to)
           return fast if fast
         end
 
-        core = parse(text, format: from, context: context)
+        parse_options = markup_profile.nil? ? {} : { markup_profile: markup_profile }
+        core = parse(text, format: from, context: context, **parse_options)
         serialize(core, to: to, context: context, **options)
       end
 
@@ -192,7 +197,7 @@ module Ceradoc
         CoreModel::DocumentElement.build(children: [], &)
       end
 
-      def parse_file(path, format: nil, context: Ceradoc.context)
+      def parse_file(path, format: nil, context: Ceradoc.context, **options)
         raise FileNotFoundError, path unless File.exist?(path)
 
         source_format = format || context.detect_format(path)
@@ -202,20 +207,25 @@ module Ceradoc
         raise UnsupportedFormatError.new(source_format, available: context.registered_formats) unless format_module
 
         if context.binary_format?(source_format)
-          format_module.parse_to_core(path)
-        else
-          content = File.read(path)
-          content = context.hooks.invoke(:before_parse, content, format: source_format)
-          result = format_module.parse_file_to_core(path, content)
-          context.hooks.invoke(:after_parse, result, format: source_format)
+          return options.empty? ? format_module.parse_to_core(path) : format_module.parse_to_core(path, **options)
         end
+
+        content = File.read(path)
+        content = context.hooks.invoke(:before_parse, content, format: source_format)
+        result = if options.empty?
+                   format_module.parse_file_to_core(path, content)
+                 else
+                   format_module.parse_file_to_core(path, content, **options)
+                 end
+        context.hooks.invoke(:after_parse, result, format: source_format)
       end
 
-      def convert_file(path, to:, from: nil, context: Ceradoc.context, **)
+      def convert_file(path, to:, from: nil, context: Ceradoc.context, markup_profile: nil, **)
         source_format = from || context.detect_format(path)
         raise UnsupportedFormatError, "Could not detect format for: #{path}" unless source_format
 
-        core = parse_file(path, format: source_format, context: context)
+        parse_options = markup_profile.nil? ? {} : { markup_profile: markup_profile }
+        core = parse_file(path, format: source_format, context: context, **parse_options)
         serialize(core, to: to, context: context, **)
       end
     end

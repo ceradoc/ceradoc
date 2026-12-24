@@ -108,9 +108,11 @@ module Ceradoc
       #
       # @param content [String] The Markdown content to parse
       # @return [Ceradoc::Markdown::Document] The parsed document model
-      def parse(content, _options = {})
+      def parse(content, options = {})
         raise LoadError, 'ceradoc native extension is required' unless Native.available?
 
+        profile = options[:markup_profile]
+        content = NativeMarkup.normalize(content, format: :markdown, profile: profile) if profile
         Native.parse_markdown_model(content)
       end
 
@@ -128,9 +130,9 @@ module Ceradoc
       # @param filename [String] Path to the Markdown file
       # @param options [Hash] Parsing options (see #parse)
       # @return [Array] The parsed AST
-      def from_file(filename, **)
+      def from_file(filename, **options)
         content = File.read(filename)
-        parse(content, **)
+        parse(content, options)
       end
 
       # Parse inline Markdown content through the native engine.
@@ -240,9 +242,10 @@ module Ceradoc
       #
       # @param content [String] The Markdown content
       # @return [Ceradoc::CoreModel::StructuralElement] The CoreModel document
-      def parse_to_core(content, **)
+      def parse_to_core(content, markup_profile: nil, **)
         raise LoadError, 'ceradoc native extension is required' unless Native.available?
 
+        content = NativeMarkup.normalize(content, format: :markdown, profile: markup_profile) if markup_profile
         return Directives.to_core(content) if Directives.directive_source?(content)
 
         Native.md_to_core_model(Native.parse_markdown_model(content))

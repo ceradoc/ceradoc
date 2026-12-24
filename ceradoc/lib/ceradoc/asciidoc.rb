@@ -49,9 +49,10 @@ module Ceradoc
       #
       # @param text [String] AsciiDoc content to parse
       # @return [Ceradoc::AsciiDoc::Model::Document] Parsed document model
-      def parse(text, **)
+      def parse(text, markup_profile: nil, **)
         raise LoadError, 'ceradoc native extension is required' unless Native.available?
 
+        text = NativeMarkup.normalize(text, format: :asciidoc, profile: markup_profile) if markup_profile
         Native::Engine.shared(Parser::GrammarBackend::ARTIFACT_PATH).parse_document_model(text)
       end
 
@@ -59,9 +60,10 @@ module Ceradoc
       #
       # @param text [String] AsciiDoc content to parse
       # @return [Ceradoc::CoreModel::Document] CoreModel document
-      def parse_to_core(text, **)
+      def parse_to_core(text, markup_profile: nil, **)
         raise LoadError, 'ceradoc native extension is required' unless Native.available?
 
+        text = NativeMarkup.normalize(text, format: :asciidoc, profile: markup_profile) if markup_profile
         Native::Engine.shared(Parser::GrammarBackend::ARTIFACT_PATH).parse_to_core_rich_model(text)
       end
 
