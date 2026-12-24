@@ -27,7 +27,7 @@ module Ceradoc
         @max_bytes = max_bytes
       end
 
-      def call(target:, base_dir:, options:, context:)
+      def call(target:, base_dir:, options:, **)
         full = File.expand_path(target, base_dir)
         enforce_safety!(full, base_dir) unless allow_unsafe
         raise Ceradoc::IncludeNotFoundError, target unless File.file?(full)

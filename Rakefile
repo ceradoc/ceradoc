@@ -41,7 +41,9 @@ namespace :spec do
   end
 end
 
+desc 'Alias for spec:all'
 task spec: 'spec:all'
+desc 'Alias for spec:all'
 task spec_all: 'spec:all'
 
 # --- Round-trip harness (roundtrip/CANONICAL_FORM.md) ---
@@ -83,6 +85,7 @@ namespace :roundtrip do
   end
 end
 
+desc 'Alias for roundtrip:all'
 task roundtrip: 'roundtrip:all'
 
 # --- Build / Clean ---

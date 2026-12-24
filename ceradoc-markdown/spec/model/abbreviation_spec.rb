@@ -32,7 +32,7 @@ RSpec.describe 'Abbreviation Parsing' do
       expect(doc.blocks.first).to be_a(Ceradoc::Markdown::Abbreviation)
       expect(doc.blocks.first.term).to eq('empty')
       # Empty definitions may be parsed as empty array or empty string
-      expect(['', '[]']).to include(doc.blocks.first.definition)
+      expect(doc.blocks.first.definition).to be_empty.or eq('[]')
     end
   end
 end

@@ -532,8 +532,8 @@ RSpec.describe 'Ceradoc API' do
       caps.each do |name, cap|
         expect(cap).to have_key(:parse), "Expected #{name} to have :parse key"
         expect(cap).to have_key(:serialize), "Expected #{name} to have :serialize key"
-        expect([true, false]).to include(cap[:parse])
-        expect([true, false]).to include(cap[:serialize])
+        expect(cap[:parse]).to be(true).or be(false)
+        expect(cap[:serialize]).to be(true).or be(false)
       end
     end
 

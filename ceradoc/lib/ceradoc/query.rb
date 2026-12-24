@@ -474,7 +474,7 @@ module Ceradoc
 
       private
 
-      def traverse_children(element, siblings: [], index: 0, &block)
+      def traverse_children(element, &block)
         children = get_children(element)
         children.each_with_index do |child, i|
           yield(child, children, i)

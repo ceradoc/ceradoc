@@ -523,7 +523,7 @@ A body.
     it 'invokes the resolver with parsed options' do
       captured_calls = []
       real_resolver = Object.new
-      real_resolver.define_singleton_method(:call) do |target:, base_dir:, options:, context:|
+      real_resolver.define_singleton_method(:call) do |target:, options:, **|
         captured_calls << { target: target, tags: options.tags }
         "from-resolver\n"
       end
@@ -539,7 +539,7 @@ A body.
     it 'passes the parsed options through to the resolver' do
       captured = nil
       resolver = Object.new
-      resolver.define_singleton_method(:call) do |target:, base_dir:, options:, context:|
+      resolver.define_singleton_method(:call) do |options:, **|
         captured = options
         "body\n"
       end
@@ -554,7 +554,7 @@ A body.
 
     it 'routes missing-target errors through the missing_include policy' do
       resolver = Object.new
-      def resolver.call(target:, base_dir:, options:, context:)
+      def resolver.call(target:, **)
         raise Ceradoc::IncludeNotFoundError.new(target: target)
       end
 

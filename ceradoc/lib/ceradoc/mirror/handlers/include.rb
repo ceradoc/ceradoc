@@ -10,7 +10,7 @@ module Ceradoc
       # preservation: the node survives serialization and round-trips
       # back to a +CoreModel::Include+ via the reverse builder.
       module Include
-        def self.call(element, context:)
+        def self.call(element, **)
           Node::Include.new(attrs: build_attrs(element))
         end
 
