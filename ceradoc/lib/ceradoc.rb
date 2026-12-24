@@ -112,6 +112,12 @@ module Ceradoc
     Docx::Transform::ToCoreModel.name
     Uniword::DocumentFactory.name
     Uniword::Docx::Package.name
-    Uniword::ContentTypes::Types.publish_ractor_state!
+    [
+      Uniword::ContentTypes::Types,
+      Uniword::ContentTypes::Default,
+      Uniword::ContentTypes::Override
+    ].each do |klass|
+      klass.publish_ractor_state! if klass.public_methods.include?(:publish_ractor_state!)
+    end
   end
 end
