@@ -40,6 +40,8 @@ module Ceradoc
         def publish_uniword_models
           [
             ::Uniword::ContentTypes,
+            ::Uniword::Properties,
+            ::Uniword::SharedTypes,
             ::Uniword::Ooxml::Relationships,
             ::Uniword::Ooxml::Types,
             ::Uniword::Wordprocessingml

@@ -111,6 +111,7 @@ module Ceradoc
     Leptris::HTML.name
     Lutaml::Xml::XmlAttribute.name
     Lutaml::Xml::EncodingNormalizer.name
+    Lutaml::Xml::ParseSession.name
     Docx.name
     Docx::Transform::ToCoreModel.name
     Uniword::DocumentFactory.name
