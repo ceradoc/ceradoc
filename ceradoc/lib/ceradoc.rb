@@ -109,6 +109,7 @@ module Ceradoc
     Html::Postprocessor.name
     Leptris::XML::XPath.name
     Leptris::HTML.name
+    Lutaml::Xml::XmlAttribute.name
     Docx.name
     Docx::Transform::ToCoreModel.name
     Uniword::DocumentFactory.name
@@ -120,7 +121,14 @@ module Ceradoc
     [
       Uniword::ContentTypes::Types,
       Uniword::ContentTypes::Default,
-      Uniword::ContentTypes::Override
+      Uniword::ContentTypes::Override,
+      Uniword::Ooxml::Relationships::PackageRelationships,
+      Uniword::Ooxml::Relationships::PackageRelationship,
+      Uniword::Ooxml::Relationships::Relationships,
+      Uniword::Ooxml::Relationships::Relationship,
+      Uniword::Ooxml::Relationships::OfficeDocumentRelationship,
+      Uniword::Ooxml::Relationships::HyperlinkRelationship,
+      Uniword::Ooxml::Relationships::ImageRelationship
     ].each do |klass|
       klass.publish_ractor_state! if klass.public_methods.include?(:publish_ractor_state!)
     end
