@@ -42,9 +42,18 @@ module Ceradoc
             ::Uniword::ContentTypes,
             ::Uniword::Properties,
             ::Uniword::SharedTypes,
+            ::Uniword::Office,
+            ::Uniword::Vml,
+            ::Uniword::VmlOffice,
+            ::Uniword::VmlWord,
+            ::Uniword::Drawingml,
+            ::Uniword::WpDrawing,
+            ::Uniword::Wordprocessingml,
+            ::Uniword::Wordprocessingml2010,
+            ::Uniword::Wordprocessingml2013,
+            ::Uniword::Wordprocessingml2016,
             ::Uniword::Ooxml::Relationships,
-            ::Uniword::Ooxml::Types,
-            ::Uniword::Wordprocessingml
+            ::Uniword::Ooxml::Types
           ].each { |namespace| publish_namespace(namespace) }
           ::Uniword::Ooxml::PartRegistry.loadable.each do |definition|
             publish_model(definition.loader_model)

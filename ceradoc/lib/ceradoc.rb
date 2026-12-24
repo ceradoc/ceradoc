@@ -120,5 +120,8 @@ module Ceradoc
     Uniword::Docx::Package.name
     Uniword::Docx::PartLoader.name
     Uniword::Docx::PartLoader::LoadContext.name
+    Uniword::Docx::PartLoader::RawPartLoader.name
+    Uniword::Docx::PartLoader::XmlModelLoader.name
+    Uniword::Docx::JunkClassifier.name
   end
 end
