@@ -98,7 +98,20 @@ module Ceradoc
     AsciiDoc::Model.name
     AsciiDoc::Serializer.name
     AsciiDoc::Serializer::ElementRegistry.seal!
+    AsciiDoc::Transform::ElementTransformers::AdmonitionStyles.name
     Mirror::MarkReverseBuilder.name
     Reference::Materializer::Registry.seal!
+
+    # Ruby 3.3 refuses autoload from a non-main Ractor. Load the
+    # dependencies reached by the worker-side format lanes here so a
+    # worker never has to require them itself.
+    Html::HtmlConverter.name
+    Leptris::XML::XPath.name
+    Leptris::HTML.name
+    Docx.name
+    Docx::Transform::ToCoreModel.name
+    Uniword::DocumentFactory.name
+    Uniword::Docx::Package.name
+    Uniword::ContentTypes::Types.publish_ractor_state!
   end
 end
