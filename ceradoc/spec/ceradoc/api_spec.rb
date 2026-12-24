@@ -352,7 +352,7 @@ RSpec.describe 'Ceradoc API' do
       info = Ceradoc.file_info(file)
 
       expect(info[:format]).to eq(:markdown)
-      expect(info[:size]).to be > 0
+      expect(info[:size]).to be_positive
       expect(info[:lines]).to eq(3)
     end
 

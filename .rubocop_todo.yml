@@ -27,11 +27,6 @@ Lint/ConstantDefinitionInBlock:
     - 'ceradoc-mirror/spec/ceradoc/mirror/reverse_builder_spec.rb'
 
 # Offense count: 3
-Lint/DuplicateMethods:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/core_model/base.rb'
-
-# Offense count: 3
 # Configuration parameters: AllowComments, AllowEmptyLambdas.
 Lint/EmptyBlock:
   Exclude:
@@ -71,18 +66,6 @@ Lint/StructNewOverride:
 # Configuration parameters: AllowKeywordBlockArguments.
 Lint/UnderscorePrefixedVariableName:
   Enabled: false
-
-# Offense count: 1
-Lint/UnreachableCode:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/asciidoc/serializer/adoc_serializer.rb'
-
-# Offense count: 3
-Lint/UselessConstantScoping:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/docx/transform/rules/image_rule.rb'
-    - 'ceradoc/lib/ceradoc/markdown/parser/ast_processor.rb'
-    - 'ceradoc/lib/ceradoc/markdown/transform/from_core_model.rb'
 
 # Offense count: 221
 # Configuration parameters: AllowedMethods, AllowedPatterns, CountRepeatedAttributes.
@@ -157,19 +140,6 @@ Naming/MethodParameterName:
     - 'ceradoc/lib/ceradoc/markdown/transformer.rb'
     - 'ceradoc-markdown/spec/conformance/cross_format_round_trip_spec.rb'
     - 'ceradoc/lib/ceradoc/include_selectors/lines.rb'
-
-# Offense count: 11
-# This cop supports unsafe autocorrection (--autocorrect-all).
-# Configuration parameters: AllowRegexpMatch.
-Performance/RedundantEqualityComparisonBlock:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/asciidoc/model/content_list.rb'
-    - 'ceradoc/lib/ceradoc/asciidoc/parser/block_assembler.rb'
-    - 'ceradoc/lib/ceradoc/asciidoc/transform/element_transformers/inline_transformer.rb'
-    - 'ceradoc-adoc/spec/ceradoc/asciidoc/integration_pipeline_spec.rb'
-    - 'ceradoc-adoc/spec/ceradoc/asciidoc/parser/document_title_in_body_spec.rb'
-    - 'ceradoc-markdown/spec/conformance/round_trip_spec.rb'
-    - 'ceradoc-markdown/spec/transform/frontmatter_round_trip_spec.rb'
 
 # Offense count: 24
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -321,28 +291,6 @@ RSpec/RepeatedExampleGroupDescription:
 RSpec/SpecFilePathFormat:
   Enabled: false
 
-# Offense count: 20
-# This cop supports safe autocorrection (--autocorrect).
-# Configuration parameters: AllowOnConstant, AllowOnSelfClass.
-Style/CaseEquality:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/asciidoc/model/attribute_list.rb'
-    - 'ceradoc/lib/ceradoc/asciidoc/model/attribute_list/matchers.rb'
-    - 'ceradoc-adoc/spec/ceradoc/asciidoc/model/attribute_list/matchers_spec.rb'
-
-# Offense count: 1
-# This cop supports unsafe autocorrection (--autocorrect-all).
-Style/CombinableLoops:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/include_selectors/tags.rb'
-
-# Offense count: 2
-# This cop supports unsafe autocorrection (--autocorrect-all).
-Style/ComparableBetween:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/markdown/toc_generator.rb'
-    - 'ceradoc/lib/ceradoc/core_model/toc_generator.rb'
-
 # Offense count: 561
 # Configuration parameters: AllowedConstants.
 Style/Documentation:
@@ -379,23 +327,6 @@ Style/HashEachMethods:
   Exclude:
     - 'ceradoc/spec/ceradoc/core_model/has_children_spec.rb'
 
-# Offense count: 2
-# This cop supports unsafe autocorrection (--autocorrect-all).
-Style/HashTransformKeys:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/asciidoc/transform/frontmatter_attribute_map.rb'
-    - 'ceradoc/lib/ceradoc/markdown/serializer/config.rb'
-
-# Offense count: 5
-# This cop supports unsafe autocorrection (--autocorrect-all).
-Style/MapIntoArray:
-  Exclude:
-    - 'ceradoc-adoc/spec/ceradoc/asciidoc/model/content_list_spec.rb'
-    - 'ceradoc/lib/ceradoc/docx/transform/ordered_content.rb'
-    - 'ceradoc/lib/ceradoc/docx/transform/rules/structured_document_tag_rule.rb'
-    - 'ceradoc/spec/query_spec.rb'
-    - 'ceradoc/spec/registry_spec.rb'
-
 # Offense count: 3
 # This cop supports unsafe autocorrection (--autocorrect-all).
 # Configuration parameters: EnforcedStyle.
@@ -406,23 +337,6 @@ Style/MutableConstant:
     - 'ceradoc/lib/ceradoc/mirror/node.rb'
     - 'ceradoc/lib/ceradoc/mirror/reverse_builder.rb'
 
-# Offense count: 3
-# This cop supports unsafe autocorrection (--autocorrect-all).
-# Configuration parameters: EnforcedStyle, AllowedMethods, AllowedPatterns.
-# SupportedStyles: predicate, comparison
-Style/NumericPredicate:
-  Exclude:
-    - 'spec/**/*'
-    - 'ceradoc/spec/ceradoc/api_spec.rb'
-    - 'ceradoc/spec/integration/cross_format_spec.rb'
-    - 'ceradoc/spec/visitor_spec.rb'
-
-# Offense count: 1
-# This cop supports unsafe autocorrection (--autocorrect-all).
-Style/RedundantEach:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/mirror/reverse_builder.rb'
-
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
 # Configuration parameters: AllowedMethods, AllowedPatterns.
@@ -430,40 +344,11 @@ Style/ReturnNilInPredicateMethodDefinition:
   Exclude:
     - 'utils/parser_analyzer.rb'
 
-# Offense count: 2
-# This cop supports unsafe autocorrection (--autocorrect-all).
-# Configuration parameters: ConvertCodeThatCanStartToReturnNil, AllowedMethods, MaxChainLength.
-# AllowedMethods: present?, blank?, presence, try, try!
-Style/SafeNavigation:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/markdown/serializer/serializers/open_block.rb'
-    - 'ceradoc/lib/ceradoc/mirror/handlers/definition_list.rb'
-
 # Offense count: 1
 # Configuration parameters: Max.
 Style/SafeNavigationChainLength:
   Exclude:
     - 'ceradoc/lib/ceradoc/asciidoc/model/attribute_list.rb'
-
-# Offense count: 2
-# This cop supports unsafe autocorrection (--autocorrect-all).
-# Configuration parameters: AllowSend.
-Style/SendWithLiteralMethodName:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/query.rb'
-
-# Offense count: 7
-# This cop supports unsafe autocorrection (--autocorrect-all).
-# Configuration parameters: Mode.
-Style/StringConcatenation:
-  Exclude:
-    - 'ceradoc/lib/ceradoc/asciidoc/serializer/serializers/document_attributes.rb'
-    - 'ceradoc-adoc/spec/ceradoc/asciidoc/parser/nested_inline_marks_spec.rb'
-    - 'ceradoc/lib/ceradoc/markdown/serializer/serializers/literal.rb'
-    - 'ceradoc/lib/ceradoc/include_selectors/indent.rb'
-    - 'ceradoc/spec/integration/all_remaining_gaps_spec.rb'
-    - 'ceradoc/spec/integration/final_5_remaining_gaps_spec.rb'
-    - 'ceradoc/spec/integration/xref_with_punctuation_spec.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -487,3 +372,4 @@ Style/SymbolProc:
 # URISchemes: http, https
 Layout/LineLength:
   Max: 235
+

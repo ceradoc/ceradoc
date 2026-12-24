@@ -22,6 +22,21 @@ plugins:
   - rubocop-rake
   - rubocop-rspec
 
+# `matcher === value` is the attribute-list matcher protocol: the left
+# operand is a Regexp, a class, or an AsciiDoc::AttributeList matcher
+# object, so case equality is the operation being expressed.
+Style/CaseEquality:
+  Exclude:
+    - 'ceradoc/lib/ceradoc/asciidoc/model/attribute_list.rb'
+    - 'ceradoc/lib/ceradoc/asciidoc/model/attribute_list/matchers.rb'
+    - 'ceradoc-adoc/spec/ceradoc/asciidoc/model/attribute_list/matchers_spec.rb'
+
+# Ceradoc::Registry yields pairs from #each but is not Enumerable, so
+# there is no `map` for these tests to map with.
+Style/MapIntoArray:
+  Exclude:
+    - 'ceradoc/spec/registry_spec.rb'
+
 # Cops excluded because the todo generator doesn't auto-disable them
 # globally — only per-file. Excludes here cover all gems. Re-enable
 # one at a time when ready to fix the underlying offense.

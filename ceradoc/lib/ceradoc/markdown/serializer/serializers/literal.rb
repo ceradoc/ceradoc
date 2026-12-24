@@ -14,7 +14,7 @@ module Ceradoc
 
           def call(element, _ctx)
             body = element.content.to_s
-            body = body.chomp + "\n" unless body.end_with?("\n")
+            body = "#{body.chomp}\n" unless body.end_with?("\n")
             "```\n#{body}```\n"
           end
         end

@@ -107,6 +107,7 @@ module Ceradoc
           excluded = {}
 
           markers.each do |kind, _name, idx|
+            excluded[idx] = true
             case kind
             when :open
               open_stack.push(idx)
@@ -117,8 +118,6 @@ module Ceradoc
               (open_line..idx).each { |i| excluded[i] = true }
             end
           end
-
-          markers.each { |_kind, _name, idx| excluded[idx] = true }
 
           lines = text.lines
           kept = lines.each_with_index.reject { |_line, idx| excluded[idx] }

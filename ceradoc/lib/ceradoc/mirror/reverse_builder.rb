@@ -99,7 +99,7 @@ module Ceradoc
       # (every existing builder follows it). Declared once here so
       # adding a builder that follows convention requires no extra
       # wiring.
-      FILE_TO_CLASS = TYPE_TO_FILE.each_value.each_with_object({}) do |file, acc|
+      FILE_TO_CLASS = TYPE_TO_FILE.each_value.with_object({}) do |file, acc|
         next if acc.key?(file)
 
         acc[file] = file.split('_').map(&:capitalize).join.freeze

@@ -67,7 +67,7 @@ RSpec.describe Ceradoc::Visitor do
         collector = described_class.new
         document.accept(collector)
 
-        expect(collector.items.length).to be > 0
+        expect(collector.items.length).to be_positive
         expect(collector.items).to include(document)
       end
 

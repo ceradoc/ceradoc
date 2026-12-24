@@ -187,7 +187,7 @@ module Ceradoc
       end
 
       def extract_role(element)
-        role = element.public_send(:role)
+        role = element.role
         role ? role.to_s.split.map(&:downcase) : []
       rescue NoMethodError
         []
@@ -205,11 +205,7 @@ module Ceradoc
         when :id, :title
           element.public_send(attr_name)
         when :level
-          if element.is_a?(CoreModel::StructuralElement)
-            element.level
-          else
-            element.public_send(:level)
-          end
+          element.level
         when :element_type
           element.element_type if element.is_a?(CoreModel::StructuralElement) || element.is_a?(CoreModel::Block)
         when :type

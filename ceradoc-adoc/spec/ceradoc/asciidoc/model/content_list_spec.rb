@@ -41,8 +41,7 @@ RSpec.describe Ceradoc::AsciiDoc::Model::ContentList do
   describe '#each' do
     it 'iterates over items' do
       content = described_class.new('Hello', 'World')
-      items = []
-      content.each { |item| items << item.to_s }
+      items = content.map(&:to_s)
       expect(items).to eq(%w[Hello World])
     end
   end

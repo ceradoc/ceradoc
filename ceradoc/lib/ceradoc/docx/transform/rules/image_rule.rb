@@ -10,6 +10,9 @@ module Ceradoc
         # Binary data extraction is handled by the caller via the image_refs
         # list in Context.
         class ImageRule < Rule
+          # OOXML uses EMU (English Metric Units): 1 inch = 914400 EMU
+          EMU_PER_PX = 9525
+
           def matches?(element)
             return false unless defined?(Uniword::Wordprocessingml)
 
@@ -102,9 +105,6 @@ module Ceradoc
             blip = blip_fill.blip
             blip&.embed
           end
-
-          # OOXML uses EMU (English Metric Units): 1 inch = 914400 EMU
-          EMU_PER_PX = 9525
 
           def extent_to_px(extent, dimension)
             return nil unless extent

@@ -215,8 +215,8 @@ RSpec.describe 'Markdown serialization round-trip', :aggregate_failures do
       list_text = lists.flat_map { |l| l.items.map(&:flat_text) }.join
       expect(list_text).to include('list item one')
 
-      expect(c2.children.any? { |c| c.is_a?(Ceradoc::CoreModel::QuoteBlock) }).to be(true)
-      expect(c2.children.any? { |c| c.is_a?(Ceradoc::CoreModel::SourceBlock) }).to be(true)
+      expect(c2.children.any?(Ceradoc::CoreModel::QuoteBlock)).to be(true)
+      expect(c2.children.any?(Ceradoc::CoreModel::SourceBlock)).to be(true)
     end
   end
 

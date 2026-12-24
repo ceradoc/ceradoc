@@ -52,7 +52,7 @@ module Ceradoc
         private
 
         def symbolize(hash)
-          hash.to_h { |k, v| [k.to_sym, v] }
+          hash.transform_keys(&:to_sym)
         end
 
         def validate_options!(resolved)

@@ -589,8 +589,8 @@ RSpec.describe 'Integration pipeline fixes' do
       example = core.children.find { |c| c.is_a?(Ceradoc::CoreModel::ExampleBlock) }
       expect(example).not_to be_nil
 
-      expect(example.children.any? { |c| c.is_a?(Ceradoc::CoreModel::Image) }).to eq(true)
-      expect(example.children.none? { |c| c.is_a?(Ceradoc::CoreModel::ParagraphBlock) }).to eq(true)
+      expect(example.children.any?(Ceradoc::CoreModel::Image)).to eq(true)
+      expect(example.children.none?(Ceradoc::CoreModel::ParagraphBlock)).to eq(true)
 
       image = example.children.find { |c| c.is_a?(Ceradoc::CoreModel::Image) }
       expect(image.src).to eq('foo.png')
@@ -604,8 +604,8 @@ RSpec.describe 'Integration pipeline fixes' do
       open_block = core.children.find { |c| c.is_a?(Ceradoc::CoreModel::OpenBlock) }
       expect(open_block).not_to be_nil
 
-      expect(open_block.children.any? { |c| c.is_a?(Ceradoc::CoreModel::Image) }).to eq(true)
-      expect(open_block.children.none? { |c| c.is_a?(Ceradoc::CoreModel::ParagraphBlock) }).to eq(true)
+      expect(open_block.children.any?(Ceradoc::CoreModel::Image)).to eq(true)
+      expect(open_block.children.none?(Ceradoc::CoreModel::ParagraphBlock)).to eq(true)
     end
 
     it 'preserves alt and caption from positional attributes' do

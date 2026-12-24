@@ -104,7 +104,7 @@ module Ceradoc
             return [] unless item.is_a?(CoreModel::DefinitionItem)
 
             nested = item.nested
-            return [] unless nested && nested.items.any?
+            return [] unless nested&.items&.any?
 
             [DefinitionList.call(nested, context: context)].compact
           end
