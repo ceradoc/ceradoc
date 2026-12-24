@@ -55,8 +55,9 @@ module Ceradoc
       # @param path [String] path to the source file
       # @param content [String, nil] pre-read file content (hooks may have modified it)
       # @return [Ceradoc::CoreModel::Base] CoreModel document
-      def parse_file_to_core(path, content = nil)
-        parse_to_core(content || File.read(path))
+      def parse_file_to_core(path, content = nil, **options)
+        body = content || File.read(path)
+        options.empty? ? parse_to_core(body) : parse_to_core(body, **options)
       end
     end
 

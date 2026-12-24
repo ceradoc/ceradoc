@@ -67,6 +67,7 @@ module Ceradoc
   autoload :AsciiDoc, "#{__dir__}/ceradoc/asciidoc"
   autoload :Markdown, "#{__dir__}/ceradoc/markdown"
   autoload :Cham, "#{__dir__}/ceradoc/cham"
+  autoload :NativeMarkup, "#{__dir__}/ceradoc/native_markup"
   autoload :Latex, "#{__dir__}/ceradoc/latex"
   autoload :Odt, "#{__dir__}/ceradoc/odt"
   autoload :Docx, "#{__dir__}/ceradoc/docx"

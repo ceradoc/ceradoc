@@ -73,7 +73,7 @@ module Ceradoc
 
     # ---- Pipeline (delegates to Pipeline) ----
 
-    def parse(text, format:, context: Ceradoc.context) = Pipeline.parse(text, format: format, context: context)
+    def parse(text, format:, context: Ceradoc.context, **) = Pipeline.parse(text, format: format, context: context, **)
 
     def resolve_includes(document, context: Ceradoc.context, **) = Pipeline.resolve_includes(document, context: context, **)
 
