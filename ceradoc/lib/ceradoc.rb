@@ -110,6 +110,7 @@ module Ceradoc
     Leptris::XML::XPath.name
     Leptris::HTML.name
     Lutaml::Xml::XmlAttribute.name
+    Lutaml::Xml::EncodingNormalizer.name
     Docx.name
     Docx::Transform::ToCoreModel.name
     Uniword::DocumentFactory.name
@@ -134,6 +135,17 @@ module Ceradoc
     end
     Uniword::Ooxml::PartRegistry.loadable.each do |definition|
       model = definition.loader_model
+      next unless model.is_a?(Class)
+      next unless model.public_methods.include?(:publish_ractor_state!)
+
+      model.publish_ractor_state!
+    end
+    Uniword::Ooxml::Types.constants.each do |name|
+      model = begin
+        Uniword::Ooxml::Types.const_get(name)
+      rescue NameError
+        next
+      end
       next unless model.is_a?(Class)
       next unless model.public_methods.include?(:publish_ractor_state!)
 
