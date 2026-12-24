@@ -116,6 +116,14 @@ module Ceradoc
     Uniword::Infrastructure::ZipExtractor.name
     Uniword::Docx::Package.name
     Uniword::Docx::PartLoader.name
+    Uniword::Docx::PartLoader::LoadContext.name
+    [
+      Uniword::ContentTypes::Types,
+      Uniword::ContentTypes::Default,
+      Uniword::ContentTypes::Override
+    ].each do |klass|
+      klass.publish_ractor_state! if klass.public_methods.include?(:publish_ractor_state!)
+    end
     Uniword::Ooxml::PartRegistry.loadable.each do |definition|
       model = definition.loader_model
       next unless model.is_a?(Class)
