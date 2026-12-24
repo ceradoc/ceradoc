@@ -78,7 +78,7 @@ module Ceradoc
           pending = nil
           Array(doc.blocks).each do |block|
             if block.is_a?(AttributeList)
-              raise Ceradoc::Metanorma::UnsupportedNode, 'Attribute list definitions are not representable at markdown/attributes' if block.name
+              raise ArgumentError, 'Attribute list definitions are not representable at markdown/attributes' if block.name
 
               if (previous = children.last)
                 apply_attribute_list(previous, block)
@@ -100,7 +100,7 @@ module Ceradoc
 
         def apply_attribute_list(target, block)
           if block.id && !block.id.to_s.empty?
-            raise Ceradoc::Metanorma::UnsupportedNode, 'Conflicting Markdown block IDs at markdown/attributes' if target.id && target.id != block.id
+            raise ArgumentError, 'Conflicting Markdown block IDs at markdown/attributes' if target.id && target.id != block.id
 
             target.id = block.id
           end
@@ -140,8 +140,8 @@ module Ceradoc
               CoreModel::MonospaceElement.new(content: node[:code].to_s)
             else
               text = node.is_a?(Hash) && node.key?(:text) ? node[:text].to_s : node.to_s
-              raise Ceradoc::Metanorma::UnsupportedNode, "Unknown Markdown inline node at markdown/inline: #{node.keys}" if node.is_a?(Hash) && !node.key?(:text)
-              raise Ceradoc::Metanorma::UnsupportedNode, 'Markdown inline syntax is outside the semantic grammar at markdown/inline' if text.match?(%r{\]\(|\[\^|\$\$.*\$\$|<[A-Za-z!/][^>]*>}m)
+              raise ArgumentError, "Unknown Markdown inline node at markdown/inline: #{node.keys}" if node.is_a?(Hash) && !node.key?(:text)
+              raise ArgumentError, 'Markdown inline syntax is outside the semantic grammar at markdown/inline' if text.match?(%r{\]\(|\[\^|\$\$.*\$\$|<[A-Za-z!/][^>]*>}m)
 
               CoreModel::TextContent.new(text: text)
             end

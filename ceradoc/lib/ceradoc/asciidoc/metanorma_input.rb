@@ -17,7 +17,7 @@ module Ceradoc
       def sections(source, core)
         source_sections = Array(source.sections)
         core_sections = Array(core.children).grep(CoreModel::SectionElement)
-        raise Ceradoc::Metanorma::UnsupportedNode, 'AsciiDoc section shape changed during CoreModel conversion' unless source_sections.size == core_sections.size
+        raise ArgumentError, 'AsciiDoc section shape changed during CoreModel conversion' unless source_sections.size == core_sections.size
 
         source_sections.zip(core_sections).each do |original, converted|
           converted.id = nil if original.id.nil?
@@ -28,7 +28,7 @@ module Ceradoc
       def cross_references(source, core)
         originals = collect_nodes(source, Model::Inline::CrossReference)
         converted = collect_nodes(core, CoreModel::CrossReferenceElement)
-        raise Ceradoc::Metanorma::UnsupportedNode, 'AsciiDoc cross-reference shape changed during CoreModel conversion' unless originals.size == converted.size
+        raise ArgumentError, 'AsciiDoc cross-reference shape changed during CoreModel conversion' unless originals.size == converted.size
 
         originals.zip(converted).each do |original, node|
           node.content = nil if Array(original.args).empty?

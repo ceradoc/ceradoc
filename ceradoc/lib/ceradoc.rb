@@ -63,7 +63,6 @@ module Ceradoc
   autoload :Introspection, "#{__dir__}/ceradoc/introspection"
   autoload :Dispatch, "#{__dir__}/ceradoc/dispatch"
   autoload :Reference, "#{__dir__}/ceradoc/reference"
-  autoload :Metanorma, "#{__dir__}/ceradoc/metanorma"
   autoload :AsciiDoc, "#{__dir__}/ceradoc/asciidoc"
   autoload :Markdown, "#{__dir__}/ceradoc/markdown"
   autoload :Cham, "#{__dir__}/ceradoc/cham"
