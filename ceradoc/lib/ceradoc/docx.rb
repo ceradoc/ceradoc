@@ -56,6 +56,7 @@ module Ceradoc
       #   Returns the output path if :output_path given, otherwise the DocumentRoot
       def serialize(core_model, **options)
         document = Transform::FromCoreModel.transform(core_model)
+        ensure_main_ractor_save!(options)
 
         if options[:output_path]
           document.save(options[:output_path])
@@ -70,6 +71,20 @@ module Ceradoc
       end
 
       private
+
+      # Writing a package walks OOXML mappings Lutaml has not resolved on
+      # the main Ractor, and its import bookkeeping is a class-level Hash
+      # a worker cannot read (lutaml/lutaml#1927). Building the document
+      # model works anywhere; only the save does not.
+      def ensure_main_ractor_save!(options)
+        return unless options[:output_path] || options[:to_io]
+        return if Ceradoc::RactorSupport.main_ractor?
+
+        raise Ceradoc::Error,
+              'DOCX save-to-file needs Lutaml import state that a non-main ' \
+              'Ractor cannot read (lutaml/lutaml#1927); save from the main ' \
+              'Ractor, or serialize to the document model instead'
+      end
 
       def coerce_to_document(input)
         case input

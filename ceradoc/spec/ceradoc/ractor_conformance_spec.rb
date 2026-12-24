@@ -136,6 +136,14 @@ module RactorConformanceProbe
       rescue Ceradoc::Error => e
         e.message
       end
+    when :save_docx
+      core = Ceradoc.parse(args.first, format: :markdown)
+      Tempfile.create(['ractor-docx-save', '.docx']) do |file|
+        Ceradoc::Docx.serialize(core, output_path: file.path)
+        'saved'
+      rescue Ceradoc::Error => e
+        e.message
+      end
     end
   end
 end
@@ -247,6 +255,10 @@ RSpec.describe 'Ractor conformance',
 
     it 'reports HTML rendering as a main-Ractor operation' do
       expect(in_ractor(:html, asciidoc)).to include('serialize to HTML from the main Ractor')
+    end
+
+    it 'reports DOCX save-to-file as a main-Ractor operation' do
+      expect(in_ractor(:save_docx, markdown)).to include('lutaml/lutaml#1927')
     end
   end
 
