@@ -23,29 +23,6 @@ module Ceradoc
       ZIP_BUILTIN_DECOMPRESSORS =
         ::Zip::Decompressor.decompressor_classes.dup.freeze
 
-      # The DOCX package's model namespaces, as constant paths so a
-      # Uniword release that drops or renames one cannot break this list.
-      # Deliberately not the whole of ::Uniword: the walk runs at require
-      # time, and loading a format the process never touches is cost and
-      # risk for nothing.
-      DOCX_MODEL_NAMESPACE_PATHS = [
-        %i[Uniword ContentTypes],
-        %i[Uniword Properties],
-        %i[Uniword SharedTypes],
-        %i[Uniword Office],
-        %i[Uniword Vml],
-        %i[Uniword VmlOffice],
-        %i[Uniword VmlWord],
-        %i[Uniword Drawingml],
-        %i[Uniword WpDrawing],
-        %i[Uniword Wordprocessingml],
-        %i[Uniword Wordprocessingml2010],
-        %i[Uniword Wordprocessingml2013],
-        %i[Uniword Wordprocessingml2016],
-        %i[Uniword Ooxml Relationships],
-        %i[Uniword Ooxml Types]
-      ].freeze
-
       class << self
         def install
           return unless RactorSupport.main_ractor?
@@ -92,23 +69,17 @@ module Ceradoc
           nil
         end
 
-        def docx_model_namespaces
-          DOCX_MODEL_NAMESPACE_PATHS.filter_map do |path|
-            path.reduce(Object) { |mod, name| mod.const_get(name, false) }
-          rescue NameError, LoadError
-            nil
-          end
-        end
-
-        # Loading one constant defines its file's siblings as a side
-        # effect (Uniword::Wordprocessingml::Compat defines UseFELayout
-        # and friends), so a single pass over `constants` misses every
-        # class an autoload introduced. Collect to a fixed point instead.
+        # Collect to a fixed point from the Uniword root. A single pass
+        # misses every class an autoload introduced as a side effect
+        # (Uniword::Wordprocessingml::Compat defines UseFELayout and
+        # friends), and a hand-maintained namespace list misses whatever
+        # the lane reaches next — the DOCX serializer walks into
+        # Uniword::Builder, which no model list remembers.
         def collect_uniword_models
           models = {}.compare_by_identity
           4.times do
             before = models.size
-            docx_model_namespaces.each { |namespace| walk_namespace(namespace, models) }
+            walk_namespace(::Uniword, models)
             ::Uniword::Ooxml::PartRegistry.loadable.each do |definition|
               model = definition.loader_model
               models[model] = true if model.is_a?(Class)
@@ -121,7 +92,9 @@ module Ceradoc
         # Publication is best-effort: a model the installed dependency set
         # cannot load stays unpublished — its worker Ractor fails when it
         # reaches it, exactly as it would without this walk — but
-        # requiring Ceradoc must never fail on its behalf.
+        # requiring Ceradoc must never fail on its behalf. ScriptError is
+        # rescued too: a Uniword file that needs an optional dependency
+        # (nokogiri for its chart builder) raises LoadError.
         def walk_namespace(namespace, models)
           seen = {}.compare_by_identity
           walk = lambda do |mod|
@@ -131,7 +104,7 @@ module Ceradoc
             mod.constants(false).each do |name|
               candidate = begin
                 mod.const_get(name, false)
-              rescue StandardError
+              rescue StandardError, ScriptError
                 next
               end
               models[candidate] = true if candidate.is_a?(Class)
