@@ -59,7 +59,10 @@ module Ceradoc
       suggestion: 'Check macro syntax: name:target[attributes]',
       examples: ['include::file.adoc[]', 'image::image.png[]']
     }
-  ].freeze
+  ].each do |entry|
+    entry[:examples]&.freeze
+    entry.freeze
+  end.freeze
 
   # Enhanced error classes with source context support
   #

@@ -17,7 +17,9 @@ module Ceradoc
           end
 
           def table
-            @table ||= YAML.safe_load_file(TABLE_PATH)
+            RactorSupport.fetch(:oscal_correspondence_table) do
+              YAML.safe_load_file(TABLE_PATH)
+            end
           end
 
           private

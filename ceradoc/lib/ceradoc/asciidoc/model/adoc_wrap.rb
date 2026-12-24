@@ -32,7 +32,8 @@ module Ceradoc
           #   (default: :content)
           def adoc_wrap(open, close: open, escape: nil, unconstrained: nil, field: nil)
             spec = { open: open, close: close,
-                     escape: Array(escape), unconstrained: unconstrained,
+                     escape: Array(escape).map { |item| item.is_a?(String) ? item.dup.freeze : item }.freeze,
+                     unconstrained: unconstrained,
                      field: field }.freeze
             @adoc_wrap_spec = spec
 

@@ -13,13 +13,16 @@ module Ceradoc
   # * Derived caches that are expensive to rebuild but carry no
   #   user-visible state (a loaded extension handle, a parsed grammar
   #   artifact, native engine handles) live in per-Ractor storage:
-  #   +Thread.current[]+ is isolated per Ractor, so every Ractor gets
-  #   its own copy.
+  #   +Ractor.current[]+ is isolated per Ractor but shared across all
+  #   fibers in that Ractor, so every Ractor gets its own copy while
+  #   fibers within a Ractor share the cache.
   # * A method defined with +define_method+ is callable from other
   #   Ractors only when its defining Proc is shareable; use
   #   {define_shareable_method} for such definitions.
   module RactorSupport
     STORE_KEY = :ceradoc_ractor_local
+    UNDEFINED = Object.new.freeze
+    private_constant :UNDEFINED
 
     class << self
       # True in the main Ractor, and on runtimes without Ractor.
@@ -59,12 +62,12 @@ module Ceradoc
       end
 
       # The value stored under +key+ for the current Ractor, computing
-      # and storing it with the block on first access.
-      def fetch(key)
+      # and storing it with the block (or +default+) on first access.
+      def fetch(key, default = UNDEFINED)
         bag = local_store
         return bag[key] if bag.key?(key)
 
-        bag[key] = yield
+        bag[key] = default.equal?(UNDEFINED) ? yield : default
       end
 
       # Store +value+ under +key+ for the current Ractor.
@@ -75,7 +78,12 @@ module Ceradoc
       private
 
       def local_store
-        Thread.current[STORE_KEY] ||= {}
+        if defined?(::Ractor)
+          ::Ractor.current[STORE_KEY] ||= {}
+        else
+          Thread.current.thread_variable_get(STORE_KEY) ||
+            Thread.current.thread_variable_set(STORE_KEY, {})
+        end
       end
     end
   end

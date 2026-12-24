@@ -83,4 +83,22 @@ module Ceradoc
   # Load the native extension on the main Ractor at require time: a
   # worker Ractor cannot issue its own Kernel#require on Ruby 3.3.
   Native.preload
+
+  # Publish HTML's built-in converter classes as global read-only content.
+  # A worker reads the frozen class map and instantiates its own
+  # stateless converter instead of relying on main-Ractor autoload state.
+  Html::Converters.ensure_converters_loaded if RactorSupport.main_ractor?
+
+  # Publish AsciiDoc's built-in serializer classes as frozen global
+  # read-only content so worker Ractors can serialize without depending
+  # on main-Ractor load state. Load the full model tree and serializer
+  # tree before sealing so lazy AdocWrap/AdocBlock registrations are
+  # included in the shared snapshot.
+  if RactorSupport.main_ractor?
+    AsciiDoc::Model.name
+    AsciiDoc::Serializer.name
+    AsciiDoc::Serializer::ElementRegistry.seal!
+    Mirror::MarkReverseBuilder.name
+    Reference::Materializer::Registry.seal!
+  end
 end

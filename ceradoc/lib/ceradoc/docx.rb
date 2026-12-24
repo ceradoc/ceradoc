@@ -18,6 +18,9 @@ module Ceradoc
   module Docx
     autoload :VERSION, 'ceradoc/docx/version'
     autoload :Transform, 'ceradoc/docx/transform'
+    autoload :RactorCompat, 'ceradoc/docx/ractor_compat'
+
+    RactorCompat.install
 
     class << self
       # Parse a DOCX input to CoreModel

@@ -20,8 +20,6 @@ module Ceradoc
           # to an ExampleBlock when applied to a delimited block.
           BUILTIN = %w[note tip warning caution important editor todo admonition].freeze
 
-          @custom = []
-
           class << self
             # True if +style+ (case-insensitive) is a known admonition style.
             def admonition?(style)
@@ -49,18 +47,19 @@ module Ceradoc
             # Register an additional admonition style. Open for extension.
             def register(style)
               name = style.to_s.downcase
-              @custom << name unless @custom.include?(name) || BUILTIN.include?(name)
+              styles = custom
+              styles << name unless styles.include?(name) || BUILTIN.include?(name)
               self
             end
 
             # Reset custom registrations. Intended for specs.
             def reset!
-              @custom = []
+              custom.clear
               self
             end
 
             def custom
-              @custom.dup
+              RactorSupport.fetch(:admonition_styles_custom) { [] }
             end
           end
         end

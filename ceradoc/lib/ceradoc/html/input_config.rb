@@ -4,35 +4,31 @@ require 'tmpdir'
 
 module Ceradoc
   module Html
+    # Per-Ractor HTML input configuration. Option readers are defined from
+    # shareable blocks so the same configuration object is callable from
+    # non-main Ractors; the values and the inline override stack stay on the
+    # instance (owned by the current Ractor through RactorSupport).
     class InputConfig
       def initialize
-        @unknown_tags     = :pass_through
-        @input_format     = :html
-        @html_version     = :html4
-        @external_images  = false
-
-        @destination      = nil
-        @sourcedir        = nil
-
-        @image_counter = 1
-        @image_counter_pattern = '%03d'
-
-        @em_delimiter     = '_'
-        @strong_delimiter = '*'
-        @inline_options   = {}
-        @tag_border       = ' '
-
-        @split_sections   = nil
-
-        # Replace source-derived anchor ids (e.g. Word _Toc… anchors)
-        # with ids generated from section titles (#83).
-        @renumber_anchors = false
-
-        @doc_width        = 1000
-
-        @plugins          = []
-
-        @track_time       = false
+        @values = {
+          unknown_tags: :pass_through,
+          input_format: :html,
+          html_version: :html4,
+          external_images: false,
+          destination: nil,
+          sourcedir: nil,
+          image_counter: 1,
+          image_counter_pattern: '%03d',
+          em_delimiter: '_',
+          strong_delimiter: '*',
+          tag_border: ' ',
+          split_sections: nil,
+          renumber_anchors: false,
+          doc_width: 1000,
+          plugins: [],
+          track_time: false
+        }
+        @inline_options = {}
       end
 
       def with(options = {})
@@ -44,11 +40,11 @@ module Ceradoc
       end
 
       def self.declare_option(option)
-        attr_accessor option
-
-        original_reader = instance_method(option)
         RactorSupport.define_shareable_method(self, option) do
-          @inline_options[option] || original_reader.bind_call(self)
+          @inline_options[option] || @values[option]
+        end
+        RactorSupport.define_shareable_method(self, :"#{option}=") do |value|
+          @values[option] = value
         end
       end
 

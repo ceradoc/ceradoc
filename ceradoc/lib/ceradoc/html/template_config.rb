@@ -66,10 +66,10 @@ module Ceradoc
       end
     end
 
-    # Module-level configuration storage
+    # Module-level configuration storage, kept per Ractor.
     class << self
       def configuration
-        @configuration ||= TemplateConfig.new
+        RactorSupport.fetch(:html_template_config) { TemplateConfig.new }
       end
 
       def configure
@@ -77,7 +77,7 @@ module Ceradoc
       end
 
       def reset_configuration!
-        @configuration = nil
+        RactorSupport.store(:html_template_config, TemplateConfig.new)
       end
 
       def available_templates

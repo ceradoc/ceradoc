@@ -140,16 +140,16 @@ module Ceradoc
         end
       end
 
-      @track_time_indentation = 0
       def self.track_time(task)
         if Html.input_config.track_time
-          warn ('  ' * @track_time_indentation) + "* #{task} is starting..."
-          @track_time_indentation += 1
+          depth = RactorSupport.fetch(:html_track_time_depth, 0)
+          warn ('  ' * depth) + "* #{task} is starting..."
+          RactorSupport.store(:html_track_time_depth, depth + 1)
           t0 = Time.now
           ret = yield
           time_elapsed = Time.now - t0
-          @track_time_indentation -= 1
-          warn ('  ' * @track_time_indentation) +
+          RactorSupport.store(:html_track_time_depth, depth)
+          warn ('  ' * depth) +
                "* #{task} took #{time_elapsed.round(3)} seconds"
           ret
         else

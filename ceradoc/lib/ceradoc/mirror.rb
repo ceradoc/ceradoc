@@ -160,20 +160,41 @@ module Ceradoc
     end
 
     # Top-level hash dispatcher: reads `type` and delegates to the
-    # matching Node subclass's lutaml-generated `from_hash`. This is a
-    # module-level factory — the actual deserialization is done by
-    # lutaml on the resolved subclass. Unknown types raise.
+    # matching Node subclass's lutaml-generated `from_hash`. Nested
+    # content and marks are instantiated explicitly from the frozen
+    # wire-type tables so a non-main Ractor does not depend on
+    # main-Ractor polymorphic class-map metadata. Unknown types raise.
     #
     # @param hash [Hash, nil] wire-shape hash
     # @return [Node, nil]
     def self.from_hash(hash)
       return nil if hash.nil?
 
-      type = hash.is_a?(Hash) ? hash['type'] : nil
-      klass_name = Node::TYPE_TO_CLASS[type]
-      raise Error, "Unknown mirror node type: #{type.inspect}" unless klass_name
+      materialize_node(hash)
+    end
 
-      Object.const_get(klass_name).from_hash(hash)
+    class << self
+      private
+
+      def materialize_node(hash)
+        type = hash.is_a?(Hash) ? hash['type'] : nil
+        klass_name = Node::TYPE_TO_CLASS[type]
+        raise Error, "Unknown mirror node type: #{type.inspect}" unless klass_name
+
+        prepared = hash.dup
+        prepared['content'] = hash['content'].map { |child| materialize_node(child) } if hash['content'].is_a?(Array)
+        prepared['marks'] = hash['marks'].map { |mark| materialize_mark(mark) } if hash['marks'].is_a?(Array)
+        Object.const_get(klass_name).from_hash(prepared)
+      end
+
+      def materialize_mark(hash)
+        return hash unless hash.is_a?(Hash)
+
+        klass_name = Mark::TYPE_TO_CLASS[hash['type']]
+        return hash unless klass_name
+
+        Object.const_get(klass_name).from_hash(hash)
+      end
     end
   end
 end

@@ -53,7 +53,12 @@ module Ceradoc
           # would autoload the serializer chain mid-walk, the load-order
           # defect class that #445 fixed for the ListItem reopen.
           def adoc_block(lines:, spacing: :none, single_line: nil)
-            @adoc_block_spec = { lines: lines, spacing: spacing,
+            frozen_lines = lines.map do |line|
+              line.transform_values do |value|
+                value.is_a?(String) ? value.dup.freeze : value
+              end.freeze
+            end.freeze
+            @adoc_block_spec = { lines: frozen_lines, spacing: spacing,
                                  single_line: single_line }.freeze
           end
 

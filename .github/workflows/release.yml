@@ -146,8 +146,12 @@ jobs:
 
             BRANCH="release/bump-ceradoc-$(date +%s)"
             git checkout -b "$BRANCH"
-            (cd ceradoc && gem bump --version "$VERSION_ARG")
+            (cd ceradoc && gem bump --version "$VERSION_ARG" --no-commit)
             VERSION=$(ruby -Iceradoc/lib -rceradoc/version -e 'puts Ceradoc::VERSION')
+            BUNDLE_GEMFILE=gemfiles/metanorma.gemfile bundle lock \
+              --update ceradoc --conservative
+            git add ceradoc/lib/ceradoc/version.rb gemfiles/metanorma.gemfile.lock
+            git commit -m "Bump ceradoc to ${VERSION}"
             git push origin "$BRANCH"
 
             {

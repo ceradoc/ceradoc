@@ -51,13 +51,13 @@ module Ceradoc
           Serializers::Embed
         ].freeze
 
-        @mutex = Mutex.new
-        @default = nil
-
         class << self
+          # Registry is derived, stateless per-Ractor cache content: build
+          # one lazily inside the Ractor that serializes. SERIALIZEABLE is
+          # frozen global read-only content.
           def default_registry
-            @mutex.synchronize do
-              @default ||= register_all(Registry.new)
+            RactorSupport.fetch(:markdown_serializer_registry) do
+              register_all(Registry.new)
             end
           end
 

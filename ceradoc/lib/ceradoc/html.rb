@@ -28,17 +28,17 @@ module Ceradoc
     autoload :ReferenceMaterializers, 'ceradoc/html/reference_materializers'
 
     def self.input_config
-      @input_config ||= InputConfig.new
-      yield @input_config if block_given?
-      @input_config
+      config = RactorSupport.fetch(:html_input_config) { InputConfig.new }
+      yield config if block_given?
+      config
     end
 
     def self.reset_input_config!
-      @input_config = nil
+      RactorSupport.store(:html_input_config, InputConfig.new)
     end
 
     def self.cleaner
-      @cleaner ||= Cleaner.new
+      RactorSupport.fetch(:html_cleaner) { Cleaner.new }
     end
 
     def self.to_ceradoc(html, options = {})

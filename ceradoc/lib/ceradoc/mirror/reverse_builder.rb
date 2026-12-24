@@ -102,7 +102,7 @@ module Ceradoc
       FILE_TO_CLASS = TYPE_TO_FILE.each_value.each_with_object({}) do |file, acc|
         next if acc.key?(file)
 
-        acc[file] = file.split('_').map(&:capitalize).join
+        acc[file] = file.split('_').map(&:capitalize).join.freeze
       end.freeze
 
       # Lazy-load each builder. Lookup triggers autoload via const_get.
@@ -110,16 +110,17 @@ module Ceradoc
         autoload const_name.to_sym, "#{__dir__}/reverse_builder/#{file}"
       end
 
-      # Runtime registrations from third-party / external builders.
-      # Takes precedence over built-in autoload entries so external
-      # code can override built-in behaviour (e.g. a custom Paragraph).
-      # Not frozen: register() writes here at runtime.
-      REGISTRY = {}
-
+      # Runtime registrations from third-party / external builders live in
+      # per-Ractor state: they take precedence over the frozen built-in
+      # TYPE_TO_FILE dispatch without mutating shared global state.
       module_function
 
       def register(type, builder_class)
-        REGISTRY[type] = builder_class
+        runtime_registry[type] = builder_class
+      end
+
+      def unregister(type)
+        runtime_registry.delete(type)
       end
 
       # DSL for subclasses to self-register at load time. Kept for
@@ -132,7 +133,7 @@ module Ceradoc
       end
 
       def lookup(type)
-        return REGISTRY[type] if REGISTRY.key?(type)
+        return runtime_registry[type] if runtime_registry.key?(type)
 
         file = TYPE_TO_FILE[type]
         return nil unless file
@@ -141,7 +142,11 @@ module Ceradoc
       end
 
       def registered_types
-        (REGISTRY.keys + TYPE_TO_FILE.keys).uniq
+        (runtime_registry.keys + TYPE_TO_FILE.keys).uniq
+      end
+
+      def runtime_registry
+        RactorSupport.fetch(:mirror_reverse_builder_registry) { {} }
       end
     end
   end
