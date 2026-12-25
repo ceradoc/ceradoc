@@ -1,6 +1,26 @@
 # Known-failure triage notes
 
-Residual entries in `roundtrip/known_failures.yml` are engine-independent
+Every entry in `roundtrip/known_failures.yml` names its category, and each
+category is triaged somewhere:
+
+| Category | Meaning | Triaged in |
+|---|---|---|
+| `engine-independent:` | a source-fixture or policy case, not a parity defect | this page |
+| `format defect:` | a loss in the format's own parse/serialize pair | the filed issue the reason references |
+| `documented downgrade:` | a loss the format's limitations list already records | `docs/_references/feature-matrix.adoc` |
+
+The `latex:`, `rst:` and `selagraph:` entries were added when those formats
+joined the round-trip corpus and the sealed vector set (#631). Their defects
+are filed as ceradoc/ceradoc-ruby#646 (LaTeX), #647 (reStructuredText) and
+#648 (Selagraph), and each of those cases is also sealed as an expected
+downgrade in `roundtrip/vectors/expected_downgrades.yml` — see
+`docs/_references/parity-vectors.adoc`.
+
+Two RST cases have no sealed vector at all: `rst:edge/empty` and
+`rst:edge/blank-lines-only` crash the parser, so there is nothing to seal
+until ceradoc/ceradoc-ruby#647 lands.
+
+The `asciidoc:` and `markdown:` entries below are engine-independent
 source-fixture or policy cases rather than Rust-parser or transform parity
 defects.
 

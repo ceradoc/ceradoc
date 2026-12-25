@@ -1,12 +1,21 @@
 ---
 generated_by: rake roundtrip:vectors:seal
 schema: 1
+native_lane_formats:
+- asciidoc
+- markdown
 counts:
-  format-model/asciidoc: 113
+  format-model/asciidoc: 114
+  format-model/latex: 27
   format-model/markdown: 249
-  hub/asciidoc: 113
+  format-model/rst: 36
+  format-model/selagraph: 28
+  hub/asciidoc: 114
+  hub/latex: 27
   hub/markdown: 249
-  total: 724
+  hub/rst: 36
+  hub/selagraph: 28
+  total: 908
 entries:
   asciidoc:README.Docker.adoc@format-model:
     layer: format-model
@@ -38,9 +47,9 @@ entries:
       json: asciidoc/format-model/README.adoc.json
       yaml: asciidoc/format-model/README.adoc.yaml
     sha256:
-      input: 976170b202e77fc0f6fb743d110db7b2fcc0dcddbe96da8a47970d9678375f54
-      json: 1afa656249ea791c7835b418b86f8fe15ebcde4ac9fea965221ccbff53fbeaef
-      yaml: dd63613d487d621d618d7a0876ea4c2294cd26e0cf4233348a971f28887d6687
+      input: 8f41a60cfff5f2fe958533a7709d48b175ee503efd6ed040da0f12df5a0a81bf
+      json: b1841ea473447cded89a53fac458cbc0ed50c44029e5fd1d7532beb2488d3bc8
+      yaml: a87243ebe6750477da9c0272cdd91dc5cb43a939ff2ef6bcfb25653feae588e4
   asciidoc:README.adoc@hub:
     layer: hub
     format: asciidoc
@@ -49,9 +58,9 @@ entries:
       json: asciidoc/hub/README.adoc.json
       yaml: asciidoc/hub/README.adoc.yaml
     sha256:
-      input: 976170b202e77fc0f6fb743d110db7b2fcc0dcddbe96da8a47970d9678375f54
-      json: 0eb0c5f9bcacaba5fbd9fc007742154277fb71ac61ab3a7bf71e49349c98d7b2
-      yaml: f51ac1dbc4917e05deca759d4e8afc2211986597184a6f1822c9a9a09f0a918c
+      input: 8f41a60cfff5f2fe958533a7709d48b175ee503efd6ed040da0f12df5a0a81bf
+      json: d729f8cca9e109c8d66f21069c41b5f02d7dd4026cfab68e2eeed2d18ec2ed33
+      yaml: 85877e875feae5675cca1ae1b79d860b318013b68adc6c771e710a9bd4fad17d
   asciidoc:adversarial/block-title-attrs@format-model:
     layer: format-model
     format: asciidoc
@@ -434,9 +443,9 @@ entries:
       json: asciidoc/format-model/docs/_pages/getting-started.adoc.json
       yaml: asciidoc/format-model/docs/_pages/getting-started.adoc.yaml
     sha256:
-      input: dc7e8d826337baaea411a72f252229523525a21ea2011c911df09e6675320490
-      json: 5fa208d0589a05339f4d646f00c7a787419a75798810ad13099d6d81ec3b4c8f
-      yaml: 285eafe2b1b025799537cb3a9d8f4184f1ecba2039153463e26faa5a279ad114
+      input: fd75dd6af9be1dcbe09960d50d4ec2b3eb34a1f7653e683bee1f99297cef307c
+      json: c6b7240951f7ecace5e067d912523f81ec66dc6b4b9964997bd06e2174d26be4
+      yaml: 38fee50a7b22a243229424d7462b88f6ffae66217cbee8c2d8a9b2b84d429de8
   asciidoc:docs/_pages/getting-started.adoc@hub:
     layer: hub
     format: asciidoc
@@ -445,9 +454,9 @@ entries:
       json: asciidoc/hub/docs/_pages/getting-started.adoc.json
       yaml: asciidoc/hub/docs/_pages/getting-started.adoc.yaml
     sha256:
-      input: dc7e8d826337baaea411a72f252229523525a21ea2011c911df09e6675320490
-      json: 67f844c0b2bdd7d72756d7e0dc057f3afce3d4ffffeb279f2be01baf05a7be1d
-      yaml: 3e2484e6cac62f99c8ec489b9e703c59a4cbb7d667c9826b0cbb0424d1dd597e
+      input: fd75dd6af9be1dcbe09960d50d4ec2b3eb34a1f7653e683bee1f99297cef307c
+      json: 28df4cc285782f39d504a79d661aa70f02c2e4203be6e56a1b0ed43b108b2d0b
+      yaml: 6f172f894e53dc479a1080d97e31d06f76ed3ab75a325446ff70fee8b5b8f161
   asciidoc:docs/_pages/model.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -588,9 +597,9 @@ entries:
       json: asciidoc/format-model/docs/_references/cli-commands.adoc.json
       yaml: asciidoc/format-model/docs/_references/cli-commands.adoc.yaml
     sha256:
-      input: d03e493708c8d183d7e613ee30d284016e0a61ec86fceb7c9c84053bcf9576a7
-      json: 1cf35f1da296440e1b6bd72b742049f9f40186f0fb431574e39331298bbce987
-      yaml: 78dfb93bbb2e4703d15694cb69f2bb331a462440043e00233ff81c2b34878b6b
+      input: b15e5ec7f5812e62a24fcbb948b2eb4f5d454fbd2a400c8a5121cf1d93defa5e
+      json: 93fee0f3aa19917acf14ffe632280168faf8cbc1c18ce53e398d200ecf61da5f
+      yaml: 6e2736f5ec67a98d5c968317aa3f37ebc0ef8b4d8cbe21c426bd52aa19ffb0b9
   asciidoc:docs/_references/cli-commands.adoc@hub:
     layer: hub
     format: asciidoc
@@ -599,9 +608,9 @@ entries:
       json: asciidoc/hub/docs/_references/cli-commands.adoc.json
       yaml: asciidoc/hub/docs/_references/cli-commands.adoc.yaml
     sha256:
-      input: d03e493708c8d183d7e613ee30d284016e0a61ec86fceb7c9c84053bcf9576a7
-      json: ca7e90a52ff95f9fcd1cca83f2552ff2bfecf4fd8d583cfaa21c3d4d431e234f
-      yaml: 81a69df0bbb98a163e6b2726d792b1a43dbb1816f0d1ac2520fa17f156904e81
+      input: b15e5ec7f5812e62a24fcbb948b2eb4f5d454fbd2a400c8a5121cf1d93defa5e
+      json: 4a1ef82101f2aef9967f21dea3e48a3e439bc4241f20ec25c8458beedd2e87bc
+      yaml: b41f6e59eefe92d3d55ae43cb798b60cd76c5958e2b5b5631c130e7ce33a5c92
   asciidoc:docs/_references/coremodel-types.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -676,9 +685,9 @@ entries:
       json: asciidoc/format-model/docs/_references/feature-matrix.adoc.json
       yaml: asciidoc/format-model/docs/_references/feature-matrix.adoc.yaml
     sha256:
-      input: 2b79d896bf1fe1b095fec5e6da373985af75168c1ffc91ffeb979134cb1a1aa2
-      json: a21fb41ef7c0debd3096234678f99fcca830734f87463baaa8fada67e67272f5
-      yaml: '08a1d43c9ec4b606bac81046a5abe43d641c63d4949a45532753f7fb2e8e5220'
+      input: 0c879cb8c3b031f3f8fc0ec0018e40845564e9abc080a8b76a3093cea25149b4
+      json: f1423fd07b8e8ba6f46978a4dea157d0ab3e925635bb7af22ead5434edd053be
+      yaml: 5e5f2b7615f541e2b415ceb92940601086d393f053d6c5aca13f7634d0820b3a
   asciidoc:docs/_references/feature-matrix.adoc@hub:
     layer: hub
     format: asciidoc
@@ -687,9 +696,9 @@ entries:
       json: asciidoc/hub/docs/_references/feature-matrix.adoc.json
       yaml: asciidoc/hub/docs/_references/feature-matrix.adoc.yaml
     sha256:
-      input: 2b79d896bf1fe1b095fec5e6da373985af75168c1ffc91ffeb979134cb1a1aa2
-      json: '0947127491a8036492bf7b4a7a84b6d3e1fddd50c4fa083f6882528e25ce8c06'
-      yaml: d0ce60c17a2b52c5f15360d1a1fe5e7c374494224b7aec7ac0c3e8a2c038fe15
+      input: 0c879cb8c3b031f3f8fc0ec0018e40845564e9abc080a8b76a3093cea25149b4
+      json: 680dd3eb35079f93288b042c28a8b7b97e9ce8e9fa9d14485b3d9821041920fc
+      yaml: 17473c3b28cc9d18e670036569886145a1bb27f49c281b731afc2b42f0ba6dc8
   asciidoc:docs/_references/limitations.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -698,9 +707,9 @@ entries:
       json: asciidoc/format-model/docs/_references/limitations.adoc.json
       yaml: asciidoc/format-model/docs/_references/limitations.adoc.yaml
     sha256:
-      input: 55ca8b93d259e1f4dd6543db9251f355c2aa800b4f4403fd0e9b5db066634d4d
-      json: f7e2b59e0243503c23d6222cda2b88fef949a47f1e01f0292f2f0b4a4292113f
-      yaml: efb7f4694e88e1bc3e599060a0dba29f1023f8758e4e3df02c4cdd1f85aeff76
+      input: 9fd9335a019399425066f8dc0a5ecd3c623ad07c2dc6638ed64d82cd8d7111c2
+      json: c6ccc7b64c24a72a7e070ea16ae8f46c480401ccc2c8946bfad4ab0c1b1dc2e3
+      yaml: 19c75ae41027382120bff9e8dccfe01ef6c34a7fa1cfeb64eea61d482782526e
   asciidoc:docs/_references/limitations.adoc@hub:
     layer: hub
     format: asciidoc
@@ -709,9 +718,9 @@ entries:
       json: asciidoc/hub/docs/_references/limitations.adoc.json
       yaml: asciidoc/hub/docs/_references/limitations.adoc.yaml
     sha256:
-      input: 55ca8b93d259e1f4dd6543db9251f355c2aa800b4f4403fd0e9b5db066634d4d
-      json: 1ded5e38496e90766a95c574c49a787bc0e7f9d9bb47fcd96a9eee587f962387
-      yaml: 451c924daad95e2877d6494db786cb9d58c0fa790a66b817ca4a57b5d56ef26f
+      input: 9fd9335a019399425066f8dc0a5ecd3c623ad07c2dc6638ed64d82cd8d7111c2
+      json: 3928491bbc277c92d7806264365928c426020492961564546ab4b5e546c38432
+      yaml: c641dca1117c9a19fe5a7d953a1b7dedba57c2e17d588b3613ada1bb14b9e6d6
   asciidoc:docs/_references/markdown-serialization-spec.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -764,9 +773,9 @@ entries:
       json: asciidoc/format-model/docs/_references/model-bindings.adoc.json
       yaml: asciidoc/format-model/docs/_references/model-bindings.adoc.yaml
     sha256:
-      input: 48fb59a31904cc8475fb55d1494ffe2655dcd509205a50d3dacff9d9ee2a4964
-      json: 22d4e897492ea50d97fd292ba19d48ce016fb1ad9b274bd31ea48e610f3323bc
-      yaml: 1400af5fa070995661557d1d856f7d18397a6cf0dbd51dbd992bbeb317d6709b
+      input: b52370d44cabf1d417738a432a6ac723de4cd11d5c1bc011fc11446c89c6eafe
+      json: 1fb8365a9fc71c204a817ca1c638ff4f09a369be3d5d691ea8ff87345b231850
+      yaml: 4bcfbdd72c4b380ff2b0c4c1062109f206940b828460664c035054513315a9f7
   asciidoc:docs/_references/model-bindings.adoc@hub:
     layer: hub
     format: asciidoc
@@ -775,9 +784,9 @@ entries:
       json: asciidoc/hub/docs/_references/model-bindings.adoc.json
       yaml: asciidoc/hub/docs/_references/model-bindings.adoc.yaml
     sha256:
-      input: 48fb59a31904cc8475fb55d1494ffe2655dcd509205a50d3dacff9d9ee2a4964
-      json: 16a698d1fca01ca26836b420be2f246dbac31fedc11fd16079a892d6ed932075
-      yaml: 3df67bbafd0527985b21d66ffcecad57330ae13a52240a65f70a6a9a9d81682a
+      input: b52370d44cabf1d417738a432a6ac723de4cd11d5c1bc011fc11446c89c6eafe
+      json: 9116d2900fb968447ef0c580020fb5634e4577d00e53281aa9bde6b36830dc9a
+      yaml: '079691ca71f5bbf7f2394b7c1ac33619d59f8260013371337395d962ca302c8f'
   asciidoc:docs/_references/model-classes.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -808,9 +817,9 @@ entries:
       json: asciidoc/format-model/docs/_references/output-formats.adoc.json
       yaml: asciidoc/format-model/docs/_references/output-formats.adoc.yaml
     sha256:
-      input: 53fc6f3d8404a13833c58a03cbdfb8b4e27081d224ec95ee8cbbbffde83d1496
-      json: fa96220059ca552f7d373a768c31bbab9c99e53368a001aacc1f7f4bc73ee86b
-      yaml: d9e5d934ff6b80b1ca30edf2c46be5ec500f3702ffa1d4857a17f10ad09a9320
+      input: d96a8c80e8dcd06d5725da0e761f377e8ed9aebda1f6597032158e6d58a59d70
+      json: ed4846547a87c54dd39fc0eb75ae119e371029ff2f3578f942ca2d21033bfe6a
+      yaml: 2ec5e573f27a3a4415516e2e68bbcfbc839841e5a0d4abe9ebdcf1501dc312fe
   asciidoc:docs/_references/output-formats.adoc@hub:
     layer: hub
     format: asciidoc
@@ -819,9 +828,31 @@ entries:
       json: asciidoc/hub/docs/_references/output-formats.adoc.json
       yaml: asciidoc/hub/docs/_references/output-formats.adoc.yaml
     sha256:
-      input: 53fc6f3d8404a13833c58a03cbdfb8b4e27081d224ec95ee8cbbbffde83d1496
-      json: 522a5524140406ffb720e87ebfd0bdfb5f28acc73ee29ec3c6538f2265dbd666
-      yaml: 5f5f97167f27f02701ec591586dc5e63ea85d0b66585e2833c3b3faacd729b96
+      input: d96a8c80e8dcd06d5725da0e761f377e8ed9aebda1f6597032158e6d58a59d70
+      json: 6824b12891dea787ca4ec96a6420e5af7616c403cdebb0702df4307d1387edbf
+      yaml: 17c419b946f9c25251192fdfcaa59fe96518601a617c0997f8fa62a7f225b9d5
+  asciidoc:docs/_references/parity-vectors.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/docs/_references/parity-vectors.adoc.input
+    sealed:
+      json: asciidoc/format-model/docs/_references/parity-vectors.adoc.json
+      yaml: asciidoc/format-model/docs/_references/parity-vectors.adoc.yaml
+    sha256:
+      input: cdf383a6a70d4d5e0410f7955f81517c5d3b8c8cbdaed957e494b7154f37167c
+      json: 98f7394eb2683c16ce4f2cbbdef77ace00059927e35b6a48560b092e83ac2bce
+      yaml: 7c6725bf883f7f68fc02333981beb88c9973e8c97222263922a3330d1c5b956e
+  asciidoc:docs/_references/parity-vectors.adoc@hub:
+    layer: hub
+    format: asciidoc
+    input: asciidoc/hub/docs/_references/parity-vectors.adoc.input
+    sealed:
+      json: asciidoc/hub/docs/_references/parity-vectors.adoc.json
+      yaml: asciidoc/hub/docs/_references/parity-vectors.adoc.yaml
+    sha256:
+      input: cdf383a6a70d4d5e0410f7955f81517c5d3b8c8cbdaed957e494b7154f37167c
+      json: fd8ffb93bfddb087ef27b656217f4d54984a3240930cd5323fea9dcaee3ede90
+      yaml: 6bb10f7ae699e4f4860e01a97a44200030f2691547a2c23697a1573eb24c8ea5
   asciidoc:docs/_references/ruby-methods.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -830,9 +861,9 @@ entries:
       json: asciidoc/format-model/docs/_references/ruby-methods.adoc.json
       yaml: asciidoc/format-model/docs/_references/ruby-methods.adoc.yaml
     sha256:
-      input: 1d8968cdc34494582028ac1b4ebf7fb3e8e22ecd7f8605558a11a2303947b5b9
-      json: cd015ae504f27d9e5891b9071eb36703fe4be61689bf82bb31196cdd4cf4c398
-      yaml: 26518ddca4b7226d4e2c11d5b0440a26d1cebbdac82fcc76804349caebcc96de
+      input: 5e4fa8dc2c76134e0037c721ab6b7439b2baab567be6900baa2d162d5e96b1f7
+      json: adfca824aae04b63158b331b4f35cf01b2b9e641af0836cb6c7a4945ff181862
+      yaml: 55bb2c24d16c226ee9402d9413a01de1481a80bcf9b8dddaf9073e9a070b6d2a
   asciidoc:docs/_references/ruby-methods.adoc@hub:
     layer: hub
     format: asciidoc
@@ -841,9 +872,9 @@ entries:
       json: asciidoc/hub/docs/_references/ruby-methods.adoc.json
       yaml: asciidoc/hub/docs/_references/ruby-methods.adoc.yaml
     sha256:
-      input: 1d8968cdc34494582028ac1b4ebf7fb3e8e22ecd7f8605558a11a2303947b5b9
-      json: 33a4c5651ebd4cfed46188f7cf666333532179f4fa9cdd1977975e8fc64efd34
-      yaml: 7d881d67fafa6c6fc1023d562a6fa6feac5474fcd5d5038c49e67e82530a52b8
+      input: 5e4fa8dc2c76134e0037c721ab6b7439b2baab567be6900baa2d162d5e96b1f7
+      json: fc4fac420f9cf07eec525e36df88f0db30ec55c5d5ebb2d70ad3d0a6bfa80b2a
+      yaml: f23e616306d84c3ba64fa1c8daf3538f3bacbcbe1a77ad22d8470ae7306a5242
   asciidoc:docs/_tutorials/basic-parsing.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -962,9 +993,9 @@ entries:
       json: asciidoc/format-model/docs/index.adoc.json
       yaml: asciidoc/format-model/docs/index.adoc.yaml
     sha256:
-      input: 4d281cf9e835ea233b92812f7ee74a0f706bdc1e9bb0011d1351d1ca668fd206
-      json: 8dbe13c30dec72b9ecb583abe7d87ee77b4cd67575242708b1882378305bba33
-      yaml: b93070a548bd7b6766d539b451add9884993bd22b3f42ecf7460a28387b889b5
+      input: c4ca36f353ab356023abe94872e5445299b047a5805d2e9afca094511bc9c0c2
+      json: 3e4835f2f01faf6d193e83a3f0ee46f43509af2abf4e2db5c0d3062b8742ce71
+      yaml: 4b7acf3b51668634a72637a52f49d0f5f6326cc7e0b4989686019837ad2eef32
   asciidoc:docs/index.adoc@hub:
     layer: hub
     format: asciidoc
@@ -973,9 +1004,9 @@ entries:
       json: asciidoc/hub/docs/index.adoc.json
       yaml: asciidoc/hub/docs/index.adoc.yaml
     sha256:
-      input: 4d281cf9e835ea233b92812f7ee74a0f706bdc1e9bb0011d1351d1ca668fd206
-      json: 1e3f64d2fa2433bd8d71b219d8b2c3281207048276e5b383c466e8b149350f49
-      yaml: 84c2a32eddbe478ca0ad28dacf0d13e16b1536c0e582591a67e142302ae4917f
+      input: c4ca36f353ab356023abe94872e5445299b047a5805d2e9afca094511bc9c0c2
+      json: eeb9cf0277a0c994cf66369d61c98878065a7982ccb46bd10dd09e5f4f09ba50
+      yaml: 2232fc63acba53fc72132f0be6cd55d3fe0caadcbf2211a6d4c6b6868023ffe4
   asciidoc:docs/pages.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -1006,9 +1037,9 @@ entries:
       json: asciidoc/format-model/docs/references.adoc.json
       yaml: asciidoc/format-model/docs/references.adoc.yaml
     sha256:
-      input: 67585c9ecce7fbf0a1fc8aaf21d56bb7445b706ba1b0d676edf827e7b3e7e565
-      json: 53767c26e96b18acfd1cbf56a86d3fdb7bbcc009eec755b2fe63d5b559df3da0
-      yaml: ddb55055225702924bdb2bf14b251ed6573302efab4cf75a2f4ffabbf78c6ce5
+      input: 999d47245b79ea293dcffea69587dee2e9e18023ea91cfed25767f5c7f55d480
+      json: 8aa40bd8ad656845bacb01d5ba218248238e621b8fbbb74a6139bd1b99c819ce
+      yaml: 0b8593caa4143d73058b95b055b5f8280dde493ae0398ffebae234f95c6971e5
   asciidoc:docs/references.adoc@hub:
     layer: hub
     format: asciidoc
@@ -1017,9 +1048,9 @@ entries:
       json: asciidoc/hub/docs/references.adoc.json
       yaml: asciidoc/hub/docs/references.adoc.yaml
     sha256:
-      input: 67585c9ecce7fbf0a1fc8aaf21d56bb7445b706ba1b0d676edf827e7b3e7e565
-      json: c8dbed2f47acedfc2f4b9d5eaad537b3449b043282c523ced47bcfb614f747a8
-      yaml: ec5f1dc3a81a62729b61f63d43cae7f91af5ca12de7299e19f297285b0fd826f
+      input: 999d47245b79ea293dcffea69587dee2e9e18023ea91cfed25767f5c7f55d480
+      json: 33cd003f58b9d9367a46e5712e44c2a8a337cfb84ce04d1312b68429bbd09f0d
+      yaml: 91c3e8aee5615d6a7f408dbca1fc65c369009177b71b4e8a2a146441be791f27
   asciidoc:docs/tutorials.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -2494,6 +2525,632 @@ entries:
       input: c31fc69b609d48085f99d73edb07684685753950dae30aaa32a25cf3f3c20c84
       json: 393aa88c93d81483d39ddf3547b979039006333fd749581d7f7420aa389a5c6d
       yaml: '070875c1f68ec200eb388f1095fd4e85ee21df722b28b58da10455748c39041c'
+  latex:adversarial/escaped-braces@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/adversarial/escaped-braces.input
+    sealed:
+      json: latex/format-model/adversarial/escaped-braces.json
+      yaml: latex/format-model/adversarial/escaped-braces.yaml
+    sha256:
+      input: 7cf301d183ce23a13ee98eb4e142588a70801074c998472cd0f34b428f431cb7
+      json: ef10c133890ab0c26857bfd9156c16ce1ff50a4fc073fd82f0307f15e3ec1fc0
+      yaml: c27790dba24e935dcfb60722c2459e8869c73fa1e8f9aacba074b8a92ed8e309
+  latex:adversarial/escaped-braces@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/adversarial/escaped-braces.input
+    sealed:
+      json: latex/hub/adversarial/escaped-braces.json
+      yaml: latex/hub/adversarial/escaped-braces.yaml
+    sha256:
+      input: 7cf301d183ce23a13ee98eb4e142588a70801074c998472cd0f34b428f431cb7
+      json: fd3a571484841de7443be6b40e2cf6c10ee75878f092926396fdd55c426839a1
+      yaml: f714649c4296a95d507f6143980ef9dcca4285aaa61873b97f7495f938721f7d
+  latex:adversarial/figure-float-caption@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/adversarial/figure-float-caption.input
+    sealed:
+      json: latex/format-model/adversarial/figure-float-caption.json
+      yaml: latex/format-model/adversarial/figure-float-caption.yaml
+    sha256:
+      input: 38b089c637c7a661e39437f12b4190555cf131407e4ab6991b2655d4c537a4d5
+      json: 7ff1a1bd82914b0f37e7e1aafe266497890fc50bdc1a874e09771ad7412d43dd
+      yaml: 74906adb67c17f8267621203ac6a5eb60b18075e54ff0866e6ab7d84e9d32f72
+  latex:adversarial/figure-float-caption@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/adversarial/figure-float-caption.input
+    sealed:
+      json: latex/hub/adversarial/figure-float-caption.json
+      yaml: latex/hub/adversarial/figure-float-caption.yaml
+    sha256:
+      input: 38b089c637c7a661e39437f12b4190555cf131407e4ab6991b2655d4c537a4d5
+      json: 95e0e37a988aad04a2bcb823e5c5d775ceddb186a6aa3cbe76f199dfeda89671
+      yaml: b03bd7f1f0bfb8d4be27470e77068b21511f9cd02569511fd6cf3540aff86c1f
+  latex:adversarial/footnote-in-paragraph@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/adversarial/footnote-in-paragraph.input
+    sealed:
+      json: latex/format-model/adversarial/footnote-in-paragraph.json
+      yaml: latex/format-model/adversarial/footnote-in-paragraph.yaml
+    sha256:
+      input: 4a7c9241be799c49ae45ead6586d8efe4c99bdf654f101c88bccc5257ac23d9a
+      json: 63b48d20e70de5ae8d4e58cbff6296c794698926a3b11f55fa7f16b93e4951a2
+      yaml: e3ed16d555ce0a6003c8eb53ac65b48c793c985db9e2e5b6737272cbf699f353
+  latex:adversarial/footnote-in-paragraph@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/adversarial/footnote-in-paragraph.input
+    sealed:
+      json: latex/hub/adversarial/footnote-in-paragraph.json
+      yaml: latex/hub/adversarial/footnote-in-paragraph.yaml
+    sha256:
+      input: 4a7c9241be799c49ae45ead6586d8efe4c99bdf654f101c88bccc5257ac23d9a
+      json: 5c59ea195b7790fe31439a8c49aa02e4d1d7878482638ed0e0da844bac24c8ae
+      yaml: 371d9cbcc1f0cbaf6d93ab94e2b69e00ee98253b224805e818cd4b42cd5a4809
+  latex:adversarial/inline-math-in-markup@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/adversarial/inline-math-in-markup.input
+    sealed:
+      json: latex/format-model/adversarial/inline-math-in-markup.json
+      yaml: latex/format-model/adversarial/inline-math-in-markup.yaml
+    sha256:
+      input: 16477517cc03fb77dfa467be0a772522fc32e1dfe878b99a62ee9d985cdd7910
+      json: 85c2e690bb10eeadb41fa3579be978c3715a172507c0687d3bb31f9166cacac2
+      yaml: 5407c3ce6106418c360637f4ea9c56a7a79db7b0aa585e0ce812c5e445f2291d
+  latex:adversarial/inline-math-in-markup@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/adversarial/inline-math-in-markup.input
+    sealed:
+      json: latex/hub/adversarial/inline-math-in-markup.json
+      yaml: latex/hub/adversarial/inline-math-in-markup.yaml
+    sha256:
+      input: 16477517cc03fb77dfa467be0a772522fc32e1dfe878b99a62ee9d985cdd7910
+      json: e587a7caff8d051eac6fa55e9c2c69a368359140f72b46d980427efb2e9e89df
+      yaml: 8ddd75e99af87fbc2bad5f2e6ae6e421d929b6e3b6e6319ae22504f18a8545fe
+  latex:adversarial/nested-enumerate-in-itemize@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/adversarial/nested-enumerate-in-itemize.input
+    sealed:
+      json: latex/format-model/adversarial/nested-enumerate-in-itemize.json
+      yaml: latex/format-model/adversarial/nested-enumerate-in-itemize.yaml
+    sha256:
+      input: 169564056bf1d330c64012d1f794bf19edb637dcd549d161292d69e43938a015
+      json: 9f317f485352340b9238122dab28ee9e9bb0d906de8cca01717abcc4d723bc88
+      yaml: fbf84b572098c31d6bf753e67c9142010fe2186a5e185547b563214526c19b45
+  latex:adversarial/nested-enumerate-in-itemize@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/adversarial/nested-enumerate-in-itemize.input
+    sealed:
+      json: latex/hub/adversarial/nested-enumerate-in-itemize.json
+      yaml: latex/hub/adversarial/nested-enumerate-in-itemize.yaml
+    sha256:
+      input: 169564056bf1d330c64012d1f794bf19edb637dcd549d161292d69e43938a015
+      json: 963911daa448cd40068acb7cf464b7c67eb1173f7a69e62da62346f92d7ec6f1
+      yaml: a7fad0e5d4d3751c5d96a9c55462a7233ddc9ee6a8fd359d1f5b13c34897fe3a
+  latex:adversarial/verbatim-with-braces@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/adversarial/verbatim-with-braces.input
+    sealed:
+      json: latex/format-model/adversarial/verbatim-with-braces.json
+      yaml: latex/format-model/adversarial/verbatim-with-braces.yaml
+    sha256:
+      input: 51d4a3017ae6e22f384a6df6509f13b0b66b036edf1fa801094ec71df466bad3
+      json: 1097fd0a980ee46f8db8883a72623116b7ed1cad79f2e275ce5d4219d3725476
+      yaml: d424dac030b2c0a10fc05d79aa60d9977a3e3c365ca8edf5a90b4bcd81737ea1
+  latex:adversarial/verbatim-with-braces@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/adversarial/verbatim-with-braces.input
+    sealed:
+      json: latex/hub/adversarial/verbatim-with-braces.json
+      yaml: latex/hub/adversarial/verbatim-with-braces.yaml
+    sha256:
+      input: 51d4a3017ae6e22f384a6df6509f13b0b66b036edf1fa801094ec71df466bad3
+      json: e8b8583596931f086bc0a5e6950e6c378ac17e27deceb9abcce4538f457be849
+      yaml: 1a715b16b6be3ddf4fa6e06525ce33fc01e1ab841174c62c664541174adef3b1
+  latex:ceradoc/spec/fixtures/latex/article.tex@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/ceradoc/spec/fixtures/latex/article.tex.input
+    sealed:
+      json: latex/format-model/ceradoc/spec/fixtures/latex/article.tex.json
+      yaml: latex/format-model/ceradoc/spec/fixtures/latex/article.tex.yaml
+    sha256:
+      input: 2f4c22fb8d8c998c1a6331a1498804fd110cff6a9f21a431175e1d4324ff8e79
+      json: 379ebba8189522f38c68c6c56bde5edfc3077d8a8baec1ebe96884f22ab6ada1
+      yaml: 7f121863361c56572761b7ba9694fbb5fb4c4cbdcc12fa3f016854bbe38d2583
+    expected_downgrade: "\\url is written back as \\href, so the link carries a text
+      run after the round trip (ceradoc/ceradoc-ruby#646 finding 1)"
+  latex:ceradoc/spec/fixtures/latex/article.tex@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/ceradoc/spec/fixtures/latex/article.tex.input
+    sealed:
+      json: latex/hub/ceradoc/spec/fixtures/latex/article.tex.json
+      yaml: latex/hub/ceradoc/spec/fixtures/latex/article.tex.yaml
+    sha256:
+      input: 2f4c22fb8d8c998c1a6331a1498804fd110cff6a9f21a431175e1d4324ff8e79
+      json: 5c96052e9c81ecf919d9af92e8b4ea157a52be61f822a7d96bbdc11a3da1c9e7
+      yaml: e817ff0da7cb46d1a40b61d9f7d4e4f5c8cb11b2bb4a2b4db902fbb182d03196
+    expected_downgrade: "\\url is written back as \\href, so the link carries a text
+      run after the round trip (ceradoc/ceradoc-ruby#646 finding 1)"
+  latex:ceradoc/spec/fixtures/latex/math.tex@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/ceradoc/spec/fixtures/latex/math.tex.input
+    sealed:
+      json: latex/format-model/ceradoc/spec/fixtures/latex/math.tex.json
+      yaml: latex/format-model/ceradoc/spec/fixtures/latex/math.tex.yaml
+    sha256:
+      input: e17b67208908d435f28b5d409fd492af21d636d580e5b4d34d1b4ad55d9ae172
+      json: 4d537bfb8a37eb96d0e1a47042a0c2802382a25aec9aa7126036db827e68d943
+      yaml: 934f15e5c82031cf02eb0641f716095f664dae11b9af5afca4516c588fbb0b82
+  latex:ceradoc/spec/fixtures/latex/math.tex@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/ceradoc/spec/fixtures/latex/math.tex.input
+    sealed:
+      json: latex/hub/ceradoc/spec/fixtures/latex/math.tex.json
+      yaml: latex/hub/ceradoc/spec/fixtures/latex/math.tex.yaml
+    sha256:
+      input: e17b67208908d435f28b5d409fd492af21d636d580e5b4d34d1b4ad55d9ae172
+      json: 8cfaaa8eb09da30b8a140b72ccc17021082571d45fa3dcdd59303164c3faa7ad
+      yaml: 042a3b93ce1fac71943be7d2f982fa6a75cb04ceabbc306df91ef36a91ffc01f
+  latex:ceradoc/spec/fixtures/latex/nested.tex@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/ceradoc/spec/fixtures/latex/nested.tex.input
+    sealed:
+      json: latex/format-model/ceradoc/spec/fixtures/latex/nested.tex.json
+      yaml: latex/format-model/ceradoc/spec/fixtures/latex/nested.tex.yaml
+    sha256:
+      input: 826a301f6a26fd19f1704f1e7fd97ee467f747533170dbfc6c49983bbdb0e86e
+      json: 1a4463b2ee5aac7651cba2b5fe43af343b2bec2dd1b4c973493035f3708ab911
+      yaml: 55d2ffadd817dae5774a239fc15439bc6f3c783037df69982edab9b37b9ecbd3
+    expected_downgrade: a description environment is read as an unordered list, so
+      the item labels come back as list markers (docs/_references/feature-matrix.adoc,
+      LaTeX limitations 5)
+  latex:ceradoc/spec/fixtures/latex/nested.tex@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/ceradoc/spec/fixtures/latex/nested.tex.input
+    sealed:
+      json: latex/hub/ceradoc/spec/fixtures/latex/nested.tex.json
+      yaml: latex/hub/ceradoc/spec/fixtures/latex/nested.tex.yaml
+    sha256:
+      input: 826a301f6a26fd19f1704f1e7fd97ee467f747533170dbfc6c49983bbdb0e86e
+      json: c2e880ae825f350ffc19552b5e3d40098bc88691baee0e9ab222473ae052077e
+      yaml: 42deac2723026578cbcbac05f297bd4ce4a6b85cd57c7ae3fa3131fde9da5b0a
+    expected_downgrade: a description environment is read as an unordered list, so
+      the item labels come back as list markers (docs/_references/feature-matrix.adoc,
+      LaTeX limitations 5)
+  latex:ceradoc/spec/fixtures/latex/report.tex@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/ceradoc/spec/fixtures/latex/report.tex.input
+    sealed:
+      json: latex/format-model/ceradoc/spec/fixtures/latex/report.tex.json
+      yaml: latex/format-model/ceradoc/spec/fixtures/latex/report.tex.yaml
+    sha256:
+      input: 05b10d2052f131c0b5fa43745f6cac276c97a7cb6a0637f7acdf7aac440cb625
+      json: 1b9fa8fa1a34eaea88dbfd3c705b6623b1d8c446da7323f78876ae4db7cdf787
+      yaml: 312bfeb43c0f24fd553e18237eb85eb6a3e82acf5d3bc5bf7c98b286cb1d9df4
+  latex:ceradoc/spec/fixtures/latex/report.tex@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/ceradoc/spec/fixtures/latex/report.tex.input
+    sealed:
+      json: latex/hub/ceradoc/spec/fixtures/latex/report.tex.json
+      yaml: latex/hub/ceradoc/spec/fixtures/latex/report.tex.yaml
+    sha256:
+      input: 05b10d2052f131c0b5fa43745f6cac276c97a7cb6a0637f7acdf7aac440cb625
+      json: 041b5d99df57455c9b80c8118fe1a305b028ccb277f038962c527adc9d193d39
+      yaml: a9abdfbdb84dde5df959b2c4b3e3d8155d8d5661dd451a44723865171ba34bd3
+  latex:ceradoc/spec/fixtures/latex/tables.tex@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/ceradoc/spec/fixtures/latex/tables.tex.input
+    sealed:
+      json: latex/format-model/ceradoc/spec/fixtures/latex/tables.tex.json
+      yaml: latex/format-model/ceradoc/spec/fixtures/latex/tables.tex.yaml
+    sha256:
+      input: e209d03d382a84b296df70349eaf3f822d8abddd17e37ce15c1f38edfabf386f
+      json: 64df32bce38e221fdbb00b79d4180ab31d2a22e44ccb2ebcfff35d1594cb2418
+      yaml: 1c01880e0662b059d7d2273aba66aed66a6fb3bff878674a4846fe768742ad86
+    expected_downgrade: "\\hline, \\toprule and \\multicolumn are not modelled; the
+      tabular preamble survives as the table's cols (docs/_references/feature-matrix.adoc,
+      LaTeX limitations 3)"
+  latex:ceradoc/spec/fixtures/latex/tables.tex@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/ceradoc/spec/fixtures/latex/tables.tex.input
+    sealed:
+      json: latex/hub/ceradoc/spec/fixtures/latex/tables.tex.json
+      yaml: latex/hub/ceradoc/spec/fixtures/latex/tables.tex.yaml
+    sha256:
+      input: e209d03d382a84b296df70349eaf3f822d8abddd17e37ce15c1f38edfabf386f
+      json: 87cb017b7a5717a24dd4c3907020829fd35c348e9450bb8198241c3c62bef6b5
+      yaml: 6f0f4fa2ef7d134ec990c9c4b4aa5e875abd6d66019696f89bd8fc25640f1057
+    expected_downgrade: "\\hline, \\toprule and \\multicolumn are not modelled; the
+      tabular preamble survives as the table's cols (docs/_references/feature-matrix.adoc,
+      LaTeX limitations 3)"
+  latex:edge/blank-lines-only@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/blank-lines-only.input
+    sealed:
+      json: latex/format-model/edge/blank-lines-only.json
+      yaml: latex/format-model/edge/blank-lines-only.yaml
+    sha256:
+      input: 6a3cf5192354f71615ac51034b3e97c20eda99643fcaf5bbe6d41ad59bd12167
+      json: 0e0440fe9c90f05b85f425803a6d5eea8b01498b992c3f040b2cd3110c711e66
+      yaml: a855c1e9ac6f830fea6b731ac4a9d469d56b82bdc9bb70a16b29446b7d35ee03
+    expected_downgrade: a fragment with no \documentclass is serialized as a complete
+      document, so it gains document metadata on re-parse (ceradoc/ceradoc-ruby#646
+      finding 2)
+  latex:edge/blank-lines-only@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/blank-lines-only.input
+    sealed:
+      json: latex/hub/edge/blank-lines-only.json
+      yaml: latex/hub/edge/blank-lines-only.yaml
+    sha256:
+      input: 6a3cf5192354f71615ac51034b3e97c20eda99643fcaf5bbe6d41ad59bd12167
+      json: 3a263f78094362b75642b73992e7525412d24082be1f4960a8e79dab8a8b3852
+      yaml: 1360f54c8b527386ed8bbbc96b8fc6577e2d3d157936725e169b978d3b2da2fd
+    expected_downgrade: a fragment with no \documentclass is serialized as a complete
+      document, so it gains document metadata on re-parse (ceradoc/ceradoc-ruby#646
+      finding 2)
+  latex:edge/display-math@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/display-math.input
+    sealed:
+      json: latex/format-model/edge/display-math.json
+      yaml: latex/format-model/edge/display-math.yaml
+    sha256:
+      input: cec58cc0827de74ddf9eaa205c1d7112ac7ba33fb61eeada46b5933b5fab4e45
+      json: bf66d4e94b644bf27bb714f0db41b44a36b156dfeaae7b8cab9649a90dceaf28
+      yaml: 65919fa962cefadc264e1579ac9bca6faee54941a9a20c522088817b97b059a1
+  latex:edge/display-math@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/display-math.input
+    sealed:
+      json: latex/hub/edge/display-math.json
+      yaml: latex/hub/edge/display-math.yaml
+    sha256:
+      input: cec58cc0827de74ddf9eaa205c1d7112ac7ba33fb61eeada46b5933b5fab4e45
+      json: 3e8bf13bf4dca07d73c81182051388efaff45b41734effcd8b93864cacfb8030
+      yaml: 43828fcf6b5c13ced10b5c70ecad1b2fcf03b5eda84afdc98d52b4ff94f27192
+  latex:edge/empty@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/empty.input
+    sealed:
+      json: latex/format-model/edge/empty.json
+      yaml: latex/format-model/edge/empty.yaml
+    sha256:
+      input: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      json: 0e0440fe9c90f05b85f425803a6d5eea8b01498b992c3f040b2cd3110c711e66
+      yaml: a855c1e9ac6f830fea6b731ac4a9d469d56b82bdc9bb70a16b29446b7d35ee03
+    expected_downgrade: a fragment with no \documentclass is serialized as a complete
+      document, so it gains document metadata on re-parse (ceradoc/ceradoc-ruby#646
+      finding 2)
+  latex:edge/empty@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/empty.input
+    sealed:
+      json: latex/hub/edge/empty.json
+      yaml: latex/hub/edge/empty.yaml
+    sha256:
+      input: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      json: 3a263f78094362b75642b73992e7525412d24082be1f4960a8e79dab8a8b3852
+      yaml: 1360f54c8b527386ed8bbbc96b8fc6577e2d3d157936725e169b978d3b2da2fd
+    expected_downgrade: a fragment with no \documentclass is serialized as a complete
+      document, so it gains document metadata on re-parse (ceradoc/ceradoc-ruby#646
+      finding 2)
+  latex:edge/figure-with-caption@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/figure-with-caption.input
+    sealed:
+      json: latex/format-model/edge/figure-with-caption.json
+      yaml: latex/format-model/edge/figure-with-caption.yaml
+    sha256:
+      input: 9a91adbb5d8704c7ce144a0866012837c39d7b762a813839001b96feaf2955f4
+      json: 56d1bd9582dbe5113c94c11ae204000892744eb24e52a0ba93970d0bac0eaec9
+      yaml: cd13cb359cb433da1e746644948030514f095aac161add0ba2d1bbd98f0cabc5
+  latex:edge/figure-with-caption@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/figure-with-caption.input
+    sealed:
+      json: latex/hub/edge/figure-with-caption.json
+      yaml: latex/hub/edge/figure-with-caption.yaml
+    sha256:
+      input: 9a91adbb5d8704c7ce144a0866012837c39d7b762a813839001b96feaf2955f4
+      json: 426216601624cf8d33cc13758fec0be5c9be0d587fc24f232cc8d0d7450052c0
+      yaml: 19f106fbcfd6bda590a1c8f99901fa440e2dbb446c0b1c4c09fb7ba28f8ba81f
+  latex:edge/footnote@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/footnote.input
+    sealed:
+      json: latex/format-model/edge/footnote.json
+      yaml: latex/format-model/edge/footnote.yaml
+    sha256:
+      input: bec188c1a0c68317eafe643b0df7019de53b293701e44ebadbefbce63f627216
+      json: fe5f8ac0ad052d87837b2518a252417bf64dbad9818c37d06e04024c0c4e37fd
+      yaml: 6c0c75c3f9d01720544765322af15e5ce7a77502d35ba246033250b5dedb7fde
+  latex:edge/footnote@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/footnote.input
+    sealed:
+      json: latex/hub/edge/footnote.json
+      yaml: latex/hub/edge/footnote.yaml
+    sha256:
+      input: bec188c1a0c68317eafe643b0df7019de53b293701e44ebadbefbce63f627216
+      json: 7b573ec14f7000cd9c48f91619689f31b3d87b693c2f754c8bb2ee1f58cf91d8
+      yaml: afbc7322617c9b2ecfbe1fc13c3512c995181b776075ad8a7718561f3d19713e
+  latex:edge/inline-markup@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/inline-markup.input
+    sealed:
+      json: latex/format-model/edge/inline-markup.json
+      yaml: latex/format-model/edge/inline-markup.yaml
+    sha256:
+      input: 9881cd10b68592b2d2ce35c658bfa9c02e34c3f820ae0d7dfec097c7e865c2d2
+      json: 65c733a3d1e9a7dc89480226d62321681b2858a4c30ddae5338714ece1230ae4
+      yaml: d12b55c00505968c6477f91073309f90ac1ee50d72e61301df10d6478d275651
+  latex:edge/inline-markup@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/inline-markup.input
+    sealed:
+      json: latex/hub/edge/inline-markup.json
+      yaml: latex/hub/edge/inline-markup.yaml
+    sha256:
+      input: 9881cd10b68592b2d2ce35c658bfa9c02e34c3f820ae0d7dfec097c7e865c2d2
+      json: 7943f21102dcc6493edc7eb104f61f74f2637c59bae9ba502f61478792f23e70
+      yaml: b0ef580fda66da412e3aa5dcb09d86039106f956594de75375225ecbf9446b21
+  latex:edge/link-and-xref@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/link-and-xref.input
+    sealed:
+      json: latex/format-model/edge/link-and-xref.json
+      yaml: latex/format-model/edge/link-and-xref.yaml
+    sha256:
+      input: f7e0fbbee7cb0b0c09f287595c35a44069ea2fb22991acfb155bf94376d32522
+      json: d526831c48c6aa1d515954e818de3c440dd6aa610538920a7438552343f3f57d
+      yaml: 2b866b841eaaa25f1b68415dae785c325ca3625185acb0e023c0ec6b46062ad3
+  latex:edge/link-and-xref@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/link-and-xref.input
+    sealed:
+      json: latex/hub/edge/link-and-xref.json
+      yaml: latex/hub/edge/link-and-xref.yaml
+    sha256:
+      input: f7e0fbbee7cb0b0c09f287595c35a44069ea2fb22991acfb155bf94376d32522
+      json: cda84b54918d2078c1156ceb0c122021249bb8805d476c03d67a5c6c3dd31d36
+      yaml: ac2424afee37b77e4f0a013789ecf330dc1eab42cf069f26c2d4746c40d3a7de
+  latex:edge/listing-block@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/listing-block.input
+    sealed:
+      json: latex/format-model/edge/listing-block.json
+      yaml: latex/format-model/edge/listing-block.yaml
+    sha256:
+      input: '068ffd39f017b41d6090b31c56a2093a446d513262cedd044f12be5965b598ac'
+      json: ba145d5db1555d7523c482731876372d28a651d0ffbe2ebf4d55b1f479bc93c2
+      yaml: 857caa995354dffa176e69e3c5d76c8d7aa643742fba90608bf0a00d6c677ecb
+  latex:edge/listing-block@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/listing-block.input
+    sealed:
+      json: latex/hub/edge/listing-block.json
+      yaml: latex/hub/edge/listing-block.yaml
+    sha256:
+      input: '068ffd39f017b41d6090b31c56a2093a446d513262cedd044f12be5965b598ac'
+      json: f8779336334ec18fc7234e8cebbbd521600183171c3f96c9b188287018730448
+      yaml: ee975df398244e12224119352ddea285eb5bcaa9d073ef7ed0dfee1672dd859e
+  latex:edge/nested-ordered@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/nested-ordered.input
+    sealed:
+      json: latex/format-model/edge/nested-ordered.json
+      yaml: latex/format-model/edge/nested-ordered.yaml
+    sha256:
+      input: 35aac2bda7cdc3d8b03725004c94c7da7caa8861b9d10b676b7e1947ff3fb6e0
+      json: 77dd24bd94b585b1200715e20c32e50590bc8b79180646b8fb68b59be2cbe2ef
+      yaml: 69e78b83a502d8790cce8cd83d7cb36c519705e8cdf5b11ef1286d1d1bda10c3
+  latex:edge/nested-ordered@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/nested-ordered.input
+    sealed:
+      json: latex/hub/edge/nested-ordered.json
+      yaml: latex/hub/edge/nested-ordered.yaml
+    sha256:
+      input: 35aac2bda7cdc3d8b03725004c94c7da7caa8861b9d10b676b7e1947ff3fb6e0
+      json: ff30ae87781221702ff02c5dce4b4927faa0a31e235a37aebf627db6f0797efe
+      yaml: 72160fcdfc9754e9b4560ad3e626a15363c985fab5d17925f6ca39c5af629d82
+  latex:edge/nested-sections@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/nested-sections.input
+    sealed:
+      json: latex/format-model/edge/nested-sections.json
+      yaml: latex/format-model/edge/nested-sections.yaml
+    sha256:
+      input: 4905d8bca046fc148615355fa7279053da1f8b484f2982e88af481cc4e0ff032
+      json: f74c6796ce68d263fa521eeaea6c2658d2db7111970a0c1ff0f931311c657843
+      yaml: e097870ee601d4a71a8714f77c590b48accb8d7fc5e002fd4bf2d57f6fd7bb56
+  latex:edge/nested-sections@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/nested-sections.input
+    sealed:
+      json: latex/hub/edge/nested-sections.json
+      yaml: latex/hub/edge/nested-sections.yaml
+    sha256:
+      input: 4905d8bca046fc148615355fa7279053da1f8b484f2982e88af481cc4e0ff032
+      json: a190d00590dd73395d238ad02703e606c476d425c2c44dadd084c7dd28ec16e2
+      yaml: 3c56537ce94fa6e6a28dabd49bddccaa3d952589a66d4b92bc06a9014d4cbbc8
+  latex:edge/nested-unordered@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/nested-unordered.input
+    sealed:
+      json: latex/format-model/edge/nested-unordered.json
+      yaml: latex/format-model/edge/nested-unordered.yaml
+    sha256:
+      input: 06ef83d1daaa167f14622be6f058ac15e5208dc8cd2543f4a15507d793a9f2b9
+      json: 26d31f6ae2ba1c73dd2f667c47b25387ead4249d72c08715a1dc1e7f447ee13f
+      yaml: c54f3cd45cea8d7952f4b1ecae050c173c342cba8907fb3507d630f5d7bc6a84
+  latex:edge/nested-unordered@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/nested-unordered.input
+    sealed:
+      json: latex/hub/edge/nested-unordered.json
+      yaml: latex/hub/edge/nested-unordered.yaml
+    sha256:
+      input: 06ef83d1daaa167f14622be6f058ac15e5208dc8cd2543f4a15507d793a9f2b9
+      json: a52c0b2194e28c6b687a564931bb283be76af18ffc077ea0768e489dd352b7c2
+      yaml: d6bddb7922c98426114825ddadd4ec16ff5bf6d2fac4c7d53eeb16b0a4583f72
+  latex:edge/paragraph-no-trailing-newline@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/paragraph-no-trailing-newline.input
+    sealed:
+      json: latex/format-model/edge/paragraph-no-trailing-newline.json
+      yaml: latex/format-model/edge/paragraph-no-trailing-newline.yaml
+    sha256:
+      input: 672b6d9f537e4be465dff4618e16564103168970a86f5432b6da8cb821c15b89
+      json: 4ea3fb96d10be9377a9ba6e5c02a237f07d869b2123aa32883e75fa0b3b1f581
+      yaml: 5f5b5fd61ccb357ef495a7e4e876e154b616946fd18393edfb4b3c1936f2b6e9
+  latex:edge/paragraph-no-trailing-newline@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/paragraph-no-trailing-newline.input
+    sealed:
+      json: latex/hub/edge/paragraph-no-trailing-newline.json
+      yaml: latex/hub/edge/paragraph-no-trailing-newline.yaml
+    sha256:
+      input: 672b6d9f537e4be465dff4618e16564103168970a86f5432b6da8cb821c15b89
+      json: 4bf7116fff43f7dbe3ef25ae901afcf05d579aa6f5a4815445924c2a31f23b59
+      yaml: 45f866ae1937aa9c7ec6ae210a4377532a281528f75509fc2b1ec1a32f6a2ecd
+  latex:edge/quote-block@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/quote-block.input
+    sealed:
+      json: latex/format-model/edge/quote-block.json
+      yaml: latex/format-model/edge/quote-block.yaml
+    sha256:
+      input: 83e1afe38197aff62857ae9ff55c6e3df0839ee79c5b9fcfc0319b5911d0aadc
+      json: bf57538f418c749b1860a7a2a4effdd9d5b79f9220b11de42e92414809b3fba0
+      yaml: 26bfc9cc488da4e57f5856b9a9c6a1d5153de1aa63df9538550f8fbaa9a7ad30
+  latex:edge/quote-block@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/quote-block.input
+    sealed:
+      json: latex/hub/edge/quote-block.json
+      yaml: latex/hub/edge/quote-block.yaml
+    sha256:
+      input: 83e1afe38197aff62857ae9ff55c6e3df0839ee79c5b9fcfc0319b5911d0aadc
+      json: 16de757cd284138fefb48c01047efde38440da2eacfc8f88db277ab2b9c3f33d
+      yaml: 5e4318ac8fb4be18bad1f5b95c281d7d395c8c4b146c47b01dcfe758bb276e4d
+  latex:edge/smallcaps@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/smallcaps.input
+    sealed:
+      json: latex/format-model/edge/smallcaps.json
+      yaml: latex/format-model/edge/smallcaps.yaml
+    sha256:
+      input: ab067d5c6ac1f5020ed194a2bb70a991ff519200b8f56ea4e20f414a857dcd3c
+      json: e1ddcc9435283dea1b1541bebf570d3613c7949d5cebb77e26cd41ad1f161c9b
+      yaml: c4c8dd92c5f40bc20b536dfda93d062ea5d14638d1b70155128328a83e288c59
+    expected_downgrade: "\\textsc survives only as plain text (docs/_references/feature-matrix.adoc,
+      LaTeX limitations 6)"
+  latex:edge/smallcaps@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/smallcaps.input
+    sealed:
+      json: latex/hub/edge/smallcaps.json
+      yaml: latex/hub/edge/smallcaps.yaml
+    sha256:
+      input: ab067d5c6ac1f5020ed194a2bb70a991ff519200b8f56ea4e20f414a857dcd3c
+      json: 2306d6ee1fb6ce8cc97a5245c106d0d5be694d867292d5c3322c94b2cb3fc6bf
+      yaml: '08520c85de918ea42f805cc4450646f57f7dfb424b0ef8fa21c651c46c94b87c'
+    expected_downgrade: "\\textsc survives only as plain text (docs/_references/feature-matrix.adoc,
+      LaTeX limitations 6)"
+  latex:edge/table@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/table.input
+    sealed:
+      json: latex/format-model/edge/table.json
+      yaml: latex/format-model/edge/table.yaml
+    sha256:
+      input: 368b79f4368f5670148f5e61d17248e1e31c1d4a49ba57303e98bd33659252f1
+      json: 5e51bc47bfcb4bab6d84206d79d94891dee99d93afcadb763fc90e67e091edea
+      yaml: 24671b0543f7aea121c332f0285a5de23f7e24ee666c1b62736906b7ad521358
+  latex:edge/table@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/table.input
+    sealed:
+      json: latex/hub/edge/table.json
+      yaml: latex/hub/edge/table.yaml
+    sha256:
+      input: 368b79f4368f5670148f5e61d17248e1e31c1d4a49ba57303e98bd33659252f1
+      json: 48944883c768c58c328961df5d657bf8a6f463c8a348d66c999289febd16c5ef
+      yaml: ee5862365f159f0cd4a5ee50f78e22b4e4d2d6e01708fc8d20eb7752bbbcec92
+  latex:edge/unicode@format-model:
+    layer: format-model
+    format: latex
+    input: latex/format-model/edge/unicode.input
+    sealed:
+      json: latex/format-model/edge/unicode.json
+      yaml: latex/format-model/edge/unicode.yaml
+    sha256:
+      input: c46702f162fa871b543d1a7357c0d762714b665327a6a3a281f93b6d7a0b987f
+      json: c6009f5160a3efd1389d0609d9f0b92e70075664aee68d6c5e0fcb483437dd07
+      yaml: d56b29fddcdfe175aa393473bf9ed5568126ca2f2b38061f0fb374d2d69d3176
+  latex:edge/unicode@hub:
+    layer: hub
+    format: latex
+    input: latex/hub/edge/unicode.input
+    sealed:
+      json: latex/hub/edge/unicode.json
+      yaml: latex/hub/edge/unicode.yaml
+    sha256:
+      input: c46702f162fa871b543d1a7357c0d762714b665327a6a3a281f93b6d7a0b987f
+      json: 8bec35e84068f390d9ad7c07b426ab8320f03470d24466bd8875cc49f8093400
+      yaml: 33a5336a86253182eb26520f41b68fbbda8bef7d334e578c4840a77b993f297d
   markdown:BUGREPORT.model-driven/01-core-ascii-delimiter-leakage.md@format-model:
     layer: format-model
     format: markdown
@@ -7972,3 +8629,1475 @@ entries:
       input: c858c90a02e6864b89a0603ea3a1be6f4ff882d6ffc5bd33f328387283202f52
       json: add1c0091944f9818a791868e2840931de43936e2f3079657437dea10813422c
       yaml: f39065e3a72f454f48d42caa38dce16a8b55f7dab54ad7dfae7bb07cea9166fe
+  rst:adversarial/directive-options@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/adversarial/directive-options.input
+    sealed:
+      json: rst/format-model/adversarial/directive-options.json
+      yaml: rst/format-model/adversarial/directive-options.yaml
+    sha256:
+      input: 49968401db444731e29178e6292d5c53a7c4d2b917a894cef827ea3558675d87
+      json: 28307fd21e1f548a0f0b112a5251fab7edbd28a52cae7c77f27454df5b3e3210
+      yaml: 3a29c556db5daedcae28fdbf85f733634cd28091d638273d3cd7295ef01e085c
+  rst:adversarial/directive-options@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/adversarial/directive-options.input
+    sealed:
+      json: rst/hub/adversarial/directive-options.json
+      yaml: rst/hub/adversarial/directive-options.yaml
+    sha256:
+      input: 49968401db444731e29178e6292d5c53a7c4d2b917a894cef827ea3558675d87
+      json: 8957b0c83985b0c6998fe6780a55d5f33ad7ba7f5f7a1799c3d132620d72837a
+      yaml: f2ac2ac94289fbbca5824791be81164248d20f7fbecd3c2ec553a4c10c47e74c
+  rst:adversarial/grid-table-header@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/adversarial/grid-table-header.input
+    sealed:
+      json: rst/format-model/adversarial/grid-table-header.json
+      yaml: rst/format-model/adversarial/grid-table-header.yaml
+    sha256:
+      input: 21a7b94b7cea9f5ac4f15435cbdfc3f52df3352426e054dbaf843854cad2244b
+      json: f6cf7066c254bc3517c0da39fc9769f7d7bdbff7591e905010e9239d1a872417
+      yaml: '0817125a7ea3452521e814afcc6e3a0bfb55756214bda9ca3501628cac16e119'
+  rst:adversarial/grid-table-header@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/adversarial/grid-table-header.input
+    sealed:
+      json: rst/hub/adversarial/grid-table-header.json
+      yaml: rst/hub/adversarial/grid-table-header.yaml
+    sha256:
+      input: 21a7b94b7cea9f5ac4f15435cbdfc3f52df3352426e054dbaf843854cad2244b
+      json: 3b614129725c7a66c7f995272ba08a698f25bc9ef23860e937833bd3e3e35e02
+      yaml: a41e5c130c3e8532db8d6aaa272808a2d764c8b0cf255a4d16b620d5f4efcb8b
+  rst:adversarial/nested-blockquote@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/adversarial/nested-blockquote.input
+    sealed:
+      json: rst/format-model/adversarial/nested-blockquote.json
+      yaml: rst/format-model/adversarial/nested-blockquote.yaml
+    sha256:
+      input: 04d42bf72e0932cfb51c03ca400a8131ae269097286fe7c4ed81a21c3f23730d
+      json: 4e31d1dfaf19f718cc80afaeba70028bc04a1800013e16bffd60a786fd9aa401
+      yaml: ee581ca3e3910389c3ddde6c840b281f3e61efafcd8127e6e9cc834b95d3885d
+  rst:adversarial/nested-blockquote@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/adversarial/nested-blockquote.input
+    sealed:
+      json: rst/hub/adversarial/nested-blockquote.json
+      yaml: rst/hub/adversarial/nested-blockquote.yaml
+    sha256:
+      input: 04d42bf72e0932cfb51c03ca400a8131ae269097286fe7c4ed81a21c3f23730d
+      json: e44bcd4b9acf385cff57532c5bfad370f02cb97e48b805902a24ea70fbef74a5
+      yaml: b2690f60161a50d9b52a6caa9ff3694298e1ca5fcb10bbf1c7805ca6dd420e51
+  rst:adversarial/nested-inline@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/adversarial/nested-inline.input
+    sealed:
+      json: rst/format-model/adversarial/nested-inline.json
+      yaml: rst/format-model/adversarial/nested-inline.yaml
+    sha256:
+      input: 9314278e38b701ab4b04e992c1ae5d9d064659be417e8fa08f638e26f599f391
+      json: dc0e6d5eeaa7dbbc5eb7f7973e38a8841df3fe910b724c59f5acd7c95934e380
+      yaml: 022251c362ef42d98949fc0f55d839da73cfbe8aa802e1f531e31625bd360822
+  rst:adversarial/nested-inline@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/adversarial/nested-inline.input
+    sealed:
+      json: rst/hub/adversarial/nested-inline.json
+      yaml: rst/hub/adversarial/nested-inline.yaml
+    sha256:
+      input: 9314278e38b701ab4b04e992c1ae5d9d064659be417e8fa08f638e26f599f391
+      json: c1f86804e1e2c641b11d934d9c7e4769d0f1c0725733c667e00b0b0a8fcce08c
+      yaml: 3f775d284f2fa61e77702cff7d84407a14a36f5cc97617d62db4748339c2aa11
+  rst:adversarial/roles-and-refs@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/adversarial/roles-and-refs.input
+    sealed:
+      json: rst/format-model/adversarial/roles-and-refs.json
+      yaml: rst/format-model/adversarial/roles-and-refs.yaml
+    sha256:
+      input: 1e2c0c3a50786c5639d5981d323dfd3b9328d519629153ab86ade9edd1dbb297
+      json: e05c3e73934ebc69680dcb2c2cea815e4b396a3056f82af632ef4eea9b8f31b6
+      yaml: b884b84240b9c940dbe6e78fbeb746813cf71b9053efd3d120eeb1a2cb63a0fc
+  rst:adversarial/roles-and-refs@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/adversarial/roles-and-refs.input
+    sealed:
+      json: rst/hub/adversarial/roles-and-refs.json
+      yaml: rst/hub/adversarial/roles-and-refs.yaml
+    sha256:
+      input: 1e2c0c3a50786c5639d5981d323dfd3b9328d519629153ab86ade9edd1dbb297
+      json: 925904e5fafca6a6578d13036bf65a142ee4c4858138e264cfa0542594bfe96f
+      yaml: e1e5a75ccada776d86543fd30eb446faf3a2972fc1eeb9bd40f7507920319e87
+  rst:adversarial/substitution-in-text@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/adversarial/substitution-in-text.input
+    sealed:
+      json: rst/format-model/adversarial/substitution-in-text.json
+      yaml: rst/format-model/adversarial/substitution-in-text.yaml
+    sha256:
+      input: ef658799102ea07ec945a95b8fe5df0c1b2f1ac71ea432543818d0ea9240dd39
+      json: 29caebb05d7a0d1367276defc1fa28c256d341e8d016bf588705d70800076fa7
+      yaml: 1c59c532da32ceeaf15dc61ce7bece99968e5610c057182562e26d4aa08b5846
+  rst:adversarial/substitution-in-text@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/adversarial/substitution-in-text.input
+    sealed:
+      json: rst/hub/adversarial/substitution-in-text.json
+      yaml: rst/hub/adversarial/substitution-in-text.yaml
+    sha256:
+      input: ef658799102ea07ec945a95b8fe5df0c1b2f1ac71ea432543818d0ea9240dd39
+      json: fffd769030a91852a2661c4e7167626cdc9b751744fe064abf34d31fcdaed967
+      yaml: 19d8b587b7a13cca7b4896dda9ae27faceef24b6b2afc9ac991d6aecff9e26e3
+  rst:ceradoc/spec/fixtures/rst/directives.rst@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/ceradoc/spec/fixtures/rst/directives.rst.input
+    sealed:
+      json: rst/format-model/ceradoc/spec/fixtures/rst/directives.rst.json
+      yaml: rst/format-model/ceradoc/spec/fixtures/rst/directives.rst.yaml
+    sha256:
+      input: 13890c3ac64f17eb5deddf43dc2bcd286cf8cc9d9580a604cb3a631c0ea23dcc
+      json: 525dd12e6f885c0483751afbcd63af2a1ae08d604ac1e5787681c9c6cc49930a
+      yaml: a9d37534c2b66c3b2984a921be7d61a2e60a6b7ffef747670f3faf9e43c57be9
+    expected_downgrade: 'the figure directive''s :alt: option is read but not written
+      back (docs/_references/feature-matrix.adoc, RST limitations 7)'
+  rst:ceradoc/spec/fixtures/rst/directives.rst@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/ceradoc/spec/fixtures/rst/directives.rst.input
+    sealed:
+      json: rst/hub/ceradoc/spec/fixtures/rst/directives.rst.json
+      yaml: rst/hub/ceradoc/spec/fixtures/rst/directives.rst.yaml
+    sha256:
+      input: 13890c3ac64f17eb5deddf43dc2bcd286cf8cc9d9580a604cb3a631c0ea23dcc
+      json: 65ab6beb34ffaa74afbbe3cccae4a6d26a87ab2205e14babd305af8ee7a40c6e
+      yaml: 5766f2d65541182fd5d6684cd816a6a0a5f9905923ccb0e6a2a702f63ed63fdc
+    expected_downgrade: 'the figure directive''s :alt: option is read but not written
+      back (docs/_references/feature-matrix.adoc, RST limitations 7)'
+  rst:ceradoc/spec/fixtures/rst/document.rst@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/ceradoc/spec/fixtures/rst/document.rst.input
+    sealed:
+      json: rst/format-model/ceradoc/spec/fixtures/rst/document.rst.json
+      yaml: rst/format-model/ceradoc/spec/fixtures/rst/document.rst.yaml
+    sha256:
+      input: a3ea74889dae479b90b2d50587702d71a0238be6004f1f25513c1f22ca2d6055
+      json: 48eca54ef700676563b53fd59754f9e781a16164ee9744d7f1c405fc126a0748
+      yaml: c6b91a2e0d4a278b46256f44e447358862f3cca5a803bf6eca33a3049e11673d
+    expected_downgrade: a simple table comes back as a grid table and a docinfo field
+      list as metadata (docs/_references/feature-matrix.adoc, RST limitations 2 and
+      3); adjacent enumerated lists with different enumerator families merge into
+      one (ceradoc/ceradoc-ruby#647 finding 2)
+  rst:ceradoc/spec/fixtures/rst/document.rst@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/ceradoc/spec/fixtures/rst/document.rst.input
+    sealed:
+      json: rst/hub/ceradoc/spec/fixtures/rst/document.rst.json
+      yaml: rst/hub/ceradoc/spec/fixtures/rst/document.rst.yaml
+    sha256:
+      input: a3ea74889dae479b90b2d50587702d71a0238be6004f1f25513c1f22ca2d6055
+      json: c7ee22cab907352f6995b9f3c2a7b2b1699defe5c4b44dcdbf6377354567537c
+      yaml: a7c042f86847dfcb6c5dc5b58fc35387ca912b891d07c83c89216549419c9fa1
+    expected_downgrade: a simple table comes back as a grid table and a docinfo field
+      list as metadata (docs/_references/feature-matrix.adoc, RST limitations 2 and
+      3); adjacent enumerated lists with different enumerator families merge into
+      one (ceradoc/ceradoc-ruby#647 finding 2)
+  rst:ceradoc/spec/fixtures/rst/references.rst@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/ceradoc/spec/fixtures/rst/references.rst.input
+    sealed:
+      json: rst/format-model/ceradoc/spec/fixtures/rst/references.rst.json
+      yaml: rst/format-model/ceradoc/spec/fixtures/rst/references.rst.yaml
+    sha256:
+      input: d72b9d34dff4d7344d55e931a461ae6857cbb635cf0f1fe152c9caa02efb0c2e
+      json: 76ed4158cf38c1e3c9930181ff8001a789f05a383dc026fbedd6b30ea49daa97
+      yaml: 141c18c29766469bca28668702799e39f45818f353d1a95296a38c50ecaf8eb5
+    expected_downgrade: an internal target becomes the id of the block it anchors
+      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
+      finding 5)
+  rst:ceradoc/spec/fixtures/rst/references.rst@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/ceradoc/spec/fixtures/rst/references.rst.input
+    sealed:
+      json: rst/hub/ceradoc/spec/fixtures/rst/references.rst.json
+      yaml: rst/hub/ceradoc/spec/fixtures/rst/references.rst.yaml
+    sha256:
+      input: d72b9d34dff4d7344d55e931a461ae6857cbb635cf0f1fe152c9caa02efb0c2e
+      json: 9ca78a3ef1b7a1f7339033cbf9658f42457f02490970cfc56484ac4021cf7c45
+      yaml: 2ccc6dd108ece5df4077a4ffb4f590aba2d78104e66321b443cbda522b40a040
+    expected_downgrade: an internal target becomes the id of the block it anchors
+      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
+      finding 5)
+  rst:ceradoc/spec/fixtures/rst/roles.rst@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/ceradoc/spec/fixtures/rst/roles.rst.input
+    sealed:
+      json: rst/format-model/ceradoc/spec/fixtures/rst/roles.rst.json
+      yaml: rst/format-model/ceradoc/spec/fixtures/rst/roles.rst.yaml
+    sha256:
+      input: d9e30977ce0135ab6b5fde7aeedf16df5578eca1ae6987b53fc0a10f868eb655
+      json: 7a1427509e97b11fa8e8863c33fcbf3b9a7cd6f9f1dd1f9c5080e1cdffa8b4d8
+      yaml: 0b49f512b69e799974a10b62109de03e5aae7df02f8a51d85294f6ecc2fc1336
+    expected_downgrade: an internal target becomes the id of the block it anchors
+      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
+      finding 5)
+  rst:ceradoc/spec/fixtures/rst/roles.rst@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/ceradoc/spec/fixtures/rst/roles.rst.input
+    sealed:
+      json: rst/hub/ceradoc/spec/fixtures/rst/roles.rst.json
+      yaml: rst/hub/ceradoc/spec/fixtures/rst/roles.rst.yaml
+    sha256:
+      input: d9e30977ce0135ab6b5fde7aeedf16df5578eca1ae6987b53fc0a10f868eb655
+      json: e52cccf2177ea2fe0957cda1462f8a05bd32208fe154209bea8e0713c025356a
+      yaml: b89eab376107b4fea632db4dd40134467b5e24d594f469e5409fa613c3c81608
+    expected_downgrade: an internal target becomes the id of the block it anchors
+      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
+      finding 5)
+  rst:edge/anonymous-reference@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/anonymous-reference.input
+    sealed:
+      json: rst/format-model/edge/anonymous-reference.json
+      yaml: rst/format-model/edge/anonymous-reference.yaml
+    sha256:
+      input: 1f695cca5ffa9908cdb8d256bf53b52a782f052a3aaa14a1d8a6660853a3e4bb
+      json: 15202c6cff147e84bbecf9b5a7f4af47e495c98f62fddf40e38adca47bcaa7be
+      yaml: 743d3e7544420767b367a5eba7afbfddc963cc8c134db7126395d54f12468b66
+  rst:edge/anonymous-reference@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/anonymous-reference.input
+    sealed:
+      json: rst/hub/edge/anonymous-reference.json
+      yaml: rst/hub/edge/anonymous-reference.yaml
+    sha256:
+      input: 1f695cca5ffa9908cdb8d256bf53b52a782f052a3aaa14a1d8a6660853a3e4bb
+      json: 6a7d1ddb1f04317b8c6a1d14e7c3b147357967d0090dd45172876eb0ac2c8e0d
+      yaml: 07fbe98d0f990ecd32046fce9e2e4cf9270f98447167ab911f761f5a394bcbbc
+  rst:edge/blockquote@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/blockquote.input
+    sealed:
+      json: rst/format-model/edge/blockquote.json
+      yaml: rst/format-model/edge/blockquote.yaml
+    sha256:
+      input: 3894500586ef4935b31a47ac2ae47e1b205cb0d04196f5791a867bd7beedd2b7
+      json: de3a40268dde98386794b02b62b61686d70f13e1378aa8566a1825b08ed100b0
+      yaml: fa8b2dadd4d791f073a8b6dfd2b1019cba3ab4716529f2f5ab9cd1cb8810bf8a
+  rst:edge/blockquote@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/blockquote.input
+    sealed:
+      json: rst/hub/edge/blockquote.json
+      yaml: rst/hub/edge/blockquote.yaml
+    sha256:
+      input: 3894500586ef4935b31a47ac2ae47e1b205cb0d04196f5791a867bd7beedd2b7
+      json: d353dc445340902ce175afcec7b332195a490ece6bbcced72706aafb4011242c
+      yaml: 2d81908882e7368f55c8472bbfb06f725b6edabb41d4d795ce9ec131fa5904bc
+  rst:edge/definition-list@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/definition-list.input
+    sealed:
+      json: rst/format-model/edge/definition-list.json
+      yaml: rst/format-model/edge/definition-list.yaml
+    sha256:
+      input: 149626acadd1d9dbf1b0b70e54242597542c9140bf7a5fc2874febbdfe347233
+      json: 6ca85f484a32de0cc4cd6cce520d66d14b343b0b2906f6795f049abade27d935
+      yaml: 449b38abb965ce296595a04be3e5f9b3d57cc8c26ef185a3b4acb499d918abc1
+  rst:edge/definition-list@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/definition-list.input
+    sealed:
+      json: rst/hub/edge/definition-list.json
+      yaml: rst/hub/edge/definition-list.yaml
+    sha256:
+      input: 149626acadd1d9dbf1b0b70e54242597542c9140bf7a5fc2874febbdfe347233
+      json: 6d2198b4420984722a73c6923db2ffff9f1700b7ecff3f474ff4774ba692869e
+      yaml: 34cc71fbb14ac1b69eb7de0f8febe55ca77af3d22679f2cd1d111106d78c7b25
+  rst:edge/directive@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/directive.input
+    sealed:
+      json: rst/format-model/edge/directive.json
+      yaml: rst/format-model/edge/directive.yaml
+    sha256:
+      input: 500cab6cdd5997ff17a8bb3e9b9b4efa7b7218c5cb269f5dc9858a8e5584183e
+      json: 1f9a33da316150ae234774fcd533ecb051ccf9ecb7191af0d2d6d12bb4351c9b
+      yaml: 7eb96717ad40886c26ae96db8f747aef5e1724a37fd6a3094974adc827be77c6
+  rst:edge/directive@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/directive.input
+    sealed:
+      json: rst/hub/edge/directive.json
+      yaml: rst/hub/edge/directive.yaml
+    sha256:
+      input: 500cab6cdd5997ff17a8bb3e9b9b4efa7b7218c5cb269f5dc9858a8e5584183e
+      json: fdea6f44c988ad97260d93c9e457c2886d102c731e7467f75269f4d8b28870db
+      yaml: 76a99520d492c1ab79fd2c09d9047f3071900290c521b748a41c1345eee05fd3
+  rst:edge/doctest-block@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/doctest-block.input
+    sealed:
+      json: rst/format-model/edge/doctest-block.json
+      yaml: rst/format-model/edge/doctest-block.yaml
+    sha256:
+      input: f84b77513bf767654e8ed80c66dfbbc83b574bb5ff4154613ffd0b83118989a6
+      json: 99b07c1168912511a64cc026549664bb91d7de4314781fff1f5520de0b6a7e93
+      yaml: 71577e349f3301836d0dc543b83cc24ed70b21cc6b292239c87023cfbce5c13b
+  rst:edge/doctest-block@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/doctest-block.input
+    sealed:
+      json: rst/hub/edge/doctest-block.json
+      yaml: rst/hub/edge/doctest-block.yaml
+    sha256:
+      input: f84b77513bf767654e8ed80c66dfbbc83b574bb5ff4154613ffd0b83118989a6
+      json: 9d7f28fc9f95517607e92ce3331536819ad86d84372446b1e8935735d09613fb
+      yaml: 0ed4e1a5789bf54decbfa0ef7aa0956544c8b746bd4d960cbddc5fb328ee60ec
+  rst:edge/field-list@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/field-list.input
+    sealed:
+      json: rst/format-model/edge/field-list.json
+      yaml: rst/format-model/edge/field-list.yaml
+    sha256:
+      input: 855c38bdbe19007ad311d07e1ee2a3b24ef9b584155dbd72da2af482a99de3f4
+      json: 85e3932d212f81b43e0f461289740ae06d238f8cb26bcd0498242cb500d8e955
+      yaml: ef605e48b894a78ca84a6667a7dd7d122bfba3d296bbff8ca310d76432a7f805
+    expected_downgrade: a non-docinfo field list is a CoreModel::DefinitionList and
+      comes back as one (docs/_references/feature-matrix.adoc, RST limitations 3)
+  rst:edge/field-list@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/field-list.input
+    sealed:
+      json: rst/hub/edge/field-list.json
+      yaml: rst/hub/edge/field-list.yaml
+    sha256:
+      input: 855c38bdbe19007ad311d07e1ee2a3b24ef9b584155dbd72da2af482a99de3f4
+      json: a8c1bed561c573690ad81dd2ecd273d90ab3b6bfd7c234b6d0ed22d4f3c4558e
+      yaml: 4839fe384146ab8b8da6a5f09049c2555393cb999eb90db873a77fe6105ce906
+    expected_downgrade: a non-docinfo field list is a CoreModel::DefinitionList and
+      comes back as one (docs/_references/feature-matrix.adoc, RST limitations 3)
+  rst:edge/figure-directive@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/figure-directive.input
+    sealed:
+      json: rst/format-model/edge/figure-directive.json
+      yaml: rst/format-model/edge/figure-directive.yaml
+    sha256:
+      input: af2342a007cc38b8ff445427bbeb7834d041bfae64ac039862fda4d115fefb6a
+      json: 1f97bef07d4b0af0c4204034f641e068ee4dbb97590385982d769fdfc55088c1
+      yaml: c4d9d18f15a162795d131cbe20791dbb9ad82b5165fd504617a990a62ec8d44c
+  rst:edge/figure-directive@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/figure-directive.input
+    sealed:
+      json: rst/hub/edge/figure-directive.json
+      yaml: rst/hub/edge/figure-directive.yaml
+    sha256:
+      input: af2342a007cc38b8ff445427bbeb7834d041bfae64ac039862fda4d115fefb6a
+      json: cb7a1825313823553da4469d8625afee2b71a242ec3858e2e18cd132a7e827b5
+      yaml: bbd2ba2a00ec9bacb6eb6089449029ef58c8e01c97be5e0c5c059b9d9df41f4d
+  rst:edge/footnote-and-citation@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/footnote-and-citation.input
+    sealed:
+      json: rst/format-model/edge/footnote-and-citation.json
+      yaml: rst/format-model/edge/footnote-and-citation.yaml
+    sha256:
+      input: a62daaf26e7b796678ec42869a548df36aeef5ece9bb764c1049fd2ad289daa8
+      json: bb994c44f5b7931d3473675edbb418fedc03c7c65797f7578af5a3280404ba20
+      yaml: b8c81cc8c720f5dbcc065a577a5184bca4987a5f8f0bed369e8aa290d27b5a42
+  rst:edge/footnote-and-citation@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/footnote-and-citation.input
+    sealed:
+      json: rst/hub/edge/footnote-and-citation.json
+      yaml: rst/hub/edge/footnote-and-citation.yaml
+    sha256:
+      input: a62daaf26e7b796678ec42869a548df36aeef5ece9bb764c1049fd2ad289daa8
+      json: c1a8b6b05171edf16cdbab313fc3f1230d5c9624ebb961798cada32f25e0111e
+      yaml: 727096c079b84fa73211ecb2f2d3e9ed3cedd47a2354f0593a804cb4b38d990c
+  rst:edge/grid-table-span@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/grid-table-span.input
+    sealed:
+      json: rst/format-model/edge/grid-table-span.json
+      yaml: rst/format-model/edge/grid-table-span.yaml
+    sha256:
+      input: b6ff749c9e8a91fb2a24301a0284b1b5ff0578dc228470111d90665fc9e9692f
+      json: 58083c4db340698047709a96afa81107ccd757c5c203250a3840b7bae351dd41
+      yaml: b80fe3bf120d60087c9156d8e3f8e3fcf01e37575dffbe5113e8066ecb62a70e
+    expected_downgrade: a grid-table column span is not carried (ceradoc/ceradoc-ruby#647
+      finding 3)
+  rst:edge/grid-table-span@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/grid-table-span.input
+    sealed:
+      json: rst/hub/edge/grid-table-span.json
+      yaml: rst/hub/edge/grid-table-span.yaml
+    sha256:
+      input: b6ff749c9e8a91fb2a24301a0284b1b5ff0578dc228470111d90665fc9e9692f
+      json: 76a978fa66e713cae59a40d8e7ff7f2ed2d2452e001b0c70ab5d52945bfb4a54
+      yaml: 005f97b39f3868358414d6e063781fb6683ad3325b98d9e480382cecf58bd232
+    expected_downgrade: a grid-table column span is not carried (ceradoc/ceradoc-ruby#647
+      finding 3)
+  rst:edge/grid-table@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/grid-table.input
+    sealed:
+      json: rst/format-model/edge/grid-table.json
+      yaml: rst/format-model/edge/grid-table.yaml
+    sha256:
+      input: 21a7b94b7cea9f5ac4f15435cbdfc3f52df3352426e054dbaf843854cad2244b
+      json: f6cf7066c254bc3517c0da39fc9769f7d7bdbff7591e905010e9239d1a872417
+      yaml: '0817125a7ea3452521e814afcc6e3a0bfb55756214bda9ca3501628cac16e119'
+  rst:edge/grid-table@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/grid-table.input
+    sealed:
+      json: rst/hub/edge/grid-table.json
+      yaml: rst/hub/edge/grid-table.yaml
+    sha256:
+      input: 21a7b94b7cea9f5ac4f15435cbdfc3f52df3352426e054dbaf843854cad2244b
+      json: 3b614129725c7a66c7f995272ba08a698f25bc9ef23860e937833bd3e3e35e02
+      yaml: a41e5c130c3e8532db8d6aaa272808a2d764c8b0cf255a4d16b620d5f4efcb8b
+  rst:edge/image-directive@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/image-directive.input
+    sealed:
+      json: rst/format-model/edge/image-directive.json
+      yaml: rst/format-model/edge/image-directive.yaml
+    sha256:
+      input: b2d708818d00b56c35004a6b863569c3170f686b9c8fd437c16699db63019ba2
+      json: a4a79655535d84856a2d289428a9835dc236f41723f91729c2a33f51d6ef0dbb
+      yaml: 742835b1b1841586696d1c9a8e38e905cc26b110ea8c8b3cc41b6f6e47ae305b
+  rst:edge/image-directive@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/image-directive.input
+    sealed:
+      json: rst/hub/edge/image-directive.json
+      yaml: rst/hub/edge/image-directive.yaml
+    sha256:
+      input: b2d708818d00b56c35004a6b863569c3170f686b9c8fd437c16699db63019ba2
+      json: 2d0736e98319f0cc95a9d12bb0ec3ba0a10c13f1f134f399574cd425d0ffb80d
+      yaml: 2cf04f2d83656e0308f30bad9c98711c1c1512dc89b81026b6575a6327a6e1db
+  rst:edge/inline-escapes@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/inline-escapes.input
+    sealed:
+      json: rst/format-model/edge/inline-escapes.json
+      yaml: rst/format-model/edge/inline-escapes.yaml
+    sha256:
+      input: b354d01634174f6a6e24e8f7171af7bed329dd7e04b31eb6a7befd15d6cf5d6b
+      json: 22b06fa9a104af7073cc3af9d4c44602c0a0de1605347eedb3a33b11e2e4ee3f
+      yaml: '078292a0ba3c5b373ee2b38e17817abc96c4d94c2d2f835f7a8c3d7d5a7c36f8'
+    expected_downgrade: backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647
+      finding 4)
+  rst:edge/inline-escapes@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/inline-escapes.input
+    sealed:
+      json: rst/hub/edge/inline-escapes.json
+      yaml: rst/hub/edge/inline-escapes.yaml
+    sha256:
+      input: b354d01634174f6a6e24e8f7171af7bed329dd7e04b31eb6a7befd15d6cf5d6b
+      json: a5aff76f50acdc515a2741b56fab899df5c24f40b3660a4e223ea5137e8b9096
+      yaml: 0c983878c32a9c4caf96762f40cb08e9c3325a21e82564b545739804cc5df847
+    expected_downgrade: backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647
+      finding 4)
+  rst:edge/inline-markup@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/inline-markup.input
+    sealed:
+      json: rst/format-model/edge/inline-markup.json
+      yaml: rst/format-model/edge/inline-markup.yaml
+    sha256:
+      input: 579e9bd2c158e7859b362ca31ec7fd3be7f2f31f79ac5ee4527e5f3acae05a0a
+      json: 9e19fca7224fe19561d5b65e42cf2508603b0edce736b18844379bd06df5954a
+      yaml: 646b7e2ab7868bcf033513879c1f0846797d82f2051dcdcbd236a9b235a5e824
+  rst:edge/inline-markup@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/inline-markup.input
+    sealed:
+      json: rst/hub/edge/inline-markup.json
+      yaml: rst/hub/edge/inline-markup.yaml
+    sha256:
+      input: 579e9bd2c158e7859b362ca31ec7fd3be7f2f31f79ac5ee4527e5f3acae05a0a
+      json: b87c7c81dfde144fd8af4b81dc53fea94f5fa3bfa63590344767204d1b52b3e9
+      yaml: 4dc8e120171d1e318ebc6df6f9d46093a319653a0eceb73f4185ba1d6f3f5977
+  rst:edge/internal-target@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/internal-target.input
+    sealed:
+      json: rst/format-model/edge/internal-target.json
+      yaml: rst/format-model/edge/internal-target.yaml
+    sha256:
+      input: c4112ffc5f37f381d9689424f15e06a34e69b933e2cb074c5cf83e215609aef7
+      json: d051a4cfd63bce7620208314868dd1d5e9bece640d6284cddb0b0fae0ce620f8
+      yaml: 99cbe40e24e6afc146df68401c3a1ad3d85c481e66ded80f52f8e30de92a6043
+    expected_downgrade: an internal target becomes the id of the block it anchors
+      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
+      finding 5)
+  rst:edge/internal-target@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/internal-target.input
+    sealed:
+      json: rst/hub/edge/internal-target.json
+      yaml: rst/hub/edge/internal-target.yaml
+    sha256:
+      input: c4112ffc5f37f381d9689424f15e06a34e69b933e2cb074c5cf83e215609aef7
+      json: af91c95cf234657897e5169df1e2d28afb2373cd8f401da46c67130bc899ff95
+      yaml: 76c9489661f102f892be82e66caf48ccbbee8307deae3c2324a56290553383fc
+    expected_downgrade: an internal target becomes the id of the block it anchors
+      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
+      finding 5)
+  rst:edge/line-block@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/line-block.input
+    sealed:
+      json: rst/format-model/edge/line-block.json
+      yaml: rst/format-model/edge/line-block.yaml
+    sha256:
+      input: c47b3360df6cff41298973f41f65d489de310498a993c62a71d0ebb6e0c48aaa
+      json: df8a81c8e7c40423e7229493c7caa815815d2a5fd2a2afaed9793b20097f3738
+      yaml: 613b3627bdb7aee2c853c3c24c49f9b8e770d396841deadeabb468f74e4c4ce4
+  rst:edge/line-block@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/line-block.input
+    sealed:
+      json: rst/hub/edge/line-block.json
+      yaml: rst/hub/edge/line-block.yaml
+    sha256:
+      input: c47b3360df6cff41298973f41f65d489de310498a993c62a71d0ebb6e0c48aaa
+      json: b1f2543132b3e60df33aade4ed360371a9783fbcb4d1d416f38c54adb8039a9c
+      yaml: 55ef3471442ed06bbe40f005cdfc5db6f2653f2bae5a73a0f0c2cd906a0eee28
+  rst:edge/link-and-xref@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/link-and-xref.input
+    sealed:
+      json: rst/format-model/edge/link-and-xref.json
+      yaml: rst/format-model/edge/link-and-xref.yaml
+    sha256:
+      input: 58de332092cfd553e150d87e3e48164856bbbe59c6b3087c4309645b49ad018c
+      json: 1e11e7e43625370141ed82a7e6ef60201979df675f7766744b20cfb700bfad8a
+      yaml: 41f5dc9dee2cfa188f84d215891ccef59a3019dcab5c1704eafc8fd201ffd64b
+  rst:edge/link-and-xref@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/link-and-xref.input
+    sealed:
+      json: rst/hub/edge/link-and-xref.json
+      yaml: rst/hub/edge/link-and-xref.yaml
+    sha256:
+      input: 58de332092cfd553e150d87e3e48164856bbbe59c6b3087c4309645b49ad018c
+      json: 193d3aa84bc798d687dfecd34ee18a3f6b6cb801e402612be2f77759efbdec29
+      yaml: f8ae4102008e07be3e4b2c65692deaa8f7b5feb8bdaae6d741456689da320a10
+  rst:edge/literal-block@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/literal-block.input
+    sealed:
+      json: rst/format-model/edge/literal-block.json
+      yaml: rst/format-model/edge/literal-block.yaml
+    sha256:
+      input: '00490cfc84182a3c4c5953abc4ddb1269fab6b48481969d5e67fc5be0d999137'
+      json: ae6a21ca867d268f40343fd445fe0fb13111ca3cf058fc968af155746b121c9d
+      yaml: a64f7e0de78ecd79c2cddc6737964ae04a865a9b54c91b85c4c9e643ec138f43
+  rst:edge/literal-block@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/literal-block.input
+    sealed:
+      json: rst/hub/edge/literal-block.json
+      yaml: rst/hub/edge/literal-block.yaml
+    sha256:
+      input: '00490cfc84182a3c4c5953abc4ddb1269fab6b48481969d5e67fc5be0d999137'
+      json: 0755a7a742cac8f7aea35204d24b5a50e98a6d2fd4b174cf8965cdb8c0538c7a
+      yaml: 291474da89d139608083bb4a8b6a2b8fb20c7f928110e73fd3e59ec8a572a275
+  rst:edge/nested-ordered@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/nested-ordered.input
+    sealed:
+      json: rst/format-model/edge/nested-ordered.json
+      yaml: rst/format-model/edge/nested-ordered.yaml
+    sha256:
+      input: 309e4b978c4879572634186813306b25104e6407a1ef7d16b0026ef7063d246f
+      json: 6bba68b224b52451aaba1f10477fd423a3051c0da89de931f5d8ae092a992559
+      yaml: 2953e3e5dc8aa227966514da8cbc22a29e2956bf45bd402d946f9843b4c14d2a
+  rst:edge/nested-ordered@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/nested-ordered.input
+    sealed:
+      json: rst/hub/edge/nested-ordered.json
+      yaml: rst/hub/edge/nested-ordered.yaml
+    sha256:
+      input: 309e4b978c4879572634186813306b25104e6407a1ef7d16b0026ef7063d246f
+      json: 031726ee21561ed642966a30e25781441aef22bcf6b35214b7234829031326fa
+      yaml: 6f804ec851bdef1edd8d3aa1b9ddcdfa3d492af368142f8ca8006266754315e9
+  rst:edge/nested-sections@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/nested-sections.input
+    sealed:
+      json: rst/format-model/edge/nested-sections.json
+      yaml: rst/format-model/edge/nested-sections.yaml
+    sha256:
+      input: 7ca8beffbfc17c5bbad11ce2b6ddd47231957e169dbec408b03af54481d0c27b
+      json: 452e91dc40b9917a14bb6400790b2370005b8c6cb0c949caa494d0abe0acab31
+      yaml: 171e9a5d5633864edf4b8fc31e3085273f64f95e948c496758af7d1966fc6048
+  rst:edge/nested-sections@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/nested-sections.input
+    sealed:
+      json: rst/hub/edge/nested-sections.json
+      yaml: rst/hub/edge/nested-sections.yaml
+    sha256:
+      input: 7ca8beffbfc17c5bbad11ce2b6ddd47231957e169dbec408b03af54481d0c27b
+      json: 1b6655eb983fd7ec4d1012702bdd490ef90960cb9a2a1520879513c31bacc403
+      yaml: 9dc9ba2bc02b326e6bcb76a03f1da2826c91af39aeb6a0a83c3c13126644f103
+  rst:edge/nested-unordered@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/nested-unordered.input
+    sealed:
+      json: rst/format-model/edge/nested-unordered.json
+      yaml: rst/format-model/edge/nested-unordered.yaml
+    sha256:
+      input: 8cbc3e66aed7f1690332996e84681a8a573b19a352b5d54766f2aed7d3879c69
+      json: e443d1de02b9968cf1b19b4b4e5872b5b83cef292cd53d283f65c78e90deaeb7
+      yaml: 47c513c9ba2b607781fb7d2cf83433c8145f010eee59483dc57d3399dc6ab84e
+  rst:edge/nested-unordered@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/nested-unordered.input
+    sealed:
+      json: rst/hub/edge/nested-unordered.json
+      yaml: rst/hub/edge/nested-unordered.yaml
+    sha256:
+      input: 8cbc3e66aed7f1690332996e84681a8a573b19a352b5d54766f2aed7d3879c69
+      json: 95265a8d187356b6bc96f0eadac8feaa903b44325385ebb1c14e287cc5113ed4
+      yaml: 2600f0067302f706c58d95e3d6151cd3cb87a647ca608432071a10047ca2e5ac
+  rst:edge/paragraph-no-trailing-newline@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/paragraph-no-trailing-newline.input
+    sealed:
+      json: rst/format-model/edge/paragraph-no-trailing-newline.json
+      yaml: rst/format-model/edge/paragraph-no-trailing-newline.yaml
+    sha256:
+      input: 24caeaa8bf1a53e07a040ec866f680c7af019ffa1a4a9b545bd4dcc609395722
+      json: 342a7f938f32a7054913ecca0b6a08ee3767ece336755091fa2e3562c3af75df
+      yaml: 56916b956be9b1946069d2079d6d63e529263898143bbd80883ff9fba8541ec1
+  rst:edge/paragraph-no-trailing-newline@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/paragraph-no-trailing-newline.input
+    sealed:
+      json: rst/hub/edge/paragraph-no-trailing-newline.json
+      yaml: rst/hub/edge/paragraph-no-trailing-newline.yaml
+    sha256:
+      input: 24caeaa8bf1a53e07a040ec866f680c7af019ffa1a4a9b545bd4dcc609395722
+      json: 33c2dc3d69d1ac558f6e91393e12e11281599eadf2b802190631137af5420dda
+      yaml: 9d5982d373b1cbade91571d7b3e4a43b22e730d3ade99cd4c1a458f17d82d6f0
+  rst:edge/roles@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/roles.input
+    sealed:
+      json: rst/format-model/edge/roles.json
+      yaml: rst/format-model/edge/roles.yaml
+    sha256:
+      input: 91f4fca9a62b29bc973720954e924a139f431ecd09b9ce2e848a26bbfbd8270d
+      json: 24214b8bde554d3d8a28a5fdac3af74b563ea32a833441269bc54f750202a466
+      yaml: 3bcddd383fda1960f4b7a2d66ebbf19bb8a351c097966cc4013d3fa39d297626
+  rst:edge/roles@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/roles.input
+    sealed:
+      json: rst/hub/edge/roles.json
+      yaml: rst/hub/edge/roles.yaml
+    sha256:
+      input: 91f4fca9a62b29bc973720954e924a139f431ecd09b9ce2e848a26bbfbd8270d
+      json: 9ec46c46bf54f2f57e3a867048868f70a16c3ad0ee2e825d4992cd48657a02e8
+      yaml: 0ab6341cf71cc2d06593bdb7a15b71e9d0aca70a9f9f1fb457ab15d6d810faaa
+  rst:edge/simple-table@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/simple-table.input
+    sealed:
+      json: rst/format-model/edge/simple-table.json
+      yaml: rst/format-model/edge/simple-table.yaml
+    sha256:
+      input: dc1e4494c4e3e0823cc103b5b4c4e261c7b140c603a59a77e4726f3ec8eda587
+      json: 523aa949d022807ba486a219aa2205278b3c184f6e0fd7a465fedf75e4c353c9
+      yaml: 7058b7bcc8e91638c25abcd103fde0cbad54c91eb3ee66d5b8af65f5a2d27b81
+    expected_downgrade: both table flavours are CoreModel::Table, so a simple table
+      comes back as a grid table (docs/_references/feature-matrix.adoc, RST limitations
+      2)
+  rst:edge/simple-table@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/simple-table.input
+    sealed:
+      json: rst/hub/edge/simple-table.json
+      yaml: rst/hub/edge/simple-table.yaml
+    sha256:
+      input: dc1e4494c4e3e0823cc103b5b4c4e261c7b140c603a59a77e4726f3ec8eda587
+      json: 92e4fc2b77d17011ec308825b9d72ce14325a8063d3c20ca6eb8d49e1b622b4a
+      yaml: a06e2cc40b9dc6d2b02b5325e2dd31c9a74a513fe7d0ce628c26828d8b7bd0c9
+    expected_downgrade: both table flavours are CoreModel::Table, so a simple table
+      comes back as a grid table (docs/_references/feature-matrix.adoc, RST limitations
+      2)
+  rst:edge/substitution@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/substitution.input
+    sealed:
+      json: rst/format-model/edge/substitution.json
+      yaml: rst/format-model/edge/substitution.yaml
+    sha256:
+      input: f92ad1c0295c93de56bfae1d15269fb5c149ddf28d410bebfcd33631b39135ee
+      json: 124d29af7f0757088ba418e9d29f57d60ca522dc19332a4e5a73de31344a0efa
+      yaml: 988ae0cc3df24f1d3d5a4f7f8a39edd9bc7d488e477057cab474c559ea6cad88
+  rst:edge/substitution@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/substitution.input
+    sealed:
+      json: rst/hub/edge/substitution.json
+      yaml: rst/hub/edge/substitution.yaml
+    sha256:
+      input: f92ad1c0295c93de56bfae1d15269fb5c149ddf28d410bebfcd33631b39135ee
+      json: b5cb1712a3b04ab7c7a89e612a7235e8ec53f65a4cb1eaabdafc211e06505215
+      yaml: 7ff88b8a7a36c4c4ec71ca78bcecfa129286e22d513eeb29cb7407c702b3c995
+  rst:edge/transition@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/transition.input
+    sealed:
+      json: rst/format-model/edge/transition.json
+      yaml: rst/format-model/edge/transition.yaml
+    sha256:
+      input: f70ecca166179a8cd38ed2f4912e6a9f86f383440687def6045fc7dd21e19c0b
+      json: fd92f101a4ffb126bd8cc2f27bd04bfafbbb5a291a75f4599c20fc1bad05587d
+      yaml: b52625b465d7756987ecbb7d4ed5b01d702b8240c04236a4809053d6b0700da7
+  rst:edge/transition@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/transition.input
+    sealed:
+      json: rst/hub/edge/transition.json
+      yaml: rst/hub/edge/transition.yaml
+    sha256:
+      input: f70ecca166179a8cd38ed2f4912e6a9f86f383440687def6045fc7dd21e19c0b
+      json: 63ce84bd115f251c953e65f49819d2d4b96fe2fedb8186364376e9769542fa04
+      yaml: b1d4e81a765d1fef654afcaa863bcc1010f1fe34b4644a676e55a926f3792590
+  rst:edge/unicode@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/unicode.input
+    sealed:
+      json: rst/format-model/edge/unicode.json
+      yaml: rst/format-model/edge/unicode.yaml
+    sha256:
+      input: 6106523296e79dd8347193df822248e27135a9e30d6f1ef7d771bb5746917b58
+      json: 92d4ba5007636f5b19feb25ff5a08ae8faa5e8303c7526f091bee8a0b6c6baa6
+      yaml: 9eaa3a13e8bca6008457e7c3ca3f9c5768922569e3a5c311f8b9f2144d227e58
+  rst:edge/unicode@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/unicode.input
+    sealed:
+      json: rst/hub/edge/unicode.json
+      yaml: rst/hub/edge/unicode.yaml
+    sha256:
+      input: 6106523296e79dd8347193df822248e27135a9e30d6f1ef7d771bb5746917b58
+      json: cbe1b1329095a3408a882a64f51b07c11fe41b388ff782986f0f87f531738581
+      yaml: be58af116f86f536c7b5e2cb225507ea979efd2025f810309002173e29bf4b4b
+  selagraph:adversarial/admonition-with-title@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/adversarial/admonition-with-title.input
+    sealed:
+      json: selagraph/format-model/adversarial/admonition-with-title.json
+      yaml: selagraph/format-model/adversarial/admonition-with-title.yaml
+    sha256:
+      input: 27f5f84708ca5225d09f5df862c7fd6c2c9c992de64787af415f0f6068239625
+      json: 07b1ccb7f45b87ed46dcb080d390329c9f7d3d7ba49254954059926cedafadc1
+      yaml: 715c9774baad4f65dd015ddaa89a05b790cb757a808f3462c2818d4f80ceaa5e
+  selagraph:adversarial/admonition-with-title@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/adversarial/admonition-with-title.input
+    sealed:
+      json: selagraph/hub/adversarial/admonition-with-title.json
+      yaml: selagraph/hub/adversarial/admonition-with-title.yaml
+    sha256:
+      input: 27f5f84708ca5225d09f5df862c7fd6c2c9c992de64787af415f0f6068239625
+      json: c6b74fa556be43717e02e041cd9aec970fb8d71959df83bbcff0d854d3590e22
+      yaml: 8fc5047332ef750fcbe41b37058f50e9872ff459eb7619365e913885d9ae30d3
+  selagraph:adversarial/footnote-in-xref@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/adversarial/footnote-in-xref.input
+    sealed:
+      json: selagraph/format-model/adversarial/footnote-in-xref.json
+      yaml: selagraph/format-model/adversarial/footnote-in-xref.yaml
+    sha256:
+      input: 69aaf89e9eb19d58961c9d73f519c5e296e216d0f00fcc6d45f6f3005b46793e
+      json: 54f14850ef0b03081c291f8ac8f5fc889eae8d3a9d71497dca6989d11a6d0071
+      yaml: 64be40b5968c393c03e325958a78c735f10fc2ef25cddf55e661ed0bd96cd52f
+  selagraph:adversarial/footnote-in-xref@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/adversarial/footnote-in-xref.input
+    sealed:
+      json: selagraph/hub/adversarial/footnote-in-xref.json
+      yaml: selagraph/hub/adversarial/footnote-in-xref.yaml
+    sha256:
+      input: 69aaf89e9eb19d58961c9d73f519c5e296e216d0f00fcc6d45f6f3005b46793e
+      json: d9b571dcfd658da1eaf995e8ce37e2caf8f68fc105f22dc36a1167d61b1a0424
+      yaml: ed4c371aae5abbcd61e21b15550409e14758af9cfef35e55248ce7f9ff418dcf
+  selagraph:adversarial/listing-with-language@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/adversarial/listing-with-language.input
+    sealed:
+      json: selagraph/format-model/adversarial/listing-with-language.json
+      yaml: selagraph/format-model/adversarial/listing-with-language.yaml
+    sha256:
+      input: 0bf61b525dba421ad2ce72f89c9e5e7747fce82dc8694c084aef379e40c4702c
+      json: 12bf02856becc88263bc1f38a67ad2d53ad081368c3502ae2bbc828df72823d8
+      yaml: e3aa5f1bcdbce7bd815b7a4c5156984a7fd7ff3405d5c59785d4546b4ace22cb
+  selagraph:adversarial/listing-with-language@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/adversarial/listing-with-language.input
+    sealed:
+      json: selagraph/hub/adversarial/listing-with-language.json
+      yaml: selagraph/hub/adversarial/listing-with-language.yaml
+    sha256:
+      input: 0bf61b525dba421ad2ce72f89c9e5e7747fce82dc8694c084aef379e40c4702c
+      json: a0de705d7ea85148c02dcff0a46d6643851906b67010af4bd94caf02f5b1f094
+      yaml: 7447f9ba7365a8f0f7fc3d08ba9a50c3302533369e03275caeb26b7fc3e000bd
+  selagraph:adversarial/metadata-nested@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/adversarial/metadata-nested.input
+    sealed:
+      json: selagraph/format-model/adversarial/metadata-nested.json
+      yaml: selagraph/format-model/adversarial/metadata-nested.yaml
+    sha256:
+      input: 95ef967588311b78c5319d0064a30a1cde3b823364367bf946b95446d9dab295
+      json: eaed241446f5016ddd2c3859021875e66a0c0f45a7d2f06da5ba11e9343a9c4a
+      yaml: 78fa10b32a90793f9403c892f02923a669976f50690e281ae37e4993bb894a43
+  selagraph:adversarial/metadata-nested@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/adversarial/metadata-nested.input
+    sealed:
+      json: selagraph/hub/adversarial/metadata-nested.json
+      yaml: selagraph/hub/adversarial/metadata-nested.yaml
+    sha256:
+      input: 95ef967588311b78c5319d0064a30a1cde3b823364367bf946b95446d9dab295
+      json: 2ca316d1ce8cfcae369e8249ea6f1f750baa1820525ffe708b05b32237544f3c
+      yaml: f8f2033417ffdb15625a1db86801558aa4ff789da915e05b16bc1c73bac77c07
+  selagraph:adversarial/typed-section-with-field@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/adversarial/typed-section-with-field.input
+    sealed:
+      json: selagraph/format-model/adversarial/typed-section-with-field.json
+      yaml: selagraph/format-model/adversarial/typed-section-with-field.yaml
+    sha256:
+      input: a577f4a99ebf1a76bb2203295dea2554d2a533bcb5a13bea906d717a3fcd25fb
+      json: 8814a5b2f84ebb25a78795af3032dbc14298af93cf4ed99aad98c267d1161daf
+      yaml: 4ae05a1bf602b5443924deb403f2b745da463e7c6004b40eb06b1c5dee496c30
+  selagraph:adversarial/typed-section-with-field@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/adversarial/typed-section-with-field.input
+    sealed:
+      json: selagraph/hub/adversarial/typed-section-with-field.json
+      yaml: selagraph/hub/adversarial/typed-section-with-field.yaml
+    sha256:
+      input: a577f4a99ebf1a76bb2203295dea2554d2a533bcb5a13bea906d717a3fcd25fb
+      json: c801fed4ccd277a8c7de4f8580cb855a748ad2927f0f9203396c5bf72be4808a
+      yaml: a90453778eca554265983a0530907af761966ae28b7a892a0a33d3f318edc85d
+  selagraph:adversarial/xref-with-text@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/adversarial/xref-with-text.input
+    sealed:
+      json: selagraph/format-model/adversarial/xref-with-text.json
+      yaml: selagraph/format-model/adversarial/xref-with-text.yaml
+    sha256:
+      input: f9800e0f2f624b36c4a52b16b8c4550c49e9597d7de275c58c52ec22609873a8
+      json: 7eb6ea23ce64293c9e75b670809c6b8901ec2edabd7e99472431ce9457a04585
+      yaml: 05e2f064ac1b963fe78ef3c1d1284fba64648f5a1bd57d2f7d68a833c9754db3
+  selagraph:adversarial/xref-with-text@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/adversarial/xref-with-text.input
+    sealed:
+      json: selagraph/hub/adversarial/xref-with-text.json
+      yaml: selagraph/hub/adversarial/xref-with-text.yaml
+    sha256:
+      input: f9800e0f2f624b36c4a52b16b8c4550c49e9597d7de275c58c52ec22609873a8
+      json: ee04d749eeedc661b2141a8e7b9be51a8c79272a531d663d7d02a8d509983e44
+      yaml: 977ed5c3a56d21e976d60644194eae2acda81563b5cbf870c68c085ae606f9b0
+  selagraph:ceradoc/spec/fixtures/selagraph/rice.sel@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/ceradoc/spec/fixtures/selagraph/rice.sel.input
+    sealed:
+      json: selagraph/format-model/ceradoc/spec/fixtures/selagraph/rice.sel.json
+      yaml: selagraph/format-model/ceradoc/spec/fixtures/selagraph/rice.sel.yaml
+    sha256:
+      input: 10becb05eea37040e95b188a12396adafc2fb9a52cd9c5e272fe9b59ff6fd525
+      json: 3b64cd51249f06af308874096193ba03e5077254812819ea7d0d1a2f1cf4ea98
+      yaml: db3b978a8b3e4c8738e269f1365d4e92844d571c2fff2f97f60134e34ecb3f8d
+    expected_downgrade: 'PSV table rows lose the row-leading | and a cell with a hard
+      line break is written as a raw content inspection, so the serialization does
+      not re-parse (ceradoc/ceradoc-ruby#648 findings 1 and 2); the edition-4 constructs
+      of #638 are carried'
+  selagraph:ceradoc/spec/fixtures/selagraph/rice.sel@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/ceradoc/spec/fixtures/selagraph/rice.sel.input
+    sealed:
+      json: selagraph/hub/ceradoc/spec/fixtures/selagraph/rice.sel.json
+      yaml: selagraph/hub/ceradoc/spec/fixtures/selagraph/rice.sel.yaml
+    sha256:
+      input: 10becb05eea37040e95b188a12396adafc2fb9a52cd9c5e272fe9b59ff6fd525
+      json: 05763267c71c19fafd30df0dd92dad992bae629a4423ce5dd8e0dde0edf95c98
+      yaml: da71dbb767532ccb754e26077a397f52a67cf8d73b4507ebc83a10e5dc0e68b1
+    expected_downgrade: 'PSV table rows lose the row-leading | and a cell with a hard
+      line break is written as a raw content inspection, so the serialization does
+      not re-parse (ceradoc/ceradoc-ruby#648 findings 1 and 2); the edition-4 constructs
+      of #638 are carried'
+  selagraph:ceradoc/spec/fixtures/selagraph/sample.sel@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/ceradoc/spec/fixtures/selagraph/sample.sel.input
+    sealed:
+      json: selagraph/format-model/ceradoc/spec/fixtures/selagraph/sample.sel.json
+      yaml: selagraph/format-model/ceradoc/spec/fixtures/selagraph/sample.sel.yaml
+    sha256:
+      input: d5b8d700ed39fc7e479bb8ad2ec47f86237db4e3cafe68db00a78a120407f640
+      json: 60aa42e1dde2ec88f0144751fb1ed7ef87a10e9a9b1afdf8dd249db2a5513be2
+      yaml: b27ddff3d748b3dd98df4437ae5aaadc4575ec4fb8ddb1a3109ae50d935b5e8a
+  selagraph:ceradoc/spec/fixtures/selagraph/sample.sel@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/ceradoc/spec/fixtures/selagraph/sample.sel.input
+    sealed:
+      json: selagraph/hub/ceradoc/spec/fixtures/selagraph/sample.sel.json
+      yaml: selagraph/hub/ceradoc/spec/fixtures/selagraph/sample.sel.yaml
+    sha256:
+      input: d5b8d700ed39fc7e479bb8ad2ec47f86237db4e3cafe68db00a78a120407f640
+      json: 95994e395b31775635965460241177820c22bde6b172c22d4afa62ea0fa3c232
+      yaml: e318d7633b1cb020a64eb99f7a46df492bc6e827bb3c9e8462b5dd52e80ceecc
+  selagraph:edge/admonition@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/admonition.input
+    sealed:
+      json: selagraph/format-model/edge/admonition.json
+      yaml: selagraph/format-model/edge/admonition.yaml
+    sha256:
+      input: 10d27a5cc7fdb78c3d7867ff0a2fb99c834c6be28686abc1dd7b217cb9988b17
+      json: 6fcec16eb4e8f9c23df62b7329a33dd9120f309003d647fe7e788edf573b88bd
+      yaml: 1df15de89e03ce3d2aab94acff8c4733bf57e5f9cbfc5bfe3228514e62165eb9
+  selagraph:edge/admonition@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/admonition.input
+    sealed:
+      json: selagraph/hub/edge/admonition.json
+      yaml: selagraph/hub/edge/admonition.yaml
+    sha256:
+      input: 10d27a5cc7fdb78c3d7867ff0a2fb99c834c6be28686abc1dd7b217cb9988b17
+      json: 8af28e6037ace450a2f742cb7759df161a918e8419d3dc96136cb0a739af1b13
+      yaml: 04a0a946690cede8d161c5dc0ff124b21a8953b182f618b3980036274c694bd7
+  selagraph:edge/blank-lines-only@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/blank-lines-only.input
+    sealed:
+      json: selagraph/format-model/edge/blank-lines-only.json
+      yaml: selagraph/format-model/edge/blank-lines-only.yaml
+    sha256:
+      input: 6a3cf5192354f71615ac51034b3e97c20eda99643fcaf5bbe6d41ad59bd12167
+      json: 0d4663398ec889f89168eeab5e6cb51e426272f21d64f7d1449f9d7d57f25f3e
+      yaml: ab433137dc703a5f23ab38fd8ba714e50f739251712394b2bcbb9092f92e2019
+  selagraph:edge/blank-lines-only@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/blank-lines-only.input
+    sealed:
+      json: selagraph/hub/edge/blank-lines-only.json
+      yaml: selagraph/hub/edge/blank-lines-only.yaml
+    sha256:
+      input: 6a3cf5192354f71615ac51034b3e97c20eda99643fcaf5bbe6d41ad59bd12167
+      json: 3a263f78094362b75642b73992e7525412d24082be1f4960a8e79dab8a8b3852
+      yaml: 1360f54c8b527386ed8bbbc96b8fc6577e2d3d157936725e169b978d3b2da2fd
+  selagraph:edge/empty@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/empty.input
+    sealed:
+      json: selagraph/format-model/edge/empty.json
+      yaml: selagraph/format-model/edge/empty.yaml
+    sha256:
+      input: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      json: 0d4663398ec889f89168eeab5e6cb51e426272f21d64f7d1449f9d7d57f25f3e
+      yaml: ab433137dc703a5f23ab38fd8ba714e50f739251712394b2bcbb9092f92e2019
+  selagraph:edge/empty@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/empty.input
+    sealed:
+      json: selagraph/hub/edge/empty.json
+      yaml: selagraph/hub/edge/empty.yaml
+    sha256:
+      input: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      json: 3a263f78094362b75642b73992e7525412d24082be1f4960a8e79dab8a8b3852
+      yaml: 1360f54c8b527386ed8bbbc96b8fc6577e2d3d157936725e169b978d3b2da2fd
+  selagraph:edge/footnote@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/footnote.input
+    sealed:
+      json: selagraph/format-model/edge/footnote.json
+      yaml: selagraph/format-model/edge/footnote.yaml
+    sha256:
+      input: d5862aee98f3874c551506771f3ce1e12e76be173c35ca168de212e93379d796
+      json: ef5c426a00dfebe7371b53c85a86d7389ddb02673993c1ffc76919a1b48a7e22
+      yaml: cd7a83606c546e6934985751faf3a491f6a22aba9a0a44128757a7674c7a899e
+  selagraph:edge/footnote@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/footnote.input
+    sealed:
+      json: selagraph/hub/edge/footnote.json
+      yaml: selagraph/hub/edge/footnote.yaml
+    sha256:
+      input: d5862aee98f3874c551506771f3ce1e12e76be173c35ca168de212e93379d796
+      json: d6277d783bd8b4df0ce8c86db15cbd49529de39cb9d52e4b41ac4e1d2436c2db
+      yaml: a9edca10d468c5fc995f4fd3f8f97af662650a4749f25595d39044d44bf991c5
+  selagraph:edge/hard-break@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/hard-break.input
+    sealed:
+      json: selagraph/format-model/edge/hard-break.json
+      yaml: selagraph/format-model/edge/hard-break.yaml
+    sha256:
+      input: 6ddf13bc909edb68cc0ae2c762044aadcdc8937c1cb6637406b0133cc8f6b9d0
+      json: 9ace30a5e98b4db8e57c7fd52d77d62bbc561b269bbbb5b1802afbd79d47d54c
+      yaml: e5cd22ed4e9a24bd29249e765ead8225e1421fda75996ed06ecced160a92726c
+  selagraph:edge/hard-break@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/hard-break.input
+    sealed:
+      json: selagraph/hub/edge/hard-break.json
+      yaml: selagraph/hub/edge/hard-break.yaml
+    sha256:
+      input: 6ddf13bc909edb68cc0ae2c762044aadcdc8937c1cb6637406b0133cc8f6b9d0
+      json: 0cc5659b12ba60bf3c87f20308eaa7838f71c69b8e9501b443a4de3b99e93177
+      yaml: 729f9ac3e0c0ed08f01a8c48f427f7118c9eef670d52ec675c76e58d6715156c
+  selagraph:edge/inline-markup@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/inline-markup.input
+    sealed:
+      json: selagraph/format-model/edge/inline-markup.json
+      yaml: selagraph/format-model/edge/inline-markup.yaml
+    sha256:
+      input: adb3ddd20266639bd119a864421c4d7cc3d4999d53827bba81fce4a0d3956fad
+      json: a29de8922f6ba00ebc957eb4dbadc18f62370c24eb31cc6ced1b3e3fe183f48d
+      yaml: a28c07a8e98a3e84eecfbd7757f03f343419dd6b6c0e4b2b05659c2b46da5768
+  selagraph:edge/inline-markup@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/inline-markup.input
+    sealed:
+      json: selagraph/hub/edge/inline-markup.json
+      yaml: selagraph/hub/edge/inline-markup.yaml
+    sha256:
+      input: adb3ddd20266639bd119a864421c4d7cc3d4999d53827bba81fce4a0d3956fad
+      json: 828198490f40e0660bcbe3c13421766428abbfff5da3c27491cd42e15b726532
+      yaml: 41510ca74432f27ce56855160f038aa0bd50146334261b09a212e2b089418ef5
+  selagraph:edge/link-and-xref@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/link-and-xref.input
+    sealed:
+      json: selagraph/format-model/edge/link-and-xref.json
+      yaml: selagraph/format-model/edge/link-and-xref.yaml
+    sha256:
+      input: ce6d39048bca70b945f10929374bcb3d6c5c37c8980cee7728599b88fafd2e28
+      json: b92cdfe93ae3ef3826fc05d12798cda9cb3bc3fe3e779ebbf73fc1e7e34c111d
+      yaml: 6de40d822064b3521cf645e0e2fd48f269635424a20181d4f1ef5685259d69b3
+  selagraph:edge/link-and-xref@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/link-and-xref.input
+    sealed:
+      json: selagraph/hub/edge/link-and-xref.json
+      yaml: selagraph/hub/edge/link-and-xref.yaml
+    sha256:
+      input: ce6d39048bca70b945f10929374bcb3d6c5c37c8980cee7728599b88fafd2e28
+      json: 0c757e5b894f28ab12be4c6ae863ebe26a7bfb8f4ed11cbe55ce4bef946ba51c
+      yaml: ada8781c61c644c25a9f5c01745fb0b1aca3a18cdb5b445f86e19c97850ad011
+  selagraph:edge/listing-block@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/listing-block.input
+    sealed:
+      json: selagraph/format-model/edge/listing-block.json
+      yaml: selagraph/format-model/edge/listing-block.yaml
+    sha256:
+      input: add3cc6800d4f9073a4e0132ac0c165362d778e9fbb746e286635058a1ed689c
+      json: 25c9a1e3bfadc79ce6dc586bd975dc37fdadbe641f1871be6054f592737d69ce
+      yaml: bb75ff1c3ab53f72d697ba8f910f01ae47b5bc7a45e75e449ce3b3da827173c9
+  selagraph:edge/listing-block@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/listing-block.input
+    sealed:
+      json: selagraph/hub/edge/listing-block.json
+      yaml: selagraph/hub/edge/listing-block.yaml
+    sha256:
+      input: add3cc6800d4f9073a4e0132ac0c165362d778e9fbb746e286635058a1ed689c
+      json: c6f3f78ea5f3f80d444932585e5296a83fbd534d5bbbda39bd5d7cf8a3dc4c84
+      yaml: 3d7db88b9f1dc26ab05fde0e2e59e70565f9841e8f12fc78b4e75cd23fd17209
+  selagraph:edge/metadata-block@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/metadata-block.input
+    sealed:
+      json: selagraph/format-model/edge/metadata-block.json
+      yaml: selagraph/format-model/edge/metadata-block.yaml
+    sha256:
+      input: d2c8e102d9cf773d9f265f77542c0c9630fedd3a5f0bd191af00f010d622a567
+      json: 527e869e0d1501de8682a9100f2d38d45111e508aff710a9d58b2df5e3448e04
+      yaml: 816d6ba0d1c3874d96ed40386379d9ccc83c538ec56ccb16dda9f16e0d442804
+  selagraph:edge/metadata-block@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/metadata-block.input
+    sealed:
+      json: selagraph/hub/edge/metadata-block.json
+      yaml: selagraph/hub/edge/metadata-block.yaml
+    sha256:
+      input: d2c8e102d9cf773d9f265f77542c0c9630fedd3a5f0bd191af00f010d622a567
+      json: a0505a7697f77b412b41c5a7d7d58d62b085ff9ca4819438cb64653106c8345d
+      yaml: 264db0dd4564dccc3d351eacd5a82631f07d3cb575113f18228903e93f0cd2fc
+  selagraph:edge/module-import@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/module-import.input
+    sealed:
+      json: selagraph/format-model/edge/module-import.json
+      yaml: selagraph/format-model/edge/module-import.yaml
+    sha256:
+      input: 65ff55fa03a52d8153ec55bd8321c2752f13ced04b2617f8e41773dfb45c6d3a
+      json: 67561ce03273b4776b6a2db0248a2ee9051d0fdd16fbec2df9594eef12a65e97
+      yaml: 6c51a676a76962dfc49c25402024aa0a1c6663458bfc7ec446827344563a94ee
+  selagraph:edge/module-import@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/module-import.input
+    sealed:
+      json: selagraph/hub/edge/module-import.json
+      yaml: selagraph/hub/edge/module-import.yaml
+    sha256:
+      input: 65ff55fa03a52d8153ec55bd8321c2752f13ced04b2617f8e41773dfb45c6d3a
+      json: 85edb0b1febb6fe1586a794cfd256063e32228f2171e49e1c98692dde6dcada9
+      yaml: 0cb69a2e42efb05b0bc60798b8104b392b8cc0863115cbdd4b9c3576520858f9
+  selagraph:edge/nested-ordered@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/nested-ordered.input
+    sealed:
+      json: selagraph/format-model/edge/nested-ordered.json
+      yaml: selagraph/format-model/edge/nested-ordered.yaml
+    sha256:
+      input: 309e4b978c4879572634186813306b25104e6407a1ef7d16b0026ef7063d246f
+      json: cf5465aebee5c3fb8fb436c5bbb5dcb57f45b0a76b47848fad22e1aa6e0eae64
+      yaml: 06eb2317df01d8992488b6c8d35f820dcee32b6b1c88a49626b8cf224a53aad9
+  selagraph:edge/nested-ordered@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/nested-ordered.input
+    sealed:
+      json: selagraph/hub/edge/nested-ordered.json
+      yaml: selagraph/hub/edge/nested-ordered.yaml
+    sha256:
+      input: 309e4b978c4879572634186813306b25104e6407a1ef7d16b0026ef7063d246f
+      json: 8a8babd08a89ba4d8a9b72fcd11af04009441eec5c5d735ebe827ca8ba8f3e33
+      yaml: a6c39edf08f36df13cf6f68e7b5bc4920d02ddc565a0003ac642474f3e07a7e0
+  selagraph:edge/nested-sections@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/nested-sections.input
+    sealed:
+      json: selagraph/format-model/edge/nested-sections.json
+      yaml: selagraph/format-model/edge/nested-sections.yaml
+    sha256:
+      input: af1f3c86d9f5244703a99533e9e055e150a1222d01b102cdc3d2e1220536518a
+      json: 7aecaecce0ff551044d65f148fac534670f92ac89ace0447e23c2d2f7b373c97
+      yaml: 6ac13398fded869eb899614b650b411a631ae35cff75815e9ce7cb15e8da1de0
+  selagraph:edge/nested-sections@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/nested-sections.input
+    sealed:
+      json: selagraph/hub/edge/nested-sections.json
+      yaml: selagraph/hub/edge/nested-sections.yaml
+    sha256:
+      input: af1f3c86d9f5244703a99533e9e055e150a1222d01b102cdc3d2e1220536518a
+      json: deb8fe9fa0b3175e09aa158fb88cb8adddd7dc9d9fa800cecf75990fe1a465b6
+      yaml: ca6dfef389a1c6360a9d48923a8df6208824aded685b7fbcb1ebc1e8231407e4
+  selagraph:edge/nested-unordered@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/nested-unordered.input
+    sealed:
+      json: selagraph/format-model/edge/nested-unordered.json
+      yaml: selagraph/format-model/edge/nested-unordered.yaml
+    sha256:
+      input: 85574af2b24c1c4bd428db25ee1f32bf730f89c176ea1e06422f6164e64ef56a
+      json: 57889cd46dc3edfaa0f1dcea32e25ce308a6b243ebdf475a937ff899670b9ef6
+      yaml: 733ee1053143427d54c4316dd61c57f00802e64aa6c579a94a7631bab8e033c3
+  selagraph:edge/nested-unordered@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/nested-unordered.input
+    sealed:
+      json: selagraph/hub/edge/nested-unordered.json
+      yaml: selagraph/hub/edge/nested-unordered.yaml
+    sha256:
+      input: 85574af2b24c1c4bd428db25ee1f32bf730f89c176ea1e06422f6164e64ef56a
+      json: e7e85bf8fc226ccb24cded1232ea542e58a9e8a3b6552b5f9604a4b4781b3684
+      yaml: 3939e9b101b2d57b19be8fd338d74ccaa7a5b2dfda2961e7e4a88a9f697509d0
+  selagraph:edge/ordered-list-dot@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/ordered-list-dot.input
+    sealed:
+      json: selagraph/format-model/edge/ordered-list-dot.json
+      yaml: selagraph/format-model/edge/ordered-list-dot.yaml
+    sha256:
+      input: 9c66534c5eb5dbce2d87366c76128803b2039986edfb89a3d2f8cd815e4110b3
+      json: ac97d0cc48c298071e0378000d1eef217cc7264155a16b427cc8f8b428834056
+      yaml: 5d61afa5053af4350d7f6623ccde5fdd27c118ca064468ed4e14911a81c8d5e8
+    expected_downgrade: an ordered list written with . comes back with bullet markers
+      (ceradoc/ceradoc-ruby#648 finding 3)
+  selagraph:edge/ordered-list-dot@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/ordered-list-dot.input
+    sealed:
+      json: selagraph/hub/edge/ordered-list-dot.json
+      yaml: selagraph/hub/edge/ordered-list-dot.yaml
+    sha256:
+      input: 9c66534c5eb5dbce2d87366c76128803b2039986edfb89a3d2f8cd815e4110b3
+      json: 706d281559cc64e2d6d0c49229305f2978c7c87eae4c670cfb7095b6f024a507
+      yaml: 34d68fff7352d7f5165d956a2d501571201002d8b15608b9be48235b3082d8e4
+    expected_downgrade: an ordered list written with . comes back with bullet markers
+      (ceradoc/ceradoc-ruby#648 finding 3)
+  selagraph:edge/paragraph-no-trailing-newline@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/paragraph-no-trailing-newline.input
+    sealed:
+      json: selagraph/format-model/edge/paragraph-no-trailing-newline.json
+      yaml: selagraph/format-model/edge/paragraph-no-trailing-newline.yaml
+    sha256:
+      input: 24caeaa8bf1a53e07a040ec866f680c7af019ffa1a4a9b545bd4dcc609395722
+      json: daabc39d8df73cf02c121e03da950ed3526fd66a4571d4b5f75b7340b9eaa28a
+      yaml: a0159afd95d5d687cfaaa637a0a6cdf8350dfc16a237daae82f9d52de974e935
+  selagraph:edge/paragraph-no-trailing-newline@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/paragraph-no-trailing-newline.input
+    sealed:
+      json: selagraph/hub/edge/paragraph-no-trailing-newline.json
+      yaml: selagraph/hub/edge/paragraph-no-trailing-newline.yaml
+    sha256:
+      input: 24caeaa8bf1a53e07a040ec866f680c7af019ffa1a4a9b545bd4dcc609395722
+      json: 33c2dc3d69d1ac558f6e91393e12e11281599eadf2b802190631137af5420dda
+      yaml: 9d5982d373b1cbade91571d7b3e4a43b22e730d3ade99cd4c1a458f17d82d6f0
+  selagraph:edge/quote-block@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/quote-block.input
+    sealed:
+      json: selagraph/format-model/edge/quote-block.json
+      yaml: selagraph/format-model/edge/quote-block.yaml
+    sha256:
+      input: ac25a9304d0948521e92337a7130759b5a2fc1079121decc6fee0a4050bba3fa
+      json: b2b17f39520aae97b1a8eeaa960bc479f340bed58ef708c7fe004f1c5bc272e8
+      yaml: 77f0bcf489318596f91e517129667b69d1b93cf2c5d7e17266d0a82c66e8fa2b
+  selagraph:edge/quote-block@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/quote-block.input
+    sealed:
+      json: selagraph/hub/edge/quote-block.json
+      yaml: selagraph/hub/edge/quote-block.yaml
+    sha256:
+      input: ac25a9304d0948521e92337a7130759b5a2fc1079121decc6fee0a4050bba3fa
+      json: c318dce24a74027f013a045f8dc1a89bceec32ec17dd175210e215b7aa7b8aa6
+      yaml: c09c9ec85a56c269ce2474f7160f54bf3f0cfa58720133f7ee956936df21f9b2
+  selagraph:edge/table@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/table.input
+    sealed:
+      json: selagraph/format-model/edge/table.json
+      yaml: selagraph/format-model/edge/table.yaml
+    sha256:
+      input: 929256b6651fb0f4eed2e5fcd150f4daed66145dadacee5cf550264b1ecb72b7
+      json: 07f6f00cabc36bac892bc611335e84ed2df74b423f4a22c7189e9657edb0dd64
+      yaml: a3df08f111ffde979fc89f89d5e743b55a39f3561e9e570b93bce1389faaffe0
+    expected_downgrade: PSV table rows lose the row-leading |, so the serialization
+      does not re-parse (ceradoc/ceradoc-ruby#648 finding 1)
+  selagraph:edge/table@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/table.input
+    sealed:
+      json: selagraph/hub/edge/table.json
+      yaml: selagraph/hub/edge/table.yaml
+    sha256:
+      input: 929256b6651fb0f4eed2e5fcd150f4daed66145dadacee5cf550264b1ecb72b7
+      json: 5c345c28af9e29d92caeff4e11a1064f72268716fd9012b36a4a188bd82f4e2c
+      yaml: 366427ef739d57c7f110f4567ca782e215dc969d8006547077bb7d5d1ea26da5
+    expected_downgrade: PSV table rows lose the row-leading |, so the serialization
+      does not re-parse (ceradoc/ceradoc-ruby#648 finding 1)
+  selagraph:edge/typed-section@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/typed-section.input
+    sealed:
+      json: selagraph/format-model/edge/typed-section.json
+      yaml: selagraph/format-model/edge/typed-section.yaml
+    sha256:
+      input: '08256df806ab6a6086ef4f4b04a7ee0608cb1ed48062cab12f0dd5f878bc6319'
+      json: 38c8eaa5d00790438692ad022e18711e0eb80f61ba7ad35f4d75669c1f4e0d1b
+      yaml: f214ea421170dc9fc31c7f23d3a33b0686982d7c149133bc63c75f32c3c32171
+  selagraph:edge/typed-section@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/typed-section.input
+    sealed:
+      json: selagraph/hub/edge/typed-section.json
+      yaml: selagraph/hub/edge/typed-section.yaml
+    sha256:
+      input: '08256df806ab6a6086ef4f4b04a7ee0608cb1ed48062cab12f0dd5f878bc6319'
+      json: af308adff500e7da7e67e7e1b2701f475ff6c7369dab3af1f6a8dd6be6583328
+      yaml: 501d58d4e4c8953aadc2930121cb176e3750f73539e32128f5d17dac6331afbc
+  selagraph:edge/unicode@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/unicode.input
+    sealed:
+      json: selagraph/format-model/edge/unicode.json
+      yaml: selagraph/format-model/edge/unicode.yaml
+    sha256:
+      input: 4ec3ad1ba94ef91b3131df8a73e8d8ef20cf4c49f42c4c8b135ca9bfa56ec77d
+      json: b97ac3075bfdb260a6a5d269fb971c718d80daad72b9d5bdf1bc46a6e120ea1f
+      yaml: 8d425941693d9119b306fcb53270147ae31c1a60f48523376e1f4fd8f950020b
+  selagraph:edge/unicode@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/unicode.input
+    sealed:
+      json: selagraph/hub/edge/unicode.json
+      yaml: selagraph/hub/edge/unicode.yaml
+    sha256:
+      input: 4ec3ad1ba94ef91b3131df8a73e8d8ef20cf4c49f42c4c8b135ca9bfa56ec77d
+      json: cbe1b1329095a3408a882a64f51b07c11fe41b388ff782986f0f87f531738581
+      yaml: be58af116f86f536c7b5e2cb225507ea979efd2025f810309002173e29bf4b4b
+  selagraph:edge/xref-spellings@format-model:
+    layer: format-model
+    format: selagraph
+    input: selagraph/format-model/edge/xref-spellings.input
+    sealed:
+      json: selagraph/format-model/edge/xref-spellings.json
+      yaml: selagraph/format-model/edge/xref-spellings.yaml
+    sha256:
+      input: a53ce270057ff123f21a1a9c93a9acd0ed436fe75ad67f7a19c15dae39a0d908
+      json: 401e567c5adb56ef22b1cfff14f1fb6579cbcdf369fff5fca7ff71f1813eb5b7
+      yaml: e808a0ffb36b71ad20eff1a7a2e39e2d86ce9c4e8d4c00a40ab2e3cbcee8cde1
+  selagraph:edge/xref-spellings@hub:
+    layer: hub
+    format: selagraph
+    input: selagraph/hub/edge/xref-spellings.input
+    sealed:
+      json: selagraph/hub/edge/xref-spellings.json
+      yaml: selagraph/hub/edge/xref-spellings.yaml
+    sha256:
+      input: a53ce270057ff123f21a1a9c93a9acd0ed436fe75ad67f7a19c15dae39a0d908
+      json: 3248ee0c650c85f0c0a91be0bba33d5ad37eafe4da883a3a881013a31cc0746c
+      yaml: 4000a2e82532099899ed41753a121fab407a48a53a0a751928638b3032b3a469

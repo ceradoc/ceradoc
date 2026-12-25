@@ -15,18 +15,23 @@ module Ceradoc
       #   manifest.yml                     checksum manifest (generated)
       #   loader_gaps.yml                  generated-loader ratchet (generated)
       #   producer_gaps.yml                generated-serializer ratchet (generated)
+      #   expected_downgrades.yml          documented-loss ledger (by hand)
       #   <format>/<layer>/<case>.input    the input text
       #   <format>/<layer>/<case>.json     sealed serialization
       #   <format>/<layer>/<case>.yaml     sealed serialization
       #
       # The directory is sealed data: everything in it is written by
-      # the sealer and checksummed by the manifest. Hand edits are
-      # caught by `roundtrip:vectors:verify`.
+      # the sealer and checksummed by the manifest, except the
+      # expected-downgrade ledger, which is written by hand and read by
+      # the sealer so each reason is recorded next to the vectors it seals
+      # for that case. Hand edits anywhere else are caught by
+      # `roundtrip:vectors:verify`.
       class Store
         DIR = File.join(Roundtrip::ROOT, 'vectors')
         MANIFEST = File.join(DIR, 'manifest.yml')
         LOADER_GAPS = File.join(DIR, 'loader_gaps.yml')
         PRODUCER_GAPS = File.join(DIR, 'producer_gaps.yml')
+        EXPECTED_DOWNGRADES = File.join(DIR, 'expected_downgrades.yml')
 
         SCHEMA = 1
 
@@ -67,6 +72,11 @@ module Ceradoc
           @vectors = vectors
           @manifest = manifest
         end
+
+        # @return [Hash] the raw committed manifest, for reading the fields
+        #   the Vector struct does not carry (e.g. the expected-downgrade
+        #   reason recorded next to a vector)
+        attr_reader :manifest
 
         # @return [Array<String>] manifest-listed files whose bytes no
         #   longer match the recorded checksum

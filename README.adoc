@@ -94,7 +94,10 @@ Round-trip fidelity differs per format: LaTeX, reStructuredText and Selagraph
 round-trip partially, and ODT and OSCAL are one-way. The full per-feature
 matrix, the parse lane each format runs on, and the known limitations are in
 link:https://www.ceradoc.org/ceradoc-ruby/references/feature-matrix[the feature
-support matrix]. The syntax semantics of each format are specified at
+support matrix]. Every parsing format also has a sealed round-trip vector
+corpus, which is what turns a serialization drift into a failure:
+link:https://www.ceradoc.org/ceradoc-ruby/references/parity-vectors[the parity
+vectors reference]. The syntax semantics of each format are specified at
 https://www.ceradoc.org/docs/[www.ceradoc.org/docs].
 
 Selagraph also has an interpretive mode: a document that declares

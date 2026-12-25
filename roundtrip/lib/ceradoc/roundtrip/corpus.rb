@@ -8,9 +8,17 @@ module Ceradoc
     # optional external directory, and the generated edge cases.
     class Corpus
       CONFIG = File.join(ROOT, 'corpus.yml')
-      EXTRA_EXTENSIONS = { '.adoc' => :asciidoc, '.md' => :markdown, '.markdown' => :markdown }.freeze
+      EXTRA_EXTENSIONS = {
+        '.adoc' => :asciidoc,
+        '.md' => :markdown,
+        '.markdown' => :markdown,
+        '.tex' => :latex,
+        '.latex' => :latex,
+        '.rst' => :rst,
+        '.sel' => :selagraph
+      }.freeze
 
-      # @param format [Symbol, nil] restrict to :asciidoc or :markdown
+      # @param format [Symbol, nil] restrict to one format in {FORMATS}
       # @return [Array<Case>]
       def self.cases(format: nil, extra: ENV.fetch('CERADOC_ROUNDTRIP_EXTRA', nil))
         new(extra: extra).cases.select { |c| format.nil? || c.format == format }

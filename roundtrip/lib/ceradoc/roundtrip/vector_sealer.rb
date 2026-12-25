@@ -39,22 +39,34 @@ module Ceradoc
         puts "  #{report[:counts].sort.map { |k, v| "#{k}: #{v}" }.join('  ')}"
         puts "  loader gaps: #{report[:loader_gaps].size}   producer gaps: #{report[:producer_gaps].size}"
         puts "  loader gaps #{report[:loader_delta]}   producer gaps #{report[:producer_delta]}"
+        puts "  expected downgrades sealed: #{report[:expected_downgrades]}"
         report[:pruned].each { |path| puts "  pruned stale #{path}" }
         report[:untracked].each { |path| puts "  WARNING untracked file left in place: #{path}" }
         report
       end
 
-      # The vector corpus: round-trip corpus minus known failures plus
-      # the adversarial set, sorted. With +check_roundtrip+ the list is
-      # first proven stable by the round-trip Checker — vectors pin
-      # parity, not known bugs — raising on any unstable case.
+      # The vector corpus: round-trip corpus minus known failures, plus the
+      # adversarial set and the expected-downgrade cases, sorted. With
+      # +check_roundtrip+ the list is first proven stable by the round-trip
+      # Checker — vectors pin parity, not known bugs — raising on any
+      # unstable case.
+      #
+      # An expected-downgrade case is the one deliberate exception: its loss
+      # is documented in +expected_downgrades.yml+ (a format limitation or a
+      # filed defect), so its current output is sealed on purpose and the
+      # round-trip gate does not apply. Retiring the entry is how a fix is
+      # recorded — the case must then round-trip like any other.
       def self.curated_cases(check_roundtrip: false)
-        cases = (Corpus.cases.reject { |c| KnownFailures.new.include?(c.id) } +
-                 Vector::Adversarial.all).sort_by(&:id)
+        corpus = Corpus.cases
+        downgrades = Vector::ExpectedDowngrades.load
+        cases = (corpus.reject { |c| KnownFailures.new.include?(c.id) } +
+                 downgrades.select(corpus) + Vector::Adversarial.all).uniq(&:id).sort_by(&:id)
         return cases unless check_roundtrip
 
         checker = Checker.new
         unstable = cases.filter_map do |kase|
+          next if downgrades.include?(kase.id)
+
           failure = checker.call(kase)
           "#{kase.id}: #{failure&.stage}" if failure
         end
@@ -69,11 +81,13 @@ module Ceradoc
         write_gaps(results)
         write_manifest(results)
         results.merge!(prune_stale(results))
+        downgrades = Vector::ExpectedDowngrades.load
         { vectors: results[:vectors].size, files: results[:paths].size,
           counts: results[:counts], loader_gaps: results[:loader_gaps],
           producer_gaps: results[:producer_gaps], loader_delta: results[:loader_delta],
           producer_delta: results[:producer_delta], pruned: results[:pruned],
-          untracked: results[:untracked] }
+          untracked: results[:untracked],
+          expected_downgrades: results[:vectors].count { |v| downgrades.include?(v.case_id) } }
       end
 
       private
@@ -182,6 +196,11 @@ module Ceradoc
         manifest = {
           'generated_by' => 'rake roundtrip:vectors:seal',
           'schema' => Vector::Store::SCHEMA,
+          # The cross-runtime leg of parity exists only where ceradoc-rs parses
+          # the format natively. Every other format in +entries+ seals the
+          # Ruby lane against itself — a regression net, not a claim that
+          # native agrees with Ruby (Vector::Capabilities).
+          'native_lane_formats' => Vector::Capabilities::NATIVE_LANE_FORMATS.map(&:to_s),
           'counts' => counts.sort.to_h,
           'entries' => entries.sort.to_h
         }
@@ -197,11 +216,21 @@ module Ceradoc
           'sealed' => vector.sealed_paths,
           'sha256' => { 'input' => hash_of(vector.input_path) }
         }
+        # The documented loss, recorded next to the vector it applies to, so
+        # a reader of the sealed tree never has to guess whether a shape is
+        # intended (Vector::ExpectedDowngrades).
+        reason = expected_downgrades.reason(vector.case_id)
+        entry['expected_downgrade'] = reason if reason
         vector.sealed_paths.each { |fmt, path| entry['sha256'][fmt] = hash_of(path) }
         entry
       end
 
       def hash_of(relpath) = ::Digest::SHA256.file(Vector::Store.join(relpath)).hexdigest
+
+      # Read once per seal: the ledger is consulted for every vector.
+      def expected_downgrades
+        @expected_downgrades ||= Vector::ExpectedDowngrades.load
+      end
 
       # Remove files the previous manifest proves were generated
       # (checksum matches) and that this seal no longer produces.
@@ -228,8 +257,13 @@ module Ceradoc
         {}
       end
 
+      # Ledger files that live in the vectors directory but are not listed
+      # in the manifest: the two generated gap ratchets and the
+      # hand-maintained expected-downgrade ledger. They are part of the
+      # sealed set, so they are never reported as untracked.
       def gap_files
-        [Vector::Store::LOADER_GAPS, Vector::Store::PRODUCER_GAPS]
+        [Vector::Store::LOADER_GAPS, Vector::Store::PRODUCER_GAPS,
+         Vector::Store::EXPECTED_DOWNGRADES]
           .map { |p| p.delete_prefix("#{Vector::Store::DIR}/") }
       end
     end

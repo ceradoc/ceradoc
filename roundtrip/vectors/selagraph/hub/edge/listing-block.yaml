@@ -1,0 +1,8 @@
+---
+type: DocumentElement
+children:
+- type: SourceBlock
+  children: []
+  delimiter_type: "----"
+  content: puts 1
+  callouts: []

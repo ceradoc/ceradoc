@@ -35,6 +35,7 @@ module Ceradoc
     # so their autoload entries are registered on the Struct class.
     Vector.autoload :Capabilities, 'ceradoc/roundtrip/vector/capabilities'
     Vector.autoload :Gaps, 'ceradoc/roundtrip/vector/gaps'
+    Vector.autoload :ExpectedDowngrades, 'ceradoc/roundtrip/vector/expected_downgrades'
     Vector.autoload :Adversarial, 'ceradoc/roundtrip/vector/adversarial'
     Vector.autoload :Store, 'ceradoc/roundtrip/vector/store'
   end

@@ -17,6 +17,7 @@ require 'ceradoc/reference'
 # Drift on either side fails here.
 RSpec.describe 'declared edges agree with EdgeSearch extraction' do
   wanted = ENV['ROUNDTRIP_FORMAT']&.to_sym
+  known = Ceradoc::Roundtrip::KnownFailures.new
 
   Ceradoc::Roundtrip::FORMATS.each do |format|
     next if wanted && wanted != format
@@ -24,7 +25,7 @@ RSpec.describe 'declared edges agree with EdgeSearch extraction' do
     describe format.to_s do
       Ceradoc::Roundtrip::Corpus.cases(format: format).each do |kase|
         it kase.id do
-          core = Ceradoc.parse(kase.text, format: kase.format)
+          core = parse_tree(kase, known)
           divergences = []
 
           Ceradoc::Reference::EdgeSearch.walk(core) do |node|
@@ -39,6 +40,18 @@ RSpec.describe 'declared edges agree with EdgeSearch extraction' do
         end
       end
     end
+  end
+
+  # A case the round-trip harness has already triaged as unparseable has no
+  # tree to walk, so this lane skips it with that reason instead of failing
+  # twice on one defect. An UNTRIAGED crash still fails here: the guard is
+  # keyed on known_failures.yml, never on the error itself.
+  def parse_tree(kase, known)
+    Ceradoc.parse(kase.text, format: kase.format)
+  rescue StandardError => e
+    raise unless known.include?(kase.id)
+
+    skip "#{known.reason(kase.id)} (#{e.class}: #{e.message.lines.first&.chomp})"
   end
 
   # Extraction-derived edges. A malformed reference target (empty or

@@ -347,8 +347,15 @@ above (LaTeX → AsciiDoc, Selagraph → HTML, reStructuredText → Markdown, an
 the reverse). What survives is bounded by what the target format can express:
 a LaTeX `\cite` becomes a cross-reference in AsciiDoc and Markdown, and a
 Selagraph `type:` attribute becomes a plain element attribute anywhere else.
-The rows above are the paths with an explicit parity suite; the newer formats
-have per-format parse, transform and round-trip suites instead.
+
+Every format in the matrix has a sealed round-trip vector corpus
+(link:/ceradoc/references/parity-vectors/[Parity Vectors]): the same input is
+pinned to the bytes its generated serialization produced at seal time, so a
+drift is a failure rather than a silent change. Only AsciiDoc and Markdown
+have a *native* parity leg — a ceradoc-rs engine parse to compare the Ruby
+parse against. LaTeX, reStructuredText and Selagraph parse through
+`Parsanol::PARG::Artifact`, so their vectors seal the Ruby lane against
+itself: a regression net, not a cross-runtime claim.
 
 == Known Limitations
 
@@ -386,7 +393,7 @@ have per-format parse, transform and round-trip suites instead.
 
 === LaTeX Limitations
 
-1. **Bindings lane** - The LaTeX artifact carries no `model_bindings` table, so LaTeX parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane
+1. **Bindings lane** - The LaTeX artifact carries no `model_bindings` table, so LaTeX parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane. The same gap means no native parity leg: the sealed LaTeX vectors compare the Ruby lane with itself (link:/ceradoc/references/parity-vectors/[Parity Vectors])
 2. **Unmodelled environments** - An environment the grammar has no rule for is carried verbatim, so a `tabular` inside a `table` float round-trips as raw source
 3. **Tables** - `\hline` rules, `\multicolumn` and `\multirow` spans and header rows are not modelled; the `tabular` preamble survives as the table's `cols`
 4. **Images** - Only the path of `\includegraphics` is read: the optional argument (width, height) and alt text are not modelled, and there are no inline images
@@ -395,7 +402,7 @@ have per-format parse, transform and round-trip suites instead.
 
 === reStructuredText Limitations
 
-1. **Bindings lane** - The reStructuredText artifact carries no `model_bindings` table, so the format parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane
+1. **Bindings lane** - The reStructuredText artifact carries no `model_bindings` table, so the format parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane. The same gap means no native parity leg: the sealed RST vectors compare the Ruby lane with itself (link:/ceradoc/references/parity-vectors/[Parity Vectors])
 2. **Table flavours** - Both grid and simple tables are read, but CoreModel has one table node, so a simple table comes back as a grid table
 3. **Field lists** - A leading docinfo field list becomes document metadata; any other field list becomes a definition list and comes back as one
 4. **Verbatim passthrough** - An external target and a substitution definition travel through CoreModel as verbatim source and come back unchanged
@@ -407,7 +414,7 @@ have per-format parse, transform and round-trip suites instead.
 
 === Selagraph Limitations
 
-1. **Bindings lane** - The Selagraph artifact carries no `model_bindings` table, so the format parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane
+1. **Bindings lane** - The Selagraph artifact carries no `model_bindings` table, so the format parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane. The same gap means no native parity leg: the sealed Selagraph vectors compare the Ruby lane with itself (link:/ceradoc/references/parity-vectors/[Parity Vectors])
 2. **Metadata nesting** - A metadata block's entries flatten into dotted CoreModel metadata keys and are written back in the nested-key form, whatever nesting the source used
 3. **Constructor-form terms** - A `module.term(...)` constructor is written back in the equivalent field form
 4. **Document title attributes** - An attribute line written directly under a `= Title` line is not carried: the title becomes the document element's own title and the blocks under it become the body
