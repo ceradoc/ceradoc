@@ -70,6 +70,30 @@ module Ceradoc
       autoload :Preamble, "#{__dir__}/model/preamble"
       autoload :Shebang, "#{__dir__}/model/shebang"
       autoload :ModuleImport, "#{__dir__}/model/module_import"
+      autoload :ModeDirective, "#{__dir__}/model/mode_directive"
+
+      # ---- interpretive layer: an authored vocabulary ----
+      autoload :ModuleDeclaration, "#{__dir__}/model/module_declaration"
+      autoload :TypeDeclaration, "#{__dir__}/model/type_declaration"
+      autoload :MetaDeclaration, "#{__dir__}/model/meta_declaration"
+      autoload :MetaField, "#{__dir__}/model/meta_field"
+      autoload :FunctionDeclaration, "#{__dir__}/model/function_declaration"
+      autoload :FunctionParameter, "#{__dir__}/model/function_parameter"
+
+      # ---- interpretive layer: the expression AST ----
+      autoload :Expression, "#{__dir__}/model/expression"
+      autoload :LiteralExpression, "#{__dir__}/model/literal_expression"
+      autoload :PathExpression, "#{__dir__}/model/path_expression"
+      autoload :PathStep, "#{__dir__}/model/path_step"
+      autoload :BinaryExpression, "#{__dir__}/model/binary_expression"
+      autoload :UnaryExpression, "#{__dir__}/model/unary_expression"
+      autoload :CallExpression, "#{__dir__}/model/call_expression"
+      autoload :ListExpression, "#{__dir__}/model/list_expression"
+      autoload :ForExpression, "#{__dir__}/model/for_expression"
+
+      # ---- interpretive layer: derivation and conformance ----
+      autoload :RuleDeclaration, "#{__dir__}/model/rule_declaration"
+      autoload :AssertStatement, "#{__dir__}/model/assert_statement"
 
       # ---- named brace blocks ----
       autoload :ConfigEntry, "#{__dir__}/model/config_entry"

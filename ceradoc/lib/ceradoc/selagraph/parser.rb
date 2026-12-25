@@ -58,6 +58,7 @@ module Ceradoc
         text = text.to_s
         return [] if text.empty?
 
+        @artifact ||= self.class.artifact
         raw = @artifact.parse('inline', text)
         # The `inline` entry's root capture is `content` directly.
         nodes = list_of(raw.is_a?(Hash) ? raw[:content] : nil)
@@ -66,6 +67,16 @@ module Ceradoc
         nodes.filter_map { |node| InlineBuilder.new(node, self).build }
       rescue Parsanol::ParseFailed
         [Model::Text.new(text: text)]
+      end
+
+      # Parse an expression's text into its typed AST. Text the expression
+      # parser cannot read yields nil: the model keeps the source text and
+      # the evaluator reports the parse error as a diagnostic rather than
+      # failing the document parse.
+      def parse_expression(text)
+        Expression::Parser.parse(text.to_s)
+      rescue Expression::ParseError
+        nil
       end
 
       private

@@ -9,6 +9,12 @@ module Ceradoc
   # configures them in-document, carries namespaced semantic types on its
   # blocks as data (`~~ Scope` + `type: iso-standard.section.scope`), and
   # reads structured metadata back through typed interpolation.
+  #
+  # A document that declares `mode: interpretive` is also a program: modules
+  # are authored in the same syntax, `{ … }` evaluates against an explicit
+  # context stack, `rule` blocks derive content, and `assert` states
+  # executable conformance. Absent the directive the document is `markup` and
+  # nothing evaluates. See {Selagraph.evaluate}.
   module Selagraph
     class Error < Ceradoc::Error; end
     class ParseError < Error; end
@@ -18,10 +24,31 @@ module Ceradoc
     autoload :Serializer, "#{__dir__}/selagraph/serializer"
     autoload :Transform, "#{__dir__}/selagraph/transform"
 
+    # Interpretive evaluation: modes, authored modules, contexts,
+    # expressions, introspection, rules and assertions.
+    autoload :Expression, "#{__dir__}/selagraph/expression"
+    autoload :Evaluator, "#{__dir__}/selagraph/evaluator"
+    autoload :EvaluationResult, "#{__dir__}/selagraph/evaluation_result"
+    autoload :Context, "#{__dir__}/selagraph/context"
+    autoload :Value, "#{__dir__}/selagraph/value"
+    autoload :Diagnostic, "#{__dir__}/selagraph/diagnostic"
+    autoload :Assertion, "#{__dir__}/selagraph/assertion"
+    autoload :Vocabulary, "#{__dir__}/selagraph/vocabulary"
+    autoload :Tree, "#{__dir__}/selagraph/tree"
+
     class << self
       # Parse Selagraph text into the typed format model.
       def parse(text, **)
         Parser.parse(text)
+      end
+
+      # Evaluate an interpretive Selagraph document: a parsed model or the
+      # source text. Returns an {EvaluationResult} — the derived document
+      # alongside its diagnostics and assertion outcomes. A `markup`
+      # document comes back untouched (nothing evaluates).
+      def evaluate(document_or_text, modules: [], options: {})
+        document = document_or_text.is_a?(Model::Document) ? document_or_text : parse(document_or_text)
+        Evaluator.evaluate(document, modules: modules, options: options)
       end
 
       def parse_file(path, **)

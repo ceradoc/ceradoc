@@ -15,6 +15,13 @@
 # and in the module documentation (lib/ceradoc/selagraph/README notes in
 # syntax_spec).
 #
+# The interpretive layer (ceradoc#630) is declared below the statement
+# rules: `mode: interpretive` turns a document into a program — `module` /
+# `type` / `meta` / `fn` author a vocabulary, `rule` derives content and
+# `assert` states conformance, and `{ … }` is a real expression. In the
+# default `markup` mode all of it is literal text that round-trips
+# unchanged.
+#
 # Compile with `Ceradoc::Native.compile_artifact`; `syntax_spec` fails on a
 # stale artifact. Two entry points:
 #
@@ -121,6 +128,44 @@ grammar CeradocSelagraph version "0.1.0" {
   # A `{ … }` body: statements separated by blank lines.
   brace_body = ("{" line_ending (*(((blank_line) as gap) / statement) as body) brace_gap spaces "}" line_ending)
 
+  # ---- interpretive layer ----
+  # A document that computes declares it: `mode: interpretive`. Absent, the
+  # document is `markup` — the default — and every construct below is inert
+  # text that round-trips unchanged.
+  mode_directive = (("mode" ":" spaces (("markup" / "interpretive") as mode) spaces line_ending) as mode_directive)
+
+  # A vocabulary authored in Selagraph itself:
+  #
+  #   module iso-standard {
+  #     type clause extends section { requires: title, allows: [paragraph, list] }
+  #     meta identifier { docnumber: string, edition: integer }
+  #     fn boilerplate(only: below|above) -> block
+  #   }
+  #
+  # Members are one per line; the body of a `type` / `meta` declaration is
+  # its property list, parsed into typed slots by the tree builder.
+  module_declaration = (("module" 1*" " (dotted_name as name) spaces "{" line_ending (*(module_member) as members) brace_gap spaces "}" line_ending) as module_declaration)
+  module_member = (brace_gap (((*(" ")) as indent) (type_declaration / meta_declaration / fn_declaration) line_ending)) as member
+
+  type_declaration = (("type" 1*" " (name_segment as name) [(" " 1*"extends" 1*" " (name_segment as parent))] spaces "{" (type_body) "}" spaces) as type_declaration)
+  type_body = ((*(!("}" / "\n" / "\r") any_char)) as body)
+
+  meta_declaration = (("meta" 1*" " (name_segment as name) spaces "{" (meta_body) "}" spaces) as meta_declaration)
+  meta_body = ((*(!("}" / "\n" / "\r") any_char)) as body)
+
+  fn_declaration = (("fn" 1*" " (name_segment as name) spaces "(" (*(fn_parameter) as params) spaces ")" spaces "->" spaces (name_segment as result)) as fn_declaration)
+  fn_parameter = ((((name_segment as name) spaces ":" spaces (fn_param_type as type)) as param) [","])
+  fn_param_type = (1*(!("," / ")" / "\n" / "\r") any_char))
+
+  # `rule toc { … }` — a derivation. Each non-blank body line is one
+  # expression; the lines are held in source order.
+  rule_declaration = (("rule" 1*" " (name_segment as name) spaces "{" line_ending (*(rule_slot) as statements) brace_gap spaces "}" line_ending) as rule_declaration)
+  rule_slot = (brace_gap (((*(" ")) as indent) !("}" spaces line_ending) ((1*line_char) as expression) line_ending)) as statement
+
+  # `assert <expression>` — an executable conformance statement. The rest of
+  # the line is an expression, parsed into a typed AST by the parser.
+  assert_statement = (("assert" 1*" " (rest_of_line as expression) line_ending) as assert_statement)
+
   # ---- attributes ----
   # A Selagraph attribute line: `key: value` at the start of a line. The
   # same shape carries a section's semantic type (`type:`), a term's
@@ -214,7 +259,7 @@ grammar CeradocSelagraph version "0.1.0" {
   list_marker_2 = (olist_marker_2 / ulist_marker_2)
   list_marker_3 = (olist_marker_3 / ulist_marker_3)
 
-  list_interrupt = (blank_line / heading / tilde_block / delimited_block / table_start / block_title / block_attribute / anchor_line / comment_line / admonition_line / attribute_line / block_image)
+  list_interrupt = (blank_line / heading / tilde_block / delimited_block / table_start / block_title / block_attribute / anchor_line / comment_line / admonition_line / attribute_line / block_image / mode_directive / module_declaration / rule_declaration / assert_statement)
   list_text_line = (!(list_interrupt) !(list_marker_1) !("\n" / "\r") (line_text as text) line_ending)
   list_item_1 = (((list_marker_1 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
   list_item_2 = (((list_marker_2 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
@@ -238,12 +283,12 @@ grammar CeradocSelagraph version "0.1.0" {
   definition_line = (((1*(!("::" / "\n" / "\r") any_char)) as term) "::" spaces [(line_text) as definition] line_ending) as definition
 
   # ---- paragraphs ----
-  paragraph_interrupt = (blank_line / shebang / preamble_directive / document_title / module_import / brace_block / review_annotation / term_constructor / method_call / assignment / heading / bare_heading / tilde_block / delimited_block / table_start / anchor_line / block_title / block_attribute / block_image / comment_line / comment_block / admonition_line / document_attribute / attribute_line / bibliography_entry / definition_line / (list_marker_1 " ") / (list_marker_2 " ") / (list_marker_3 " "))
+  paragraph_interrupt = (blank_line / shebang / preamble_directive / mode_directive / module_declaration / rule_declaration / assert_statement / document_title / module_import / brace_block / review_annotation / term_constructor / method_call / assignment / heading / bare_heading / tilde_block / delimited_block / table_start / anchor_line / block_title / block_attribute / block_image / comment_line / comment_block / admonition_line / document_attribute / attribute_line / bibliography_entry / definition_line / (list_marker_1 " ") / (list_marker_2 " ") / (list_marker_3 " "))
   paragraph_line = (!(paragraph_interrupt) (line_text as text) line_ending)
   paragraph = ((1*paragraph_line) as lines) as paragraph
 
   # ---- the document ----
-  block = (blank_line / comment_block / comment_line / shebang / preamble_directive / document_title / module_import / brace_block / review_annotation / term_constructor / method_call / assignment / admonition_line / document_attribute / anchor_line / block_title / block_attribute / block_image / definition_line / attribute_line / bibliography / heading / bare_heading / tilde_block / delimited_block / table / list / paragraph)
+  block = (blank_line / comment_block / comment_line / shebang / preamble_directive / mode_directive / module_declaration / rule_declaration / assert_statement / document_title / module_import / brace_block / review_annotation / term_constructor / method_call / assignment / admonition_line / document_attribute / anchor_line / block_title / block_attribute / block_image / definition_line / attribute_line / bibliography / heading / bare_heading / tilde_block / delimited_block / table / list / paragraph)
 
   document = ([(shebang)] *(block) as blocks) as document
   entry document: document
@@ -304,5 +349,9 @@ grammar CeradocSelagraph version "0.1.0" {
     accept "{ iso-standard.meta.identifier.docnumber }\n"
     accept "review(name: ISO) {\nA note.\n}\n"
     accept "~~\ntype: iso-standard.section.normref\ntitle: Normative References\n"
+    accept "mode: interpretive\n"
+    accept "module m {\n  type clause extends section { requires: title, allows: [paragraph, list] }\n}\n"
+    accept "rule toc {\n  for s in sections { entry(s.title, s.id) }\n}\n"
+    accept "assert count(sections) > 0\n"
   }
 }

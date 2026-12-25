@@ -91,6 +91,10 @@ module Ceradoc
         def build_block(kind, body)
           case kind
           when :preamble then Model::Preamble.new(directive: text_of(body, :name))
+          when :mode_directive then Model::ModeDirective.new(mode: text_of(body, :mode))
+          when :module_declaration then build_module_declaration(body)
+          when :rule_declaration then build_rule_declaration(body)
+          when :assert_statement then build_assert_statement(body)
           when :module_import then Model::ModuleImport.new(name: text_of(body, :module))
           when :brace_block then build_brace_block(body)
           when :assignment
@@ -150,6 +154,109 @@ module Ceradoc
           else
             Model::ModuleConfig.new(module_name: name, entries: entries)
           end
+        end
+
+        # ---- interpretive layer ----
+
+        # `module iso-standard { type …; meta …; fn … }` — the vocabulary a
+        # document authors in Selagraph itself.
+        def build_module_declaration(body)
+          types = []
+          metas = []
+          functions = []
+          Array(body[:members]).each do |node|
+            raw = node.is_a?(Hash) ? node[:member] : nil
+            next if raw.nil?
+
+            types << build_type_declaration(raw[:type_declaration]) if raw[:type_declaration]
+            metas << build_meta_declaration(raw[:meta_declaration]) if raw[:meta_declaration]
+            functions << build_function_declaration(raw[:fn_declaration]) if raw[:fn_declaration]
+          end
+          Model::ModuleDeclaration.new(name: text_of(body, :name), types: types,
+                                       metas: metas, functions: functions)
+        end
+
+        def build_type_declaration(raw)
+          properties = properties_of(text_of(raw, :body))
+          Model::TypeDeclaration.new(
+            name: text_of(raw, :name),
+            extends: text_of(raw, :parent),
+            requires: split_list(properties['requires']),
+            allows: split_list(properties['allows']),
+            title_mode: properties['title']
+          )
+        end
+
+        def build_meta_declaration(raw)
+          fields = property_parts(text_of(raw, :body)).filter_map do |part|
+            name, type = part.split(':', 2)
+            next if name.nil? || type.nil?
+
+            Model::MetaField.new(name: name.strip, type: type.strip)
+          end
+          Model::MetaDeclaration.new(name: text_of(raw, :name), fields: fields)
+        end
+
+        def build_function_declaration(raw)
+          params = Array(raw[:params]).filter_map do |node|
+            param = node[:param]
+            next nil if param.nil?
+
+            Model::FunctionParameter.new(name: text_of(param, :name), type: text_of(param, :type))
+          end
+          Model::FunctionDeclaration.new(name: text_of(raw, :name), params: params,
+                                         result: text_of(raw, :result))
+        end
+
+        def build_rule_declaration(body)
+          lines = Array(body[:statements]).filter_map do |node|
+            raw = node.is_a?(Hash) ? node[:statement] : nil
+            raw && text_of(raw, :expression)
+          end
+          Model::RuleDeclaration.new(
+            name: text_of(body, :name),
+            expressions: lines.filter_map { |line| @parser.parse_expression(line) },
+            source: lines.join("\n")
+          )
+        end
+
+        def build_assert_statement(body)
+          source = text_of(body, :expression)
+          Model::AssertStatement.new(expression: @parser.parse_expression(source), source: source)
+        end
+
+        # A declaration's property list: `requires: title, allows: [paragraph,
+        # list]` (commas or newlines separate properties; a comma inside
+        # brackets belongs to the value).
+        def properties_of(body)
+          property_parts(body).each_with_object({}) do |part, properties|
+            key, value = part.split(':', 2)
+            next if key.nil? || value.nil?
+
+            properties[key.strip] = value.strip
+          end
+        end
+
+        def property_parts(body)
+          parts = []
+          depth = 0
+          current = +''
+          body.to_s.each_char do |character|
+            if ['[', '('].include?(character)
+              depth += 1
+              current << character
+            elsif [']', ')'].include?(character)
+              depth -= 1
+              current << character
+            elsif [',', "\n"].include?(character) && depth.zero?
+              parts << current
+              current = +''
+            else
+              current << character
+            end
+          end
+          parts << current
+          parts.map(&:strip).reject(&:empty?)
         end
 
         # Nest brace-block entries. Two spellings mean the same nesting in the

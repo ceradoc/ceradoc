@@ -156,6 +156,20 @@ module RactorConformanceProbe
     when :native_materialize
       layer, wire = args
       Ceradoc::Native::Materializer.from_json(layer, wire).to_json
+    when :selagraph_evaluate
+      result = Ceradoc::Selagraph.evaluate(args.first)
+      [result.mode,
+       Ceradoc::Selagraph::Serializer.serialize(result.document),
+       result.diagnostics.map(&:to_s).join('|'),
+       result.assertions.map { |assertion| assertion.passed? ? 'pass' : 'fail' }.join(',')].join("\n--\n")
+    when :selagraph_tables
+      document = Ceradoc::Selagraph.parse(args.first)
+      vocabulary = Ceradoc::Selagraph::Vocabulary.build(
+        Ceradoc::Selagraph::Tree.collect(document, Ceradoc::Selagraph::Model::ModuleDeclaration)
+      )
+      [Ractor.shareable?(vocabulary),
+       Ractor.shareable?(Ceradoc::Selagraph::Model::TYPE_TO_CLASS),
+       Ractor.shareable?(Ceradoc::Selagraph::Expression::Evaluator::DOCUMENT_QUERIES)].join('/')
     end
   end
 end
@@ -407,6 +421,50 @@ RSpec.describe 'Ractor conformance',
       expect(in_ractor(:register_admonition)).to eq('true/true')
       expect(Ceradoc::AsciiDoc::Transform::ElementTransformers::AdmonitionStyles.admonition?('ractor_probe'))
         .to be(false)
+    end
+  end
+
+  describe 'Selagraph evaluation' do
+    let(:selagraph) do
+      <<~SEL
+        mode: interpretive
+
+        module iso-standard {
+          type clause extends section { requires: title, allows: [paragraph, list] }
+        }
+
+        use iso-standard
+
+        [[scope]]
+        ~~ Scope
+        type: iso-standard.clause
+
+        There are { count(sections[type ~= "*.clause"]) } clauses.
+
+        rule toc {
+          for s in sections where type ~= "*.clause" { entry(s.title, s.id) }
+        }
+
+        assert count(sections[type ~= "*.clause"]) > 0
+      SEL
+    end
+
+    def selagraph_summary(result)
+      [result.mode,
+       Ceradoc::Selagraph::Serializer.serialize(result.document),
+       result.diagnostics.map(&:to_s).join('|'),
+       result.assertions.map { |assertion| assertion.passed? ? 'pass' : 'fail' }.join(',')].join("\n--\n")
+    end
+
+    it 'evaluates an interpretive document in a worker like the main Ractor' do
+      expected = selagraph_summary(Ceradoc::Selagraph.evaluate(selagraph))
+
+      expect(in_ractor(:selagraph_evaluate, selagraph)).to eq(expected)
+    end
+
+    it 'keeps the Selagraph tables shareable' do
+      expect(Ractor.shareable?(Ceradoc::Selagraph::Model::TYPE_TO_CLASS)).to be(true)
+      expect(in_ractor(:selagraph_tables, selagraph)).to eq('true/true/true')
     end
   end
 end
