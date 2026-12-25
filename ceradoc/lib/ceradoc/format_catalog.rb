@@ -15,6 +15,7 @@ module Ceradoc
       cham: %i[Cham].freeze,
       selagraph: %i[Selagraph].freeze,
       latex: %i[Latex].freeze,
+      rst: %i[Rst].freeze,
       odt: %i[Odt].freeze,
       html: %i[Html].freeze,
       htm: %i[Html].freeze,
