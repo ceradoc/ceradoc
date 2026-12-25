@@ -155,6 +155,7 @@ module Ceradoc
         # pass block re-reads its own spelling.
         def attach_core_declarations(rebuilt, node)
           return rebuilt unless rebuilt.is_a?(Model::Base)
+          return rebuilt unless rebuilt.attribute_exist?(:declarations)
           return rebuilt if node.is_a?(CoreModel::SectionElement) ||
                             node.is_a?(CoreModel::DocumentElement) ||
                             node.is_a?(CoreModel::Term) || node.is_a?(CoreModel::PassBlock)
