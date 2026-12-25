@@ -51,25 +51,16 @@ RSpec.describe 'Generic block objects from AsciiDoc and Markdown' do
         .to contain_exactly(%w[id req-1], %w[identifier /req/pdf/header], %w[class requirement])
     end
 
-    it 'recognizes the MN 110 attribute list without the kramdown colon' do
+    it 'recognizes the attribute list without the kramdown colon' do
       core = Ceradoc.parse("{.requirement #req-1}\nThe statement.\n", format: :markdown)
       block = core.children.first
 
       expect(block.id).to eq('req-1')
       expect(block.element_attributes.map { |a| [a.name, a.value] }).to include(%w[class requirement])
     end
-
-    it 'carries classes and named attributes in the semantic adapter' do
-      core = Ceradoc::Markdown::MetanormaInput.transform(Ceradoc::Markdown.parse(md))
-      block = core.children.first
-
-      expect(block.id).to eq('req-1')
-      expect(block.element_attributes.map { |a| [a.name, a.value] })
-        .to contain_exactly(%w[identifier /req/pdf/header], %w[class requirement])
-    end
   end
 
-  describe 'Metanorma Markdown extension blocks (#588)' do
+  describe 'Markdown extension blocks (#588)' do
     let(:md) do
       "::: requirement{#req-1 identifier=/req/pdf/header}\nThe processor SHALL implement all CommonMark features.\n:::\n"
     end

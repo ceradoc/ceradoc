@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 module Ceradoc
-  # Change-aware build planning over the SourceGraph twin (#383) — the
-  # contract the metanorma cli change-aware-builds work consumes.
+  # Change-aware build planning over the SourceGraph twin (#383).
   #
   #   plan = Ceradoc::Incremental.plan(graph, changed: ["intro.adoc"])
   #   plan[:reparse]  # => minimal set: the changed files + their

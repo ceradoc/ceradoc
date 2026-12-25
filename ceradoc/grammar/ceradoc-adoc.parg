@@ -75,7 +75,7 @@ grammar CeradocAdoc version "0.2.0" {
 
   include_directive = (("include::" file_path as path attribute_list [newline] as line_break)) as include
 
-  # embed:: (metanorma flavor, #397): a whole document adopted at the
+  # embed:: (#397): a whole document adopted at the
   # directive position — the document-grain sibling of include::.
   embed_directive = (("embed::" file_path as path attribute_list [newline] as line_break)) as embed
 

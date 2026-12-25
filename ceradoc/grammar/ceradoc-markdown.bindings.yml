@@ -186,7 +186,7 @@ rules:
     optional: [ext_body]
     via: extension
     group: block
-  # Metanorma Markdown triple-colon extension block: `::: role{attrs} ... :::`.
+  # Triple-colon extension block: `::: role{attrs} ... :::`.
   triple_extension:
     keys: [triple_extension]
     model: ExtensionBlock

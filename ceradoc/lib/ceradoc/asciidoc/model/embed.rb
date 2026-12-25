@@ -5,7 +5,7 @@ module Ceradoc
     module Model
       autoload :Resolvable, "#{__dir__}/resolvable"
 
-      # Embed directive element (metanorma flavor, #397): a whole
+      # Embed directive element (#397): a whole
       # document adopted at the directive position — the
       # document-grain sibling of Include. Round-trips verbatim.
       #

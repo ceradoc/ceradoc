@@ -2,7 +2,8 @@
 
 module Ceradoc
   module Markdown
-    # Represents a Metanorma Markdown (MN 110) extension block:
+    # Represents a triple-colon (`::: role{attrs} ... :::`) extension
+    # block:
     #
     #   ::: requirement{#req-1 identifier=/req/pdf/header}
     #   The processor SHALL implement all CommonMark features.
