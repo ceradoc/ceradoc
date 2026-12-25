@@ -17,6 +17,28 @@ Dir.glob('rakelib/*.rake').each { |r| load r }
 
 task default: :spec if Rake::Task.task_defined?(:spec)
 
+namespace :grammar do
+  desc 'Compile grammar/ceradoc-rst.parg to its artifact'
+  task :compile do
+    require 'ceradoc'
+    require 'ceradoc/rst'
+    grammar = Ceradoc::Rst::Parser
+    File.write(grammar::ARTIFACT_PATH,
+               Ceradoc::Native.compile_artifact(File.read(grammar::SOURCE_PATH), nil))
+    puts "wrote #{grammar::ARTIFACT_PATH}"
+  end
+
+  desc 'Fail when the artifact is stale against the .parg source'
+  task :check do
+    require 'ceradoc'
+    require 'ceradoc/rst'
+    grammar = Ceradoc::Rst::Parser
+    artifact = Parsanol::PARG::Artifact.load(grammar::ARTIFACT_PATH)
+    abort 'artifact is stale: run `rake grammar:compile`' unless artifact.fresh_against?(File.read(grammar::SOURCE_PATH))
+    puts 'artifact is fresh'
+  end
+end
+
 namespace :gem do
   desc 'Build source gem (compile on install)'
   task 'native:any' do

@@ -70,6 +70,7 @@ module Ceradoc
   autoload :NativeMarkup, "#{__dir__}/ceradoc/native_markup"
   autoload :Selagraph, "#{__dir__}/ceradoc/selagraph"
   autoload :Latex, "#{__dir__}/ceradoc/latex"
+  autoload :Rst, "#{__dir__}/ceradoc/rst"
   autoload :Odt, "#{__dir__}/ceradoc/odt"
   autoload :Docx, "#{__dir__}/ceradoc/docx"
   autoload :Oscal, "#{__dir__}/ceradoc/oscal"
@@ -102,6 +103,7 @@ module Ceradoc
     AsciiDoc::Transform::ElementTransformers::AdmonitionStyles.name
     Mirror::MarkReverseBuilder.name
     Reference::Materializer::Registry.seal!
+    Rst::Serializer::Serializers.name
 
     # Ruby 3.3 refuses autoload from a non-main Ractor. Load the
     # dependencies reached by the worker-side format lanes here so a
