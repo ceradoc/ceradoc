@@ -375,7 +375,12 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.1"
+          # '4.1.0', not '4.1': setup-ruby resolved a bare "4.1" to
+          # 4.1.0-preview2 on this runner, whose ABI cannot load the binary
+          # built for stable 4.1.0, so the leg fell to the FFI lane and
+          # failed. Re-check ruby-setup's ruby-versions.json and relax to
+          # "4.1" once that maps to a stable 4.1.x.
+          ruby-version: "4.1.0"
 
       - uses: actions/download-artifact@v4
         with:
