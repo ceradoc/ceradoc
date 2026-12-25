@@ -155,7 +155,7 @@ GIT
 PATH
   remote: ../ceradoc
   specs:
-    ceradoc (3.0.23)
+    ceradoc (3.0.24)
       leptris (~> 1.10.3)
       lutaml (~> 0.12.20)
       marcel (~> 2.1.0)
@@ -1131,12 +1131,11 @@ CHECKSUMS
   bindata (3.0.1) sha256=e97a826a12f6e7c5847e983e5826f277d61035317d352ec339b079537f2fa466
   brotli (0.9.3) sha256=645eb1ebb7b3776ed4f794f636cc21ab0a0923f6f8e87eff2b111e70bbe02607
   builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
-  bundler (4.0.24) sha256=16ca64e20816a0cf151a948fb141d788602996d2b4d73577b74388fe84fa98bc
   cabriolet (0.3.9) sha256=78c3a595aff78c47ae53d7e3ec260b6b63d8d164949873c599630c14d63a79dc
   cabriolet (0.3.9-arm64-darwin) sha256=f9ab4237df57e1abfd37baba8345b997211010b27b902bb654b26b86daf7b92e
   cabriolet (0.3.9-x86_64-linux) sha256=8d448dfb900986ded97a4d98eb8f87e749f6583ca75ca2b23a3f458595c26b31
   canon (0.3.137) sha256=924bccf3cd59ecd1fbbd7030f26adcfde57f410d0a7747cd0dc13409aa493a4c
-  ceradoc (3.0.23)
+  ceradoc (3.0.24)
   cnccs (0.1.6) sha256=01f47296fb351db9f7b66c330eede6336c5a0a895316ff2153b64c24d2e91344
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
@@ -1381,4 +1380,4 @@ CHECKSUMS
   yeptris (0.6.114.0-x86_64-linux) sha256=e874caf9207d3ced1f481a84985d61f75027b7ff87a6ec3c43b8f96607993c3c
 
 BUNDLED WITH
-  4.0.24
+   2.6.9
