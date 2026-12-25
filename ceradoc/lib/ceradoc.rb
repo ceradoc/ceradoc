@@ -129,5 +129,12 @@ module Ceradoc
     Uniword::Docx::PartLoader::RawPartLoader.name
     Uniword::Docx::PartLoader::XmlModelLoader.name
     Uniword::Docx::JunkClassifier.name
+
+    # Publish the built-in materialization layers as frozen global
+    # read-only content. Resolving a layer reads a format module and its
+    # wire discriminator table, which only the main Ractor may autoload;
+    # a worker then materializes native wire JSON without loading a format
+    # itself (see Ceradoc::Native::LayerCatalog).
+    Native::LayerCatalog.seal!
   end
 end

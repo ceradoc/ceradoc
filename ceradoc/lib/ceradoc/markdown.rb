@@ -95,6 +95,8 @@ module Ceradoc
     autoload :MetanormaInlineParser, 'ceradoc/markdown/metanorma_inline_parser'
     autoload :MetanormaInput, 'ceradoc/markdown/metanorma_input'
     autoload :Serialization, 'ceradoc/markdown/serialization'
+    # This format's native materialization layer (#610).
+    autoload :NativeLayer, 'ceradoc/markdown/native_layer'
 
     # CoreModel transformers
     module Transform
@@ -281,6 +283,21 @@ module Ceradoc
       name: :markdown,
       aliases: %w[md markdown mdown mkd].freeze,
       extensions: %w[.md .markdown .mdown .mkd].freeze
+    }.freeze
+  end
+end
+
+# Declarative registration read by Ceradoc::Native::Materializer (see
+# Ceradoc::Native::LayerCatalog). Constants are named so the table stays
+# pure data and each one loads on the Ractor that resolves the layer.
+module Ceradoc
+  module Markdown
+    NATIVE_LAYER_REGISTRATION = {
+      name: :md,
+      root: 'Ceradoc::Markdown::Document',
+      discriminator: 'model',
+      nodes: 'Ceradoc::Markdown::Serialization::TYPE_TO_CLASS',
+      normalizers: %w[Ceradoc::Markdown::NativeLayer].freeze
     }.freeze
   end
 end
