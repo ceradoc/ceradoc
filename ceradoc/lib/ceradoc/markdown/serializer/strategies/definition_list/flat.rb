@@ -19,7 +19,7 @@ module Ceradoc
           class Flat < Base
             class << self
               def applies?(list, _ctx)
-                list.items.none? { |term| term.nested }
+                list.items.none?(&:nested)
               end
 
               def render(list, ctx)

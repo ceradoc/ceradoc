@@ -33,30 +33,30 @@ RSpec.describe Ceradoc::Visitor do
   end
 
   describe Ceradoc::Visitor::Base do
-    subject { described_class.new }
+    subject(:visitor) { described_class.new }
 
     describe '#visit' do
       it 'visits structural elements' do
-        expect { subject.visit(document) }.not_to raise_error
+        expect { visitor.visit(document) }.not_to raise_error
       end
 
       it 'visits blocks' do
         block = Ceradoc::CoreModel::ParagraphBlock.new(content: 'Test')
-        expect { subject.visit(block) }.not_to raise_error
+        expect { visitor.visit(block) }.not_to raise_error
       end
 
       it 'visits list blocks' do
         list = Ceradoc::CoreModel::ListBlock.new(marker_type: 'unordered')
-        expect { subject.visit(list) }.not_to raise_error
+        expect { visitor.visit(list) }.not_to raise_error
       end
 
       it 'visits nil without error' do
-        expect { subject.visit(nil) }.not_to raise_error
+        expect { visitor.visit(nil) }.not_to raise_error
       end
 
       it 'visits arrays' do
         arr = [document, Ceradoc::CoreModel::Block.new(block_semantic_type: 'test')]
-        expect { subject.visit(arr) }.not_to raise_error
+        expect { visitor.visit(arr) }.not_to raise_error
       end
     end
   end

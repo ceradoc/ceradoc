@@ -37,6 +37,36 @@ Style/MapIntoArray:
   Exclude:
     - 'ceradoc/spec/registry_spec.rb'
 
+# corpus_spec.rb is a measurement harness, not a regression gate: it prints
+# per-stage timings for recording in PR descriptions and deliberately asserts
+# nothing (see the file header). The other benchmark spec does gate on
+# thresholds and carries its own expectations.
+RSpec/NoExpectationExample:
+  Exclude:
+    - 'ceradoc/spec/benchmark/corpus_spec.rb'
+
+# Ceradoc::Visitor::Base and the parents of the remaining classes below define
+# no `initialize` at all, so there is no parent state for their constructors to
+# initialize — `super` would only reach the no-op `Object#initialize`.
+# `AllowedParentClasses` cannot express this: the parent is spelled `Base`,
+# a name shared with ~40 CoreModel classes that must keep the check.
+Lint/MissingSuper:
+  AllowedParentClasses:
+    - IncludeResolver
+  Exclude:
+    - 'ceradoc/lib/ceradoc/visitor.rb'
+    - 'ceradoc/lib/ceradoc/introspection/element_counter.rb'
+
+# Specs stand up real Ruby objects instead of doubles, and the code under test
+# reads `element.class` / `element.count` / `item.to_s` directly — so the
+# Struct member has to shadow the Struct method of the same name for the test
+# to exercise that read. Renaming the member would change what is asserted.
+Lint/StructNewOverride:
+  Exclude:
+    - 'ceradoc/spec/core_model/inline_content_spec.rb'
+    - 'ceradoc/spec/query_spec.rb'
+    - 'ceradoc/spec/validation_spec.rb'
+
 # Cops excluded because the todo generator doesn't auto-disable them
 # globally — only per-file. Excludes here cover all gems. Re-enable
 # one at a time when ready to fix the underlying offense.

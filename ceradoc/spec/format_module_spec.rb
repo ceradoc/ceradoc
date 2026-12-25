@@ -40,7 +40,7 @@ RSpec.describe Ceradoc::FormatModule do
     end
 
     it 'warns about all missing methods when neither parse nor serialize exist' do
-      mod = Module.new {}
+      mod = Module.new
 
       expect do
         described_class.validate!(mod, :empty)

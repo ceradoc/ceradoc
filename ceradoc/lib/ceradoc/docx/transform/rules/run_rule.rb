@@ -113,11 +113,11 @@ module Ceradoc
             result.compact
           end
 
-          def extract_alternate_content(ac, context)
-            content = if ac.fallback
-                        ac.fallback
-                      elsif ac.choice
-                        ac.choice
+          def extract_alternate_content(alternate_content, context)
+            content = if alternate_content.fallback
+                        alternate_content.fallback
+                      elsif alternate_content.choice
+                        alternate_content.choice
                       end
 
             return nil unless content

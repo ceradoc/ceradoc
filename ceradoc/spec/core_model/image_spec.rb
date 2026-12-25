@@ -59,14 +59,14 @@ RSpec.describe Ceradoc::CoreModel::Image do
   end
 
   describe '#semantically_equivalent?' do
-    let(:image1) do
+    let(:image) do
       described_class.new(
         src: 'image.png',
         alt: 'Description'
       )
     end
 
-    let(:image2) do
+    let(:duplicate) do
       described_class.new(
         src: 'image.png',
         alt: 'Description'
@@ -88,15 +88,15 @@ RSpec.describe Ceradoc::CoreModel::Image do
     end
 
     it 'returns true for identical images' do
-      expect(image1.semantically_equivalent?(image2)).to be true
+      expect(image.semantically_equivalent?(duplicate)).to be true
     end
 
     it 'returns false for images with different src' do
-      expect(image1.semantically_equivalent?(different_src)).to be false
+      expect(image.semantically_equivalent?(different_src)).to be false
     end
 
     it 'returns false for images with different alt' do
-      expect(image1.semantically_equivalent?(different_alt)).to be false
+      expect(image.semantically_equivalent?(different_alt)).to be false
     end
   end
 

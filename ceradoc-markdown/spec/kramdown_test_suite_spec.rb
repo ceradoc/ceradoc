@@ -61,7 +61,7 @@ RSpec.describe 'Kramdown Test Suite' do
     test_name = relative_path.sub(/\.text$/, '').tr('/', '_')
 
     if pending?(relative_path)
-      xit "parses #{test_name}" do
+      xit "parses #{test_name} (known parser limitation)" do
         # Pending test
       end
 

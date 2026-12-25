@@ -45,7 +45,7 @@ RSpec.describe Ceradoc::CoreModel::Term do
   end
 
   describe '#semantically_equivalent?' do
-    let(:term1) do
+    let(:term) do
       described_class.new(
         text: 'API',
         term_type: 'acronym',
@@ -54,7 +54,7 @@ RSpec.describe Ceradoc::CoreModel::Term do
       )
     end
 
-    let(:term2) do
+    let(:duplicate) do
       described_class.new(
         text: 'API',
         term_type: 'acronym',
@@ -91,19 +91,19 @@ RSpec.describe Ceradoc::CoreModel::Term do
     end
 
     it 'returns true for identical terms' do
-      expect(term1.semantically_equivalent?(term2)).to be true
+      expect(term.semantically_equivalent?(duplicate)).to be true
     end
 
     it 'returns false for terms with different text' do
-      expect(term1.semantically_equivalent?(different_text)).to be false
+      expect(term.semantically_equivalent?(different_text)).to be false
     end
 
     it 'returns false for terms with different type' do
-      expect(term1.semantically_equivalent?(different_type)).to be false
+      expect(term.semantically_equivalent?(different_type)).to be false
     end
 
     it 'returns false for terms with different language' do
-      expect(term1.semantically_equivalent?(different_lang)).to be false
+      expect(term.semantically_equivalent?(different_lang)).to be false
     end
   end
 

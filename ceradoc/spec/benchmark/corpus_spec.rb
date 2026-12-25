@@ -99,7 +99,9 @@ RSpec.describe 'Corpus benchmarks', type: :benchmark do
     )
   end
 
-  before(:all) do
+  # Requires are idempotent, so this hook leaves no state behind for the next
+  # example to observe.
+  before do
     skip 'Benchmarks only run with BENCHMARK=true' unless ENV['BENCHMARK'] == 'true'
     require 'ceradoc/asciidoc'
     require 'ceradoc/html'

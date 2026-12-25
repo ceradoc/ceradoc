@@ -3,7 +3,7 @@
 require 'spec_helper'
 require 'ceradoc/html/renderer'
 
-RSpec.describe Ceradoc::Html::Renderer, 'image rendering' do
+RSpec.describe Ceradoc::Html::Renderer, '#render' do
   let(:renderer) { described_class.new }
 
   it 'renders block image as <figure> with <img>' do

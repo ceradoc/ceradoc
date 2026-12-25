@@ -19,11 +19,11 @@ RSpec.describe Ceradoc::Markdown::Serializer::Config do
     end
 
     it 'sets suppress_comments to true' do
-      expect(config.suppress_comments).to eq(true)
+      expect(config.suppress_comments).to be(true)
     end
 
     it 'sets autolinks to true' do
-      expect(config.autolinks).to eq(true)
+      expect(config.autolinks).to be(true)
     end
   end
 

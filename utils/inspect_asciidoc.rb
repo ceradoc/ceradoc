@@ -21,11 +21,11 @@ def print_parsed(str)
   puts Ceradoc::Generator.gen_adoc(doc)
 end
 
-content = <<~END
+content = <<~ADOC
   [a='quoted named']
   ****
   block
   ****
-END
+ADOC
 
 print_parsed(content)

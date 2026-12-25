@@ -142,8 +142,8 @@ RSpec.describe 'Cross-format round-trip (AsciiDoc → Markdown → CoreModel)', 
 end
 
 RSpec.describe 'Cross-format round-trip (Markdown → AsciiDoc → CoreModel)', :aggregate_failures do
-  def md_to_adoc_to_core(md)
-    core1   = Ceradoc::Markdown.parse_to_core(md)
+  def md_to_adoc_to_core(markdown)
+    core1   = Ceradoc::Markdown.parse_to_core(markdown)
     adoc    = Ceradoc::AsciiDoc.serialize(core1)
     core2   = Ceradoc.parse(adoc, format: :asciidoc)
     [core1, core2, adoc]

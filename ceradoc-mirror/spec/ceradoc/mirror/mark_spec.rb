@@ -10,8 +10,7 @@ RSpec.describe Ceradoc::Mirror::Mark do
     end
 
     it 'uses PM_TYPE as default type' do
-      mark = described_class.new
-      expect(mark.type).to eq('mark')
+      expect(described_class.new.type).to eq(described_class::PM_TYPE)
     end
   end
 

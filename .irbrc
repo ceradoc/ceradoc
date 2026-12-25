@@ -19,7 +19,7 @@ def parse_file(file_path = 'ceradoc/spec/fixtures/sample.adoc')
 end
 
 def menu
-  puts <<~EOM
+  puts <<~MENU
     🔨 Welcome to Ceradoc ⨯ \x1b[31;1m#{$PROGRAM_NAME}\x1b[m!
 
       parse(str)        - Given an asciidoc string, return AST and doc model
@@ -29,7 +29,7 @@ def menu
 
       menu              - prints this menu
 
-  EOM
+  MENU
 end
 
 menu

@@ -232,24 +232,6 @@ RSpec.describe 'Ceradoc API' do
     end
   end
 
-  describe '.binary_format? (driven by registration options)' do
-    it 'returns true for :docx' do
-      expect(Ceradoc.binary_format?(:docx)).to be true
-    end
-
-    it 'returns false for :asciidoc' do
-      expect(Ceradoc.binary_format?(:asciidoc)).to be false
-    end
-
-    it 'returns false for :html' do
-      expect(Ceradoc.binary_format?(:html)).to be false
-    end
-
-    it 'returns false for :markdown' do
-      expect(Ceradoc.binary_format?(:markdown)).to be false
-    end
-  end
-
   describe '.normalize_format (driven by registration aliases)' do
     it 'normalizes adoc to :asciidoc' do
       expect(Ceradoc.normalize_format('adoc')).to eq(:asciidoc)

@@ -4,8 +4,9 @@ require 'spec_helper'
 require 'benchmark'
 
 RSpec.describe 'Performance Benchmarks', type: :benchmark do
-  # Skip benchmarks unless explicitly requested
-  before(:all) do
+  # Skip benchmarks unless explicitly requested. Requires are idempotent, so
+  # this hook leaves no state behind for the next example to observe.
+  before do
     skip 'Benchmarks only run with BENCHMARK=true' unless ENV['BENCHMARK'] == 'true'
     require 'ceradoc/html'
     require 'ceradoc/markdown'

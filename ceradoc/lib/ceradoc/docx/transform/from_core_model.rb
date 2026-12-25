@@ -397,30 +397,30 @@ module Ceradoc
           end
         end
 
-        def append_cell_blocks(tc, children)
+        def append_cell_blocks(cell, children)
           Array(children).each do |child|
             case child
             when Ceradoc::CoreModel::ListBlock
-              build_ooxml_list(child).each { |para| tc.paragraphs << para }
+              build_ooxml_list(child).each { |para| cell.paragraphs << para }
             when Ceradoc::CoreModel::Table
-              tc.tables << build_ooxml_table(child)
+              cell.tables << build_ooxml_table(child)
             when Ceradoc::CoreModel::Image
-              tc.paragraphs << build_ooxml_image(child)
+              cell.paragraphs << build_ooxml_image(child)
             when Ceradoc::CoreModel::StructuralElement
-              append_heading_paragraph(tc, child.title) if child.title
-              append_cell_blocks(tc, child.children)
+              append_heading_paragraph(cell, child.title) if child.title
+              append_cell_blocks(cell, child.children)
             when Ceradoc::CoreModel::Block
-              tc.paragraphs << build_ooxml_paragraph(child)
+              cell.paragraphs << build_ooxml_paragraph(child)
             end
           end
         end
 
-        def append_heading_paragraph(tc, title)
+        def append_heading_paragraph(cell, title)
           para = Uniword::Wordprocessingml::Paragraph.new
           run = Uniword::Wordprocessingml::Run.new
           run.text = Uniword::Wordprocessingml::Text.new(content: title.to_s)
           para.runs << run
-          tc.paragraphs << para
+          cell.paragraphs << para
         end
 
         def append_cell_blocks_to_builder(cell_builder, children)
@@ -527,10 +527,10 @@ module Ceradoc
           builder.model.footnotes = part
         end
 
-        def footnote_content_paragraph(fn)
+        def footnote_content_paragraph(footnote)
           para = Uniword::Wordprocessingml::Paragraph.new
           run = Uniword::Wordprocessingml::Run.new
-          run.text = Uniword::Wordprocessingml::Text.new(content: fn.content.to_s)
+          run.text = Uniword::Wordprocessingml::Text.new(content: footnote.content.to_s)
           para.runs << run
           para
         end
@@ -545,10 +545,10 @@ module Ceradoc
         end
 
         # Build OOXML definition list as a two-column table
-        def build_ooxml_definition_list(dl)
+        def build_ooxml_definition_list(definition_list)
           tbl = Uniword::Wordprocessingml::Table.new
 
-          Array(dl.items).each do |item|
+          Array(definition_list.items).each do |item|
             row = Uniword::Wordprocessingml::TableRow.new
 
             term_cell = Uniword::Wordprocessingml::TableCell.new

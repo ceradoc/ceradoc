@@ -26,6 +26,7 @@ module Ceradoc
         attr_reader :model
 
         def initialize(model)
+          super() # Liquid::Drop#initialize takes no arguments
           @model = model
         end
 

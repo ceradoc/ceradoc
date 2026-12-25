@@ -66,7 +66,7 @@ RSpec.describe Ceradoc::CoreModel::FrontmatterBlock::Codec do
 
     it 'preserves Boolean through round-trip' do
       block = described_class.from_yaml("draft: false\n")
-      expect(described_class.to_hash(block)['draft']).to eq(false)
+      expect(described_class.to_hash(block)['draft']).to be(false)
     end
 
     it 'preserves nil through round-trip' do

@@ -4,30 +4,30 @@ require 'spec_helper'
 
 RSpec.describe Ceradoc::Html::RenderOptions do
   describe 'defaults' do
-    subject { described_class.new }
+    subject(:options) { described_class.new }
 
     it 'defaults layout to :static' do
-      expect(subject.layout).to eq(:static)
+      expect(options.layout).to eq(:static)
     end
 
     it 'defaults lang to en' do
-      expect(subject.lang).to eq('en')
+      expect(options.lang).to eq('en')
     end
 
     it 'defaults toc to false' do
-      expect(subject.toc).to eq(false)
+      expect(options.toc).to be(false)
     end
 
     it 'defaults toc_levels to 2' do
-      expect(subject.toc_levels).to eq(2)
+      expect(options.toc_levels).to eq(2)
     end
 
     it 'defaults section_numbers to false' do
-      expect(subject.section_numbers).to eq(false)
+      expect(options.section_numbers).to be(false)
     end
 
     it 'defaults section_number_levels to 3' do
-      expect(subject.section_number_levels).to eq(3)
+      expect(options.section_number_levels).to eq(3)
     end
   end
 
@@ -35,7 +35,7 @@ RSpec.describe Ceradoc::Html::RenderOptions do
     it 'accepts keyword arguments' do
       opts = described_class.new(lang: 'fr', toc: true, toc_levels: 4)
       expect(opts.lang).to eq('fr')
-      expect(opts.toc).to eq(true)
+      expect(opts.toc).to be(true)
       expect(opts.toc_levels).to eq(4)
     end
 
@@ -78,20 +78,20 @@ RSpec.describe Ceradoc::Html::RenderOptions do
 
     it 'carries theme_toggle' do
       opts = described_class.new(theme_toggle: false)
-      expect(opts.theme_toggle).to eq(false)
+      expect(opts.theme_toggle).to be(false)
     end
 
     it 'carries reading_progress' do
       opts = described_class.new(reading_progress: false)
-      expect(opts.reading_progress).to eq(false)
+      expect(opts.reading_progress).to be(false)
     end
 
     it 'defaults theme_toggle to true' do
-      expect(described_class.new.theme_toggle).to eq(true)
+      expect(described_class.new.theme_toggle).to be(true)
     end
 
     it 'defaults reading_progress to true' do
-      expect(described_class.new.reading_progress).to eq(true)
+      expect(described_class.new.reading_progress).to be(true)
     end
   end
 

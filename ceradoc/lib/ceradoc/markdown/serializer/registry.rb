@@ -11,7 +11,9 @@ module Ceradoc
       # targets a specific CoreModel subclass) override generic ones without
       # modifying the registry lookup logic — Open/Closed.
       class Registry
-        class Entry < Struct.new(:serializer, :priority)
+        # A block form of Struct.new keeps Entry's superclass a named class
+        # instead of an anonymous one in `ancestors` and error messages.
+        Entry = Struct.new(:serializer, :priority) do
           include Comparable
 
           def <=>(other)

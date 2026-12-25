@@ -261,7 +261,7 @@ RSpec.describe Ceradoc do
     end
 
     it 'returns the same instance on repeated calls' do
-      expect(described_class.registry).to eq(described_class.registry)
+      expect(described_class.registry).to equal(described_class.registry)
     end
   end
 

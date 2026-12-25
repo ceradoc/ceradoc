@@ -423,9 +423,7 @@ A body.
   # ── Missing-file handling ──
 
   describe 'missing_include policy' do
-    before do
-      @core = parse_adoc("Before.\n\ninclude::missing.adoc[]\n\nAfter.\n")
-    end
+    let(:core_with_missing_include) { parse_adoc("Before.\n\ninclude::missing.adoc[]\n\nAfter.\n") }
 
     describe 'line-ending normalization (Windows parity)' do
       it 'parses CRLF line endings in resolved includes' do
@@ -463,14 +461,14 @@ A body.
 
     it 'raises by default' do
       expect do
-        Ceradoc.resolve_includes(@core, base_dir: Dir.tmpdir)
+        Ceradoc.resolve_includes(core_with_missing_include, base_dir: Dir.tmpdir)
       end.to raise_error(Ceradoc::IncludeNotFoundError)
     end
 
     it 'warns and skips when :warn' do
       flat = nil
       expect do
-        flat = Ceradoc.resolve_includes(@core, base_dir: Dir.tmpdir, missing_include: :warn)
+        flat = Ceradoc.resolve_includes(core_with_missing_include, base_dir: Dir.tmpdir, missing_include: :warn)
       end.to output(/Include target not found/).to_stderr
       expect(body_text(flat)).to eq('Before.After.')
     end
@@ -478,13 +476,13 @@ A body.
     it 'is silent when :silent' do
       flat = nil
       expect do
-        flat = Ceradoc.resolve_includes(@core, base_dir: Dir.tmpdir, missing_include: :silent)
+        flat = Ceradoc.resolve_includes(core_with_missing_include, base_dir: Dir.tmpdir, missing_include: :silent)
       end.not_to output.to_stderr
       expect(body_text(flat)).to eq('Before.After.')
     end
 
     it 'leaves the directive in place when :passthrough' do
-      flat = Ceradoc.resolve_includes(@core, base_dir: Dir.tmpdir, missing_include: :passthrough)
+      flat = Ceradoc.resolve_includes(core_with_missing_include, base_dir: Dir.tmpdir, missing_include: :passthrough)
       expect(all_types(flat)).to include('include')
     end
   end
