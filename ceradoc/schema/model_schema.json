@@ -6430,6 +6430,14 @@
             "model_wire": null,
             "collection": false,
             "render_nil": false
+          },
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
           }
         ],
         "TermElement": [

@@ -139,7 +139,42 @@ module Ceradoc
         # ---- blocks ----
 
         def convert_all(nodes)
-          nodes.flat_map { |node| convert_node(node) }
+          Array(nodes).flat_map do |node|
+            convert_node(node).map { |converted| attach_declarations(converted, node) }
+          end
+        end
+
+        # A block's declaration list and a typed block's field lines travel
+        # as typed element attributes of the converted node, whatever its
+        # CoreModel class — the canonical model records the meaning and not
+        # the spelling. A section's declarations are already carried by its
+        # attribute block, and a term's by its own field mapping.
+        def attach_declarations(converted, node)
+          return converted unless converted.is_a?(CoreModel::Base)
+          return converted if node.is_a?(Model::Section)
+
+          declarations = declaration_attributes(node)
+          fields = node.is_a?(Model::Term) ? [] : field_attributes(node)
+          return converted if declarations.empty? && fields.empty?
+
+          converted.element_attributes = Array(converted.element_attributes) + declarations + fields
+          converted
+        end
+
+        def declaration_attributes(node)
+          return [] unless node.attribute_exist?(:declarations)
+
+          Array(node.declarations).map do |declaration|
+            CoreModel::ElementAttribute.new(name: declaration.key, value: declaration.value)
+          end
+        end
+
+        def field_attributes(node)
+          return [] unless node.attribute_exist?(:fields)
+
+          Array(node.fields).map do |field|
+            CoreModel::ElementAttribute.new(name: field.name, value: field.value)
+          end
         end
 
         def convert_node(node)
@@ -207,10 +242,14 @@ module Ceradoc
             level: node.level.to_i.zero? ? 1 : node.level,
             title: node.title,
             id: anchor_of(node),
-            element_attributes: semantic_attributes(node),
+            element_attributes: semantic_attributes(node) + declaration_attributes(node),
             children: convert_all(Array(node.blocks))
           )
           Array(node.block_attributes).each do |text|
+            # A declaration list is carried as typed element attributes
+            # above, not split at `=` like an AsciiDoc styling attribute.
+            next if DeclarationList.declaration?(text)
+
             apply_block_attribute(section, text)
           end
           section
@@ -255,7 +294,10 @@ module Ceradoc
             term_type: 'term',
             definition: node.definition,
             source: node.source,
-            lang: node.language
+            lang: node.language,
+            # A term's body — its free-text definition, notes and examples —
+            # travels as typed child nodes, not as a raw string.
+            children: convert_all(Array(node.body))
           ).tap do |term|
             term.element_attributes = Array(node.fields).map do |field|
               CoreModel::ElementAttribute.new(name: field.name, value: field.value)
@@ -369,10 +411,13 @@ module Ceradoc
 
         # `--` + `[source,ruby]` is a listing, `++++` + `[stem]` is a stem
         # block, `_____` + `[quote,…]` is a quote. The preceding block
-        # attribute line decides, exactly as in AsciiDoc.
+        # attribute line decides, exactly as in AsciiDoc. Any other
+        # delimited block — a typed block's `~~~~` body, an unattributed
+        # `----`/`====` — keeps its content and its raw delimiter, so the
+        # way back can rebuild the same fence instead of dropping it.
         def convert_delimited(node)
-          style = Array(node.block_attributes).first.to_s.split(',').first
-          children = Array(node.blocks).flat_map { |child| convert_node(child) }
+          style = style_attributes(node).first.to_s
+          children = convert_all(Array(node.blocks))
           block =
             case style
             when 'source', 'listing', 'literal'
@@ -384,7 +429,16 @@ module Ceradoc
             end
           block.id = anchor_of(node)
           block.title = node.title
+          block.delimiter_type = node.delimiter
           [block]
+        end
+
+        # The AsciiDoc-inherited styling attributes of a block's declaration
+        # list, in source order. A declaration entry (`type:`, `lang:`) is
+        # not a style, so a typed block keeps its role even when the two
+        # share a line.
+        def style_attributes(node)
+          Array(node.block_attributes).flat_map { |text| DeclarationList.attributes(text) }
         end
 
         def content_block(node, children)
@@ -396,7 +450,7 @@ module Ceradoc
         end
 
         def language_of(node)
-          Array(node.block_attributes).first.to_s.split(',')[1]&.strip
+          style_attributes(node)[1]&.strip
         end
 
         # ---- inline ----

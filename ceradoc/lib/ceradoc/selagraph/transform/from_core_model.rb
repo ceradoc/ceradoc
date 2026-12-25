@@ -142,7 +142,53 @@ module Ceradoc
         # ---- blocks ----
 
         def convert_all(nodes)
-          Array(nodes).flat_map { |node| convert_node(node) }
+          Array(nodes).flat_map do |node|
+            convert_node(node).map { |rebuilt| attach_core_declarations(rebuilt, node) }
+          end
+        end
+
+        # The declaration list and the field lines ToCoreModel attached as
+        # element attributes come back off the typed attributes: the keys
+        # the specification names are declarations, every other key is a
+        # filled slot of a typed block. A section's declarations live in
+        # its attribute block, a term's in its own field mapping, and a
+        # pass block re-reads its own spelling.
+        def attach_core_declarations(rebuilt, node)
+          return rebuilt unless rebuilt.is_a?(Model::Base)
+          return rebuilt if node.is_a?(CoreModel::SectionElement) ||
+                            node.is_a?(CoreModel::DocumentElement) ||
+                            node.is_a?(CoreModel::Term) || node.is_a?(CoreModel::PassBlock)
+
+          declarations, fields = declarations_and_fields(node)
+          rebuilt.declarations = declarations unless declarations.empty?
+          rebuilt.fields = fields if rebuilt.is_a?(Model::DelimitedBlock) && fields.any?
+          rebuilt
+        end
+
+        def declarations_and_fields(node)
+          declarations = []
+          fields = []
+          Array(node.element_attributes).each do |attribute|
+            if DeclarationList.declaration_key?(attribute.name)
+              declarations << Model::Attribute.new(key: attribute.name, value: attribute.value)
+            else
+              fields << Model::NamedValue.new(name: attribute.name, value: attribute.value)
+            end
+          end
+          [declarations, fields]
+        end
+
+        # Rebuild a delimited block from its CoreModel node, keeping the raw
+        # delimiter ToCoreModel carried, so a typed block's `~~~~` body and
+        # a `====` localization variant come back with their own fence
+        # instead of the generic one.
+        def delimited_block(node, delimiter, block_attributes: [], lines: nil, blocks: [])
+          Model::DelimitedBlock.new(
+            delimiter: node.delimiter_type || delimiter,
+            block_attributes: block_attributes,
+            lines: lines,
+            blocks: blocks
+          )
         end
 
         def convert_node(node)
@@ -162,18 +208,20 @@ module Ceradoc
           when CoreModel::Bibliography then [convert_bibliography(node)]
           when CoreModel::DefinitionList then Array(node.items).map { |item| convert_definition(item) }
           when CoreModel::SourceBlock
-            [Model::DelimitedBlock.new(delimiter: '--',
-                                       block_attributes: ["source,#{node.language}".delete_suffix(',')],
-                                       lines: node.content.to_s.split("\n"))]
+            [delimited_block(node, '--',
+                             block_attributes: ["source,#{node.language}".delete_suffix(',')],
+                             lines: node.content.to_s.split("\n"))]
           when CoreModel::StemBlock
-            [Model::DelimitedBlock.new(delimiter: '++++', block_attributes: ['stem'],
-                                       lines: node.content.to_s.split("\n"))]
+            [delimited_block(node, '++++', block_attributes: ['stem'],
+                                           lines: node.content.to_s.split("\n"))]
           when CoreModel::QuoteBlock
-            [Model::DelimitedBlock.new(delimiter: '_____', block_attributes: ['quote'],
-                                       lines: node.content.to_s.split("\n"))]
-          when CoreModel::LiteralBlock, CoreModel::ListingBlock, CoreModel::OpenBlock,
+            [delimited_block(node, '_____', block_attributes: ['quote'],
+                                            lines: node.content.to_s.split("\n"))]
+          when CoreModel::LiteralBlock
+            [delimited_block(node, '----', lines: node.content.to_s.split("\n"))]
+          when CoreModel::ListingBlock, CoreModel::OpenBlock,
                CoreModel::ExampleBlock, CoreModel::SidebarBlock, CoreModel::VerseBlock
-            [Model::DelimitedBlock.new(delimiter: '~~~~', blocks: convert_all(Array(node.children)))]
+            [delimited_block(node, '~~~~', blocks: convert_all(Array(node.children)))]
           when CoreModel::PassBlock then reparsed(node.content)
           when CoreModel::StructuralElement then convert_all(Array(node.children))
           when CoreModel::Block then convert_all(Array(node.children))
@@ -228,7 +276,8 @@ module Ceradoc
             example: field_value(fields, 'example'),
             language: node.lang,
             source: node.source,
-            fields: fields
+            fields: fields,
+            body: convert_all(Array(node.children))
           )
         end
 

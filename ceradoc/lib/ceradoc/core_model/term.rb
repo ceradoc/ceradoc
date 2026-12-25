@@ -47,6 +47,17 @@ module Ceradoc
       #   @return [String, nil] source reference for the term
       attribute :source, :string
 
+      # @!attribute children
+      #   @return [Array] the term's body: its free-text definition, notes
+      #     and examples, as typed block nodes. A format whose term carries
+      #     a body (Selagraph's `~~~` term form) fills it; the common
+      #     leaf term leaves it empty.
+      #     Heterogeneous block mix — see structural_element.rb for the
+      #     polymorphic_class marker contract (issue #384).
+      attribute :children, Base, collection: true, polymorphic_class: true
+
+      include HasChildren
+
       private
 
       def comparable_attributes

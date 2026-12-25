@@ -23,6 +23,8 @@ module Ceradoc
     autoload :Parser, "#{__dir__}/selagraph/parser"
     autoload :Serializer, "#{__dir__}/selagraph/serializer"
     autoload :Transform, "#{__dir__}/selagraph/transform"
+    # The declaration-list spelling, shared by the parser and serializer.
+    autoload :DeclarationList, "#{__dir__}/selagraph/declaration_list"
 
     # Interpretive evaluation: modes, authored modules, contexts,
     # expressions, introspection, rules and assertions.

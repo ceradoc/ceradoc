@@ -202,6 +202,22 @@ grammar CeradocSelagraph version "0.1.0" {
   # `[%inline-header]`, `[appendix,obligation=normative]`, `[cols="…"]`,
   # `[source,ruby]`, `[stem]`, `[bibliography]`, `[loweralpha]`.
   block_attribute = ("[" !(("[" / "#")) ((1*(!("]" / "\n" / "\r") any_char)) as text) "]" spaces line_ending) as block_attribute
+  # A block attribute line that carries a Selagraph declaration is a
+  # declaration list: one or more `key: value` declarations,
+  # comma-separated, possibly sharing the line with the AsciiDoc-inherited
+  # attributes (`[type: iso-standard.table, cols="<,^", options="header"]`).
+  # The line is captured verbatim — the tree builder reads the declarations
+  # out of it — but the grammar recognizes the shape, because the
+  # declaration list is what tells a typed block's fence from a bare
+  # heading: a tilde run alone on a line that follows a declaration list
+  # opens a typed block and is not a heading.
+  declaration_name = (name_segment *(1*("." name_segment)))
+  declaration_list = ("[" !(("[" / "#")) &(spaces declaration_name spaces ":" !(":")) ((1*(!("]" / "\n" / "\r") any_char)) as text) "]" spaces line_ending) as declaration_list
+  # A typed block: the declaration list that types it and the bare tilde
+  # run that opens it are one rule, so the bare-heading rule never sees a
+  # tilde run that follows a declaration list and reads a typed block that
+  # begins with its field lines as a heading.
+  typed_block = ((declaration_list) (tilde_block)) as typed_block
   # `.Title` — no space after the dot (that is the ordered-list marker).
   block_title = ("." !(" ") !(".") (line_text as text) line_ending) as block_title
 
@@ -228,9 +244,14 @@ grammar CeradocSelagraph version "0.1.0" {
   # A bare tilde run on its own line — `~~~~` — delimits a block whose
   # body is markup, so the body is parsed as blocks (rice.sel:677-687 and
   # 727-733 wrap titled images and a `[source,ruby]` listing).
-  state tilde_fence: string
-  tilde_block = ((set tilde_fence = (tilde_run)) as delimiter line_ending (*(tilde_block_line) as content) (state tilde_fence) spaces line_ending) as tilde_block
-  tilde_block_line = (!(((state tilde_fence) spaces line_ending)) ((block) as block))
+  #
+  # The fence is a stack slot, not a scalar: a typed block may carry a
+  # component, whose fence is one run longer than its own, and the inner
+  # block's fence must not replace the enclosing one's. `peek` is the
+  # closing-fence test the body's blocks read, `pop` the close itself.
+  state tilde_fence: stack
+  tilde_block = ((push tilde_fence = (tilde_run)) as delimiter line_ending (*(tilde_block_line) as content) (pop tilde_fence) spaces line_ending) as tilde_block
+  tilde_block_line = (!(((peek tilde_fence) spaces line_ending)) ((block) as block))
 
   # ---- tables (AsciiDoc PSV; state-driven delimiter) ----
   state tdc: string
@@ -262,7 +283,7 @@ grammar CeradocSelagraph version "0.1.0" {
   list_marker_2 = (olist_marker_2 / ulist_marker_2)
   list_marker_3 = (olist_marker_3 / ulist_marker_3)
 
-  list_interrupt = (blank_line / heading / tilde_block / delimited_block / table_start / block_title / block_attribute / anchor_line / comment_line / admonition_line / attribute_line / block_image / mode_directive / module_declaration / rule_declaration / assert_statement)
+  list_interrupt = (blank_line / ((peek tilde_fence) spaces line_ending) / heading / tilde_block / typed_block / delimited_block / table_start / block_title / block_attribute / anchor_line / comment_line / admonition_line / attribute_line / block_image / mode_directive / module_declaration / rule_declaration / assert_statement)
   list_text_line = (!(list_interrupt) !(list_marker_1) !("\n" / "\r") (line_text as text) line_ending)
   list_item_1 = (((list_marker_1 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
   list_item_2 = (((list_marker_2 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
@@ -286,12 +307,12 @@ grammar CeradocSelagraph version "0.1.0" {
   definition_line = (((1*(!("::" / "\n" / "\r") any_char)) as term) "::" spaces [(line_text) as definition] line_ending) as definition
 
   # ---- paragraphs ----
-  paragraph_interrupt = (blank_line / shebang / preamble_directive / mode_directive / module_declaration / rule_declaration / assert_statement / document_title / module_import / brace_block / review_annotation / term_constructor / method_call / assignment / heading / bare_heading / tilde_block / delimited_block / table_start / anchor_line / block_title / block_attribute / block_image / comment_line / comment_block / admonition_line / document_attribute / attribute_line / bibliography_entry / definition_line / (list_marker_1 " ") / (list_marker_2 " ") / (list_marker_3 " "))
+  paragraph_interrupt = (blank_line / ((peek tilde_fence) spaces line_ending) / shebang / preamble_directive / mode_directive / module_declaration / rule_declaration / assert_statement / document_title / module_import / brace_block / review_annotation / term_constructor / method_call / assignment / heading / bare_heading / tilde_block / typed_block / delimited_block / table_start / anchor_line / block_title / block_attribute / block_image / comment_line / comment_block / admonition_line / document_attribute / attribute_line / bibliography_entry / definition_line / (list_marker_1 " ") / (list_marker_2 " ") / (list_marker_3 " "))
   paragraph_line = (!(paragraph_interrupt) (line_text as text) line_ending)
   paragraph = ((1*paragraph_line) as lines) as paragraph
 
   # ---- the document ----
-  block = (blank_line / comment_block / comment_line / shebang / preamble_directive / mode_directive / module_declaration / rule_declaration / assert_statement / document_title / module_import / brace_block / review_annotation / term_constructor / method_call / assignment / admonition_line / document_attribute / anchor_line / block_title / block_attribute / block_image / definition_line / attribute_line / bibliography / heading / bare_heading / tilde_block / delimited_block / table / list / paragraph)
+  block = (blank_line / comment_block / comment_line / shebang / preamble_directive / mode_directive / module_declaration / rule_declaration / assert_statement / document_title / module_import / brace_block / review_annotation / term_constructor / method_call / assignment / admonition_line / document_attribute / anchor_line / block_title / typed_block / block_attribute / block_image / definition_line / attribute_line / bibliography / heading / bare_heading / tilde_block / delimited_block / table / list / paragraph)
 
   document = ([(shebang)] *(block) as blocks) as document
   entry document: document
@@ -357,5 +378,9 @@ grammar CeradocSelagraph version "0.1.0" {
     accept "rule toc {\n  for s in sections { entry(s.title, s.id) }\n}\n"
     accept "rule expand depth: 2 {\n  for s in sections { section(s.title) }\n}\n"
     accept "assert count(sections) > 0\n"
+    accept "[type: iso-standard.requirement]\n~~~~\nobligation: normative\nsubject: milled rice\n\nThe mass fraction shall not be greater than 15 %.\n~~~~\n"
+    accept "[type: iso-standard.requirement]\n~~~~\nobligation: normative\n\n[type: iso-standard.requirement.specification]\n~~~~~\nThe mass fraction shall not be greater than 15 %.\n~~~~~\n~~~~\n"
+    accept "[lang: fr, type: iso-standard.note]\n====\nLa fraction massique ne doit pas dépasser 15 %.\n====\n"
+    accept "~~~~\n\nThe mass fraction shall not be greater than 15 %.\n~~~~\n"
   }
 }

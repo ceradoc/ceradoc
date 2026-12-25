@@ -100,9 +100,25 @@ module Ceradoc
       def attach_header(node, body)
         out = +''
         Array(node.anchors).each { |anchor| out << "[[#{anchor}]]\n" }
+        declaration_line(node).each { |line| out << "[#{line}]\n" }
         Array(node.block_attributes).each { |text| out << "[#{text}]\n" }
         out << ".#{node.title}\n" if node.title && !node.is_a?(Model::Section)
         out << body
+        out
+      end
+
+      # The declaration list of a node rebuilt from CoreModel, which has
+      # the declarations as data and no verbatim block attribute line. A
+      # parsed node keeps its line in `block_attributes`, so the
+      # declarations are not written twice.
+      def declaration_line(node)
+        return [] unless node.attribute_exist?(:declarations)
+
+        declarations = Array(node.declarations)
+        return [] if declarations.empty?
+        return [] if Array(node.block_attributes).any? { |text| DeclarationList.declaration?(text) }
+
+        [DeclarationList.render(declarations)]
       end
 
       def serialize_section(section)
@@ -234,10 +250,37 @@ module Ceradoc
         "#{definition.term}:: #{definition.definition}\n"
       end
 
+      # A delimited block is written with its fence on both sides, whether
+      # its body is line-verbatim (`----`, `====`) or markup (`~~~~`). A
+      # typed block's field lines come first, at the head of the body,
+      # exactly as they were authored.
       def serialize_delimited(block)
-        return serialize_children(Array(block.blocks)) if Array(block.blocks).any?
+        out = "#{block.delimiter}\n"
+        fields = Array(block.fields)
+        fields.each { |field| out << serialize_field(field) }
+        content = Array(block.blocks).any? || !block.text.to_s.empty?
+        out << "\n" if fields.any? && content
+        if Array(block.blocks).any?
+          out << serialize_children(block.blocks)
+        elsif block.text.to_s.empty?
+          # An empty verbatim block keeps the blank line the corpus writes
+          # between its fences; a block whose body is only field lines does
+          # not add one.
+          out << "\n" unless fields.any?
+        else
+          out << "#{block.text}\n"
+        end
+        out << "#{block.delimiter}\n"
+        out
+      end
 
-        "#{block.delimiter}\n#{block.text}\n#{block.delimiter}\n"
+      def serialize_field(field)
+        value = field.value
+        if value.nil? || value.to_s.empty?
+          "#{field.name}:\n"
+        else
+          "#{field.name}: #{value}\n"
+        end
       end
 
       def serialize_brace_block(block, name)
