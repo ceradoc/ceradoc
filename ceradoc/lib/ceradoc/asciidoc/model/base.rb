@@ -126,14 +126,12 @@ module Ceradoc
           end
         end
 
-        # Does a shallow attribute dump of the object,
-        # for use when instantiating a new object (e.g. of a subclass) from an
-        # existing one.
-        def to_h
-          self.class.attributes.keys.each_with_object({}) do |attribute, acc|
-            acc[attribute] = public_send(attribute)
-          end
-        end
+        # Wire shape: every Base subclass carries a generated `key_value`
+        # mapping (DataSerialization) declared from its `attribute` list,
+        # so the attribute dump is `to_hash`, provided by lutaml-model from
+        # that mapping. No model defines its own `to_h`/`to_hash`/`from_h`
+        # (#610) — a hand-rolled dump bypasses the declared wire names and
+        # drifts silently when an attribute is renamed.
 
         # Serialize this model element to AsciiDoc
         #
