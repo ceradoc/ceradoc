@@ -107,7 +107,9 @@ module Ceradoc
 
       # Visit a term (definition list term)
       def visit_term(term)
-        # Term is typically a leaf node
+        # A term may carry a body — its free-text definition, notes and
+        # examples — as typed children.
+        visit_children(term.children)
       end
 
       # Visit an annotation block (admonition)

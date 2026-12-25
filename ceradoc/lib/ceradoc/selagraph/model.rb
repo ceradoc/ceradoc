@@ -149,6 +149,50 @@ module Ceradoc
       autoload :Subscript, "#{__dir__}/model/inline"
       autoload :Link, "#{__dir__}/model/inline"
 
+      # ---- declaration lists and typed-block fields ----
+      # Reopened after the model autoloads, for the same load-order reason
+      # CoreModel reopens Base in base_attributes.rb: Attribute and
+      # NamedValue are model classes and Base's own definition above runs
+      # before their autoload entries exist.
+      class Base
+        # The `key: value` declarations of a block's declaration list
+        # (`[type: …, lang: …]`), carried as typed data beside the verbatim
+        # block attribute line.
+        attribute :declarations, Attribute, collection: true
+        # The field lines at the head of a typed block, one per filled slot.
+        attribute :fields, NamedValue, collection: true
+
+        # The value of the declaration +name+, or nil when the node
+        # declares none.
+        def declaration(name)
+          return nil unless attribute_exist?(:declarations)
+
+          found = Array(declarations).find { |entry| entry.key == name }
+          found&.value
+        end
+
+        # The declared semantic type — `type:` in a declaration list — or
+        # nil for an untyped node.
+        def semantic_type
+          declaration('type')
+        end
+
+        # The `lang:` declaration of a localization variant.
+        def lang
+          declaration('lang')
+        end
+
+        # The `script:` declaration of a localization variant.
+        def script
+          declaration('script')
+        end
+
+        # The `tag:` declaration aligning a variant with its construct.
+        def tag
+          declaration('tag')
+        end
+      end
+
       # Data-serialization walker (load-time side effect, #384/#1292
       # lane): generated key_value mappings with the `model` discriminator
       # and the polymorphic class maps, plus the frozen TYPE_TO_CLASS

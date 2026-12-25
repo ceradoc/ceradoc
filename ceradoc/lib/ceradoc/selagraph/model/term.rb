@@ -7,6 +7,10 @@ module Ceradoc
       # (`iso-standard.term(term = paddy, alt = […], definition = …)`) or as
       # a `~~~` heading with `def:`/`alt:`/`domain:`/`source:`/`r:` field
       # lines inside a section typed `*.terms_and_defs`.
+      #
+      # +fields+ (inherited from {Base}) is every field line of the term in
+      # source order; +body+ is the term's content — its free-text
+      # definition, notes and examples.
       class Term < Base
         attribute :module_name, :string
         attribute :anchor, :string
@@ -18,7 +22,6 @@ module Ceradoc
         attribute :example, :string
         attribute :language, :string
         attribute :source, :string
-        attribute :fields, NamedValue, collection: true
         attribute :body, Base, collection: true, polymorphic_class: true
       end
     end

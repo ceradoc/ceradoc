@@ -47,6 +47,7 @@ module Ceradoc
           when :block_title then @pending[:title] = text(body)
           when :heading, :document_title then open_section(body, kind == :document_title)
           when :attribute then add_attribute(body)
+          when :typed_block then add_typed_block(body)
           else
             @attribute_target = nil
             add_block(build_block(kind, body))
@@ -68,11 +69,23 @@ module Ceradoc
           section
         end
 
-        def attach_header(section)
-          section.anchors = @pending[:anchors].dup
-          section.block_attributes = @pending[:block_attributes].dup
-          section.title ||= @pending[:title]
+        def attach_header(node)
+          node.anchors = @pending[:anchors].dup
+          node.block_attributes = @pending[:block_attributes].dup
+          node.title ||= @pending[:title]
+          # The key/value atom classes (Attribute, NamedValue) are the
+          # declaration entries themselves and carry no declarations.
+          node.declarations = declarations_of(node.block_attributes) if node.attribute_exist?(:declarations)
           @pending = { anchors: [], block_attributes: [], title: nil }
+        end
+
+        # The declarations of the block attribute lines that precede a
+        # block, read off the verbatim lines so the model carries both the
+        # spelling and the data. An AsciiDoc-inherited attribute line
+        # contributes none.
+        def declarations_of(texts)
+          Array(texts).flat_map { |text| DeclarationList.declarations(text) }
+                      .map { |key, value| Model::Attribute.new(key: key, value: value) }
         end
 
         # ---- attribute lines ----
@@ -441,7 +454,39 @@ module Ceradoc
           return unless node
 
           attach_header(node) unless node.is_a?(Model::Section)
+          promote_fields(node)
           @stack.last[1].append(node)
+        end
+
+        # A typed block: the declaration list that types it is the block
+        # attribute line of the fence that follows, so it is queued exactly
+        # like any other block header and the fence is built as a
+        # `~~~~`-delimited block whose body is markup.
+        def add_typed_block(body)
+          declaration = body[:declaration_list]
+          @pending[:block_attributes] << text(declaration) if declaration
+          @attribute_target = nil
+          add_block(build_block(:tilde_block, body[:tilde_block]))
+        end
+
+        # The field lines at the head of a typed block fill its type's
+        # slots, exactly as a term's field lines fill the term's, so they
+        # are the block's fields and not content. A block with no `type:`
+        # declaration is untyped and keeps the lines as content.
+        def promote_fields(node)
+          return unless node.is_a?(Model::DelimitedBlock)
+          return if node.semantic_type.nil?
+
+          blocks = Array(node.blocks).dup
+          fields = []
+          while blocks.first.is_a?(Model::Attribute)
+            attribute = blocks.shift
+            fields << Model::NamedValue.new(name: attribute.key, value: attribute.value)
+          end
+          return if fields.empty?
+
+          node.fields = fields
+          node.blocks = blocks
         end
 
         # A `~~~` child of a terms section is a term. The parent's *declared*
