@@ -99,6 +99,12 @@ module Ceradoc
           [Model::Paragraph.new(inlines: [Model::Text.new(content: node.content.to_s)])]
         end
 
+        # A PassBlock is passthrough source: its content reaches the
+        # serializer verbatim as a raw block, never reread as prose (#633).
+        def convert_pass_block(node, **_context)
+          [Model::RawBlock.new(content: node.content.to_s)]
+        end
+
         def convert_image(node, **_context)
           [Model::Image.new(src: node.src, alt: node.alt,
                             caption: caption_from(node.caption), label: node.id)]
@@ -261,7 +267,8 @@ module Ceradoc
         # table names them, so they stay public to the dispatcher.
         public :convert_document, :convert_section, :convert_paragraph,
                :convert_list, :convert_quote_block, :convert_source_block,
-               :convert_stem_block, :convert_block, :convert_image, :convert_table,
+               :convert_stem_block, :convert_block, :convert_pass_block,
+               :convert_image, :convert_table,
                :convert_structural_element, :convert_text_content,
                :convert_bold, :convert_italic, :convert_monospace,
                :convert_underline, :convert_strikethrough, :convert_cross_reference,

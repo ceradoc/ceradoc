@@ -111,9 +111,12 @@ module Ceradoc
           convert_blocks(block.blocks)
         end
 
+        # The parser's RawEnvironment content is the exact source span
+        # between the opening tag and `\end{…}`, so the delimiters are
+        # restored without adding whitespace the author did not write.
         def convert_raw_environment(block, **_context)
           Ceradoc::CoreModel::PassBlock.new(
-            content: "\\begin{#{block.name}}\n#{block.content}\n\\end{#{block.name}}"
+            content: "\\begin{#{block.name}}#{block.content}\\end{#{block.name}}"
           )
         end
 

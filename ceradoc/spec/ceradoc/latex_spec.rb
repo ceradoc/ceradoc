@@ -629,6 +629,61 @@ RSpec.describe Ceradoc::Latex do
     expect(compiled['source_hash']).to eq(committed['source_hash'])
   end
 
+  describe 'a passthrough block' do
+    let(:raw) { "\\begin{mystery}\n\\alpha + \\beta\n\\end{mystery}" }
+    let(:core) do
+      Ceradoc::CoreModel::DocumentElement.new(
+        title: 'Passthrough',
+        children: [Ceradoc::CoreModel::PassBlock.new(content: raw)]
+      )
+    end
+
+    it 'dispatches PassBlock through its own correspondence hook' do
+      expect(Ceradoc::Latex::Transform::Correspondence.from_core(Ceradoc::CoreModel::PassBlock))
+        .to eq(:convert_pass_block)
+      expect(Ceradoc::Latex::Transform::Correspondence.from_core(Ceradoc::CoreModel::Block))
+        .to eq(:convert_block)
+    end
+
+    it 'lifts a PassBlock to a RawBlock instead of a paragraph' do
+      model = Ceradoc::Latex::Transform::FromCoreModel.transform(core)
+
+      expect(model.blocks.length).to eq(1)
+      expect(model.blocks.first).to be_a(Ceradoc::Latex::Model::RawBlock)
+      expect(model.blocks.first.content).to eq(raw)
+    end
+
+    it 'lifts RawBlock and RawEnvironment back to the identical PassBlock content' do
+      raw_block = Ceradoc::Latex::Model::RawBlock.new(content: raw)
+      from_raw = Ceradoc::Latex::Transform::ToCoreModel.transform(
+        Ceradoc::Latex::Model::Document.new(blocks: [raw_block])
+      )
+      expect(from_raw.children.first).to be_a(Ceradoc::CoreModel::PassBlock)
+      expect(from_raw.children.first.content).to eq(raw)
+
+      environment = Ceradoc::Latex::Model::RawEnvironment.new(name: 'mystery',
+                                                              content: "\n\\alpha + \\beta\n")
+      from_environment = Ceradoc::Latex::Transform::ToCoreModel.transform(
+        Ceradoc::Latex::Model::Document.new(blocks: [environment])
+      )
+      expect(from_environment.children.first).to be_a(Ceradoc::CoreModel::PassBlock)
+      expect(from_environment.children.first.content).to eq(raw)
+    end
+
+    it 'round-trips a passthrough block byte-for-byte through LaTeX source' do
+      latex = described_class.serialize(core)
+      expect(latex).to include(raw)
+
+      reparsed = described_class.parse(latex)
+      expect(reparsed.blocks.grep(Ceradoc::Latex::Model::RawEnvironment).length).to eq(1)
+
+      back = described_class.to_core(reparsed)
+      pass = back.children.find { |node| node.is_a?(Ceradoc::CoreModel::PassBlock) }
+      expect(pass).not_to be_nil
+      expect(pass.content).to eq(raw)
+    end
+  end
+
   describe Ceradoc::Latex::Transform::Correspondence do
     it 'loads LaTeX correspondence hooks for both dispatch directions' do
       expect(described_class.to_core(Ceradoc::Latex::Model::Paragraph)).to eq(:convert_paragraph)
