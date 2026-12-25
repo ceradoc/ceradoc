@@ -1,0 +1,81 @@
+# Correspondence table (SSOT stage 3, ceradoc#387): the Selagraph dispatch
+# skeleton. Keys are class short names under Ceradoc::CoreModel (the
+# from_core_model direction) or under Ceradoc::Selagraph::Model (the
+# to_core_model direction); `hook` names the transformer method that owns the
+# semantics for the pair. Lookup walks the class ancestors, so a subclass
+# entry wins over its parent's — the same precedence the hand-coded case/when
+# encoded with its arm order (StructuralElement before Block, AnnotationBlock
+# before Block).
+version: '1.0'
+
+from_core_model:
+  DocumentElement:
+    hook: frame_and_children
+  SectionElement:
+    hook: convert_section
+  ParagraphBlock:
+    hook: convert_paragraph
+  Term:
+    hook: convert_term
+  AnnotationBlock:
+    hook: convert_annotation
+  CommentLine:
+    hook: convert_comment_line
+  CommentBlock:
+    hook: convert_comment_block
+  Image:
+    hook: convert_image
+  Table:
+    hook: convert_table
+  ListBlock:
+    hook: convert_list
+  Bibliography:
+    hook: convert_bibliography
+  DefinitionList:
+    hook: convert_definition_list
+  SourceBlock:
+    hook: convert_source_block
+  StemBlock:
+    hook: convert_stem_block
+  QuoteBlock:
+    hook: convert_quote_block
+  Include:
+    hook: convert_include
+  PassBlock:
+    hook: reparsed
+  StructuralElement:
+    hook: convert_structural_element
+  Block:
+    hook: convert_block_children
+
+to_core_model:
+  Document:
+    hook: transform
+  Section:
+    hook: convert_section
+  Paragraph:
+    hook: convert_paragraph
+  Term:
+    hook: convert_term
+  ReviewAnnotation:
+    hook: convert_review
+  Admonition:
+    hook: convert_admonition
+  CommentLine:
+    hook: convert_comment_line
+  CommentBlock:
+    hook: convert_comment_block
+  Image:
+    hook: convert_image
+  Table:
+    hook: convert_table
+  List:
+    hook: convert_list
+  Bibliography:
+    hook: convert_bibliography
+  Definition:
+    hook: convert_definition
+  DelimitedBlock:
+    hook: convert_delimited
+  Insertion:
+    hook: convert_insertion
