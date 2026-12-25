@@ -370,6 +370,11 @@ have per-format parse, transform and round-trip suites instead.
 |3.3 |✓ Full |Primary target
 |3.4 |✓ Full |
 |4.0 |✓ Full |Ractor conformance lane
-|4.1 |✓ Full |CI lane
+|4.1 |✓ Full |CI lane; the release smoke loads the shipped 4.1 native binary. Windows 4.1 is excluded until a Windows 4.1 build exists in ruby/setup-ruby
 |3.2 and older |✗ |Not supported
 |===
+
+Platform gems ship one prebuilt native extension per Ruby ABI —
+`lib/ceradoc/3.3`, `3.4`, `4.0` and `4.1` — so each supported Ruby loads the
+binary built for it. The source gem compiles the extension on install, and
+either lane falls back to the pure-Ruby engine when no native backend loads.

@@ -226,8 +226,13 @@ jobs:
         with:
           supported-ruby-platforms: |
             exclude: [x64-mingw32]
+          # Non-EOF Ruby versions. 4.1.0 is a stable release
+          # (2026-12-25); the platform gems already ship a 4.1 native
+          # binary. This workflow reads only `supported-ruby-platforms`
+          # back out of this action, so the list is a declaration, not
+          # a build input.
           stable-ruby-versions: |
-            only: [3.3, 3.4, 4.0]
+            only: [3.3, 3.4, 4.0, 4.1]
 
       # rake-compiler-dock: never ship -linux (glibc) alongside
       # -linux-musl; RubyGems matches bare -linux on musl. Rename the
@@ -273,6 +278,14 @@ jobs:
       # --ruby-versions resolver would read the pinned 1.12.0 map and reject
       # 4.1), and select the image with tag. Drop this when a stable rb_sys
       # ships a 4.1-capable dock.
+      # Re-checked 2026-12-25, still needed: rb_sys 0.9.130 is the newest
+      # release and pins `rake-compiler-dock = 1.12.0` exactly; that map's
+      # newest entry is "4.0" => "4.0.2". rake-compiler-dock 1.13 is still
+      # prerelease only (1.13.0.rc2), so no stable rb_sys can depend on it.
+      # Re-check: `gem dependency rb_sys --reverse-dependencies` or the
+      # rb_sys gemspec's rake-compiler-dock constraint; drop RUBY_CC_VERSION
+      # and the tag override once it reaches a stable rake-compiler-dock
+      # >= 1.13.
       - uses: oxidize-rb/actions/cross-gem@v1.5.0
         id: cross-gem
         env:
@@ -343,6 +356,40 @@ jobs:
       - name: Install and test gem
         env:
           REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test the Ruby 4.1 binary the platform gem ships
+  # (lib/ceradoc/4.1/ceradoc_native.so). Every other smoke leg pins 3.4, so
+  # without this leg nothing ever loads that binary on a 4.1 Ruby.
+  smoke-linux-ruby41:
+    name: Smoke test Linux x86_64 (Ruby 4.1)
+    needs: [prepare-version, build]
+    if: needs.prepare-version.outputs.release == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.1"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-x86_64-linux-gnu
+          path: pkg/
+
+      # REQUIRE_VERSIONED_NATIVE makes the smoke fail unless the loaded
+      # extension is the one built for the running Ruby's own ABI, so a
+      # fallback to the FFI lane or to a neighbouring ABI's binary cannot
+      # pass.
+      - name: Install and test gem
+        env:
+          REQUIRE_NATIVE: "1"
+          REQUIRE_VERSIONED_NATIVE: "1"
         run: |
           gem install pkg/ceradoc-*.gem --verbose
           ruby .github/scripts/test_installed_gem.rb
@@ -491,7 +538,7 @@ jobs:
     # macOS ARM64 hosted-runner capacity can leave smoke-macos-arm queued past
     # GitHub's runner-acquisition limit, so it runs in parallel without
     # gating the publish step; the other platform smokes remain required.
-    needs: [prepare-version, build, stub-x64-mingw32, smoke-linux, smoke-linux-arm, smoke-macos-intel, smoke-windows, smoke-windows-arm]
+    needs: [prepare-version, build, stub-x64-mingw32, smoke-linux, smoke-linux-ruby41, smoke-linux-arm, smoke-macos-intel, smoke-windows, smoke-windows-arm]
     if: needs.prepare-version.outputs.release == 'true'
     runs-on: ubuntu-22.04
     steps:
