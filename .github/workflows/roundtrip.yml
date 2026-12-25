@@ -1,5 +1,5 @@
 # Round-trip property harness (roundtrip/CANONICAL_FORM.md): format -> CoreModel -> format
-# for AsciiDoc and Markdown over the fixture corpus. Known failures are tracked in
+# for every sealed format over the fixture corpus. Known failures are tracked in
 # roundtrip/known_failures.yml; any new failure, or a listed case that now passes, fails the job.
 name: roundtrip
 
@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        format: [adoc, markdown]
+        format: [adoc, markdown, latex, rst, selagraph]
     runs-on: ubuntu-latest
 
     steps:
