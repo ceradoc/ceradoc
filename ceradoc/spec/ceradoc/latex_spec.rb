@@ -376,6 +376,79 @@ RSpec.describe Ceradoc::Latex do
     expect(deep_find(core, Ceradoc::CoreModel::PassBlock)).not_to be_nil
   end
 
+  it 'expresses document structure in the grammar, not in a Ruby token walk' do
+    # Every construct below is recognized by ceradoc-latex.parg; the parser
+    # only walks the resulting capture tree.
+    tex = <<~'TEX'
+      \begin{document}
+      \begin{description}
+      \item[Term] Definition
+      \end{description}
+
+      \begin{center}
+      Centered.
+      \end{center}
+
+      $$\int_0^1 x\,dx$$
+
+      A \href{https://example.org}{\textbf{labelled}} link and \LaTeX{} logo.
+
+      \begin{mystery}outer \begin{inner}nested\end{inner} tail\end{mystery}
+      \end{document}
+    TEX
+    model = described_class.parse(tex)
+
+    list = model.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::UnorderedList) }
+    expect(list.items.first.label).to eq('Term')
+
+    centered = model.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Environment) }
+    expect(centered.name).to eq('center')
+
+    expect(model.blocks).to include(an_instance_of(Ceradoc::Latex::Model::MathBlock))
+
+    paragraph = model.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Paragraph) }
+    link = paragraph.inlines.grep(Ceradoc::Latex::Model::Link).first
+    expect(link.target).to eq('https://example.org')
+    expect(link.children).to include(an_instance_of(Ceradoc::Latex::Model::Bold))
+    expect(paragraph.inlines.grep(Ceradoc::Latex::Model::Text).map(&:content)).to include('LaTeX')
+
+    # A nested unknown environment keeps its body verbatim, delimiters and all.
+    raw = model.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::RawEnvironment) }
+    expect(raw.name).to eq('mystery')
+    expect(raw.content).to eq('outer \begin{inner}nested\end{inner} tail')
+  end
+
+  it 'reads a source with no \begin{document} as a bare body' do
+    model = described_class.parse("\\title{Bare}\n\\section{Intro}\nText.\n")
+    expect(model.metadata.title).to eq('Bare')
+    expect(model.blocks.first).to be_a(Ceradoc::Latex::Model::Section)
+    expect(model.blocks.last).to be_a(Ceradoc::Latex::Model::Paragraph)
+  end
+
+  it 'reads a tabular grid, its column specification and its rules' do
+    tex = <<~'TEX'
+      \begin{document}
+      \begin{tabular}{|l|r|}
+      \hline
+      Name & Value \\
+      \hline
+      Alpha & 1 \\
+      \end{tabular}
+      \end{document}
+    TEX
+    table = described_class.parse(tex).blocks.first
+    expect(table.columns).to eq('|l|r|')
+    expect(table.rows.map { |row| row.cells.map { |cell| cell.inlines.map(&:content) } })
+      .to eq([[%w[Name], %w[Value]], [%w[Alpha], %w[1]]])
+  end
+
+  it 'keeps a \caption that sits outside any float as text instead of dropping it' do
+    tex = "\\begin{document}\n\\caption{Stray}\n\\end{document}\n"
+    block = described_class.parse(tex).blocks.first
+    expect(block).to be_a(Ceradoc::Latex::Model::Paragraph)
+    expect(block.inlines.map(&:content)).to eq(['Stray'])
+  end
+
   it 'keeps the sealed PARG artifact in sync with the grammar source' do
     skip 'native extension unavailable' unless Ceradoc::Native.available?
 

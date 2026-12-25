@@ -146,16 +146,6 @@ module Ceradoc
       end
 
       def append_table(lines, table)
-        if table.rows.empty?
-          # The grid could not be read: emit the source body verbatim rather
-          # than inventing rows.
-          lines << '\begin{verbatim}'
-          lines << table.content.to_s
-          lines << '\end{verbatim}'
-          lines << ''
-          return
-        end
-
         columns = table.columns.to_s
         columns = 'l' * [Array(table.rows).map { |row| row.cells.size }.max.to_i, 1].max if columns.empty?
         lines << "\\begin{tabular}{#{columns}}"
