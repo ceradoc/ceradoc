@@ -9,8 +9,12 @@ module Ceradoc
           def transform(core_model)
             return core_model.map { |item| transform(item) } if core_model.is_a?(Array)
 
-            result = Native.md_from_core_model(core_model)
-            restore_definition_inlines(result, core_model)
+            # Pinned-engine degradation — delete with EngineDegradation. The
+            # degraded tree feeds the restore pass too, so a citation inside
+            # a definition cannot sneak back into the Markdown model.
+            degraded = EngineDegradation.apply(core_model)
+            result = Native.md_from_core_model(degraded)
+            restore_definition_inlines(result, degraded)
             result
           end
 

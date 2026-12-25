@@ -181,12 +181,18 @@ module Ceradoc
               Ceradoc::CoreModel::StrikethroughElement.new(children: convert_inlines(inline.children))
             when Model::Smallcaps
               Ceradoc::CoreModel::SpanElement.new(content: plain_text(inline.children))
-            when Model::CrossReference, Model::Citation
-              # CoreModel has no typed citation inline (adding one is a
-              # cross-runtime schema change), so a `\cite` key is carried as
-              # the cross-reference it is; the LaTeX model keeps them apart.
+            when Model::CrossReference
               Ceradoc::CoreModel::CrossReferenceElement.new(
                 target: inline.target, content: inline.target.to_s
+              )
+            when Model::Citation
+              # A citation is its own typed node, not a cross-reference:
+              # landing it on CrossReferenceElement is what returned
+              # `\cite{key}` from the hub as `\ref{key}` (#615).
+              Ceradoc::CoreModel::CitationElement.new(
+                keys: citation_keys(inline.target),
+                locator: inline.locator,
+                content: inline.target.to_s
               )
             when Model::Link
               Ceradoc::CoreModel::LinkElement.new(target: inline.target,
@@ -226,6 +232,13 @@ module Ceradoc
 
         def item_text(blocks)
           blocks.map { |block| block.is_a?(Model::Paragraph) ? plain_text(block.inlines) : block.content.to_s }.join
+        end
+
+        # `\cite{a,b}` cites two entries: the key list is comma separated
+        # in the source (a BibTeX key cannot contain a comma), and the hub
+        # carries each cited entry as its own key.
+        def citation_keys(target)
+          target.to_s.split(',').map(&:strip).reject(&:empty?)
         end
 
         def caption_text(caption)
@@ -359,6 +372,10 @@ module Ceradoc
               [Model::Strikethrough.new(children: convert_inlines(node.children))]
             when Ceradoc::CoreModel::CrossReferenceElement
               [Model::CrossReference.new(target: node.target)]
+            when Ceradoc::CoreModel::CitationElement
+              # The typed citation comes back out as `\cite`, never `\ref`.
+              [Model::Citation.new(target: Array(node.keys).join(','),
+                                   locator: node.locator)]
             when Ceradoc::CoreModel::LinkElement
               [Model::Link.new(target: node.target, children: convert_inlines(node.children))]
             when Ceradoc::CoreModel::StemElement

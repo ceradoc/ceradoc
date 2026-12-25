@@ -61,6 +61,26 @@ RSpec.describe Ceradoc::Reference::EdgeSearch do
     end
   end
 
+  describe '.edges_for (citations)' do
+    it 'cites the bibliography entry the first key names' do
+      node = Ceradoc::CoreModel::CitationElement.new(keys: %w[ISO712 ISO713], id: 'c1')
+      edge = edge_for(node)
+
+      expect(edge.kind).to eq('citation')
+      expect(edge.address.scheme).to eq('anchor')
+      expect(edge.address.target).to eq('ISO712')
+    end
+
+    it 'carries the locator as the address fragment' do
+      node = Ceradoc::CoreModel::CitationElement.new(keys: ['ISO712'], locator: 'p. 3')
+      expect(edge_for(node).address.fragment).to eq('p. 3')
+    end
+
+    it 'extracts no edge for a citation with no keys' do
+      expect(described_class.edges_for(Ceradoc::CoreModel::CitationElement.new)).to eq([])
+    end
+  end
+
   describe '.edges_for (links)' do
     it 'parses URL targets as urls' do
       node = Ceradoc::CoreModel::LinkElement.new(target: 'https://example.com', id: 'l1')

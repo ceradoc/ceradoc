@@ -32,6 +32,7 @@ module Ceradoc
     autoload :HighlightElement, "#{__dir__}/core_model/inline_element"
     autoload :LinkElement, "#{__dir__}/core_model/inline_element"
     autoload :CrossReferenceElement, "#{__dir__}/core_model/inline_element"
+    autoload :CitationElement, "#{__dir__}/core_model/inline_element"
     autoload :StemElement, "#{__dir__}/core_model/inline_element"
     autoload :FootnoteElement, "#{__dir__}/core_model/inline_element"
     autoload :HardLineBreakElement, "#{__dir__}/core_model/inline_element"

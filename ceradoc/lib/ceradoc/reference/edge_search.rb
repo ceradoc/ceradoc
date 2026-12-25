@@ -74,6 +74,24 @@ module Ceradoc
         )
       end
 
+      # A citation cites a bibliography entry: its Edge is the first cited
+      # key, narrowed by the locator — the same derivation
+      # CoreModel::CitationElement#derive_edge declares (this module is
+      # the independent cross-check of it).
+      def edge_from_citation(node)
+        key = Array(node.keys).first
+        return if key.nil? || key.to_s.empty?
+
+        address = parse_address(key.to_s, hint: :anchor)
+        address.fragment = node.locator unless node.locator.to_s.empty?
+        Edge.build(
+          kind: :citation,
+          address: address,
+          source_id: node.id,
+          label: key
+        )
+      end
+
       def edge_from_link(node)
         Edge.build(
           kind: :link,
@@ -131,6 +149,7 @@ module Ceradoc
 
       EDGE_EXTRACTORS = {
         Ceradoc::CoreModel::CrossReferenceElement => method(:edge_from_cross_reference),
+        Ceradoc::CoreModel::CitationElement => method(:edge_from_citation),
         Ceradoc::CoreModel::LinkElement => method(:edge_from_link),
         Ceradoc::CoreModel::Include => method(:edge_from_include),
         Ceradoc::CoreModel::Image => method(:edge_from_image),

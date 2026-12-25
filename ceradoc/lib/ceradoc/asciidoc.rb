@@ -109,6 +109,11 @@ module Ceradoc
       def serialize(document, options = {})
         case document
         when Ceradoc::CoreModel::Base
+          # Pinned-engine degradation — delete with
+          # Transform::EngineDegradation. The native fast path bypasses
+          # FromCoreModel, so the degradation has to happen here too.
+          document = Transform::EngineDegradation.apply(document)
+
           serialized = native_serialize_document(document, options)
           return serialized if serialized
 

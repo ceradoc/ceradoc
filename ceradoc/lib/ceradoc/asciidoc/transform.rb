@@ -7,6 +7,7 @@ module Ceradoc
       autoload :AttributeListToMetadata, "#{__dir__}/transform/attribute_list_to_metadata"
       autoload :ToCoreModel, "#{__dir__}/transform/to_core_model"
       autoload :FromCoreModel, "#{__dir__}/transform/from_core_model"
+      autoload :EngineDegradation, "#{__dir__}/transform/engine_degradation"
 
       module ElementTransformers
         autoload :AdmonitionStyles, "#{__dir__}/transform/element_transformers/admonition_styles"
