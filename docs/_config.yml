@@ -1,6 +1,6 @@
 # Site Configuration
 title: Ceradoc Documentation
-description: Parser, model, and serializer for AsciiDoc and Markdown documents
+description: Hub-and-spoke document transformation across AsciiDoc, Markdown, HTML, DOCX, LaTeX, reStructuredText, Selagraph and more
 baseurl: "/ceradoc-ruby"
 url: "https://www.ceradoc.org"
 

@@ -62,10 +62,21 @@ ceradoc convert INPUT [OPTIONS]
 
 .Supported Formats
 [horizontal]
-`asciidoc`, `adoc`:: AsciiDoc format
-`markdown`, `md`:: CommonMark Markdown
-`html`:: HTML5
-`docx`:: Microsoft Word DOCX (requires ceradoc-docx gem)
+`asciidoc`, `adoc`:: AsciiDoc format (`.adoc`, `.asciidoc`)
+`markdown`, `md`:: CommonMark Markdown (`.md`, `.markdown`, `.mdown`, `.mkd`)
+`html`:: HTML (`.html`, `.htm`)
+`docx`:: Microsoft Word DOCX (`.docx`)
+`cham`:: CHAM (`.cham`, `.cham.md`, `.cham.adoc`)
+`latex`, `tex`:: LaTeX (`.tex`, `.latex`)
+`rst`, `restructuredtext`:: reStructuredText (`.rst`)
+`selagraph`, `sel`:: Selagraph (`.sel`)
+`odt`:: ODT (`.odt`) — parse only
+`oscal`:: OSCAL catalog output (`.oscal`, `.oscal.yaml`, `.oscal.yml`, `.oscal.json`, `.oscal.xml`) — output only
+`mirror_json`, `mirror_yaml`:: Mirror JSON and YAML output — output only
+
+Run `ceradoc formats` for the list a given install reports; the per-feature
+detail is in the feature support matrix:
+https://www.ceradoc.org/ceradoc-ruby/references/feature-matrix
 
 .Examples
 ----
@@ -78,7 +89,7 @@ ceradoc convert document.md -o output.html
 # Convert AsciiDoc to Markdown
 ceradoc convert input.adoc --to markdown -o output.md
 
-# Convert DOCX to AsciiDoc (requires ceradoc-docx gem)
+# Convert DOCX to AsciiDoc
 ceradoc convert document.docx -o output.adoc
 
 # Convert DOCX to Markdown
@@ -173,22 +184,30 @@ ceradoc formats --json
 
 .Output Format
 ----
-Supported Formats:
-  asciidoc (.adoc, .asciidoc)
-    - Parse: ✓
-    - Serialize: ✓
-    - Features: tables, lists, blocks, continuation
+Supported formats:
 
-  markdown (.md, .markdown)
-    - Parse: ✓
-    - Serialize: ✓
-    - Features: tables, lists, code blocks
+  Source formats (can read):
+    - asciidoc
+    - markdown
+    - cham
+    - selagraph
+    - latex
+    - rst
+    - odt
+    - html
+    - docx
+    - oscal
+    - mirror_json
+    - mirror_yaml
 
-  html (.html, .htm)
-    - Parse: ✓
-    - Serialize: ✓
-    - Features: semantic HTML, tables
+  Target formats (can write):
+    - asciidoc
+    - ...
 ----
+
+NOTE: The read list reports every format whose module defines a parse entry
+point, so OSCAL and Mirror JSON/YAML appear there even though they are
+output-only — parsing them raises `Ceradoc::UnsupportedFormatError`.
 
 ---
 

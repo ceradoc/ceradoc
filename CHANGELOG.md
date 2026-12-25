@@ -1,5 +1,56 @@
 ## [Unreleased]
 
+### Changed
+
+- Refreshed the feature support matrix: the four runtimes, the parse lane each
+  format runs on, per-feature columns for LaTeX, reStructuredText and
+  Selagraph, and the limits of each format.
+- Converted the tables in the feature matrix and the format reference pages to
+  AsciiDoc table syntax; they were written in Markdown table syntax, which
+  AsciiDoc renders as plain text.
+
+## [3.0.26] - 2026-12-25
+
+### Added
+
+- Typed inline citation node in CoreModel
+  (`Ceradoc::CoreModel::CitationElement`). A LaTeX `\cite` round-trips as
+  `\cite` instead of becoming a cross-reference; AsciiDoc and Markdown cannot
+  express a citation yet, so those lanes degrade one to the cross-reference
+  they can write (#615, #619).
+- The native materializer is format-agnostic: each format declares a
+  `NATIVE_LAYER_REGISTRATION` beside its `FORMAT_REGISTRATION`, so adding a
+  layer is a declaration rather than an edit to the materializer (#610, #618).
+
+### Changed
+
+- Removed the Metanorma model bridge, which now lives in the metanorma gem,
+  together with its optional integration bundle, its CI lane and the release
+  step that refreshed that bundle's lockfile (#606).
+- Cleared 31 RuboCop todo entries for RSpec and Lint style (#604, #620).
+
+## [3.0.25] - 2026-12-25
+
+### Added
+
+- LaTeX is typed and structural: a 210-line PARG grammar owns the preamble/body
+  split, sectioning, environments, math, lists, floats and the tabular grid,
+  and the model is one typed class per construct (37 of them). The parser is a
+  capture-tree builder and shrank from 552 to 237 lines (#613).
+- Selagraph is a first-class format: a 308-line PARG grammar, a typed model,
+  and the two CoreModel transformers every format costs (#614).
+- reStructuredText is a structural PARG grammar with a typed model — sections,
+  transitions, directives, field lists, lists, block quotes, line blocks,
+  doctest blocks, and grid and simple tables (#616).
+
+### Changed
+
+- Replaced the remaining hand-rolled model serialization with the mappings
+  lutaml-model generates, and wrapped the bare strings that reached two
+  Markdown model collections (#612).
+
+## [3.0.24] - 2026-12-25
+
 ### Added
 
 - Deep Ractor conformance: text, HTML, ODT, DOCX, OSCAL, and Mirror operations
@@ -9,10 +60,7 @@
 
 ### Changed
 
-- Release workflow refreshes `gemfiles/metanorma.gemfile.lock` in the version
-  bump PR, keeping the optional metanorma bundle aligned with each release.
-- Refreshed the feature support matrix for CHAM, LaTeX, ODT, OSCAL, Mirror,
-  native-language markup, DOCX serialization, and supported Ruby versions.
+- Release hygiene refresh (#605).
 
 ## [3.0.23] - 2026-12-24
 
