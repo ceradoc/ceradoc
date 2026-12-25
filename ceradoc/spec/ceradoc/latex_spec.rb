@@ -25,21 +25,21 @@ RSpec.describe Ceradoc::Latex do
   end
 
   def deep_find(node, klass, seen = {}.compare_by_identity)
-    return nil unless node.is_a?(Ceradoc::CoreModel::Base)
-    return nil if seen[node]
+    deep_find_all(node, klass, seen).first
+  end
+
+  def deep_find_all(node, klass, seen = {}.compare_by_identity, out = [])
+    return out unless node.is_a?(Ceradoc::CoreModel::Base)
+    return out if seen[node]
 
     seen[node] = true
-    return node if node.is_a?(klass)
-
+    out << node if node.is_a?(klass)
     node.class.attributes.each_key do |name|
       value = node.public_send(name)
       items = value.is_a?(Array) ? value : [value]
-      items.each do |item|
-        found = deep_find(item, klass, seen)
-        return found if found
-      end
+      items.each { |item| deep_find_all(item, klass, seen, out) }
     end
-    nil
+    out
   end
 
   def block_classes(document)
@@ -447,6 +447,51 @@ RSpec.describe Ceradoc::Latex do
     block = described_class.parse(tex).blocks.first
     expect(block).to be_a(Ceradoc::Latex::Model::Paragraph)
     expect(block.inlines.map(&:content)).to eq(['Stray'])
+  end
+
+  it 'round-trips a \cite through CoreModel as a citation, not a cross-reference' do
+    tex = "\\begin{document}\nCite \\cite{key} here.\n\\end{document}\n"
+    core = described_class.to_core(described_class.parse(tex))
+
+    citations = deep_find_all(core, Ceradoc::CoreModel::CitationElement)
+    expect(citations.length).to eq(1)
+    expect(citations.first.keys).to eq(['key'])
+    expect(deep_find(core, Ceradoc::CoreModel::CrossReferenceElement)).to be_nil
+
+    latex = Ceradoc.serialize(core, to: :latex)
+    expect(latex).to include('\cite{key}')
+    expect(latex).not_to include('\ref{key}')
+  end
+
+  it 'round-trips a multi-key \cite with its locator' do
+    tex = "\\begin{document}\nSee \\cite[p.~3]{a,b}.\n\\end{document}\n"
+    core = described_class.to_core(described_class.parse(tex))
+
+    citation = deep_find(core, Ceradoc::CoreModel::CitationElement)
+    expect(citation.keys).to eq(%w[a b])
+    expect(citation.locator).to eq('p.~3')
+
+    expect(Ceradoc.serialize(core, to: :latex)).to include('\cite[p.~3]{a,b}')
+  end
+
+  it 'round-trips \cite and \ref side by side without conflating them' do
+    tex = "\\begin{document}\n\\cite{key} points at the bibliography, \\ref{sec:x} at a place.\n\\end{document}\n"
+    core = described_class.to_core(described_class.parse(tex))
+
+    expect(deep_find_all(core, Ceradoc::CoreModel::CitationElement).length).to eq(1)
+    expect(deep_find_all(core, Ceradoc::CoreModel::CrossReferenceElement).length).to eq(1)
+
+    latex = Ceradoc.serialize(core, to: :latex)
+    expect(latex).to include('\cite{key}')
+    expect(latex).to include('\ref{sec:x}')
+  end
+
+  it 'reads the optional argument of \cite as its locator' do
+    model = described_class.parse("\\begin{document}\n\\cite[p.~3]{a} and \\cite{b}.\n\\end{document}\n")
+    with_locator, without = model.blocks.first.inlines.grep(Ceradoc::Latex::Model::Citation)
+
+    expect(with_locator.locator).to eq('p.~3')
+    expect(without.locator).to be_nil
   end
 
   it 'keeps the sealed PARG artifact in sync with the grammar source' do

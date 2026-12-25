@@ -172,7 +172,11 @@ module Ceradoc
         when :braces then brace_inlines(payload[:content])
         when :math then Model::InlineMath.new(content: payload[:content].to_s)
         when :xref then Model::CrossReference.new(target: payload[:argument].to_s.strip)
-        when :citation then Model::Citation.new(target: payload[:argument].to_s.strip)
+        when :citation
+          Model::Citation.new(
+            target: payload[:argument].to_s.strip,
+            locator: present_or_nil(payload[:optional])
+          )
         when :url then Model::Link.new(target: payload[:argument].to_s.strip)
         when :href
           Model::Link.new(target: payload[:target].to_s.strip,
@@ -185,6 +189,13 @@ module Ceradoc
         else
           raise ArgumentError, "unmodelled LaTeX inline capture: #{label}"
         end
+      end
+
+      # An absent optional argument is no locator at all, not an empty
+      # one: `""` would ride the wire and serialize back as `\cite[]{…}`.
+      def present_or_nil(value)
+        string = value.to_s.strip
+        string.empty? ? nil : string
       end
 
       # A balanced `{…}` that is not a command argument: the braces are text

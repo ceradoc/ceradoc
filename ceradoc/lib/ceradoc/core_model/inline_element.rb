@@ -209,6 +209,86 @@ module Ceradoc
       end
     end
 
+    # Inline bibliographic citation — a reference to one or more entries of
+    # a bibliography, distinct from a cross-reference.
+    #
+    # A cross-reference points at a place in a document; a citation points
+    # at a bibliographic entry. Collapsing the two loses the citation
+    # semantics on the way through the hub: LaTeX `\cite{key}` came back
+    # out of CoreModel as `\ref{key}` because CoreModel had no typed
+    # citation inline for it to land on (#615).
+    #
+    # The node carries the citation, not its rendering — a renderer
+    # resolves +keys+ against the document's {Bibliography} and paints
+    # whatever the citation style calls for.
+    #
+    # @!attribute [r] keys
+    #   @return [Array<String>] The cited bibliography entry keys
+    #     (e.g. `["ISO712", "ISO713"]`)
+    #
+    # @!attribute [r] locator
+    #   @return [String, nil] Location inside the cited entry ("p. 3",
+    #     "clause 2") — the LaTeX `\cite[p.~3]{key}` optional argument
+    #
+    # @!attribute [r] prefix
+    #   @return [String, nil] Author text that precedes the citation ("see")
+    #
+    # @!attribute [r] suffix
+    #   @return [String, nil] Author text that follows the citation
+    #
+    # @example A citation of two entries with a locator
+    #   Ceradoc::CoreModel::CitationElement.new(
+    #     keys: %w[ISO712 ISO713],
+    #     locator: 'p. 3'
+    #   )
+    class CitationElement < InlineElement
+      prepend Ceradoc::CoreModel::EdgeCarrier
+      attribute :edges, Reference::Edge, collection: true
+
+      attribute :keys, :string, collection: true
+      attribute :locator, :string
+      attribute :prefix, :string
+      attribute :suffix, :string
+
+      def self.format_type
+        'citation'
+      end
+
+      # The citation Edge this node declares. A citation is never a
+      # navigation edge: it points at a bibliography entry, not at a place
+      # inside the text. The locator narrows the entry and rides on
+      # Address#fragment (the locality convention of
+      # Reference::Edge::CitationOptions).
+      #
+      # CoreModel::EdgeCarrier declares one Edge per carrier node, so a
+      # multi-key citation declares the Edge of its first key; the full key
+      # list stays on +keys+ for consumers that need every cited entry.
+      def derive_edge
+        edge_for(Array(keys).first)
+      end
+
+      private
+
+      def edge_for(key)
+        return if key.nil? || key.to_s.empty?
+
+        address = parse_edge_address(key.to_s, hint: :anchor)
+        return if address.nil?
+
+        address.fragment = locator unless locator.to_s.empty?
+        Ceradoc::Reference::Edge.build(
+          kind: :citation,
+          address: address,
+          source_id: id,
+          label: key
+        )
+      end
+
+      def comparable_attributes
+        %i[keys locator prefix suffix]
+      end
+    end
+
     class StemElement < InlineElement
       def self.format_type
         'stem'
@@ -288,6 +368,7 @@ module Ceradoc
         'highlight' => HighlightElement,
         'link' => LinkElement,
         'xref' => CrossReferenceElement,
+        'citation' => CitationElement,
         'stem' => StemElement,
         'footnote' => FootnoteElement,
         'hard_line_break' => HardLineBreakElement,

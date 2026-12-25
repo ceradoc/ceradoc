@@ -172,7 +172,7 @@ module Ceradoc
         when Model::Smallcaps then "\\textsc{#{inline_text(inline.children)}}"
         when Model::Strikethrough then "\\sout{#{inline_text(inline.children)}}"
         when Model::CrossReference then "\\ref{#{escape(inline.target)}}"
-        when Model::Citation then "\\cite{#{escape(inline.target)}}"
+        when Model::Citation then "\\cite#{optional_argument(inline.locator)}{#{escape(inline.target)}}"
         when Model::Link
           label = inline_text(inline.children)
           label.empty? ? "\\url{#{escape(inline.target)}}" : "\\href{#{escape(inline.target)}}{#{label}}"
@@ -182,6 +182,12 @@ module Ceradoc
         else
           raise ArgumentError, "unmodelled LaTeX inline: #{inline.class}"
         end
+      end
+
+      # The `[…]` of an optional argument, or nothing when the model carries
+      # no value for it.
+      def optional_argument(value)
+        value.to_s.empty? ? '' : "[#{escape(value)}]"
       end
 
       def escape(value)
