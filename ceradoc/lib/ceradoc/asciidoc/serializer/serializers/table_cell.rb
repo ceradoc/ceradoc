@@ -20,6 +20,13 @@ module Ceradoc
               _content = serialize_children(@model.content)
             end
 
+            # A literal cell delimiter in the content would split the row
+            # when the serialized table is parsed again. AsciiDoc escapes
+            # it with a backslash; AsciiDoc-style (`a`) cells hold block
+            # content whose own serializers write nested structure, so
+            # those are left untouched.
+            _content = escape_cell_delimiter(_content) unless @model.asciidoc?
+
             # Build format specification: [colspan][.rowspan][halign][valign][style][*]
             format_spec = build_format_specification
 
@@ -27,6 +34,12 @@ module Ceradoc
           end
 
           private
+
+          # Escape the active table cell delimiter (`|`) when it is not
+          # already escaped.
+          def escape_cell_delimiter(content)
+            content.to_s.gsub(/(?<!\\)\|/) { '\\|' }
+          end
 
           # Build AsciiDoc cell format specification
           # Format: [colspan][.rowspan][halign][valign][style][*]

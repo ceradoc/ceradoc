@@ -130,13 +130,34 @@ module Ceradoc
 
         def convert_list(node, **_context)
           items = Array(node.items).map do |item|
-            children = convert_nodes(item.children) + nested_list_blocks(item)
+            children = convert_item_children(item) + nested_list_blocks(item)
             children = [Model::Paragraph.new(inlines: [Model::Text.new(content: item.content.to_s)])] \
               if children.empty? && !item.content.to_s.empty?
             Model::ListItem.new(label: item.marker, blocks: children)
           end
           list = node.marker_type == 'ordered' ? Model::OrderedList : Model::UnorderedList
           [list.new(items: items)]
+        end
+
+        # A list item's children are an inline run (the shape the HTML and
+        # LaTeX lanes produce for item text) or attached blocks. Converting
+        # an inline run through the block dispatch leaves an inline model in
+        # the item's +blocks+ collection, which the serializer refuses; the
+        # run becomes one paragraph instead.
+        def convert_item_children(item)
+          Array(item.children).chunk_while { |before, after| inline_node?(before) == inline_node?(after) }
+                              .flat_map do |run|
+            if inline_node?(run.first)
+              [Model::Paragraph.new(inlines: convert_inlines(run))]
+            else
+              convert_nodes(run)
+            end
+          end
+        end
+
+        def inline_node?(node)
+          node.is_a?(String) || node.is_a?(Ceradoc::CoreModel::TextContent) ||
+            node.is_a?(Ceradoc::CoreModel::InlineElement)
         end
 
         # A nested list lives in the canonical `nested_list` slot, not among

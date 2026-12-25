@@ -39,7 +39,10 @@ module Ceradoc
 
             [context.text_node(child.text)]
           when CoreModel::InlineElement
-            [dispatch_inline(child, context)].compact
+            # A mark element with a child subtree serializes to a list of
+            # flat text nodes. Splice that list so callers collecting a
+            # child run through flat_map never receive a nested array.
+            Array(dispatch_inline(child, context)).flatten.compact
           when CoreModel::FootnoteReference
             [context.resolve_footnote_reference(child)]
           when CoreModel::Block, CoreModel::StructuralElement

@@ -112,6 +112,7 @@ module Ceradoc
           # Transform::EngineDegradation. The native fast path bypasses
           # FromCoreModel, so the degradation has to happen here too.
           document = Transform::EngineDegradation.apply(document)
+          document = Transform::TableCellEscaping.apply(document)
 
           serialized = native_serialize_document(document, options)
           return serialized if serialized
