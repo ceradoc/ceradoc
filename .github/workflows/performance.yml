@@ -24,11 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # '4.1.0' is pinned, not '4.1': ruby/setup-ruby still resolves a bare
-        # "4.1" to 4.1.0-preview2, not to the stable release. Re-check
-        # https://github.com/ruby/setup-ruby/blob/master/ruby-versions.json
-        # and relax to '4.1' once that maps to a stable 4.1.x.
-        ruby: ['3.3', '3.4', '4.0', '4.1.0']
+        ruby: ['3.3', '3.4', '4.0', '4.1']
 
     steps:
       - uses: actions/checkout@v6
