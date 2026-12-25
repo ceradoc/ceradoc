@@ -441,7 +441,7 @@ have per-format parse, transform and round-trip suites instead.
 |3.3 |✓ Full |Primary target
 |3.4 |✓ Full |
 |4.0 |✓ Full |Ractor conformance lane
-|4.1 |✓ Full |Linux and Windows load the shipped 4.1 native binary; macOS does not (see below). Verified on stable 4.1.0 locally, not in CI — see "Ruby 4.1 in CI" below. Windows 4.1 is excluded from CI until a Windows 4.1 build exists in ruby/setup-ruby
+|4.1 |✓ Full |Linux and Windows load the shipped 4.1 native binary, and the release smoke proves the Linux x86_64 one on stable 4.1.0; macOS does not load it (see below). Windows 4.1 is excluded from CI until a Windows 4.1 build exists in ruby/setup-ruby
 |3.2 and older |✗ |Not supported
 |===
 
@@ -452,19 +452,23 @@ either lane falls back to the pure-Ruby engine when no native backend loads.
 
 === Ruby 4.1 in CI
 
-The `4.1` CI lanes do not run stable 4.1.0, because `ruby/setup-ruby` cannot
-install it: its `ruby-builder-versions.json` lists `4.1.0-preview1` and
-`4.1.0-preview2` for MRI and no stable `4.1.0`, so both `4.1` and `4.1.0`
-resolve to `ruby 4.1.0preview2`. Every green 4.1 lane is therefore a preview
-result.
+`ruby/setup-ruby` published its stable `4.1.0` build on 2026-12-26. Before
+that its `ruby-builder-versions.json` listed only `4.1.0-preview1` and
+`4.1.0-preview2` for MRI, so a `4.1` lane — and a `4.1.0` lane, which resolves
+the same way — installed `ruby 4.1.0preview2`. Any 4.1 result from before that
+date is a preview result, including the lanes that made #637 green.
 
-That also decides the release smoke. A preview's ABI cannot load the binary
-cross-compiled for stable 4.1.0, so asserting the native 4.1 lane there fails
-for a reason no gem change can fix. `smoke-linux-ruby41` detects a prerelease
-interpreter, says so, and skips; the native-lane assertion runs by itself once
-`ruby/setup-ruby` ships a stable 4.1.x. Stable 4.1.0 is instead verified
-locally: the full suite on 4.1.0 runs green (ceradoc 2019, ceradoc-adoc 728,
-ceradoc-markdown 466, ceradoc-html 860, ceradoc-mirror 260 examples).
+`smoke-linux-ruby41` still detects a prerelease interpreter and skips, because
+a preview's ABI cannot load the binary cross-compiled for stable 4.1.0 and
+failing the release for that helps nobody. The guard retires by itself: on
+stable 4.1.0 it does nothing and the assertions run. The 3.0.31 release was the
+first through it — `ruby 4.1.0 (2026-12-25 revision 149c31e378)`, `backend:
+magnus (CeradocNative)`, `lib/ceradoc/4.1/ceradoc_native.so`, `PASS: per-ABI
+4.1 extension loaded`, then parse, serialize and Markdown parity.
+
+Stable 4.1.0 is also verified locally: the full suite runs green (ceradoc 2019,
+ceradoc-adoc 728, ceradoc-markdown 466, ceradoc-html 860, ceradoc-mirror 260
+examples).
 
 === Ruby 4.1 on macOS
 
