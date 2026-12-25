@@ -81,11 +81,10 @@ from_core_model:
     hook: convert_stem_block
   Block:
     hook: convert_block
-  # The hand-coded case/when tested CoreModel::Block before PassBlock, so a
-  # PassBlock has always landed on the generic Block conversion; the entry
-  # keeps that dispatch identical (no separate PassBlock hook).
+  # Passthrough content stays raw: a PassBlock is carried verbatim as a
+  # LaTeX RawBlock, never reread as ordinary block content (#633).
   PassBlock:
-    hook: convert_block
+    hook: convert_pass_block
   Image:
     hook: convert_image
   Table:
