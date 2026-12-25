@@ -441,6 +441,46 @@ have per-format parse, transform and round-trip suites instead.
 |3.3 |✓ Full |Primary target
 |3.4 |✓ Full |
 |4.0 |✓ Full |Ractor conformance lane
-|4.1 |✓ Full |CI lane
+|4.1 |✓ Full |Linux and Windows load the shipped 4.1 native binary, and the release smoke proves the Linux x86_64 one; macOS does not load it (see below). Windows 4.1 is excluded from CI until a Windows 4.1 build exists in ruby/setup-ruby
 |3.2 and older |✗ |Not supported
 |===
+
+Platform gems ship one prebuilt native extension per Ruby ABI —
+`lib/ceradoc/3.3`, `3.4`, `4.0` and `4.1` — so each supported Ruby loads the
+binary built for it. The source gem compiles the extension on install, and
+either lane falls back to the pure-Ruby engine when no native backend loads.
+
+=== Ruby 4.1 on macOS
+
+The darwin platform gems ship a 4.1 binary that is not loaded. Their
+`lib/ceradoc/4.1/ceradoc_native.bundle` leaves two symbols undefined —
+`impl_rstring_len` and `impl_rstring_ptr`, rb-sys's Ruby 4.1 "stable API"
+shim, which released Ruby 4.1.0 does not export. Every other platform links
+that shim; macOS does not, because rb-sys also passes
+`-Wl,-undefined,dynamic_lookup` there and the link succeeds with the symbols
+unresolved. The binary therefore loads, and then `dyld` aborts the whole Ruby
+VM at the first call that reads a Ruby String:
+
+----
+dyld[...]: missing symbol called
+<call site>: [BUG] Aborted at 0x...
+----
+
+An abort is not a `LoadError`, so it cannot be rescued.
+`Ceradoc::Native::UNSAFE_VERSIONED_EXTENSIONS` excludes that binary by name
+before it is ever required, and Ruby 4.1 on macOS takes the pure-Ruby engine
+(or the Fiddle engine where `libceradoc` is installed) instead.
+
+MacOS Ruby 4.1 is not usable end to end yet, because `lutaml`'s own
+`lib/lutaml_rs/4.1` binary is built from the same toolchain and aborts the
+same way on the model-serialization path. That is fixed in lutaml and rb-sys,
+not here; until it is, use Linux or Windows for Ruby 4.1, or Ruby 4.0 on
+macOS. To evaluate Ruby 4.1 on macOS in the meantime, route lutaml's KV lane
+to its pure-Ruby implementation before any conversion:
+
+[source,ruby]
+----
+require 'lutaml'
+Lutaml::Model::Config.native_kv_lane = :ruby
+----
+

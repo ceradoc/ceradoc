@@ -4,7 +4,9 @@
 # Smoke test for an installed ceradoc gem. Runs AFTER `gem install`,
 # never from the source tree: verifies the precompiled native engine loads
 # and matches the pure-Ruby lane (REQUIRE_NATIVE=1 turns a missing native
-# backend into a failure).
+# backend, or a ride on the FFI fallback, into a failure).
+# REQUIRE_VERSIONED_NATIVE=1 additionally requires the loaded extension to
+# be the per-Ruby-ABI binary the platform gem ships for the running Ruby.
 require 'json'
 
 def fail!(message)
@@ -24,9 +26,31 @@ end
 
 puts 'Test 2: Native engine availability...'
 native = Ceradoc::Native.available?
-puts "  backend: #{native ? Ceradoc::Native.extension.class : 'none'}"
-fail!('native extension not available but REQUIRE_NATIVE=1') if ENV['REQUIRE_NATIVE'] == '1' && !native
+backend = Ceradoc::Native.extension
+# `available?` is true for both backends: the magnus/rb-sys extension
+# (::CeradocNative, what the platform gems ship) and the Fiddle fallback
+# over libceradoc (Ceradoc::Native::Ffi). A smoke that only checks
+# `available?` passes on the fallback, so name the backend and require
+# the shipped one.
+magnus = defined?(CeradocNative) && backend.equal?(CeradocNative)
+native_feature = $LOADED_FEATURES.grep(/ceradoc_native\.(?:so|bundle|dll)\z/).first
+puts "  backend: #{magnus ? 'magnus (CeradocNative)' : backend&.class || 'none'}"
+puts "  extension: #{native_feature || 'none'}"
+if ENV['REQUIRE_NATIVE'] == '1'
+  fail!('native extension not available but REQUIRE_NATIVE=1') unless native
+  fail!('native lane is the Fiddle FFI fallback, not the magnus extension') unless magnus
+end
 fail!('native extension not available on this platform') unless native
+
+if ENV['REQUIRE_VERSIONED_NATIVE'] == '1'
+  # Platform gems carry one binary per Ruby ABI at
+  # lib/ceradoc/<major.minor>/ceradoc_native.<dlext>. Prove the running
+  # Ruby's own binary is the one that loaded, not a neighbouring ABI's.
+  abi = RUBY_VERSION.split('.').take(2).join('.')
+  expected = "ceradoc/#{abi}/"
+  fail!("loaded #{native_feature || 'no'} extension, expected the #{expected} binary") unless native_feature&.include?(expected)
+  puts "  PASS: per-ABI #{abi} extension loaded"
+end
 
 input = <<~ADOC
   = Installed Gem Smoke

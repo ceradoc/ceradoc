@@ -79,7 +79,10 @@ jobs:
       fail-fast: false
       matrix:
         # Ruby 4.1 has no Windows build in ruby/setup-ruby yet; add it
-        # when the windows-2025 runner ships Ruby 4.1.
+        # when the windows-2025 runner ships Ruby 4.1. Re-check
+        # https://github.com/ruby/setup-ruby/blob/master/windows-versions.json
+        # (newest entry is 4.0.10 as of 2026-12-25); add '4.1' here once a
+        # 4.1.x entry appears there.
         ruby: ['3.3', '3.4', '4.0']
     runs-on: windows-latest
     timeout-minutes: 45
