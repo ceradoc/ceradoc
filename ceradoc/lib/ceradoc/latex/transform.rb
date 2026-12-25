@@ -3,26 +3,39 @@
 module Ceradoc
   module Latex
     module Transform
+      # Latex::Model tree → CoreModel tree. Dispatch is on the model class:
+      # there is no element `type` string to compare, so an unmodelled
+      # element cannot slip through as an untyped node.
       class ToCoreModel
+        # CoreModel::Metadata keys for the LaTeX document declarations
+        # CoreModel has no typed slot of its own for. Declared once: both
+        # transform directions read this table, so a key can never be
+        # misspelled at one end and silently dropped at the other.
+        METADATA_KEYS = {
+          author: 'latex-author',
+          date: 'latex-date',
+          document_class: 'latex-documentclass'
+        }.freeze
+
         def self.transform(document)
           new.transform(document)
         end
 
         def transform(document)
           root = Ceradoc::CoreModel::DocumentElement.new(
-            title: document.title,
+            title: document.metadata&.title,
             children: []
           )
-          add_metadata(root, document)
+          add_metadata(root, document.metadata)
           stack = [[0, root]]
           Array(document.blocks).each do |block|
-            if block.type == 'section'
+            if block.is_a?(Model::Section)
               level = block.level.to_i
               level = 1 if level <= 0
               stack.pop while stack.length > 1 && stack.last[0] >= level
               parent = stack.last[1]
               section = Ceradoc::CoreModel::SectionElement.new(
-                level: level, title: block.title, children: []
+                level: level, title: plain_text(block.inlines), id: block.label, children: []
               )
               parent.children = Array(parent.children) + [section]
               stack << [level, section]
@@ -39,80 +52,98 @@ module Ceradoc
 
         private
 
-        def add_metadata(root, document)
-          metadata = Ceradoc::CoreModel::Metadata.new
-          metadata['latex-author'] = document.author if document.author
-          metadata['latex-date'] = document.date if document.date
-          metadata['latex-documentclass'] = document.documentclass if document.documentclass
-          root.attributes = metadata unless metadata.entries.to_a.empty?
+        def add_metadata(root, metadata)
+          return if metadata.nil?
+
+          entries = METADATA_KEYS.filter_map do |attribute, key|
+            value = metadata.public_send(attribute)
+            Ceradoc::CoreModel::MetadataEntry.new(key: key, value: value) if value
+          end
+          root.attributes = Ceradoc::CoreModel::Metadata.new(entries: entries) unless entries.empty?
         end
 
         def convert_block(block)
-          case block.type
-          when 'paragraph'
+          case block
+          when Model::Paragraph
             Ceradoc::CoreModel::ParagraphBlock.new(
               content: plain_text(block.inlines).strip,
               children: convert_inlines(block.inlines)
             )
-          when 'ordered_list', 'unordered_list'
-            items = Array(block.items).map do |item|
-              item_blocks = Array(item.blocks)
-              if item_blocks.all? { |b| b.type == 'paragraph' }
-                inlines = item_blocks.flat_map { |b| Array(b.inlines) }
-                converted = convert_inlines(inlines)
-                text = plain_text(inlines).strip
-                Ceradoc::CoreModel::ListItem.new(content: text, children: converted)
-              else
-                item_children = item_blocks.flat_map { |b| Array(convert_block(b)) }
-                Ceradoc::CoreModel::ListItem.new(content: item_blocks_text(item_blocks),
-                                                 children: item_children)
-              end
-            end
-            Ceradoc::CoreModel::ListBlock.new(
-              marker_type: block.type == 'ordered_list' ? 'ordered' : 'unordered',
-              items: items
-            )
-          when 'quote'
+          when Model::OrderedList, Model::UnorderedList
+            convert_list(block)
+          when Model::QuoteBlock
             Ceradoc::CoreModel::QuoteBlock.new(
-              children: Array(block.blocks).flat_map { |b| Array(convert_block(b)) }
+              children: convert_blocks(block.blocks)
             )
-          when 'verbatim'
-            Ceradoc::CoreModel::SourceBlock.new(content: block.content.to_s)
-          when 'math'
-            Ceradoc::CoreModel::StemBlock.new(content: block.content.to_s, language: 'latex')
-          when 'image'
-            Ceradoc::CoreModel::Image.new(src: block.src, alt: block.alt, caption: block.caption)
-          when 'figure'
-            converted = Array(block.blocks).flat_map { |b| Array(convert_block(b)) }
-            apply_figure_caption(converted, block.caption, block.label)
-
-          when 'environment'
-            Array(block.blocks).flat_map { |b| Array(convert_block(b)) }
-          when 'raw_environment'
-            raw = "\\begin{#{block.title}}\n#{block.content}\n\\end{#{block.title}}"
-            Ceradoc::CoreModel::PassBlock.new(content: raw)
-          when 'table'
-            if block.rows && !block.rows.empty?
-              convert_table(block)
-            else
-              Ceradoc::CoreModel::Block.new(block_semantic_type: 'table', content: block.content.to_s)
-            end
-          when 'raw'
+          when Model::Verbatim
+            Ceradoc::CoreModel::SourceBlock.new(content: block.content.to_s, language: block.language)
+          when Model::MathBlock
+            Ceradoc::CoreModel::StemBlock.new(content: block.content.to_s, language: block.language || 'latex')
+          when Model::Image
+            convert_image(block)
+          when Model::Figure
+            apply_figure_caption(convert_blocks(block.blocks), block.caption, block.label)
+          when Model::Environment
+            convert_blocks(block.blocks)
+          when Model::RawEnvironment
+            Ceradoc::CoreModel::PassBlock.new(
+              content: "\\begin{#{block.name}}\n#{block.content}\n\\end{#{block.name}}"
+            )
+          when Model::Table
+            convert_table(block)
+          when Model::RawBlock
             Ceradoc::CoreModel::PassBlock.new(content: block.content.to_s)
           else
-            Array(block.blocks).flat_map { |b| Array(convert_block(b)) }
+            raise ArgumentError, "unmodelled LaTeX block: #{block.class}"
           end
         end
 
-        def apply_figure_caption(converted, caption, label)
-          return converted if caption.to_s.empty?
+        def convert_blocks(blocks)
+          Array(blocks).flat_map { |block| Array(convert_block(block)) }
+        end
 
-          images = converted.select { |node| node.is_a?(Ceradoc::CoreModel::Image) }
+        def convert_list(block)
+          items = Array(block.items).map do |item|
+            item_blocks = Array(item.blocks)
+            if item_blocks.all?(Model::Paragraph)
+              inlines = item_blocks.flat_map { |b| Array(b.inlines) }
+              Ceradoc::CoreModel::ListItem.new(
+                content: plain_text(inlines).strip,
+                marker: item.label,
+                children: convert_inlines(inlines)
+              )
+            else
+              Ceradoc::CoreModel::ListItem.new(
+                content: item_text(item_blocks),
+                marker: item.label,
+                children: convert_blocks(item_blocks)
+              )
+            end
+          end
+          Ceradoc::CoreModel::ListBlock.new(
+            marker_type: block.is_a?(Model::OrderedList) ? 'ordered' : 'unordered',
+            items: items
+          )
+        end
+
+        def convert_image(block)
+          Ceradoc::CoreModel::Image.new(
+            src: block.src,
+            alt: block.alt,
+            caption: caption_text(block.caption),
+            id: block.label
+          )
+        end
+
+        def apply_figure_caption(converted, caption, label)
+          return converted if caption.nil?
+
+          images = converted.grep(Ceradoc::CoreModel::Image)
           if images.empty?
-            converted + [Ceradoc::CoreModel::ParagraphBlock.new(content: caption)]
+            converted + [Ceradoc::CoreModel::ParagraphBlock.new(content: caption_text(caption))]
           else
             images.each do |image|
-              image.caption = caption if image.caption.to_s.empty?
+              image.caption = caption_text(caption) if image.caption.to_s.empty?
               image.id ||= label if label
             end
             converted
@@ -123,205 +154,231 @@ module Ceradoc
           rows = Array(block.rows).map do |row|
             cells = Array(row.cells).map do |cell|
               Ceradoc::CoreModel::TableCell.new(
-                content: cell.content,
+                content: plain_text(cell.inlines).strip,
                 children: convert_inlines(cell.inlines)
               )
             end
             Ceradoc::CoreModel::TableRow.new(cells: cells)
           end
-          Ceradoc::CoreModel::Table.new(rows: rows)
+          columns = block.columns.to_s.chars
+          Ceradoc::CoreModel::Table.new(rows: rows, cols: columns)
         end
 
         def convert_inlines(inlines)
           Array(inlines).filter_map do |inline|
-            case inline.type
-            when 'text'
+            case inline
+            when Model::Text
               Ceradoc::CoreModel::TextContent.new(text: inline.content.to_s)
-            when 'bold'
+            when Model::Bold
               Ceradoc::CoreModel::BoldElement.new(children: convert_inlines(inline.children))
-            when 'italic'
+            when Model::Italic
               Ceradoc::CoreModel::ItalicElement.new(children: convert_inlines(inline.children))
-            when 'monospace'
+            when Model::Monospace
               Ceradoc::CoreModel::MonospaceElement.new(children: convert_inlines(inline.children))
-            when 'underline'
+            when Model::Underline
               Ceradoc::CoreModel::UnderlineElement.new(children: convert_inlines(inline.children))
-            when 'strikethrough'
+            when Model::Strikethrough
               Ceradoc::CoreModel::StrikethroughElement.new(children: convert_inlines(inline.children))
-            when 'smallcaps'
+            when Model::Smallcaps
               Ceradoc::CoreModel::SpanElement.new(content: plain_text(inline.children))
-            when 'xref'
-              Ceradoc::CoreModel::CrossReferenceElement.new(target: inline.target)
-            when 'citation'
-              Ceradoc::CoreModel::InlineElement.new(format_type: 'citation', target: inline.target,
-                                                    content: inline.target)
-            when 'link'
+            when Model::CrossReference, Model::Citation
+              # CoreModel has no typed citation inline (adding one is a
+              # cross-runtime schema change), so a `\cite` key is carried as
+              # the cross-reference it is; the LaTeX model keeps them apart.
+              Ceradoc::CoreModel::CrossReferenceElement.new(
+                target: inline.target, content: inline.target.to_s
+              )
+            when Model::Link
               Ceradoc::CoreModel::LinkElement.new(target: inline.target,
                                                   children: convert_inlines(inline.children))
-            when 'math'
+            when Model::InlineMath
               Ceradoc::CoreModel::StemElement.new(content: inline.content.to_s, stem_type: 'LaTeX')
-            when 'footnote'
-              Ceradoc::CoreModel::Footnote.new(content: plain_text(inline.children),
-                                               inline_content: [plain_text(inline.children)])
-            when 'linebreak'
+            when Model::Footnote
+              text = plain_text(inline.children)
+              Ceradoc::CoreModel::Footnote.new(content: text, inline_content: [text])
+            when Model::LineBreak
               Ceradoc::CoreModel::HardLineBreakElement.new
-            when 'raw'
+            when Model::RawInline
               Ceradoc::CoreModel::RawInlineElement.new(content: inline.content.to_s)
             else
-              Ceradoc::CoreModel::TextContent.new(text: plain_text([inline]))
+              raise ArgumentError, "unmodelled LaTeX inline: #{inline.class}"
             end
           end
         end
 
+        # Flat text of an inline run — the rendering every CoreModel string
+        # attribute needs. Single implementation: the model carries inline
+        # content only, never a second copy of the text.
         def plain_text(inlines)
           Array(inlines).map do |inline|
-            case inline.type
-            when 'text', 'raw' then inline.content.to_s
-            when 'xref', 'citation', 'link'
+            case inline
+            when Model::Text, Model::RawInline then inline.content.to_s
+            when Model::InlineMath then "$#{inline.content}$"
+            when Model::CrossReference, Model::Citation then inline.target.to_s
+            when Model::Link
               child = plain_text(inline.children)
               child.empty? ? inline.target.to_s : child
-            when 'math' then "$#{inline.content}$"
-            when 'linebreak' then "\n"
+            when Model::LineBreak then "\n"
             else plain_text(inline.children)
             end
           end.join
         end
 
-        def item_blocks_text(blocks)
-          Array(blocks).map { |b| b.type == 'paragraph' ? plain_text(b.inlines) : b.content.to_s }.join
+        def item_text(blocks)
+          blocks.map { |block| block.is_a?(Model::Paragraph) ? plain_text(block.inlines) : block.content.to_s }.join
+        end
+
+        def caption_text(caption)
+          caption.nil? ? nil : plain_text(caption.inlines)
         end
       end
 
+      # CoreModel tree → Latex::Model tree, so the LaTeX serializer only ever
+      # sees the LaTeX model (the reverse seam is not its job).
       class FromCoreModel
         def self.transform(core)
           new.transform(core)
         end
 
         def transform(core)
-          metadata = core.attributes
-          metadata = nil unless metadata.is_a?(CoreModel::Metadata)
           Model::Document.new(
-            title: core.title,
-            author: metadata && metadata['latex-author'],
-            date: metadata && metadata['latex-date'],
-            documentclass: metadata && metadata['latex-documentclass'],
+            metadata: convert_metadata(core),
             blocks: Array(core.children).flat_map { |child| convert_node(child) }
           )
         end
 
         private
 
+        def convert_metadata(core)
+          Model::Metadata.new(
+            title: core.title,
+            **read_metadata_entries(core.attributes)
+          )
+        end
+
+        # Inverse of ToCoreModel::METADATA_KEYS — the same table, so a
+        # renamed key cannot silently drop a value.
+        def read_metadata_entries(metadata)
+          return {} unless metadata.is_a?(Ceradoc::CoreModel::Metadata)
+
+          ToCoreModel::METADATA_KEYS.each_with_object({}) do |(attribute, key), attrs|
+            entry = Array(metadata.entries).find { |candidate| candidate.key == key }
+            attrs[attribute] = entry&.value if entry
+          end
+        end
+
         def convert_node(node)
           case node
           when Ceradoc::CoreModel::SectionElement
+            title = node.title.to_s
             [
-              Model::Block.new(type: 'section', level: node.level || 1,
-                               title: node.title, inlines: [Model::Inline.new(type: 'text', content: node.title.to_s)]),
-              *Array(node.children).flat_map { |child| convert_node(child) }
+              Model::Section.new(level: node.level || 1, label: node.id,
+                                 inlines: [Model::Text.new(content: title)]),
+              *convert_nodes(node.children)
             ]
           when Ceradoc::CoreModel::ParagraphBlock
-            [Model::Block.new(type: 'paragraph', content: paragraph_text(node),
-                              inlines: convert_inlines(node.children))]
+            [Model::Paragraph.new(inlines: convert_inlines(node.children))]
           when Ceradoc::CoreModel::ListBlock
-            items = Array(node.items).map do |item|
-              children = Array(item.children).flat_map { |child| convert_node(child) }
-              children = [Model::Block.new(type: 'paragraph', content: item.content.to_s)] \
-                if children.empty? && !item.content.to_s.empty?
-              Model::Block.new(type: 'list_item', blocks: children)
-            end
-            [Model::Block.new(type: node.marker_type == 'ordered' ? 'ordered_list' : 'unordered_list',
-                              items: items)]
+            convert_list(node)
           when Ceradoc::CoreModel::QuoteBlock
-            [Model::Block.new(type: 'quote',
-                              blocks: Array(node.children).flat_map { |child| convert_node(child) })]
+            [Model::QuoteBlock.new(blocks: convert_nodes(node.children))]
           when Ceradoc::CoreModel::SourceBlock
-            [Model::Block.new(type: 'verbatim', content: node.content.to_s)]
+            [Model::Verbatim.new(content: node.content.to_s, language: node.language)]
           when Ceradoc::CoreModel::StemBlock
-            [Model::Block.new(type: 'math', content: node.content.to_s)]
+            [Model::MathBlock.new(content: node.content.to_s, language: node.language)]
           when Ceradoc::CoreModel::Block
-            if node.block_semantic_type == 'table'
-              [Model::Block.new(type: 'table', content: node.content.to_s)]
-            elsif node.content
-              [Model::Block.new(type: 'paragraph', content: node.content.to_s)]
-            else
-              []
-            end
+            convert_generic_block(node)
           when Ceradoc::CoreModel::Image
-            [Model::Block.new(type: 'image', src: node.src, alt: node.alt,
-                              caption: node.caption, label: node.id)]
+            [Model::Image.new(src: node.src, alt: node.alt,
+                              caption: caption_from(node.caption), label: node.id)]
           when Ceradoc::CoreModel::Table
-            [latex_table_block(node)]
+            [convert_table(node)]
           when Ceradoc::CoreModel::PassBlock
-            [Model::Block.new(type: 'raw', content: node.content.to_s)]
+            [Model::RawBlock.new(content: node.content.to_s)]
           when Ceradoc::CoreModel::StructuralElement
-            Array(node.children).flat_map { |child| convert_node(child) }
+            convert_nodes(node.children)
           when Ceradoc::CoreModel::TextContent
-            [Model::Block.new(type: 'paragraph', content: node.text.to_s)]
+            [Model::Paragraph.new(inlines: [Model::Text.new(content: node.text.to_s)])]
           else
-            []
+            raise ArgumentError, "unmodelled CoreModel node: #{node.class}"
           end
         end
 
-        def paragraph_text(node)
-          text = node.content.to_s
-          text.empty? ? plain_text(convert_inlines(node.children)) : text
+        def convert_nodes(nodes)
+          Array(nodes).flat_map { |node| convert_node(node) }
         end
 
-        def latex_table_block(node)
+        # A generic CoreModel::Block carries no structure beyond its text, so
+        # it becomes a paragraph — never a fake table or a typed node whose
+        # shape the source did not have.
+        def convert_generic_block(node)
+          return [] if node.content.to_s.empty?
+
+          [Model::Paragraph.new(inlines: [Model::Text.new(content: node.content.to_s)])]
+        end
+
+        def convert_list(node)
+          items = Array(node.items).map do |item|
+            children = convert_nodes(item.children)
+            children = [Model::Paragraph.new(inlines: [Model::Text.new(content: item.content.to_s)])] \
+              if children.empty? && !item.content.to_s.empty?
+            Model::ListItem.new(label: item.marker, blocks: children)
+          end
+          list = node.marker_type == 'ordered' ? Model::OrderedList : Model::UnorderedList
+          [list.new(items: items)]
+        end
+
+        def convert_table(node)
           rows = Array(node.rows).map do |row|
             cells = Array(row.cells).map do |cell|
               inlines = convert_inlines(cell.children)
-              inlines = [Model::Inline.new(type: 'text', content: cell.content.to_s)] if inlines.empty? && !cell.content.to_s.empty?
-              content = cell.content.to_s
-              content = plain_text(inlines) if content.empty?
-              Model::TableCell.new(content: content, inlines: inlines)
+              inlines = [Model::Text.new(content: cell.content.to_s)] if inlines.empty? && !cell.content.to_s.empty?
+              Model::TableCell.new(inlines: inlines)
             end
             Model::TableRow.new(cells: cells)
           end
-          columns = Array(node.cols).empty? ? nil : Array(node.cols).join
-          Model::Block.new(type: 'table', rows: rows, columns: columns)
+          Model::Table.new(rows: rows, columns: Array(node.cols).join)
         end
 
         def convert_inlines(nodes)
           Array(nodes).flat_map do |node|
             case node
             when Ceradoc::CoreModel::TextContent
-              [Model::Inline.new(type: 'text', content: node.text)]
+              [Model::Text.new(content: node.text)]
             when String
-              [Model::Inline.new(type: 'text', content: node)]
+              [Model::Text.new(content: node)]
             when Ceradoc::CoreModel::BoldElement
-              [Model::Inline.new(type: 'bold', children: convert_inlines(node.children))]
+              [Model::Bold.new(children: convert_inlines(node.children))]
             when Ceradoc::CoreModel::ItalicElement
-              [Model::Inline.new(type: 'italic', children: convert_inlines(node.children))]
+              [Model::Italic.new(children: convert_inlines(node.children))]
             when Ceradoc::CoreModel::MonospaceElement
-              [Model::Inline.new(type: 'monospace', children: convert_inlines(node.children))]
+              [Model::Monospace.new(children: convert_inlines(node.children))]
             when Ceradoc::CoreModel::UnderlineElement
-              [Model::Inline.new(type: 'underline', children: convert_inlines(node.children))]
+              [Model::Underline.new(children: convert_inlines(node.children))]
             when Ceradoc::CoreModel::StrikethroughElement
-              [Model::Inline.new(type: 'strikethrough', children: convert_inlines(node.children))]
+              [Model::Strikethrough.new(children: convert_inlines(node.children))]
             when Ceradoc::CoreModel::CrossReferenceElement
-              [Model::Inline.new(type: 'xref', target: node.target)]
+              [Model::CrossReference.new(target: node.target)]
             when Ceradoc::CoreModel::LinkElement
-              [Model::Inline.new(type: 'link', target: node.target,
-                                 children: convert_inlines(node.children))]
+              [Model::Link.new(target: node.target, children: convert_inlines(node.children))]
             when Ceradoc::CoreModel::StemElement
-              [Model::Inline.new(type: 'math', content: node.content)]
-            when Ceradoc::CoreModel::Footnote
-              [Model::Inline.new(type: 'footnote', children: [Model::Inline.new(type: 'text', content: node.content.to_s)])]
+              [Model::InlineMath.new(content: node.content)]
+            when Ceradoc::CoreModel::Footnote, Ceradoc::CoreModel::FootnoteElement
+              [Model::Footnote.new(children: [Model::Text.new(content: node.content.to_s)])]
             when Ceradoc::CoreModel::HardLineBreakElement
-              [Model::Inline.new(type: 'linebreak')]
+              [Model::LineBreak.new]
             when Ceradoc::CoreModel::RawInlineElement
-              [Model::Inline.new(type: 'raw', content: node.content.to_s)]
+              [Model::RawInline.new(content: node.content.to_s)]
             when Ceradoc::CoreModel::InlineElement
-              [Model::Inline.new(type: 'text', content: node.content.to_s)]
+              [Model::Text.new(content: node.content.to_s)]
             else
-              content = node.class.attributes.key?(:content) ? node.content.to_s : node.to_s
-              [Model::Inline.new(type: 'text', content: content)]
+              raise ArgumentError, "unmodelled CoreModel inline: #{node.class}"
             end
           end
         end
 
-        def plain_text(inlines)
-          Array(inlines).map { |i| i.type == 'text' ? i.content.to_s : plain_text(i.children) }.join
+        def caption_from(caption)
+          caption.nil? ? nil : Model::Caption.new(inlines: [Model::Text.new(content: caption.to_s)])
         end
       end
     end

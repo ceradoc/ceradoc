@@ -4,9 +4,17 @@ require 'parsanol/parg'
 
 module Ceradoc
   module Latex
-    # PARG-backed LaTeX tokenizer plus typed model builder. Tokenization is
-    # declared in ceradoc-latex.parg; this class constructs the typed
-    # Latex::Model::Document and never emits target formats.
+    # PARG-backed LaTeX parser.
+    #
+    # ceradoc-latex.parg owns LaTeX document structure — the preamble/body
+    # split, sectioning, environments (lists, quotes, floats, verbatim,
+    # tabular, display math), display math delimiters and the inline
+    # constructs that carry an argument. This class only walks the grammar's
+    # capture tree and builds the typed Latex::Model tree from it: there is
+    # no token stream and no hand-written scanner here.
+    #
+    # A capture node is a single-key Hash (`{label => payload}`); a payload
+    # is either the matched source text or a nested capture node/Array.
     class Parser
       include TableParser
 
@@ -14,30 +22,41 @@ module Ceradoc
       SOURCE_PATH = File.join(GRAMMAR_DIR, 'ceradoc-latex.parg').freeze
       ARTIFACT_PATH = File.join(GRAMMAR_DIR, 'ceradoc-latex.artifact.json').freeze
 
-      Token = Struct.new(:kind, :value)
-
+      # `\chapter` … `\paragraph`: sectioning command → document level.
       SECTION_LEVELS = {
-        'chapter' => 0, 'chapter*' => 0,
-        'section' => 1, 'section*' => 1,
-        'subsection' => 2, 'subsection*' => 2,
-        'subsubsection' => 3, 'subsubsection*' => 3,
+        'chapter' => 0,
+        'section' => 1,
+        'subsection' => 2,
+        'subsubsection' => 3,
         'paragraph' => 4
       }.freeze
 
-      SKIP_COMMANDS = %w[
-        usepackage documentclass newcommand renewcommand maketitle
-        tableofcontents clearpage newpage noindent hfill vfill
-        label bibliographystyle bibliography printbibliography
-      ].freeze
+      # Preamble declarations Ceradoc models, and the typed attribute each
+      # one fills.
+      METADATA_ATTRIBUTES = {
+        title: :title,
+        author: :author,
+        date: :date,
+        documentclass: :document_class
+      }.freeze
+
+      # Emphasis captures and the typed inline each one builds.
+      INLINE_STYLES = {
+        bold: Model::Bold,
+        italic: Model::Italic,
+        monospace: Model::Monospace,
+        underline: Model::Underline,
+        smallcaps: Model::Smallcaps,
+        strikethrough: Model::Strikethrough
+      }.freeze
 
       def parse(source)
-        raw = artifact.parse('document', source.to_s)
-        tokens = normalize_tokens(raw)
-        preamble, body = split_document(tokens)
-        document = Model::Document.new(blocks: [])
-        apply_metadata(document, preamble)
-        document.blocks = parse_blocks(body)
-        document
+        tree = artifact.parse('document', source.to_s)
+        body = document_payload(tree)
+        Model::Document.new(
+          metadata: build_metadata(tree[:preamble] || body[:preamble]),
+          blocks: build_blocks(body[:blocks])
+        )
       end
 
       def artifact
@@ -46,506 +65,172 @@ module Ceradoc
 
       private
 
-      def normalize_tokens(raw)
-        Array(raw).filter_map do |entry|
-          next unless entry.is_a?(Hash)
+      # The body lives under `document` when the source has a
+      # `\begin{document}`, and under `body` when it does not — in which case
+      # its leading declarations ride along inside as the preamble.
+      def document_payload(tree)
+        tree[:document] || tree[:body] || {}
+      end
 
-          if entry.key?(:name)
-            Token.new(:command, slice_value(entry[:name]).strip)
-          elsif entry.key?(:text)
-            Token.new(:text, slice_value(entry[:text]))
-          elsif entry.key?(:lbrace) then Token.new(:lbrace, '{')
-          elsif entry.key?(:rbrace) then Token.new(:rbrace, '}')
-          elsif entry.key?(:lbracket) then Token.new(:lbracket, '[')
-          elsif entry.key?(:rbracket) then Token.new(:rbracket, ']')
-          elsif entry.key?(:dollar) then Token.new(:dollar, '$')
-          elsif entry.key?(:newline) then Token.new(:newline, slice_value(entry[:newline]))
-          elsif entry.key?(:comment) then nil
-          end
+      def build_metadata(preamble)
+        metadata = Model::Metadata.new
+        each_capture(preamble) do |label, payload|
+          attribute = METADATA_ATTRIBUTES[label]
+          next unless attribute
+
+          metadata.public_send(:"#{attribute}=", payload[:value][:argument].to_s.strip)
         end
+        metadata
       end
 
-      def slice_value(value)
-        value.to_s
+      # ── blocks ────────────────────────────────────────────────────────
+
+      def build_blocks(nodes)
+        each_capture(nodes).filter_map { |label, payload| build_block(label, payload) }
       end
 
-      def split_document(tokens)
-        index = find_document_begin(tokens)
-        return [tokens, tokens] if index.nil?
-
-        preamble = tokens[0...index]
-        group_start = index + 1
-        _group, after_begin = read_group_from(tokens, group_start)
-        content, = extract_environment(tokens, after_begin, 'document')
-        [preamble, content || []]
-      end
-
-      def find_document_begin(tokens)
-        tokens.each_with_index do |token, index|
-          next unless token.kind == :command && token.value == 'begin'
-
-          group, = read_group_from(tokens, index + 1)
-          return index if group && raw_text(group).strip == 'document'
-        end
-        nil
-      end
-
-      def apply_metadata(document, tokens)
-        index = 0
-        while index < tokens.length
-          token = tokens[index]
-          if token.kind == :command && %w[title author date documentclass].include?(token.value)
-            cursor = index + 1
-            cursor = read_optional_from(tokens, cursor)[1] if tokens[cursor]&.kind == :lbracket
-            group, after = read_group_from(tokens, cursor)
-            if group
-              value = raw_text(group).strip
-              case token.value
-              when 'title' then document.title = value
-              when 'author' then document.author = value
-              when 'date' then document.date = value
-              when 'documentclass' then document.documentclass = value
-              end
-              index = after
-              next
-            end
-          end
-          index += 1
-        end
-      end
-
-      # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
-      def parse_blocks(tokens)
-        blocks = []
-        inline_tokens = []
-        index = 0
-
-        flush = lambda do
-          unless inline_tokens.empty?
-            inlines = parse_inlines(inline_tokens)
-            text = plain_text(inlines)
-            unless text.strip.empty?
-              blocks << Model::Block.new(type: 'paragraph', content: text,
-                                         inlines: inlines)
-            end
-            inline_tokens = []
-          end
-        end
-
-        while index < tokens.length
-          token = tokens[index]
-          case token.kind
-          when :command
-            name = token.value
-            if SECTION_LEVELS.key?(name)
-              flush.call
-              cursor = index + 1
-              cursor = read_optional_from(tokens, cursor)[1] if tokens[cursor]&.kind == :lbracket
-              group, after = read_group_from(tokens, cursor)
-              title_inlines = group ? parse_inlines(group) : []
-              blocks << Model::Block.new(type: 'section', level: SECTION_LEVELS[name],
-                                         title: plain_text(title_inlines),
-                                         inlines: title_inlines)
-              index = after || (index + 1)
-            elsif name == '['
-              flush.call
-              math_content, after = collect_command_delimiter(tokens, index + 1, ']')
-              if math_content
-                blocks << Model::Block.new(type: 'math',
-                                           content: raw_text(math_content),
-                                           language: 'latex')
-                index = after
-              else
-                inline_tokens << token
-                index += 1
-              end
-            elsif name == 'begin'
-              flush.call
-              group, after_begin = read_group_from(tokens, index + 1)
-              env = group ? raw_text(group).strip : ''
-              content, after = extract_environment(tokens, after_begin, env)
-              blocks.concat(parse_environment(env, content || []))
-              index = after || after_begin || (index + 1)
-            elsif name == 'end'
-              group, after = read_group_from(tokens, index + 1)
-              index = after || (index + 1)
-            elsif name == 'includegraphics'
-              flush.call
-              idx = index + 1
-              _opts, idx = read_optional_from(tokens, idx) if tokens[idx]&.kind == :lbracket
-              group, after = read_group_from(tokens, idx)
-              blocks << Model::Block.new(type: 'image', src: group ? raw_text(group).strip : '')
-              index = after || idx
-            elsif SKIP_COMMANDS.include?(name)
-              index = skip_command(tokens, index, name)
-            elsif name == 'item'
-              index += 1
-            else
-              inline_tokens << token
-              index += 1
-            end
-          when :newline
-            lookahead = index + 1
-            while lookahead < tokens.length && tokens[lookahead].kind == :text &&
-                  tokens[lookahead].value.strip.empty?
-              lookahead += 1
-            end
-            if lookahead < tokens.length && tokens[lookahead].kind == :newline
-              flush.call
-              index = lookahead + 1
-            else
-              inline_tokens << token
-              index += 1
-            end
-          when :dollar
-            if tokens[index + 1]&.kind == :dollar
-              flush.call
-              content, after = collect_dollar_block(tokens, index + 2)
-              blocks << Model::Block.new(type: 'math', content: raw_text(content),
-                                         language: 'latex')
-              index = after
-            else
-              inline_tokens << token
-              index += 1
-            end
-          else
-            inline_tokens << token
-            index += 1
-          end
-        end
-        flush.call
-        blocks
-      end
-      # rubocop:enable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
-
-      def parse_environment(env, content)
-        case env.downcase
-        when 'itemize', 'enumerate', 'description'
-          [parse_list(env, content)]
-        when 'quote', 'quotation'
-          [Model::Block.new(type: 'quote', blocks: parse_blocks(content))]
-        when 'verbatim', 'lstlisting'
-          [Model::Block.new(type: 'verbatim', content: raw_text(content))]
-        when 'equation', 'equation*', 'align', 'align*', 'displaymath', 'math'
-          [Model::Block.new(type: 'math', content: raw_text(content), language: 'latex')]
-        when 'figure', 'figure*'
-          cleaned, caption, label = extract_caption_and_label(content)
-          [Model::Block.new(type: 'figure', blocks: parse_blocks(cleaned),
-                            caption: caption, label: label)]
-        when 'center', 'flushleft', 'flushright'
-          [Model::Block.new(type: 'environment', blocks: parse_blocks(content))]
-        when 'tabular', 'tabular*', 'longtable'
-          [parse_table(content)]
+      def build_block(label, payload)
+        case label
+        when :section then build_section(payload)
+        when :paragraph then Model::Paragraph.new(inlines: build_inlines(payload))
+        when :list then build_list(payload)
+        when :quote then Model::QuoteBlock.new(blocks: build_blocks(payload[:blocks]))
+        when :verbatim then Model::Verbatim.new(content: environment_body(payload[:content]))
+        when :display_math then Model::MathBlock.new(content: payload[:content].to_s, language: 'latex')
+        when :math_environment
+          Model::MathBlock.new(content: environment_body(payload[:content]), language: 'latex')
+        when :figure then build_figure(payload)
+        when :tabular then build_table(payload)
+        when :alignment then Model::Environment.new(name: payload[:kind].to_s, blocks: build_blocks(payload[:blocks]))
+        when :raw_environment then Model::RawEnvironment.new(name: payload[:env].to_s, content: payload[:content].to_s)
+        when :image then Model::Image.new(src: payload[:path][:argument].to_s.strip)
+        when :caption
+          # A `\caption` outside a float has nothing to caption; its text is
+          # kept as a paragraph rather than dropped.
+          Model::Paragraph.new(inlines: build_inlines(payload[:content]))
+        when :label, :raw, :text, :newline, :optional, :argument, :command, :env, :kind
+          nil # carried by a parent construct, or layout noise
         else
-          [Model::Block.new(type: 'raw_environment', title: env,
-                            content: raw_text(content), blocks: parse_blocks(content))]
+          raise ArgumentError, "unmodelled LaTeX block capture: #{label}"
         end
       end
 
-      def skip_command(tokens, index, name)
-        cursor = index + 1
-        case name
-        when 'documentclass', 'usepackage'
-          cursor = read_optional_from(tokens, cursor)[1] if tokens[cursor]&.kind == :lbracket
-          _group, after = read_group_from(tokens, cursor)
-          after || cursor
-        when 'newcommand', 'renewcommand'
-          _first, after_first = read_group_from(tokens, cursor)
-          cursor = after_first || cursor
-          cursor = read_optional_from(tokens, cursor)[1] if tokens[cursor]&.kind == :lbracket
-          _second, after_second = read_group_from(tokens, cursor)
-          after_second || cursor
-        when 'label', 'bibliography', 'bibliographystyle'
-          _group, after = read_group_from(tokens, cursor)
-          after || cursor
-        else
-          cursor
-        end
-      end
-
-      def parse_list(env, content)
-        items = split_items(content).map do |item_tokens|
-          idx = 0
-          label = nil
-          if item_tokens[idx]&.kind == :lbracket
-            label_tokens, idx = read_optional_from(item_tokens, idx)
-            label = raw_text(label_tokens).strip
-          end
-          inner = parse_blocks(item_tokens[idx..].to_a)
-          Model::Block.new(type: 'list_item', title: label, blocks: inner)
-        end
-        Model::Block.new(
-          type: env.downcase == 'enumerate' ? 'ordered_list' : 'unordered_list',
-          items: items
+      def build_section(payload)
+        Model::Section.new(
+          level: SECTION_LEVELS[payload[:command].to_s],
+          inlines: build_inlines(payload[:title][:content]),
+          label: payload[:label] && payload[:label][:argument].to_s.strip
         )
       end
 
-      def split_items(tokens)
-        items = []
-        current = nil
-        depth = 0
-        index = 0
-        while index < tokens.length
-          token = tokens[index]
-          if token.kind == :command && %w[begin].include?(token.value)
-            depth += 1
-            current << token if current
-          elsif token.kind == :command && token.value == 'end'
-            depth -= 1 if depth.positive?
-            current << token if current
-          elsif token.kind == :command && token.value == 'item' && depth.zero?
-            items << current if current
-            current = []
-          elsif current
-            current << token
-          end
-          index += 1
+      def build_list(payload)
+        items = each_capture(payload[:items]).filter_map do |label, item|
+          next unless label == :item
+
+          Model::ListItem.new(
+            label: item[:label]&.to_s,
+            blocks: strip_item_padding(build_blocks(item[:blocks]))
+          )
         end
-        items << current if current
-        items
+        list = payload[:kind].to_s == 'enumerate' ? Model::OrderedList : Model::UnorderedList
+        list.new(items: items)
       end
 
-      def collect_dollar_block(tokens, start)
-        content = []
-        index = start
-        while index < tokens.length
-          return [content, index + 2] if tokens[index].kind == :dollar && tokens[index + 1]&.kind == :dollar
-
-          content << tokens[index]
-          index += 1
-        end
-        [content, index]
-      end
-
-      # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
-      def parse_inlines(tokens)
-        inlines = []
-        index = 0
-        while index < tokens.length
-          token = tokens[index]
-          case token.kind
-          when :text
-            inlines << Model::Inline.new(type: 'text', content: token.value) unless token.value.empty?
-            index += 1
-          when :newline
-            inlines << Model::Inline.new(type: 'text', content: ' ') unless inlines.empty?
-            index += 1
-          when :lbrace, :rbrace, :lbracket, :rbracket
-            inlines << Model::Inline.new(type: 'text', content: token.value)
-            index += 1
-          when :dollar
-            content, after = collect_inline_math(tokens, index + 1)
-            if content
-              inlines << Model::Inline.new(type: 'math', content: raw_text(content))
-              index = after
-            else
-              inlines << Model::Inline.new(type: 'text', content: '$')
-              index += 1
-            end
-          when :command
-            name = token.value
-            if (mapped = formatting_type(name))
-              group, after = read_group_from(tokens, index + 1)
-              children = group ? parse_inlines(group) : []
-              inlines << Model::Inline.new(type: mapped, children: children)
-              index = after || (index + 1)
-            elsif name == '('
-              math_content, after = collect_command_delimiter(tokens, index + 1, ')')
-              if math_content
-                inlines << Model::Inline.new(type: 'math', content: raw_text(math_content))
-                index = after
-              else
-                inlines << Model::Inline.new(type: 'text', content: '\\(')
-                index += 1
-              end
-            elsif %w[ref eqref autoref].include?(name)
-              group, after = read_group_from(tokens, index + 1)
-              inlines << Model::Inline.new(type: 'xref', target: group ? raw_text(group).strip : '')
-              index = after || (index + 1)
-            elsif %w[cite citep citet].include?(name)
-              group, after = read_group_from(tokens, index + 1)
-              inlines << Model::Inline.new(type: 'citation', target: group ? raw_text(group).strip : '')
-              index = after || (index + 1)
-            elsif name == 'url'
-              group, after = read_group_from(tokens, index + 1)
-              inlines << Model::Inline.new(type: 'link', target: group ? raw_text(group).strip : '')
-              index = after || (index + 1)
-            elsif name == 'href'
-              target_group, after_target = read_group_from(tokens, index + 1)
-              label_group, after_label = read_group_from(tokens, after_target || (index + 2))
-              inlines << Model::Inline.new(
-                type: 'link',
-                target: target_group ? raw_text(target_group).strip : '',
-                children: label_group ? parse_inlines(label_group) : []
-              )
-              index = after_label || after_target || (index + 1)
-            elsif name == 'footnote'
-              group, after = read_group_from(tokens, index + 1)
-              inlines << Model::Inline.new(type: 'footnote',
-                                           children: group ? parse_inlines(group) : [])
-              index = after || (index + 1)
-            elsif name == 'LaTeX'
-              inlines << Model::Inline.new(type: 'text', content: 'LaTeX')
-              index += 1
-            elsif name == 'TeX'
-              inlines << Model::Inline.new(type: 'text', content: 'TeX')
-              index += 1
-            elsif name == '\\'
-              inlines << Model::Inline.new(type: 'linebreak')
-              index += 1
-            elsif %w[em emsp enspace quad qquad].include?(name)
-              inlines << Model::Inline.new(type: 'text', content: ' ')
-              index += 1
-            else
-              # Preserve unknown commands rather than silently dropping content.
-              raw = "\\#{name}"
-              following = index + 1
-              while following < tokens.length && tokens[following].kind == :lbrace
-                group, after = read_group_from(tokens, following)
-                raw << "{#{raw_text(group)}}"
-                following = after
-              end
-              inlines << Model::Inline.new(type: 'raw', content: raw)
-              index = following
-            end
+      # A float body interleaves caption/label with ordinary blocks.
+      def build_figure(payload)
+        figure = Model::Figure.new
+        each_capture(payload[:body]).each do |label, item|
+          case label
+          when :caption then figure.caption = Model::Caption.new(inlines: build_inlines(item[:content]))
+          when :label then figure.label = item[:argument].to_s.strip
           else
-            index += 1
+            built = build_block(label, item)
+            figure.blocks << built if built
           end
         end
+        figure
+      end
+
+      # ── inlines ───────────────────────────────────────────────────────
+
+      # `flat_map` because one capture may expand to several inlines (a
+      # balanced brace pair becomes its braces plus their content).
+      def build_inlines(nodes)
+        each_capture(nodes).flat_map { |label, payload| Array(build_inline(label, payload)) }
+      end
+
+      def build_inline(label, payload)
+        style = INLINE_STYLES[label]
+        return style.new(children: build_inlines(payload[:content])) if style
+
+        case label
+        when :text then Model::Text.new(content: payload.to_s)
+        when :newline, :space then Model::Text.new(content: ' ')
+        when :dollar then Model::Text.new(content: '$')
+        when :lbrace then Model::Text.new(content: '{')
+        when :rbrace then Model::Text.new(content: '}')
+        when :braces then brace_inlines(payload[:content])
+        when :math then Model::InlineMath.new(content: payload[:content].to_s)
+        when :xref then Model::CrossReference.new(target: payload[:argument].to_s.strip)
+        when :citation then Model::Citation.new(target: payload[:argument].to_s.strip)
+        when :url then Model::Link.new(target: payload[:argument].to_s.strip)
+        when :href
+          Model::Link.new(target: payload[:target].to_s.strip,
+                          children: build_inlines(payload[:content]))
+        when :footnote then Model::Footnote.new(children: build_inlines(payload[:content]))
+        when :linebreak then Model::LineBreak.new
+        when :latex then Model::Text.new(content: 'LaTeX')
+        when :tex then Model::Text.new(content: 'TeX')
+        when :raw then Model::RawInline.new(content: payload.to_s)
+        else
+          raise ArgumentError, "unmodelled LaTeX inline capture: #{label}"
+        end
+      end
+
+      # A balanced `{…}` that is not a command argument: the braces are text
+      # in the source, so they are text in the model.
+      def brace_inlines(content)
+        [Model::Text.new(content: '{')] + build_inlines(content) + [Model::Text.new(content: '}')]
+      end
+
+      # The body of a `\begin{…}` environment starts after the line ending
+      # that follows the opener and ends before the closer's own line, so
+      # those two line endings belong to the delimiters, not to the body.
+      def environment_body(content)
+        content.to_s.sub(/\A\r?\n/, '').sub(/\r?\n\z/, '')
+      end
+
+      # The space between `\item` and its text separates marker from content,
+      # as does the line ending that precedes the next `\item`.
+      def strip_item_padding(blocks)
+        first = blocks.first
+        strip_inline_padding(first.inlines) if first.is_a?(Model::Paragraph)
+        blocks
+      end
+
+      # Layout whitespace around a run of inline content (before the first
+      # `&` of a cell, after the last one, around an `\item`) separates
+      # constructs; it is not part of their content.
+      def strip_inline_padding(inlines)
+        inlines = inlines.dup
+        inlines.shift while inlines.first.is_a?(Model::Text) && inlines.first.content.to_s.strip.empty?
+        inlines.pop while inlines.last.is_a?(Model::Text) && inlines.last.content.to_s.strip.empty?
+        inlines.first.content = inlines.first.content.to_s.lstrip if inlines.first.is_a?(Model::Text)
+        inlines.last.content = inlines.last.content.to_s.rstrip if inlines.last.is_a?(Model::Text)
         inlines
       end
-      # rubocop:enable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
-      def formatting_type(name)
-        {
-          'textbf' => 'bold', 'textit' => 'italic', 'emph' => 'italic',
-          'texttt' => 'monospace', 'underline' => 'underline',
-          'textsc' => 'smallcaps', 'sout' => 'strikethrough'
-        }[name]
-      end
+      # Yields every `label => payload` pair of a capture node, flattening
+      # the arrays the grammar emits for repeated captures.
+      def each_capture(node, &block)
+        return enum_for(:each_capture, node) unless block
 
-      def collect_inline_math(tokens, start)
-        content = []
-        index = start
-        while index < tokens.length
-          return [content, index + 1] if tokens[index].kind == :dollar
-
-          content << tokens[index]
-          index += 1
+        case node
+        when Hash
+          node.each(&block)
+        when Array
+          node.each { |item| each_capture(item, &block) }
         end
-        [nil, start]
-      end
-
-      def collect_command_delimiter(tokens, start, close_name)
-        content = []
-        index = start
-        while index < tokens.length
-          token = tokens[index]
-          return [content, index + 1] if token.kind == :command && token.value == close_name
-
-          content << token
-          index += 1
-        end
-        [nil, start]
-      end
-
-      def read_group_from(tokens, start)
-        return [nil, start] unless tokens[start]&.kind == :lbrace
-
-        depth = 1
-        index = start + 1
-        content = []
-        while index < tokens.length
-          token = tokens[index]
-          if token.kind == :lbrace
-            depth += 1
-          elsif token.kind == :rbrace
-            depth -= 1
-            return [content, index + 1] if depth.zero?
-          end
-          content << token
-          index += 1
-        end
-        [content, index]
-      end
-
-      def read_optional_from(tokens, start)
-        return [nil, start] unless tokens[start]&.kind == :lbracket
-
-        depth = 1
-        index = start + 1
-        content = []
-        while index < tokens.length
-          token = tokens[index]
-          if token.kind == :lbracket
-            depth += 1
-          elsif token.kind == :rbracket
-            depth -= 1
-            return [content, index + 1] if depth.zero?
-          end
-          content << token
-          index += 1
-        end
-        [content, index]
-      end
-
-      def extract_environment(tokens, start, env)
-        stack = [env]
-        index = start
-        content = []
-        while index < tokens.length
-          token = tokens[index]
-          if token.kind == :command && token.value == 'begin'
-            group, after = read_group_from(tokens, index + 1)
-            name = group ? raw_text(group).strip : ''
-            stack << name
-            content.concat(tokens[index...after])
-            index = after
-          elsif token.kind == :command && token.value == 'end'
-            group, after = read_group_from(tokens, index + 1)
-            name = group ? raw_text(group).strip : ''
-            if stack.last == name
-              stack.pop
-              return [content, after] if stack.empty?
-            end
-            content.concat(tokens[index...after])
-            index = after
-          else
-            content << token
-            index += 1
-          end
-        end
-        [content, index]
-      end
-
-      def raw_text(tokens)
-        Array(tokens).map do |token|
-          case token.kind
-          when :command then "\\#{token.value}"
-          when :lbrace then '{'
-          when :rbrace then '}'
-          when :lbracket then '['
-          when :rbracket then ']'
-          when :dollar then '$'
-          when :newline, :text then token.value.to_s
-          else ''
-          end
-        end.join
-      end
-
-      def plain_text(inlines)
-        Array(inlines).map do |inline|
-          if %w[text raw].include?(inline.type)
-            inline.content.to_s
-          elsif %w[xref citation link].include?(inline.type)
-            children = plain_text(inline.children)
-            children.empty? ? inline.target.to_s : children
-          elsif inline.type == 'math'
-            "$#{inline.content}$"
-          else
-            plain_text(inline.children)
-          end
-        end.join
       end
     end
   end
