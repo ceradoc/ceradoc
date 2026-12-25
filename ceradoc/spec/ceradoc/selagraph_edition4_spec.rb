@@ -230,6 +230,13 @@ RSpec.describe 'Selagraph edition 4 markup constructs' do
       expect(Array(rice_yield.body).map(&:class)).to eq([Ceradoc::Selagraph::Model::Paragraph])
     end
 
+    it 'round-trips the body through the format model' do
+      output = serialize(parse(source))
+
+      expect(output).to include('NOTE: This category includes whole or broken kernels.')
+      expect(output).to include('amount of husked rice obtained from paddy')
+    end
+
     it 'carries the body through the hub as typed child nodes' do
       core_terms = to_core(source).children.first.children.grep(Ceradoc::CoreModel::Term)
       hdk, rice_yield = core_terms
