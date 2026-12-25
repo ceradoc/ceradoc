@@ -6,6 +6,8 @@ module Ceradoc
     module TableParser
       private
 
+      # Lifts `\caption` / `\label` out of a float body: returns the body
+      # without them, the typed caption, and the label.
       def extract_caption_and_label(tokens)
         caption = nil
         label = nil
@@ -18,11 +20,10 @@ module Ceradoc
             cursor = read_optional_from(tokens, cursor)[1] if tokens[cursor]&.kind == :lbracket
             group, after = read_group_from(tokens, cursor)
             if group
-              text = plain_text(parse_inlines(group)).strip
               if token.value == 'caption'
-                caption = text
+                caption = Model::Caption.new(inlines: parse_inlines(group))
               else
-                label = text
+                label = raw_text(group).strip
               end
               index = after || cursor
               next
@@ -51,12 +52,21 @@ module Ceradoc
         end
         rows = valid_rows.map do |cells|
           Model::TableRow.new(cells: cells.map do |cell_tokens|
-            inlines = parse_inlines(cell_tokens)
-            Model::TableCell.new(content: plain_text(inlines).strip, inlines: inlines)
+            Model::TableCell.new(inlines: strip_cell_padding(parse_inlines(cell_tokens)))
           end)
         end
-        Model::Block.new(type: 'table', rows: rows, columns: columns,
-                         content: raw_text(content))
+        Model::Table.new(columns: columns, rows: rows, content: raw_text(content))
+      end
+
+      # The spaces around a `&` (and the end of a row) separate cells; they
+      # are not part of the cell's content.
+      def strip_cell_padding(inlines)
+        inlines = inlines.dup
+        inlines.shift while inlines.first.is_a?(Model::Text) && inlines.first.content.to_s.strip.empty?
+        inlines.pop while inlines.last.is_a?(Model::Text) && inlines.last.content.to_s.strip.empty?
+        inlines.first.content = inlines.first.content.to_s.lstrip if inlines.first.is_a?(Model::Text)
+        inlines.last.content = inlines.last.content.to_s.rstrip if inlines.last.is_a?(Model::Text)
+        inlines
       end
 
       def split_table_rows(tokens)

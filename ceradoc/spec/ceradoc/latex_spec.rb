@@ -42,16 +42,56 @@ RSpec.describe Ceradoc::Latex do
     nil
   end
 
+  def block_classes(document)
+    document.blocks.map(&:class)
+  end
+
   it 'parses through the sealed PARG artifact into the typed LaTeX model' do
     expect(File).to exist(described_class::Parser::ARTIFACT_PATH)
     model = described_class.parse(source)
     expect(model).to be_a(Ceradoc::Latex::Model::Document)
-    expect(model.title).to eq('Test Document')
-    expect(model.blocks.map(&:type)).to include('section', 'paragraph', 'unordered_list')
+    expect(model.metadata.title).to eq('Test Document')
+    expect(model.metadata.author).to eq('Alice')
+    expect(block_classes(model)).to include(
+      Ceradoc::Latex::Model::Section,
+      Ceradoc::Latex::Model::Paragraph,
+      Ceradoc::Latex::Model::UnorderedList
+    )
     math_paragraph = model.blocks.reverse.find do |block|
-      block.inlines.any? { |inline| inline.type == 'math' }
+      block.is_a?(Ceradoc::Latex::Model::Paragraph) &&
+        block.inlines.any?(Ceradoc::Latex::Model::InlineMath)
     end
     expect(math_paragraph).not_to be_nil
+  end
+
+  it 'builds one typed class per LaTeX construct, with no shared attribute bag' do
+    model = described_class.parse(source)
+    paragraph = model.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Paragraph) }
+    bold = paragraph.inlines.find { |inline| inline.is_a?(Ceradoc::Latex::Model::Bold) }
+
+    # Each class declares only the attributes its own construct has.
+    expect(Ceradoc::Latex::Model::Section.attributes.keys).not_to include(:src, :rows, :items)
+    expect(Ceradoc::Latex::Model::Bold.attributes.keys).not_to include(:level, :content, :target)
+    expect(bold.children).to all(be_a(Ceradoc::Latex::Model::Inline))
+    expect(bold.children.first.content).to eq('world')
+  end
+
+  it 'registers every model class in a frozen TYPE_TO_CLASS wire table' do
+    registry = Ceradoc::Latex::Model::TYPE_TO_CLASS
+    expect(registry).to be_frozen
+    expect(registry['Section']).to eq('Ceradoc::Latex::Model::Section')
+    expect(registry['InlineMath']).to eq('Ceradoc::Latex::Model::InlineMath')
+    expect(registry.values).to include('Ceradoc::Latex::Model::Table')
+    expect(registry).not_to have_key('Base')
+  end
+
+  it 'serializes the typed model to JSON and rebuilds it through the framework' do
+    model = described_class.parse_file(File.join(fixture_dir, 'article.tex'))
+    rebuilt = Ceradoc::Latex::Model::Document.from_json(model.to_json)
+
+    expect(rebuilt.blocks.map(&:class)).to eq(model.blocks.map(&:class))
+    expect(rebuilt.metadata.title).to eq('Article Fixture')
+    expect(rebuilt.to_json).to eq(model.to_json)
   end
 
   it 'lifts the LaTeX model to CoreModel through the generic hub' do
@@ -77,6 +117,20 @@ RSpec.describe Ceradoc::Latex do
     expect(output).to include('\\begin{itemize}')
   end
 
+  it 'serializes a CoreModel tree by transforming it to the LaTeX model first' do
+    core = Ceradoc.parse(source, format: :latex)
+    output = described_class.serialize(core)
+    expect(output).to include('\\documentclass{article}')
+    expect(output).to include('\\section{Introduction}')
+    expect(output).to include('\\begin{itemize}')
+  end
+
+  it 'refuses to serialize anything but the LaTeX model' do
+    core = Ceradoc.parse(source, format: :latex)
+    expect { described_class::Serializer.new.serialize(core) }
+      .to raise_error(ArgumentError, /expected Ceradoc::Latex::Model::Document/)
+  end
+
   it 'parses optional metadata arguments and display math delimiters' do
     tex = <<~TEX
       \\documentclass[12pt]{article}
@@ -90,14 +144,21 @@ RSpec.describe Ceradoc::Latex do
       \\end{document}
     TEX
     model = described_class.parse(tex)
-    expect(model.documentclass).to eq('article')
-    expect(model.title).to eq('Long Title')
-    expect(model.blocks.first.title).to eq('Long Section')
-    expect(model.blocks.map(&:type)).to include('math')
-    paragraph = model.blocks.find { |block| block.type == 'paragraph' && block.inlines.any? { |i| i.type == 'math' } }
+    expect(model.metadata.document_class).to eq('article')
+    expect(model.metadata.title).to eq('Long Title')
+    expect(model.blocks.first).to be_a(Ceradoc::Latex::Model::Section)
+    paragraph = model.blocks.find do |block|
+      block.is_a?(Ceradoc::Latex::Model::Paragraph) &&
+        block.inlines.any?(Ceradoc::Latex::Model::InlineMath)
+    end
     expect(paragraph).not_to be_nil
-    linebreak = model.blocks.find { |block| block.type == 'paragraph' && block.inlines.any? { |i| i.type == 'linebreak' } }
+    linebreak = model.blocks.find do |block|
+      block.is_a?(Ceradoc::Latex::Model::Paragraph) &&
+        block.inlines.any?(Ceradoc::Latex::Model::LineBreak)
+    end
     expect(linebreak).not_to be_nil
+    expect(model.blocks).to include(an_instance_of(Ceradoc::Latex::Model::MathBlock))
+
     serialized = described_class.serialize(model)
     expect(serialized).to include('\\\\')
   end
@@ -112,7 +173,7 @@ RSpec.describe Ceradoc::Latex do
     TEX
     model = described_class.parse(tex)
     images = model.blocks.flat_map { |block| [block] + Array(block.blocks) }
-                  .select { |block| block.type == 'image' }
+                  .grep(Ceradoc::Latex::Model::Image)
     expect(images.length).to eq(1)
     core = described_class.to_core(model)
     expect(core.children.grep(Ceradoc::CoreModel::Image).length).to eq(1)
@@ -120,22 +181,32 @@ RSpec.describe Ceradoc::Latex do
 
   it 'parses article and report fixtures into the typed LaTeX model' do
     article = described_class.parse_file(File.join(fixture_dir, 'article.tex'))
-    table = article.blocks.find { |block| block.type == 'table' }
-    expect(table.rows.map { |row| row.cells.map(&:content) })
-      .to eq([%w[Name Value], %w[Alpha 1], %w[Beta 2]])
-    figure = article.blocks.find { |block| block.type == 'figure' }
-    expect(figure.caption).to eq('Plot caption')
+    table = article.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Table) }
+    expect(table.rows.map { |row| row.cells.map { |cell| cell.inlines.map(&:content) } })
+      .to eq([[%w[Name], %w[Value]], [%w[Alpha], %w[1]], [%w[Beta], %w[2]]])
+    figure = article.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Figure) }
+    expect(figure.caption).to be_a(Ceradoc::Latex::Model::Caption)
+    expect(figure.caption.inlines.map(&:content)).to eq(['Plot caption'])
     expect(figure.label).to eq('fig:plot')
     paragraph = article.blocks.find do |block|
-      block.type == 'paragraph' && block.inlines.any? { |i| i.type == 'xref' }
+      block.is_a?(Ceradoc::Latex::Model::Paragraph) &&
+        block.inlines.any?(Ceradoc::Latex::Model::CrossReference)
     end
     expect(paragraph).not_to be_nil
-    expect(paragraph.inlines.map(&:type)).to include('xref', 'citation', 'link')
+    expect(paragraph.inlines.map(&:class))
+      .to include(Ceradoc::Latex::Model::CrossReference,
+                  Ceradoc::Latex::Model::Citation,
+                  Ceradoc::Latex::Model::Link)
 
     report = described_class.parse_file(File.join(fixture_dir, 'report.tex'))
-    expect(report.title).to eq('Report Fixture')
-    expect(report.blocks.map(&:type))
-      .to include('section', 'ordered_list', 'quote', 'verbatim', 'paragraph')
+    expect(report.metadata.title).to eq('Report Fixture')
+    expect(block_classes(report)).to include(
+      Ceradoc::Latex::Model::Section,
+      Ceradoc::Latex::Model::OrderedList,
+      Ceradoc::Latex::Model::QuoteBlock,
+      Ceradoc::Latex::Model::Verbatim,
+      Ceradoc::Latex::Model::Paragraph
+    )
   end
 
   it 'lifts article fixtures to CoreModel with typed tables, figures and references' do
@@ -164,15 +235,122 @@ RSpec.describe Ceradoc::Latex do
     expect(asciidoc).to include('Alpha')
   end
 
+  it 'produces typed CoreModel nodes — no generic Block or InlineElement escape hatch' do
+    core = Ceradoc.parse_file(File.join(fixture_dir, 'article.tex'), format: :latex)
+
+    generic_blocks = []
+    generic_inlines = []
+    walk = lambda do |node|
+      next unless node.is_a?(Ceradoc::CoreModel::Base)
+
+      generic_blocks << node if node.instance_of?(Ceradoc::CoreModel::Block)
+      generic_inlines << node if node.instance_of?(Ceradoc::CoreModel::InlineElement)
+      node.class.attributes.each_key do |name|
+        value = node.public_send(name)
+        (value.is_a?(Array) ? value : [value]).each { |item| walk.call(item) }
+      end
+    end
+    walk.call(core)
+    expect(generic_blocks).to be_empty
+    expect(generic_inlines).to be_empty
+    expect(core.children).to all(be_a(Ceradoc::CoreModel::SectionElement))
+  end
+
+  it 'carries document metadata through typed CoreModel entries' do
+    core = Ceradoc.parse_file(File.join(fixture_dir, 'article.tex'), format: :latex)
+    entries = core.attributes.entries.to_h { |entry| [entry.key, entry.value] }
+
+    expect(entries).to eq(
+      'latex-author' => 'Alice',
+      'latex-date' => '2026-01-01',
+      'latex-documentclass' => 'article'
+    )
+    expect(core.attributes.entries).to all(be_a(Ceradoc::CoreModel::MetadataEntry))
+
+    latex = Ceradoc::Latex::Transform::FromCoreModel.transform(core)
+    expect(latex.metadata.author).to eq('Alice')
+    expect(latex.metadata.date).to eq('2026-01-01')
+    expect(latex.metadata.document_class).to eq('article')
+    expect(latex.metadata.title).to eq('Article Fixture')
+  end
+
+  it 'attaches a section \label to its section so \ref targets resolve' do
+    article = described_class.parse_file(File.join(fixture_dir, 'article.tex'))
+    section = article.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Section) && block.label }
+    expect(section.label).to eq('sec:methods')
+
+    core = described_class.to_core(article)
+    labelled = core.children.find { |child| child.is_a?(Ceradoc::CoreModel::SectionElement) && child.id }
+    expect(labelled.id).to eq('sec:methods')
+    expect(labelled.title).to eq('Methods')
+  end
+
   it 'round-trips typed tables and figure captions through the model' do
     article = described_class.parse_file(File.join(fixture_dir, 'article.tex'))
     reparsed = described_class.parse(described_class.serialize(article))
-    table = reparsed.blocks.find { |block| block.type == 'table' }
-    expect(table.rows.map { |row| row.cells.map(&:content) })
-      .to eq([%w[Name Value], %w[Alpha 1], %w[Beta 2]])
-    figure = reparsed.blocks.find { |block| block.type == 'figure' }
-    expect(figure.caption).to eq('Plot caption')
+    table = reparsed.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Table) }
+    expect(table.rows.map { |row| row.cells.map { |cell| cell.inlines.map(&:content) } })
+      .to eq([[%w[Name], %w[Value]], [%w[Alpha], %w[1]], [%w[Beta], %w[2]]])
+    figure = reparsed.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Figure) }
+    expect(figure.caption.inlines.map(&:content)).to eq(['Plot caption'])
     expect(figure.label).to eq('fig:plot')
+  end
+
+  it 'round-trips through CoreModel keeping sections, math, lists and tables' do
+    core = Ceradoc.parse_file(File.join(fixture_dir, 'article.tex'), format: :latex)
+    latex = Ceradoc.serialize(core, to: :latex)
+    reparsed = described_class.parse(latex)
+
+    expect(reparsed.metadata.title).to eq('Article Fixture')
+    expect(block_classes(reparsed)).to include(
+      Ceradoc::Latex::Model::Section,
+      Ceradoc::Latex::Model::UnorderedList,
+      Ceradoc::Latex::Model::Table,
+      Ceradoc::Latex::Model::Figure,
+      Ceradoc::Latex::Model::Verbatim,
+      Ceradoc::Latex::Model::MathBlock
+    )
+    table = reparsed.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Table) }
+    expect(table.rows.map { |row| row.cells.map { |cell| cell.inlines.map(&:content) } })
+      .to eq([[%w[Name], %w[Value]], [%w[Alpha], %w[1]], [%w[Beta], %w[2]]])
+    expect(latex).to include('$E = mc^2$')
+    expect(latex).to include('\[x^2 + y^2 = 1\]')
+    expect(latex).to include('\begin{itemize}')
+  end
+
+  it 'round-trips inline emphasis through CoreModel in both directions' do
+    tex = <<~TEX
+      \\begin{document}
+      \\textbf{bold} \\emph{italic} \\texttt{code} \\underline{under} \\sout{gone}.
+      \\end{document}
+    TEX
+    core = described_class.to_core(described_class.parse(tex))
+    inlines = core.children.first.children
+    expect(inlines.map(&:class)).to include(
+      Ceradoc::CoreModel::BoldElement,
+      Ceradoc::CoreModel::ItalicElement,
+      Ceradoc::CoreModel::MonospaceElement,
+      Ceradoc::CoreModel::UnderlineElement,
+      Ceradoc::CoreModel::StrikethroughElement
+    )
+
+    latex = described_class::Transform::FromCoreModel.transform(core)
+    rebuilt = latex.blocks.first.inlines.map(&:class)
+    expect(rebuilt).to include(
+      Ceradoc::Latex::Model::Bold,
+      Ceradoc::Latex::Model::Italic,
+      Ceradoc::Latex::Model::Monospace,
+      Ceradoc::Latex::Model::Underline,
+      Ceradoc::Latex::Model::Strikethrough
+    )
+  end
+
+  it 'raises on an unmodelled LaTeX block instead of emitting a Ruby object dump' do
+    document = Ceradoc::Latex::Model::Document.new(
+      blocks: [Ceradoc::Latex::Model::Block.new]
+    )
+    expect { described_class.serialize(document) }.to raise_error(ArgumentError, /unmodelled LaTeX block/)
+    expect { described_class.to_core(document) }.to raise_error(ArgumentError, /unmodelled LaTeX block/)
   end
 
   it 'preserves unsupported commands and environments as raw nodes' do
@@ -184,10 +362,10 @@ RSpec.describe Ceradoc::Latex do
       \end{document}
     TEX
     model = described_class.parse(tex)
-    paragraph = model.blocks.find { |block| block.type == 'paragraph' }
-    expect(paragraph.inlines.map(&:type)).to include('raw')
-    raw_env = model.blocks.find { |block| block.type == 'raw_environment' }
-    expect(raw_env.title).to eq('mystery')
+    paragraph = model.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Paragraph) }
+    expect(paragraph.inlines).to include(an_instance_of(Ceradoc::Latex::Model::RawInline))
+    raw_env = model.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::RawEnvironment) }
+    expect(raw_env.name).to eq('mystery')
 
     serialized = described_class.serialize(model)
     expect(serialized).to include('\unknowncmd{x}')

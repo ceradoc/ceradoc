@@ -26,8 +26,13 @@ module Ceradoc
         Transform::ToCoreModel.transform(parse(text))
       end
 
+      # Serialize a document model to LaTeX source. A CoreModel tree is
+      # transformed to the LaTeX model first — the same transform-then-
+      # -serialize seam the Markdown and AsciiDoc lanes keep, so the
+      # serializer itself only ever sees LaTeX models.
       def serialize(model, **)
-        Serializer.new.serialize(model)
+        document = model.is_a?(Ceradoc::CoreModel::Base) ? to_latex_model(model) : model
+        Serializer.new.serialize(document)
       end
 
       def handles_model?(model)
@@ -38,12 +43,14 @@ module Ceradoc
         Transform::ToCoreModel.transform(model)
       end
 
-      def from_core_model(core)
-        Transform::FromCoreModel.transform(core)
-      end
-
       def preserves_unresolved_includes?
         false
+      end
+
+      private
+
+      def to_latex_model(core)
+        Transform::FromCoreModel.transform(core)
       end
     end
   end
