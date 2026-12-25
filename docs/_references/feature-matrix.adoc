@@ -159,7 +159,7 @@ The profile is implemented per format: CHAM, AsciiDoc and Markdown take a
 |Unordered lists |✓ |✓ |✓ |✓ |✓ |✓ |✓ |DOCX: bullet numbering
 |Ordered lists |✓ |✓ |✓ |✓ |✓ |✓ |✓ |DOCX: decimal numbering
 |Definition lists |✓ |✓ |✓ |- |Partial |✓ |✓ |LaTeX: a `description` environment is read as an unordered list
-|Nested lists |✓ |✓ |✓ |✓ |- |✓ |✓ |LaTeX: a list nested inside an item is not modelled, and the transform raises on it
+|Nested lists |✓ |✓ |✓ |✓ |✓ |✓ |✓ |LaTeX: a list nested inside an item is read into the canonical nested-list slot and written back as its own environment
 |List continuation |✓ |- |- |- |- |- |- |Attach blocks to items
 |Checklists |- |✓ |✓ |- |- |- |- |Task lists (GFM)
 |Custom markers |✓ |- |- |- |✓ |✓ |✓ |LaTeX: the `\item` label becomes the item marker; RST: bullet and enumerated markers
@@ -321,7 +321,7 @@ have per-format parse, transform and round-trip suites instead.
 2. **Unmodelled environments** - An environment the grammar has no rule for is carried verbatim, so a `tabular` inside a `table` float round-trips as raw source
 3. **Tables** - `\hline` rules, `\multicolumn` and `\multirow` spans and header rows are not modelled; the `tabular` preamble survives as the table's `cols`
 4. **Images** - Only the path of `\includegraphics` is read: the optional argument (width, height) and alt text are not modelled, and there are no inline images
-5. **Lists** - A `description` environment is read as an unordered list, and a list nested inside an item is not modelled at all — the transform raises on it
+5. **Lists** - A `description` environment is read as an unordered list
 6. **Skipped commands** - `\maketitle`, `\tableofcontents`, `\usepackage`, `\newcommand` and the other layout and preamble commands are skipped, and `\textsc` survives only as plain text
 
 === reStructuredText Limitations
@@ -341,7 +341,7 @@ have per-format parse, transform and round-trip suites instead.
 1. **Bindings lane** - The Selagraph artifact carries no `model_bindings` table, so the format parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane
 2. **Metadata nesting** - A metadata block's entries flatten into dotted CoreModel metadata keys and are written back in the nested-key form, whatever nesting the source used
 3. **Constructor-form terms** - A `module.term(...)` constructor is written back in the equivalent field form
-4. **Document title** - A `= Title` line becomes the document title and the blocks under it are not converted, so parsing a titled document through CoreModel returns the title and an empty body
+4. **Document title attributes** - An attribute line written directly under a `= Title` line is not carried: the title becomes the document element's own title and the blocks under it become the body
 5. **Tables** - The `cols=` attribute and the per-cell format specifiers are read but not written back
 6. **Delimiters** - Fences are normalized: a `----` listing comes back as `--`, and a `____` quote as `_____`
 

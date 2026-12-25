@@ -33,9 +33,9 @@ module Ceradoc
             document.is_a?(Model::Document)
 
           root = CoreModel::DocumentElement.new(children: [])
-          blocks = Array(document.blocks)
+          blocks = body_blocks(Array(document.blocks))
           apply_document_frame(root, document, blocks)
-          root.children = convert_all(blocks.reject { |node| frame_node?(node) || title_node?(node) })
+          root.children = convert_all(blocks.reject { |node| frame_node?(node) })
           root.title = document_title(document)
           root
         end
@@ -94,6 +94,19 @@ module Ceradoc
           node.is_a?(Model::Section) && node.level.to_i.zero?
         end
 
+        # The parser nests the whole document under `= Title` (that is what a
+        # document title means in Selagraph), so the title section's own
+        # blocks ARE the body. They are lifted to the top level here: dropping
+        # the title section outright would drop everything under it (#626).
+        def body_blocks(blocks)
+          title = title_section_in(blocks)
+          blocks.flat_map { |node| node.equal?(title) ? Array(node.blocks) : [node] }
+        end
+
+        def title_section_in(blocks)
+          blocks.find { |node| title_node?(node) }
+        end
+
         def flatten_entries(entries, prefix, metadata)
           Array(entries).each do |entry|
             path = [prefix, entry.key].compact.join('.')
@@ -118,10 +131,7 @@ module Ceradoc
         end
 
         def document_title(document)
-          title_section = Array(document.blocks).find do |node|
-            node.is_a?(Model::Section) && node.level.to_i.zero?
-          end
-          title_section&.title
+          title_section_in(Array(document.blocks))&.title
         end
 
         # ---- blocks ----
@@ -163,6 +173,9 @@ module Ceradoc
         end
 
         def convert_section(node)
+          # A level-0 section that is not the document title (a second `=`
+          # line, or one inside a `~~~~` body) is a body section: it keeps
+          # its title and its blocks at the first sectioning level.
           section = CoreModel::SectionElement.new(
             level: node.level.to_i.zero? ? 1 : node.level,
             title: node.title,
@@ -368,14 +381,14 @@ module Ceradoc
         def convert_inline(node)
           case node
           when Model::Text then CoreModel::TextContent.new(text: node.text)
-          when Model::Bold then CoreModel::BoldElement.new(children: convert_inlines(node.children))
-          when Model::Italic then CoreModel::ItalicElement.new(children: convert_inlines(node.children))
+          when Model::Bold then styled_inline(CoreModel::BoldElement, node.children)
+          when Model::Italic then styled_inline(CoreModel::ItalicElement, node.children)
           when Model::Monospace
-            CoreModel::MonospaceElement.new(children: convert_inlines(node.children))
+            styled_inline(CoreModel::MonospaceElement, node.children)
           when Model::Superscript
-            CoreModel::SuperscriptElement.new(children: convert_inlines(node.children))
+            styled_inline(CoreModel::SuperscriptElement, node.children)
           when Model::Subscript
-            CoreModel::SubscriptElement.new(children: convert_inlines(node.children))
+            styled_inline(CoreModel::SubscriptElement, node.children)
           when Model::Link
             CoreModel::LinkElement.new(target: node.target, content: node.target,
                                        children: convert_inlines(node.children))
@@ -403,6 +416,15 @@ module Ceradoc
           when Model::Escape then CoreModel::TextContent.new(text: node.text)
           else nil
           end
+        end
+
+        # A CoreModel inline carries its flat text in `content` — the field
+        # every lane's renderer reads, the engine's Markdown and HTML ports
+        # included — and its structured run in `children` for the lanes that
+        # can express one. Emitting the children alone leaves the run empty
+        # everywhere that reads `content` (#626).
+        def styled_inline(klass, children)
+          klass.new(content: plain_text(children), children: convert_inlines(children))
         end
 
         def convert_cross_reference(node)

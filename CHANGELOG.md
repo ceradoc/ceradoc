@@ -1,5 +1,22 @@
 ## [Unreleased]
 
+### Fixed
+
+- A Selagraph document opened with `= Title` no longer loses its body: the
+  blocks the parser nests under the title are lifted to the document body, so a
+  titled document reaches CoreModel — and every other format — intact (#626).
+- A LaTeX list nested inside a list item converts instead of raising
+  `NoMethodError`: the nested environment becomes a `ListBlock` in the canonical
+  `nested_list` slot, and the item's own flat text is derived from its blocks
+  (#626).
+- LaTeX inline runs no longer reach Markdown and HTML as empty delimiters:
+  `\textbf`, `\emph`, `\textit`, `\texttt`, `\underline`, `\sout` and `\href`
+  carry their text in `content`, which is what those lanes render, so
+  `\textbf{x}` is `**x**` and not `****`. The reverse direction reads the flat
+  text of a lane that declares no children, so `*x*` written to LaTeX comes back
+  as `\textbf{x}` and not `\textbf{}`. Selagraph styled runs carry their text
+  the same way (#626).
+
 ### Changed
 
 - Refreshed the feature support matrix: the four runtimes, the parse lane each
