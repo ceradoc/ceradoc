@@ -242,7 +242,7 @@ module Ceradoc
         #   content.include_type?(Inline::Bold)
         #
         def include_type?(type)
-          @items.any? { |item| item.is_a?(type) }
+          @items.any?(type)
         end
 
         # Concatenate another ContentList or array

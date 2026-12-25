@@ -47,27 +47,46 @@ module Ceradoc
         autoload name, path
       end
 
-      @converters = {}
-      @converters_loaded = false
+      # Built-in tag → converter class declaration. Populated while the
+      # built-in converter files load in the main Ractor, then frozen so a
+      # worker can instantiate its own converter when the main Ractor loaded
+      # the files first. A worker that loads a converter file itself
+      # registers into its own per-Ractor registry instead.
+      BUILTIN_CONVERTER_CLASSES = {} # rubocop:disable Style/MutableConstant -- frozen after built-in load
 
       def self.register(tag_name, converter)
-        @converters[tag_name.to_sym] = converter
+        RactorSupport.fetch(:html_converters) { {} }[tag_name.to_sym] = converter
+        return unless RactorSupport.main_ractor?
+        return if BUILTIN_CONVERTER_CLASSES.frozen?
+
+        BUILTIN_CONVERTER_CLASSES[tag_name.to_sym] = converter.class
       end
 
       def self.unregister(tag_name)
-        @converters.delete(tag_name.to_sym)
+        RactorSupport.fetch(:html_converters) { {} }.delete(tag_name.to_sym)
       end
 
       def self.ensure_converters_loaded
-        return if @converters_loaded
+        loaded = RactorSupport.fetch(:html_converters_loaded, false)
+        return if loaded
 
-        @converters_loaded = true
+        RactorSupport.store(:html_converters_loaded, true)
         CONVERTERS.each_key { |name| const_get(name) }
+        BUILTIN_CONVERTER_CLASSES.freeze if RactorSupport.main_ractor?
       end
 
       def self.lookup(tag_name)
         ensure_converters_loaded
-        @converters[tag_name.to_sym] || default_converter(tag_name)
+        key = tag_name.to_sym
+        registry = RactorSupport.fetch(:html_converters) { {} }
+        return registry[key] if registry.key?(key)
+
+        if BUILTIN_CONVERTER_CLASSES.frozen?
+          klass = BUILTIN_CONVERTER_CLASSES[key]
+          return klass.new if klass
+        end
+
+        default_converter(tag_name)
       end
 
       def self.process_ceradoc(node, state)
@@ -86,11 +105,11 @@ module Ceradoc
       def self.default_converter(tag_name)
         case Html.input_config.unknown_tags.to_sym
         when :pass_through
-          PassThrough::INSTANCE
+          PassThrough.new
         when :drop
-          Skip::INSTANCE
+          Skip.new
         when :bypass
-          Bypass::INSTANCE
+          Bypass.new
         when :raise
           raise Errors::UnknownTagError, "unknown tag: #{tag_name}"
         else
@@ -99,6 +118,12 @@ module Ceradoc
                 'for Ceradoc::Html.input_config.unknown_tags'
         end
       end
+
+      # Publish the built-in converter classes as global read-only content
+      # from the main Ractor. A worker reads the frozen class map and
+      # instantiates its own stateless converter; it never depends on a
+      # main-Ractor converter instance or on running autoload in a worker.
+      ensure_converters_loaded if RactorSupport.main_ractor?
     end
   end
 end

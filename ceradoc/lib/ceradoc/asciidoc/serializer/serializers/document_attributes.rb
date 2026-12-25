@@ -9,7 +9,8 @@ module Ceradoc
             return '' if model.data.nil?
             return "\n" if model.data.empty?
 
-            model.data.map { |attr| serialize_child(attr) }.join + "\n"
+            attributes = model.data.map { |attr| serialize_child(attr) }.join
+            "#{attributes}\n"
           end
         end
       end

@@ -38,7 +38,7 @@ module Ceradoc
           text.lines.map do |line|
             stripped = strip_common_prefix(line, min_indent)
             if stripped.strip.empty?
-              stripped.strip + "\n"
+              "#{stripped.strip}\n"
             else
               pad + stripped
             end

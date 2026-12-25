@@ -34,20 +34,43 @@ module Ceradoc
     #     content: <display text>)+. Built when the group holds more
     #     than one run or a nested element.
     module MarkReverseBuilder
-      REGISTRY = {}
+      # Populated by the built-in mark builders at load time, then frozen.
+      BUILTIN_REGISTRY = {}
 
       module_function
 
       def register(type, builder_class)
-        REGISTRY[type] = builder_class
+        if RactorSupport.main_ractor? && !BUILTIN_REGISTRY.frozen?
+          BUILTIN_REGISTRY[type] = builder_class
+        else
+          runtime_registry[type] = builder_class
+        end
+      end
+
+      def unregister(type)
+        if RactorSupport.main_ractor? && !BUILTIN_REGISTRY.frozen?
+          BUILTIN_REGISTRY.delete(type)
+        else
+          runtime_registry.delete(type)
+        end
       end
 
       def lookup(type)
-        REGISTRY[type]
+        return runtime_registry[type] if runtime_registry.key?(type)
+
+        BUILTIN_REGISTRY[type]
       end
 
       def registered_types
-        REGISTRY.keys
+        (runtime_registry.keys + BUILTIN_REGISTRY.keys).uniq
+      end
+
+      def seal!
+        BUILTIN_REGISTRY.freeze unless BUILTIN_REGISTRY.frozen?
+      end
+
+      def runtime_registry
+        RactorSupport.fetch(:mirror_mark_reverse_builder_registry) { {} }
       end
 
       # Base class for all mark reverse builders. Subclasses register one
@@ -254,6 +277,8 @@ module Ceradoc
           [CoreModel::ElementAttribute.new(name: 'role', value: role)]
         end
       end
+
+      seal!
     end
   end
 end

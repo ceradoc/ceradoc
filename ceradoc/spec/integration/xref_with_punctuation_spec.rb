@@ -22,7 +22,7 @@ require 'spec_helper'
 RSpec.describe 'Cross-reference text with commas/quotes', type: :integration do
   def to_markdown(src)
     Ceradoc.serialize(
-      Ceradoc.parse(src + "\n", format: :asciidoc),
+      Ceradoc.parse("#{src}\n", format: :asciidoc),
       to: :markdown, markdown_flavor: :vitepress
     ).strip
   end

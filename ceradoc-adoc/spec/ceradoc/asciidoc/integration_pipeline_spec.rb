@@ -106,7 +106,6 @@ RSpec.describe 'Integration pipeline fixes' do
 
   describe 'Fix 05: Document attributes' do
     it 'preserves document attributes in CoreModel' do
-      skip 'Parser does not yet propagate document attributes to CoreModel'
       adoc = <<~ADOC
         = My Document
         :author: John
@@ -116,11 +115,11 @@ RSpec.describe 'Integration pipeline fixes' do
       ADOC
 
       core = parse_to_core(adoc)
-      expect(core.attributes).to include('author' => 'John', 'revdate' => '2024-01-01')
+      expect(core.attributes.entries.map { |entry| [entry.key, entry.value] })
+        .to include(%w[author John], %w[revdate 2024-01-01])
     end
 
     it 'handles multiple attributes' do
-      skip 'Parser does not yet propagate document attributes to CoreModel'
       adoc = <<~ADOC
         = Doc
         :docnumber: 1
@@ -131,17 +130,13 @@ RSpec.describe 'Integration pipeline fixes' do
       ADOC
 
       core = parse_to_core(adoc)
-      expect(core.attributes).to include(
-        'docnumber' => '1',
-        'edition' => '2',
-        'language' => 'zh-Hant'
-      )
+      expect(core.attributes.entries.map { |entry| [entry.key, entry.value] })
+        .to include(%w[docnumber 1], %w[edition 2], %w[language zh-Hant])
     end
   end
 
   describe 'Fix 07: Cross-references' do
     it 'parses simple cross-reference <<id>>' do
-      skip 'Cross-reference parsing not yet implemented'
       adoc = <<~ADOC
         = Doc
 
@@ -155,7 +150,6 @@ RSpec.describe 'Integration pipeline fixes' do
     end
 
     it 'parses cross-reference with text <<id,text>>' do
-      skip 'Cross-reference parsing not yet implemented'
       adoc = <<~ADOC
         = Doc
 
@@ -170,7 +164,6 @@ RSpec.describe 'Integration pipeline fixes' do
     end
 
     it 'parses multiple cross-references' do
-      skip 'Cross-reference parsing not yet implemented'
       adoc = <<~ADOC
         = Doc
 
@@ -596,8 +589,8 @@ RSpec.describe 'Integration pipeline fixes' do
       example = core.children.find { |c| c.is_a?(Ceradoc::CoreModel::ExampleBlock) }
       expect(example).not_to be_nil
 
-      expect(example.children.any? { |c| c.is_a?(Ceradoc::CoreModel::Image) }).to eq(true)
-      expect(example.children.none? { |c| c.is_a?(Ceradoc::CoreModel::ParagraphBlock) }).to eq(true)
+      expect(example.children.any?(Ceradoc::CoreModel::Image)).to eq(true)
+      expect(example.children.none?(Ceradoc::CoreModel::ParagraphBlock)).to eq(true)
 
       image = example.children.find { |c| c.is_a?(Ceradoc::CoreModel::Image) }
       expect(image.src).to eq('foo.png')
@@ -611,8 +604,8 @@ RSpec.describe 'Integration pipeline fixes' do
       open_block = core.children.find { |c| c.is_a?(Ceradoc::CoreModel::OpenBlock) }
       expect(open_block).not_to be_nil
 
-      expect(open_block.children.any? { |c| c.is_a?(Ceradoc::CoreModel::Image) }).to eq(true)
-      expect(open_block.children.none? { |c| c.is_a?(Ceradoc::CoreModel::ParagraphBlock) }).to eq(true)
+      expect(open_block.children.any?(Ceradoc::CoreModel::Image)).to eq(true)
+      expect(open_block.children.none?(Ceradoc::CoreModel::ParagraphBlock)).to eq(true)
     end
 
     it 'preserves alt and caption from positional attributes' do
@@ -724,6 +717,7 @@ RSpec.describe 'Integration pipeline fixes' do
     xrefs = []
     return xrefs unless el
 
+    xrefs << el if el.is_a?(Ceradoc::CoreModel::CrossReferenceElement)
     xrefs << el if el.is_a?(Ceradoc::CoreModel::InlineElement) && el.format_type == 'xref'
 
     children = (el.children if el.is_a?(Ceradoc::CoreModel::Base) && el.class.attributes.key?(:children) && el.children)

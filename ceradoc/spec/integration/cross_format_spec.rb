@@ -157,7 +157,7 @@ RSpec.describe 'Cross-Format Integration', type: :integration do
       # Transform to Markdown
       md_doc = Ceradoc::Markdown.from_core_model(core_doc)
       expect(md_doc).to be_a(Ceradoc::Markdown::Document)
-      expect(md_doc.blocks.length).to be > 0
+      expect(md_doc.blocks.length).to be_positive
     end
   end
 

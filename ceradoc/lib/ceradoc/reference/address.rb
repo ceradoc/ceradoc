@@ -115,57 +115,58 @@ module Ceradoc
       # tried LAST on match, so external schemes are never shadowed by
       # it no matter when they register.
       module Scheme
-        @registered = []
-        @builtins_registered = false
-        @registering_builtins = false
-
         CATCH_ALL_SCHEME = :anchor
         private_constant :CATCH_ALL_SCHEME
 
-        MUTEX = Mutex.new
-        private_constant :MUTEX
-
         class << self
           def register(mod)
-            ensure_builtins_registered! unless @registering_builtins
-            @registered.delete_if { |m| m.scheme_name == mod.scheme_name }
-            @registered << mod
+            custom = custom_schemes
+            custom.delete_if { |m| m.scheme_name == mod.scheme_name }
+            custom << mod
           end
 
           def names
-            @registered.map(&:scheme_name)
+            active_schemes.map(&:scheme_name)
           end
 
           def for(name)
-            @registered.find { |m| m.scheme_name == name.to_sym }
+            active_schemes.find { |m| m.scheme_name == name.to_sym }
           end
 
           def match(raw)
             catch_all, specific =
-              @registered.partition { |m| m.scheme_name == CATCH_ALL_SCHEME }
+              active_schemes.partition { |m| m.scheme_name == CATCH_ALL_SCHEME }
             (specific + catch_all).find { |m| m.matches?(raw) }
           end
 
           def ensure_builtins_registered!
-            MUTEX.synchronize do
-              return if @builtins_registered
-
-              @registering_builtins = true
-              begin
-                BUILTIN_SCHEME_ORDER.each do |name|
-                  const_name = name.to_s.split('_').map(&:capitalize).join
-                  register(Address.const_get(const_name))
-                end
-                @builtins_registered = true
-              ensure
-                @registering_builtins = false
-              end
-            end
+            builtin_schemes
+            nil
           end
 
           def reset!
-            @registered.clear
-            @builtins_registered = false
+            custom_schemes.clear
+          end
+
+          private
+
+          def active_schemes
+            custom = custom_schemes
+            overridden = custom.map(&:scheme_name)
+            builtin_schemes.reject { |m| overridden.include?(m.scheme_name) } + custom
+          end
+
+          def builtin_schemes
+            RactorSupport.fetch(:reference_address_builtin_schemes) do
+              BUILTIN_SCHEME_ORDER.map do |name|
+                const_name = name.to_s.split('_').map(&:capitalize).join
+                Address.const_get(const_name)
+              end.freeze
+            end
+          end
+
+          def custom_schemes
+            RactorSupport.fetch(:reference_address_schemes) { [] }
           end
         end
       end

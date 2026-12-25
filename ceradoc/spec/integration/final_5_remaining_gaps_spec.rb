@@ -22,7 +22,7 @@ require 'spec_helper'
 RSpec.describe 'AsciiDoc → Markdown final 5 conversion gaps (BUG-final-5-remaining)', type: :integration do
   def to_markdown(src)
     Ceradoc.convert(
-      src + "\n",
+      "#{src}\n",
       from: :asciidoc, to: :markdown, markdown_flavor: :vitepress
     )
   end

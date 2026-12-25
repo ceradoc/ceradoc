@@ -8,9 +8,9 @@ module Ceradoc
     # Reads the central directory and inflates stored/deflated entries
     # without adding a dependency.
     class Package
-      EOCD_SIGNATURE = "PK\x05\x06".b
-      CD_SIGNATURE = "PK\x01\x02".b
-      LOCAL_SIGNATURE = "PK\x03\x04".b
+      EOCD_SIGNATURE = "PK\x05\x06".b.freeze
+      CD_SIGNATURE = "PK\x01\x02".b.freeze
+      LOCAL_SIGNATURE = "PK\x03\x04".b.freeze
 
       class FormatError < Ceradoc::Odt::Error; end
       class PasswordError < Ceradoc::Odt::Error; end

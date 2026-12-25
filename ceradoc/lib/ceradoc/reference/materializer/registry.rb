@@ -14,27 +14,40 @@ module Ceradoc
       class Registry
         # Core ships only the node-preserving fallback. Format-specific
         # materializers live in the format gems (ceradoc-html,
-        # ceradoc-adoc, ...) and register globally at load time.
+        # ceradoc-adoc, ...) and register globally at load time. Those
+        # load-time registrations are published as a frozen read-only
+        # snapshot; runtime registrations are per-Ractor state layered
+        # over it.
         BUILTINS = [Materializer::Passthrough].freeze
-
-        @global_registrations = []
-
-        GLOBAL_MUTEX = Mutex.new
-        private_constant :GLOBAL_MUTEX
+        GLOBAL_BUILTINS = [] # rubocop:disable Style/MutableConstant -- frozen after format load
 
         class << self
           def register_global(klass)
-            GLOBAL_MUTEX.synchronize do
-              @global_registrations << klass unless @global_registrations.include?(klass)
+            if RactorSupport.main_ractor? && !GLOBAL_BUILTINS.frozen?
+              GLOBAL_BUILTINS << klass unless GLOBAL_BUILTINS.include?(klass)
+            else
+              overlay = runtime_registrations
+              overlay << klass unless overlay.include?(klass)
             end
           end
 
           def global_registrations
-            GLOBAL_MUTEX.synchronize { @global_registrations.dup }
+            (GLOBAL_BUILTINS + runtime_registrations).uniq
           end
 
           def reset_globals!
-            GLOBAL_MUTEX.synchronize { @global_registrations.clear }
+            GLOBAL_BUILTINS.clear unless GLOBAL_BUILTINS.frozen?
+            runtime_registrations.clear
+          end
+
+          def seal!
+            GLOBAL_BUILTINS.freeze unless GLOBAL_BUILTINS.frozen?
+          end
+
+          private
+
+          def runtime_registrations
+            RactorSupport.fetch(:reference_materializer_globals) { [] }
           end
         end
 

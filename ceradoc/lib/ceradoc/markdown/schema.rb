@@ -36,6 +36,8 @@ module Ceradoc
         #
         # @param name [String] e.g. 'HorizontalRule'
         def generated_class(name)
+          ensure_main_ractor!
+
           @generated ||= load_generated.to_h { |klass| [klass.name.split('::').last, klass] }
           @generated.fetch(name)
         end
@@ -45,7 +47,24 @@ module Ceradoc
         # @param namespace [String] module that hosts the generated classes
         # @return [Array<Class>] the generated classes
         def load_generated(namespace: Loader::DEFAULT_NAMESPACE)
+          ensure_main_ractor!
+
           Loader.new(Definition.read(files), namespace: namespace).load
+        end
+
+        private
+
+        # Schema generation compiles Lutaml classes and reads Lutaml's
+        # schema template constant, which a non-main Ractor may not touch
+        # (lutaml/lutaml#1927). Normal Markdown parsing and serialization
+        # never come here and work in any Ractor.
+        def ensure_main_ractor!
+          return if Ceradoc::RactorSupport.main_ractor?
+
+          raise Ceradoc::Error,
+                'Markdown schema generation needs Lutaml schema template ' \
+                'state that a non-main Ractor cannot read ' \
+                '(lutaml/lutaml#1927); generate on the main Ractor'
         end
       end
     end

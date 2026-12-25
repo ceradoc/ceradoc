@@ -42,16 +42,10 @@ module Ceradoc
           # @param model [Ceradoc::AsciiDoc::Model::Base] Model to serialize
           # @return [Serializers::Base] Serializer instance
           def serializer_for(model)
-            # Try to find registered serializer
-            if ElementRegistry.registered?(model.class)
-              serializer_class = ElementRegistry.lookup(model.class)
-              return serializer_class.new
-            end
+            return ElementRegistry.lookup(model.class).new if ElementRegistry.registered?(model.class)
 
-            # Fallback: use FallbackSerializer which raises a clear error
-            return FallbackSerializer.new
-
-            raise ArgumentError, "No serializer registered for #{model.class.name} and model doesn't respond to to_adoc"
+            # Nothing registered: FallbackSerializer raises the clear error.
+            FallbackSerializer.new
           end
 
           private

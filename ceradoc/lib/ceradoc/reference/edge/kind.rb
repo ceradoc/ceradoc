@@ -11,60 +11,59 @@ module Ceradoc
       # external registration made before first use is never clobbered
       # by the lazy builtin pass.
       module Kind
-        @entries = {}
-        @builtins_registered = false
-        @registering_builtins = false
-
-        MUTEX = Mutex.new
-        private_constant :MUTEX
-
         Entry = Struct.new(:name, :options_class)
         private_constant :Entry
 
+        BUILTIN_DEFINITIONS = [
+          %i[navigation NavigationOptions],
+          %i[citation CitationOptions],
+          %i[link LinkOptions],
+          %i[include IncludeOptions],
+          %i[embed IncludeOptions],
+          %i[image_ref ImageRefOptions],
+          %i[footnote_ref FootnoteRefOptions]
+        ].map(&:freeze).freeze
+        private_constant :BUILTIN_DEFINITIONS
+
         class << self
           def register(name, options_class: nil)
-            ensure_builtins_registered! unless @registering_builtins
-            @entries[name.to_sym] = Entry.new(name.to_sym, options_class)
+            runtime_entries[name.to_sym] = Entry.new(name.to_sym, options_class)
           end
 
           def names
-            ensure_builtins_registered!
-            @entries.keys
+            (builtin_entries.keys + runtime_entries.keys).uniq
           end
 
           def options_class_for(name)
-            ensure_builtins_registered!
-            @entries[name.to_sym]&.options_class
+            entry = entry_for(name)
+            entry&.options_class
           end
 
           def entry_for(name)
-            ensure_builtins_registered!
-            @entries[name.to_sym]
+            runtime_entries[name.to_sym] || builtin_entries[name.to_sym]
           end
 
           def reset!
-            @entries.clear
-            @builtins_registered = false
+            runtime_entries.clear
           end
 
           def ensure_builtins_registered!
-            MUTEX.synchronize do
-              return if @builtins_registered
+            builtin_entries
+            nil
+          end
 
-              @registering_builtins = true
-              begin
-                register(:navigation, options_class: Edge::NavigationOptions)
-                register(:citation, options_class: Edge::CitationOptions)
-                register(:link, options_class: Edge::LinkOptions)
-                register(:include, options_class: Edge::IncludeOptions)
-                register(:embed, options_class: Edge::IncludeOptions)
-                register(:image_ref, options_class: Edge::ImageRefOptions)
-                register(:footnote_ref, options_class: Edge::FootnoteRefOptions)
-                @builtins_registered = true
-              ensure
-                @registering_builtins = false
-              end
+          private
+
+          def builtin_entries
+            RactorSupport.fetch(:reference_edge_kind_builtins) do
+              BUILTIN_DEFINITIONS.each_with_object({}) do |(name, const_name), entries|
+                entries[name] = Entry.new(name, Edge.const_get(const_name))
+              end.freeze
             end
+          end
+
+          def runtime_entries
+            RactorSupport.fetch(:reference_edge_kinds) { {} }
           end
         end
       end

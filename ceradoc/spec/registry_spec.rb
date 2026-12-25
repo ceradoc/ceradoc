@@ -110,9 +110,7 @@ RSpec.describe Ceradoc::Registry do
       registry.register(:format2, format2)
 
       results = []
-      registry.each do |name, mod|
-        results << [name, mod]
-      end
+      registry.each { |name, mod| results << [name, mod] }
 
       expect(results).to contain_exactly(
         [:format1, format1],

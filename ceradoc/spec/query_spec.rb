@@ -160,9 +160,7 @@ RSpec.describe Ceradoc::Query do
 
     describe '#each' do
       it 'iterates over elements' do
-        collected = []
-        result_set.each { |e| collected << e }
-        expect(collected).to eq(elements)
+        expect(result_set.to_a).to eq(elements)
       end
     end
 

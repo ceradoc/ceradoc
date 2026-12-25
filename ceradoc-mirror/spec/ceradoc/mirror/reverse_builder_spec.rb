@@ -40,7 +40,7 @@ RSpec.describe Ceradoc::Mirror::ReverseBuilder do
     SyntheticNode = Struct.new(:type, :text, :content, :marks, :title, :id)
 
     after do
-      described_class::REGISTRY.delete(synthetic_type)
+      described_class.unregister(synthetic_type)
     end
 
     it 'routes a new type to a newly added builder' do

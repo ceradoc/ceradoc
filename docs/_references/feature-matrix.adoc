@@ -15,7 +15,26 @@ This document shows feature support across Ceradoc's supported formats.
 | AsciiDoc | ✓ | ✓ | ✓ |
 | Markdown | ✓ | ✓ | ✓ |
 | HTML | ✓ | ✓ | Partial |
-| DOCX | ✓ | - | - |
+| DOCX | ✓ | ✓ | Partial |
+| CHAM (`cham.md`, `cham.adoc`) | ✓ | ✓ | ✓ |
+| LaTeX | ✓ | ✓ | Partial |
+| ODT | ✓ | - | - |
+| OSCAL (YAML/JSON/XML) | - | ✓ | - |
+| Mirror JSON | - | ✓ | - |
+| Mirror YAML | - | ✓ | - |
+
+NOTE: Mirror JSON/YAML are output formats; read a Mirror document with
+`Ceradoc::Mirror.from_hash` directly. ODT is input-only. HTML rendering uses
+Liquid and runs on the main Ractor only; HTML parsing and every text-format
+conversion work in any Ractor.
+
+== Native-language Markup
+
+Ceradoc accepts native-language markup through input normalization profiles.
+Pass `markup_profile: :cjk` to parse/convert CHAM, AsciiDoc, or Markdown input
+written with CJK punctuation, emphasis, quotation, and layout conventions; the
+normalizer maps them to Ceradoc's canonical markup before parsing. Output stays
+in Ceradoc's canonical form.
 
 == Document Structure Features
 
@@ -153,7 +172,8 @@ DOCX file
 
 === DOCX Limitations
 
-1. **Parse only** - DOCX → CoreModel is supported; CoreModel → DOCX is not yet implemented
+1. **Serialization target** - CoreModel → DOCX produces a Uniword
+   `DocumentRoot`; writing a `.docx` file is supported through `output_path:`.
 2. **Print layout** - Page size, margins, headers/footers as page regions are discarded (CoreModel is semantic, not print layout)
 3. **Complex fields** - Field characters (TOC, PAGE) are partially handled
 4. **Tracked changes** - Deleted text is currently skipped
@@ -198,7 +218,7 @@ DOCX file
 | Ruby | Support | Notes |
 |------|:-------:|-------|
 | 3.3 | ✓ Full | Primary target |
-| 3.2 | ✓ Full | |
-| 3.1 | ✓ Full | |
-| 3.0 | ✓ Full | |
-| 2.7 | ✗ EOL | Not supported |
+| 3.4 | ✓ Full | |
+| 4.0 | ✓ Full | Ractor conformance lane |
+| 4.1 | ✓ Full | CI lane |
+| 3.2 and older | ✗ | Not supported |

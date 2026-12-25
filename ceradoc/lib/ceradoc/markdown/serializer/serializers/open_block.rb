@@ -20,7 +20,7 @@ module Ceradoc
           private
 
           def needs_wrapper?(element)
-            element.id || (element.classes && element.classes.any?)
+            element.id || element.classes&.any?
           end
 
           def wrapper_attrs(element)

@@ -109,7 +109,7 @@ RSpec.describe Ceradoc::Mirror::MarkReverseBuilder do
     let(:synthetic_type) { 'rspec_synthetic_mark' }
 
     after do
-      described_class::REGISTRY.delete(synthetic_type)
+      described_class.unregister(synthetic_type)
     end
 
     it 'routes a new mark type to a newly added builder' do

@@ -34,11 +34,68 @@ module Ceradoc
         raw = normalize_adoc_nodes(raw) if key == 'adoc'
         raw = strip_core_rich_fields(raw) if key == 'core'
         root = root_class(key, raw)
-        model = root.from_hash(raw)
+        model = root.from_hash(prepare_model_hash(raw, key))
         preserve_omitted_defaults(model, raw)
         restore_adoc_string_cells(model, original) if key == 'adoc'
         restore_core_definition_children(model, original) if key == 'core'
         model
+      end
+
+      # Instantiate every nested model node from its wire discriminator
+      # before the root loads. Lutaml's polymorphic class-map resolution
+      # reads class-level mapping state that a non-main Ractor cannot rely
+      # on; explicit nested materialization keeps worker output identical
+      # to the main Ractor's without publishing mutable class state.
+      def prepare_model_tree(value, layer)
+        case value
+        when Array
+          value.map { |item| prepare_model_tree(item, layer) }
+        when Hash
+          klass = node_class(value, layer)
+          return prepare_model_hash(value, layer) unless klass
+
+          klass.from_hash(prepare_model_hash(value, layer))
+        else
+          value
+        end
+      end
+
+      def prepare_model_hash(hash, layer)
+        hash.transform_values { |value| prepare_value(value, layer) }
+      end
+
+      def prepare_value(value, layer)
+        case value
+        when Array
+          value.map { |item| prepare_model_tree(item, layer) }
+        when Hash
+          prepare_model_hash(value, layer)
+        else
+          value
+        end
+      end
+
+      def node_class(hash, layer)
+        discriminator = layer == 'core' ? 'type' : 'model'
+        wire = hash[discriminator]
+        return nil unless wire
+
+        klass = model_registry(layer)[wire]
+        return klass if klass.is_a?(Class)
+        return Object.const_get(klass) if klass.is_a?(String)
+
+        nil
+      rescue NameError
+        nil
+      end
+
+      def model_registry(layer)
+        case layer
+        when 'core' then Ceradoc::CoreModel::TYPE_TO_CLASS
+        when 'adoc' then Ceradoc::AsciiDoc::Model::DataSerialization::TYPE_TO_CLASS
+        when 'md' then Ceradoc::Markdown::Serialization::TYPE_TO_CLASS
+        else {}
+        end
       end
 
       # Markdown from_core wire carries bare text runs in `children` and

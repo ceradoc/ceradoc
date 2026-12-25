@@ -54,7 +54,7 @@ module Ceradoc
             suppress_comments: true,
             autolinks: true
           }
-        }.freeze
+        }.transform_values(&:freeze).freeze
 
         DEFAULT_FLAVOR = :gfm
 

@@ -371,8 +371,8 @@ module Ceradoc
       # @param type [Class, nil] Expected type
       # @param options [Hash] Additional options
       # @return [void]
-      def required(name, type: nil, **options)
-        @fields[name] = { required: true, type: type, **options }
+      def required(name, type: nil, **field_options)
+        @fields[name] = { required: true, type: type, **field_options }
       end
 
       # Define an optional field
@@ -381,8 +381,8 @@ module Ceradoc
       # @param type [Class, nil] Expected type
       # @param options [Hash] Additional options
       # @return [void]
-      def optional(name, type: nil, **options)
-        @fields[name] = { required: false, type: type, **options }
+      def optional(name, type: nil, **field_options)
+        @fields[name] = { required: false, type: type, **field_options }
       end
 
       # Add a custom validation rule
