@@ -49,7 +49,17 @@ module Ceradoc
           end
 
           def convert_child(child)
-            child.is_a?(String) ? child : Native.md_from_core_model(child)
+            converted = child.is_a?(String) ? child : Native.md_from_core_model(child)
+            # A plain text run reaches this transform as a bare String both
+            # ways: a String CoreModel child, and an Inline TextContent node
+            # (Native.md_from_core_model parses the engine's JSON string
+            # result). text_children/inline_content are declared as
+            # Ceradoc::Markdown::Base collections, and a bare String there
+            # raises Lutaml::Model::IncorrectModelError on to_json — so the
+            # text run is wrapped in the typed Text node (#610).
+            return converted unless converted.is_a?(String)
+
+            Ceradoc::Markdown::Text.new(content: converted)
           end
 
           def collect(node, klass, seen = {}.compare_by_identity, out = [])

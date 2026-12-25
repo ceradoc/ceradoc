@@ -30,32 +30,34 @@ RSpec.describe Ceradoc::AsciiDoc::Model::DocumentAttributes do
   end
 
   describe '#to_hash' do
-    it 'returns empty hash for empty attributes' do
-      attrs = described_class.new
-
-      expect(attrs.to_hash).to eq({})
-    end
-
-    it 'converts attributes to hash' do
+    it 'emits the declared key_value mapping, not a flat key/value projection' do
       attrs = described_class.new
       attrs.data = [
         Ceradoc::AsciiDoc::Model::Attribute.new(key: 'author', value: 'Jane Doe'),
         Ceradoc::AsciiDoc::Model::Attribute.new(key: 'email', value: 'jane@example.com')
       ]
 
-      result = attrs.to_hash
-
-      expect(result).to eq({
-                             'author' => 'Jane Doe',
-                             'email' => 'jane@example.com'
-                           })
+      expect(attrs.to_hash).to eq(
+        'model' => 'DocumentAttributes',
+        'data' => [
+          { 'model' => 'Attribute', 'key' => 'author', 'value' => 'Jane Doe', 'line_break' => "\n" },
+          { 'model' => 'Attribute', 'key' => 'email', 'value' => 'jane@example.com', 'line_break' => "\n" }
+        ]
+      )
     end
 
-    it 'handles nil data gracefully' do
+    it 'round-trips through the mapping' do
       attrs = described_class.new
-      attrs.data = nil
+      attrs.data = [Ceradoc::AsciiDoc::Model::Attribute.new(key: 'author', value: 'Jane Doe')]
 
-      expect(attrs.to_hash).to eq({})
+      expect(described_class.from_hash(attrs.to_hash)).to eq(attrs)
+      expect(described_class.from_hash(attrs.to_hash).get_attribute('author')).to eq('Jane Doe')
+    end
+
+    it 'round-trips an empty container' do
+      attrs = described_class.new
+
+      expect(described_class.from_hash(attrs.to_hash).get_attribute('author')).to be_nil
     end
   end
 

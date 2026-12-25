@@ -161,10 +161,10 @@ module Ceradoc
         end
 
         def deep_copy_node(node)
-          # Create a new instance with the same attributes
-          node.class.new(node.to_h)
+          # Create a new instance from the declared key_value mapping
+          node.class.new(node.to_hash)
         rescue StandardError
-          # If to_h doesn't work, return the original node
+          # If the mapping round-trip doesn't work, return the original node
           node
         end
       end
@@ -312,7 +312,7 @@ module Ceradoc
           FileUtils.cp(full_path, dest_path)
 
           # Update the image node with new path
-          new_node = image_node.class.new(image_node.to_h)
+          new_node = image_node.class.new(image_node.to_hash)
           new_node.src = "images/#{File.basename(src)}"
           new_node
         rescue StandardError => e
@@ -342,7 +342,7 @@ module Ceradoc
           data_uri = "data:#{mime_type};base64,#{base64_data}"
 
           # Update the image node
-          new_node = image_node.class.new(image_node.to_h)
+          new_node = image_node.class.new(image_node.to_hash)
           new_node.src = data_uri
           new_node
         rescue StandardError => e
@@ -417,7 +417,7 @@ module Ceradoc
           FileUtils.cp(full_path, dest_path)
 
           # Update the media node with new path
-          new_node = media_node.class.new(media_node.to_h)
+          new_node = media_node.class.new(media_node.to_hash)
           new_node.src = "media/#{File.basename(src)}"
           new_node
         rescue StandardError => e

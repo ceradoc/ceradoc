@@ -54,13 +54,27 @@ RSpec.describe Ceradoc::AsciiDoc::Model::Base do
     end
   end
 
-  describe '#to_h' do
-    it 'converts to hash' do
+  describe '#to_hash' do
+    it 'dumps the attributes through the declared key_value mapping' do
       instance = test_class.new(name: 'test', count: 5)
-      hash = instance.to_h
+      hash = instance.to_hash
 
-      expect(hash[:name]).to eq('test')
-      expect(hash[:count]).to eq(5)
+      expect(hash['name']).to eq('test')
+      expect(hash['count']).to eq(5)
+    end
+
+    it 'carries the wire discriminator' do
+      # Anonymous subclasses get no DataSerialization walk, so assert the
+      # discriminator on a registered model.
+      paragraph = Ceradoc::AsciiDoc::Model::Paragraph.new(content: 'text')
+
+      expect(paragraph.to_hash['model']).to eq(paragraph.model_type)
+    end
+
+    it 'round-trips through the mapping' do
+      instance = test_class.new(name: 'test', count: 5)
+
+      expect(test_class.from_hash(instance.to_hash)).to eq(instance)
     end
   end
 

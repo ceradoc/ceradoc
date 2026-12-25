@@ -9,27 +9,24 @@ module Ceradoc
       # and configuration options. These are the `:key: value` declarations at
       # the top of an AsciiDoc file.
       #
+      # Wire shape: the generated `key_value` mapping (DataSerialization),
+      # i.e. `{'model' => 'DocumentAttributes', 'data' => [...]}`. A
+      # hand-rolled `to_hash` here would shadow the lutaml-model one and
+      # silently drop every attribute on the `from_hash` lane (#610).
+      #
       # @!attribute [r] data
       #   @return [Array<Attribute>] Array of attribute key-value pairs
       #
-      # @example Access attributes as hash
+      # @example Access attributes
       #   attrs = Ceradoc::AsciiDoc::Model::DocumentAttributes.new
       #   attrs.data << Ceradoc::AsciiDoc::Model::Attribute.new("author", "John Doe")
-      #   attrs.to_hash # => {"author" => "John Doe"}
+      #   attrs.get_attribute("author") # => "John Doe"
       #
       # @example Get specific attribute
       #   value = attrs.get_attribute("author")
       #
       class DocumentAttributes < Base
         attribute :data, Attribute, collection: true
-
-        def to_hash
-          return {} if data.nil?
-
-          data.each_with_object({}) do |attribute, hash|
-            hash[attribute.key.to_s] = attribute.value
-          end
-        end
 
         def get_attribute(name)
           return nil if data.nil?
