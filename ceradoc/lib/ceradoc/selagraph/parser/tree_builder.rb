@@ -1,0 +1,438 @@
+# frozen_string_literal: true
+
+module Ceradoc
+  module Selagraph
+    class Parser
+      # Assembles the flat block-layer capture into the typed model tree.
+      #
+      # Three responsibilities the grammar deliberately leaves to a pass over
+      # the capture, because each is positional rather than lexical:
+      #
+      # * section nesting — a heading's level decides its parent;
+      # * block headers — a run of `[[anchor]]` / `[attribute]` / `.Title`
+      #   lines belongs to the block that follows it;
+      # * attribute blocks — the `key: value` run directly under a heading is
+      #   that section's attribute block (its `type:` is the semantic type),
+      #   and inside a terms section every field line of a `~~~` child is a
+      #   term field.
+      class TreeBuilder
+        def initialize(parser)
+          @parser = parser
+          @stack = []
+          @root = []
+          @pending = { anchors: [], block_attributes: [], title: nil }
+          @attribute_target = nil
+        end
+
+        def build(nodes)
+          @stack = [[-1, Container.new(@root)]]
+          Array(nodes).each { |node| dispatch(node) }
+          promote_terms(@root)
+          @root
+        end
+
+        private
+
+        def dispatch(node)
+          # A capture-free match (a blank line inside a `~~~~` body) reaches
+          # here as a bare Slice; there is nothing to build from it.
+          return unless node.is_a?(Hash)
+
+          kind = node.keys.first
+          body = node[kind]
+          case kind
+          when :blank_line then nil
+          when :anchor then @pending[:anchors] << text(body)
+          when :block_attribute then @pending[:block_attributes] << text(body)
+          when :block_title then @pending[:title] = text(body)
+          when :heading, :document_title then open_section(body, kind == :document_title)
+          when :attribute then add_attribute(body)
+          else
+            @attribute_target = nil
+            add_block(build_block(kind, body))
+          end
+        end
+
+        # ---- sections ----
+
+        def open_section(body, document_title)
+          level = document_title ? 0 : text_of(body, :level).length
+          @stack.pop while @stack.last[0] >= level
+          section = Model::Section.new(level: level, blocks: [])
+          section.title = text_of(body, :title)
+          section.title_inlines = @parser.parse_inlines(section.title) if section.title
+          attach_header(section)
+          add_block(section)
+          @stack << [level, Container.new(section)]
+          @attribute_target = section
+          section
+        end
+
+        def attach_header(section)
+          section.anchors = @pending[:anchors].dup
+          section.block_attributes = @pending[:block_attributes].dup
+          section.title ||= @pending[:title]
+          @pending = { anchors: [], block_attributes: [], title: nil }
+        end
+
+        # ---- attribute lines ----
+
+        def add_attribute(body)
+          attribute = Model::Attribute.new(key: text_of(body, :key), value: text_of(body, :value))
+          if @attribute_target
+            @attribute_target.attributes = Array(@attribute_target.attributes) + [attribute]
+          else
+            add_block(attribute)
+          end
+        end
+
+        # ---- blocks ----
+
+        def build_block(kind, body)
+          case kind
+          when :preamble then Model::Preamble.new(directive: text_of(body, :name))
+          when :module_import then Model::ModuleImport.new(name: text_of(body, :module))
+          when :brace_block then build_brace_block(body)
+          when :assignment
+            Model::Assignment.new(name: text_of(body, :name), expression: text_of(body, :expression))
+          when :review_annotation
+            Model::ReviewAnnotation.new(arguments: build_arguments(body), body: build_statements(body))
+          when :term then build_term_constructor(body)
+          when :method_call
+            Model::MethodCall.new(path: text_of(body, :path), arguments: build_arguments(body),
+                                  close: text_of(body, :close), body: build_statements(body))
+          when :document_attribute
+            Model::DocumentAttribute.new(key: text_of(body, :key), value: text_of(body, :value))
+          when :comment then Model::CommentLine.new(text: text(body).strip)
+          when :comment_block then Model::CommentBlock.new(lines: lines_of(body, :lines))
+          when :admonition
+            text = text_of(body, :text)
+            Model::Admonition.new(admonition_type: text_of(body, :admonition_type), text: text,
+                                  inlines: @parser.parse_inlines(text))
+          when :image
+            Model::Image.new(target: text_of(body, :target), attributes: text_of(body, :attributes))
+          when :delimited_block
+            Model::DelimitedBlock.new(delimiter: text_of(body, :delimiter), lines: lines_of(body, :lines))
+          when :tilde_block
+            # A `~~~~` body is markup, so it gets the same block-header
+            # treatment (a `.Title` line in front of an image) as the
+            # document body: a sub-builder runs the identical dispatch.
+            # tilde_block_line wraps each parsed body block in a `block`
+            # capture, which the unwrap removes first.
+            Model::DelimitedBlock.new(
+              delimiter: text_of(body, :delimiter),
+              blocks: self.class.new(@parser).build(
+                Array(body[:content]).map { |node| node[:block] || node }
+              )
+            )
+          when :table then build_table(body)
+          when :list then build_list(body)
+          when :entries then build_bibliography(body)
+          when :definition
+            text = text_of(body, :definition)
+            Model::Definition.new(term: text_of(body, :term), definition: text,
+                                  inlines: @parser.parse_inlines(text))
+          when :paragraph
+            lines = Array(body[:lines]).map { |line| text(line) }
+            joined = lines.join("\n")
+            Model::Paragraph.new(lines: lines, inlines: @parser.parse_inlines(joined))
+          else
+            raise ArgumentError, "Unknown Selagraph block capture: #{kind}"
+          end
+        end
+
+        def build_brace_block(body)
+          name = text_of(body, :name)
+          entries = build_config_tree(Array(body[:entries]))
+          if name == 'meta' || name.end_with?('.meta')
+            Model::MetadataBlock.new(namespace: name == 'meta' ? nil : name.delete_suffix('.meta'),
+                                     entries: entries)
+          else
+            Model::ModuleConfig.new(module_name: name, entries: entries)
+          end
+        end
+
+        # Nest brace-block entries. Two spellings mean the same nesting in the
+        # corpus — `key { … }` (recursed through its own capture) and `key:`
+        # followed by a more-indented run (nested here by the captured
+        # indent) — and both produce the same entry tree.
+        def build_config_tree(raw_entries)
+          roots = []
+          stack = [[-1, nil]]
+          Array(raw_entries).each do |node|
+            raw = node.is_a?(Hash) ? node[:entry] : nil
+            next if raw.nil?
+
+            depth = indent_width(raw)
+            entry = Model::ConfigEntry.new(key: text_of(raw, :key), value: text_of(raw, :value),
+                                           entries: build_config_tree(Array(raw[:entries])))
+            stack.pop while stack.last[0] >= depth
+            parent = stack.last[1]
+            if parent
+              parent.entries = Array(parent.entries) + [entry]
+            else
+              roots << entry
+            end
+            stack << [depth, entry]
+          end
+          roots
+        end
+
+        def indent_width(raw)
+          raw[:indent].is_a?(Parsanol::Slice) ? raw[:indent].length : 0
+        end
+
+        def build_arguments(body)
+          Array(body[:arguments]).filter_map do |node|
+            raw = node[:argument]
+            next nil if raw.nil?
+
+            Model::Argument.new(name: text_of(raw, :name), value: text_of(raw, :value),
+                                body: build_statements(raw))
+          end
+        end
+
+        # A `{ … }` body: consecutive text statements are one prose run, and a
+        # blank line breaks the run into paragraphs.
+        def build_statements(body)
+          out = []
+          Array(body[:body]).each do |node|
+            unless node.is_a?(Hash) && node.key?(:statement)
+              out << nil
+              next
+            end
+            built = build_statement(node[:statement])
+            next unless built
+
+            if built.is_a?(Model::Text) && out.last.is_a?(Model::Paragraph)
+              out.last.lines << built.text
+            elsif built.is_a?(Model::Text)
+              out << Model::Paragraph.new(lines: [built.text])
+            else
+              out << built
+            end
+          end
+          out.compact.each do |node|
+            node.inlines = @parser.parse_inlines(node.text) if node.is_a?(Model::Paragraph)
+          end
+          out.compact
+        end
+
+        def build_statement(raw)
+          return nil if raw.nil?
+
+          if raw[:assignment]
+            Model::Assignment.new(name: text_of(raw[:assignment], :name),
+                                  expression: text_of(raw[:assignment], :expression))
+          elsif raw[:method_call]
+            build_block(:method_call, raw[:method_call])
+          elsif raw[:term]
+            build_term_constructor(raw[:term])
+          elsif raw.key?(:text)
+            Model::Text.new(text: text(raw[:text]))
+          end
+        end
+
+        def build_term_constructor(body)
+          arguments = Array(body[:arguments]).filter_map { |node| node[:argument] }
+          fields = argument_hash(arguments)
+          Model::Term.new(
+            module_name: text_of(body, :module),
+            anchor: fields['anchor'],
+            text: fields['term'],
+            alternatives: split_list(fields['alt']),
+            deprecated: fields['deprecated'],
+            domain: fields['domain'],
+            definition: fields['definition'],
+            example: fields['example'],
+            language: fields['language'],
+            source: term_source(fields),
+            fields: arguments.filter_map do |raw|
+              name = text_of(raw, :name)
+              name && Model::NamedValue.new(name: name, value: text_of(raw, :value))
+            end
+          )
+        end
+
+        # `source { document = iso7301.section(3.1) }` — the source is the
+        # nested block's `document` assignment.
+        def term_source(fields)
+          source = fields['source_body']
+          return fields['source'] if source.nil?
+
+          assignment = Array(source).find { |node| node.is_a?(Model::Assignment) && node.name == 'document' }
+          assignment&.expression || fields['source']
+        end
+
+        def argument_hash(arguments)
+          arguments.each_with_object({}) do |raw, map|
+            name = text_of(raw, :name)
+            next if name.nil?
+
+            map[name] = text_of(raw, :value)
+            map["#{name}_body"] = build_statements(raw) if raw.key?(:body)
+          end
+        end
+
+        def split_list(value)
+          items = value.to_s.delete_prefix('[').delete_suffix(']').split(',')
+          items.map(&:strip).reject(&:empty?)
+        end
+
+        def build_table(body)
+          rows = Array(body[:rows]).filter_map do |node|
+            raw = node[:row]
+            next nil if raw.nil?
+
+            cells = Array(raw[:cells]).filter_map do |cell_node|
+              cell = cell_node[:cell]
+              next nil if cell.nil?
+
+              cell_text = text_of(cell, :text).to_s.strip
+              Model::TableCell.new(format: text_of(cell, :cell_format), text: cell_text,
+                                   inlines: @parser.parse_inlines(cell_text))
+            end
+            Model::TableRow.new(cells: cells)
+          end
+          Model::Table.new(rows: rows)
+        end
+
+        def build_list(body)
+          inner = body[:list] || body
+          kind = inner.keys.first
+          items = Array(inner[kind])
+          Model::List.new(ordered: kind == :ordered, items: items.filter_map do |node|
+            raw = node[:item]
+            next nil if raw.nil?
+
+            lines = [text_of(raw, :text)] + Array(raw[:continuation]).map { |line| text(line) }
+            joined = lines.join("\n")
+            Model::ListItem.new(marker: text_of(raw, :marker), lines: lines,
+                                inlines: @parser.parse_inlines(joined))
+          end)
+        end
+
+        def build_bibliography(entries)
+          # The `bibliography` rule captures its entry run directly as
+          # `entries`, so the node kind IS the capture name and the body is
+          # the run itself.
+          Model::Bibliography.new(entries: Array(entries).filter_map do |node|
+            raw = node.is_a?(Hash) ? node[:bibliography_entry] : nil
+            next nil if raw.nil?
+
+            text = text_of(raw, :ref_text)
+            Model::BibliographyEntry.new(anchor_name: text_of(raw, :anchor_name),
+                                         document_id: text_of(raw, :document_id), ref_text: text,
+                                         inlines: @parser.parse_inlines(text))
+          end)
+        end
+
+        # ---- tree placement ----
+
+        def add_block(node)
+          return unless node
+
+          attach_header(node) unless node.is_a?(Model::Section)
+          @stack.last[1].append(node)
+        end
+
+        # A `~~~` child of a terms section is a term. The parent's *declared*
+        # semantic type decides, so the same heading stays a sub-section
+        # everywhere else. Runs after the tree is built because a term's
+        # fields are the attribute lines of its own body.
+        def promote_terms(nodes)
+          Array(nodes).each do |node|
+            next unless node.is_a?(Model::Section)
+
+            node.blocks = Array(node.blocks).map do |child|
+              if terms_section?(node) && child.is_a?(Model::Section) &&
+                 child.level == node.level.to_i + 1
+                build_term_from_section(child)
+              else
+                child
+              end
+            end
+            promote_terms(node.blocks)
+          end
+        end
+
+        def terms_section?(section)
+          section.semantic_type.to_s.end_with?(Parser::TERMS_TYPE_SUFFIX)
+        end
+
+        def build_term_from_section(section)
+          # Every attribute line of the heading's block is a term field,
+          # whether it landed in the section's attribute block (the run
+          # directly under the heading) or in its body (a `source:` after the
+          # definition paragraph).
+          fields = {}
+          Array(section.attributes).each { |attribute| fields[attribute.key] = attribute.value }
+          body = Array(section.blocks).reject do |child|
+            next false unless child.is_a?(Model::Attribute)
+
+            fields[child.key] = child.value
+            true
+          end
+          Model::Term.new(
+            anchor: fields['r'] || Array(section.anchors).first,
+            text: section.title,
+            alternatives: split_list(fields['alt']),
+            deprecated: fields['deprecated'],
+            domain: fields['domain'],
+            definition: fields['def'],
+            example: fields['example'],
+            language: fields['language'],
+            source: fields['source'],
+            fields: fields.map { |key, value| Model::NamedValue.new(name: key, value: value) },
+            body: body
+          )
+        end
+
+        # ---- raw-tree helpers ----
+
+        def text(node)
+          return '' if node.nil?
+
+          if node.is_a?(Hash)
+            return text(node.values.first) if node.size == 1
+
+            node.values.filter_map { |value| text(value) }.join
+          else
+            node.to_s
+          end
+        end
+
+        def text_of(node, key)
+          return nil unless node.is_a?(Hash) && node.key?(key)
+
+          value = text(node[key])
+          value.empty? ? nil : value
+        end
+
+        def lines_of(node, key)
+          Array(node[key]).map { |line| text(line) }
+        end
+
+        # A writable view of either the document root array or a section's
+        # blocks, so placement needs no type switch at the call site.
+        class Container
+          attr_reader :owner
+
+          def initialize(owner)
+            @owner = owner
+          end
+
+          def append(node)
+            if @owner.is_a?(Model::Section)
+              @owner.blocks = Array(@owner.blocks) + [node]
+            elsif @owner.is_a?(Array)
+              @owner << node
+            else
+              raise ArgumentError, "Unsupported container: #{@owner.class}"
+            end
+          end
+        end
+      end
+    end
+  end
+end

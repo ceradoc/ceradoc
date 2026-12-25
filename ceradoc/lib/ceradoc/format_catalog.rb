@@ -13,6 +13,7 @@ module Ceradoc
       asciidoc: %i[AsciiDoc].freeze,
       markdown: %i[Markdown].freeze,
       cham: %i[Cham].freeze,
+      selagraph: %i[Selagraph].freeze,
       latex: %i[Latex].freeze,
       odt: %i[Odt].freeze,
       html: %i[Html].freeze,
