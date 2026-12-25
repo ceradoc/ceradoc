@@ -26,18 +26,76 @@ RubyGems.org are frozen and will not receive further releases. Module namespace:
 
 == Purpose
 
-Ceradoc is a hub-and-spoke document transformation library for Ruby.
-It provides a canonical CoreModel that serves as the transformation hub,
-enabling seamless conversions between AsciiDoc, HTML, Markdown, DOCX, and other formats.
+Ceradoc is a hub-and-spoke document transformation library. A canonical
+CoreModel serves as the transformation hub, enabling conversions between
+AsciiDoc, HTML, Markdown, DOCX, LaTeX, reStructuredText, Selagraph and the
+other supported formats. This repository is the Ruby package; the engine is
+shared with the Rust, Python and TypeScript packages.
 
 The parsing, inflation, CoreModel transformation, and serialization engine is
 implemented once in Rust (`ceradoc-rs`) and bound from each runtime under the
 same contract and parity gates:
 
-* Ruby — `ceradoc` gem (this repository)
-* Rust — https://github.com/ceradoc/ceradoc-rs[`ceradoc-rs`] crate `ceradoc`
-* Python — https://github.com/ceradoc/ceradoc-py[`ceradoc-py`] package `ceradoc`
-* TypeScript/WASM — https://github.com/ceradoc/ceradoc-ts[`ceradoc-ts`] package `ceradoc`
+[%header,cols="1,2,1,2,2"]
+|===
+|Runtime |Package |Version |Engine or binding |Install from
+
+|Ruby
+|`ceradoc` on RubyGems
+|3.0.26
+|Binding, plus this library and the `ceradoc` CLI
+|`gem install ceradoc`
+
+|Rust
+|https://github.com/ceradoc/ceradoc-rs[`ceradoc`] on crates.io
+|0.1.3
+|The engine itself: sealed-PARG engine, typed IR, CoreModel transforms and serializers
+|`cargo add ceradoc`
+
+|Python
+|https://github.com/ceradoc/ceradoc-py[`ceradoc`] on PyPI
+|0.1.3
+|pyo3 binding of the Rust crate
+|`pip install ceradoc`
+
+|TypeScript and JavaScript
+|https://github.com/ceradoc/ceradoc-ts[`ceradoc`] on npm
+|0.1.2
+|wasm-bindgen binding of the Rust crate
+|`npm install ceradoc`
+|===
+
+All four runtimes run the same `.parg` grammars and the same CoreModel.
+
+== Supported Formats
+
+A default load registers twelve formats. Extensions are what the CLI and
+`Ceradoc.parse_file` use to detect a format.
+
+[%header,cols="2,^1,^1,2"]
+|===
+|Format |Parse |Serialize |Extensions
+
+|AsciiDoc |✓ |✓ |`.adoc`, `.asciidoc`
+|Markdown |✓ |✓ |`.md`, `.markdown`, `.mdown`, `.mkd`
+|HTML |✓ |✓ |`.html`, `.htm`
+|DOCX |✓ |✓ |`.docx`
+|CHAM |✓ |✓ |`.cham`, `.cham.md`, `.cham.adoc`
+|LaTeX |✓ |✓ |`.tex`, `.latex`
+|reStructuredText |✓ |✓ |`.rst`
+|Selagraph |✓ |✓ |`.sel`
+|ODT |✓ |- |`.odt`
+|OSCAL (YAML/JSON/XML) |- |✓ |`.oscal`, `.oscal.yaml`, `.oscal.yml`, `.oscal.json`, `.oscal.xml`
+|Mirror JSON |- |✓ |`.mirror.json`
+|Mirror YAML |- |✓ |`.mirror.yaml`, `.mirror.yml`
+|===
+
+Round-trip fidelity differs per format: LaTeX, reStructuredText and Selagraph
+round-trip partially, and ODT and OSCAL are one-way. The full per-feature
+matrix, the parse lane each format runs on, and the known limitations are in
+link:https://www.ceradoc.org/ceradoc-ruby/references/feature-matrix[the feature
+support matrix]. The syntax semantics of each format are specified at
+https://www.ceradoc.org/docs/[www.ceradoc.org/docs].
 
 The Ruby gem loads the native Rust engine by default. Set `CERADOC_NATIVE=0` to
 force the pure-Ruby fallback lane; `CERADOC_NATIVE_FFI_LIB` selects an explicit
@@ -217,6 +275,15 @@ adoc = Ceradoc.convert("document.docx", from: :docx, to: :asciidoc)
 
 # DOCX to Markdown
 md = Ceradoc.convert("document.docx", from: :docx, to: :markdown)
+
+# LaTeX to AsciiDoc
+adoc = Ceradoc.convert(tex_text, from: :latex, to: :asciidoc)
+
+# reStructuredText to Markdown
+md = Ceradoc.convert(rst_text, from: :rst, to: :markdown)
+
+# Selagraph to HTML
+html = Ceradoc.convert(sel_text, from: :selagraph, to: :html)
 ----
 
 [[parsing]]
@@ -284,7 +351,7 @@ ceradoc convert input.md -o output.html
 # Specify formats explicitly
 ceradoc convert input.md --from markdown --to html
 
-# Convert DOCX to AsciiDoc (requires ceradoc-docx gem)
+# Convert DOCX to AsciiDoc
 ceradoc convert document.docx -o output.adoc
 
 # Convert DOCX to Markdown

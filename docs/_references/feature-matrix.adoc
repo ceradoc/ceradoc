@@ -6,27 +6,103 @@ nav_order: 40
 
 = Feature Support Matrix
 
-This document shows feature support across Ceradoc's supported formats.
+This document shows feature support across Ceradoc's supported formats. A
+default load registers twelve formats: AsciiDoc, Markdown, HTML, DOCX, CHAM,
+LaTeX, reStructuredText, Selagraph, ODT, OSCAL, Mirror JSON and Mirror YAML.
+
+The syntax semantics of each format are specified at
+https://www.ceradoc.org/docs/ — seven specifications:
+the generic document model, the superset principle, and one superset
+specification each for AsciiDoc, Markdown, LaTeX, reStructuredText and
+Selagraph. This matrix records only what the implementation supports.
+
+== Runtimes
+
+The engine — parsing, inflation, CoreModel transformation and serialization —
+is implemented once in Rust and bound from each runtime under the same
+contract. All four runtimes share the same `.parg` grammars and the same
+CoreModel.
+
+[%header,cols="1,2,1,2,2"]
+|===
+|Runtime |Package |Version |Engine or binding |Installed from
+
+|Ruby
+|`ceradoc` on RubyGems
+|3.0.26
+|Binding, plus the library and CLI
+|`gem install ceradoc`
+
+|Rust
+|`ceradoc` on crates.io
+|0.1.3
+|The engine itself: sealed-PARG engine, typed IR, CoreModel transforms and serializers
+|`cargo add ceradoc`
+
+|Python
+|`ceradoc` on PyPI
+|0.1.3
+|pyo3 binding of the Rust crate
+|`pip install ceradoc`
+
+|TypeScript and JavaScript
+|`ceradoc` on npm
+|0.1.2
+|wasm-bindgen binding of the Rust crate
+|`npm install ceradoc`
+|===
+
+The Ruby gem loads the native Rust engine by default; `CERADOC_NATIVE=0`
+selects the pure-Ruby fallback lane.
 
 == Format Support Overview
 
-| Format | Parse | Serialize | Round-trip |
-|--------|:-----:|:---------:|:----------:|
-| AsciiDoc | ✓ | ✓ | ✓ |
-| Markdown | ✓ | ✓ | ✓ |
-| HTML | ✓ | ✓ | Partial |
-| DOCX | ✓ | ✓ | Partial |
-| CHAM (`cham.md`, `cham.adoc`) | ✓ | ✓ | ✓ |
-| LaTeX | ✓ | ✓ | Partial |
-| ODT | ✓ | - | - |
-| OSCAL (YAML/JSON/XML) | - | ✓ | - |
-| Mirror JSON | - | ✓ | - |
-| Mirror YAML | - | ✓ | - |
+[%header,cols="3,^1,^1,^1"]
+|===
+|Format |Parse |Serialize |Round-trip
+
+|AsciiDoc (`.adoc`, `.asciidoc`) |✓ |✓ |✓
+|Markdown (`.md`, `.markdown`, `.mdown`, `.mkd`) |✓ |✓ |✓
+|HTML (`.html`, `.htm`) |✓ |✓ |Partial
+|DOCX (`.docx`) |✓ |✓ |Partial
+|CHAM (`.cham`, `.cham.md`, `.cham.adoc`) |✓ |✓ |✓
+|LaTeX (`.tex`, `.latex`) |✓ |✓ |Partial
+|reStructuredText (`.rst`) |✓ |✓ |Partial
+|Selagraph (`.sel`) |✓ |✓ |Partial
+|ODT (`.odt`) |✓ |- |-
+|OSCAL (YAML/JSON/XML) |- |✓ |-
+|Mirror JSON (`.mirror.json`) |- |✓ |-
+|Mirror YAML (`.mirror.yaml`, `.mirror.yml`) |- |✓ |-
+|===
 
 NOTE: Mirror JSON/YAML are output formats; read a Mirror document with
 `Ceradoc::Mirror.from_hash` directly. ODT is input-only. HTML rendering uses
 Liquid and runs on the main Ractor only; HTML parsing and every text-format
 conversion work in any Ractor.
+
+== Parse Lanes
+
+Every text format is defined by one `.parg` grammar in `ceradoc/grammar/`,
+compiled into a checksum-sealed artifact, plus a typed per-element model.
+What differs between formats is the lane that runs the artifact.
+
+[%header,cols="2,2,3"]
+|===
+|Lane |Formats |What runs
+
+|Native engine with declarative bindings
+|AsciiDoc, Markdown
+|`Ceradoc::Native::Engine` loads the artifact, and the `model_bindings` table embedded in it inflates raw-tree nodes straight into model classes. Each format declares a `NATIVE_LAYER_REGISTRATION` beside its `FORMAT_REGISTRATION`, so the native materializer is format-agnostic: adding a layer is adding a declaration, not editing the materializer.
+
+|`Parsanol::PARG::Artifact`
+|CHAM, LaTeX, reStructuredText, Selagraph
+|These artifacts carry no `model_bindings` table, and `Ceradoc::Native::Engine` rejects an artifact without one, so they parse through the Parsanol artifact and a Ruby tree builder. The `via:` hooks the declarative lane needs live in the `ceradoc-rs` crate.
+|===
+
+LaTeX, reStructuredText and Selagraph therefore have the same shape — a
+structural grammar, a typed model, one `ToCoreModel` and one
+`FromCoreModel` — and conversion to any other format is generic through
+CoreModel, but they do not yet run on the declarative bindings lane.
 
 == Native-language Markup
 
@@ -36,90 +112,112 @@ written with CJK punctuation, emphasis, quotation, and layout conventions; the
 normalizer maps them to Ceradoc's canonical markup before parsing. Output stays
 in Ceradoc's canonical form.
 
+The profile is implemented per format: CHAM, AsciiDoc and Markdown take a
+`markup_profile`, and the other text formats do not.
+
 == Document Structure Features
 
-| Feature | AsciiDoc | Markdown | HTML | DOCX | Notes |
-|---------|:--------:|:--------:|:----:|:----:|-------|
-| Document title | ✓ | ✓ | ✓ | ✓ | DOCX: first H1 extracted |
-| Sections (1-5) | ✓ | ✓ | ✓ | ✓ | DOCX: heading styles |
-| Author metadata | ✓ | Partial | ✓ | - | AsciiDoc has full author support |
-| Revision info | ✓ | - | - | - | AsciiDoc only |
-| Document attributes | ✓ | Partial | - | - | AsciiDoc native |
-| Custom IDs | ✓ | ✓ | ✓ | ✓ | DOCX: bookmarks |
-| Roles/classes | ✓ | Partial | ✓ | - | CSS class support |
+[%header,cols="2,^1,^1,^1,^1,^1,^1,^1,4"]
+|===
+|Feature |AsciiDoc |Markdown |HTML |DOCX |LaTeX |RST |Selagraph |Notes
+
+|Document title |✓ |✓ |✓ |✓ |✓ |✓ |✓ |DOCX: first H1 extracted; LaTeX: `\title`; RST: the title is a section adornment used once
+|Sections (1-5) |✓ |✓ |✓ |✓ |✓ |✓ |✓ |LaTeX: `chapter` to `paragraph`; RST: adornment levels; Selagraph: `~~` runs
+|Author metadata |✓ |Partial |✓ |- |✓ |✓ |✓ |LaTeX: `\author`; RST: docinfo field list; Selagraph: metadata block
+|Revision info |✓ |- |- |- |- |- |- |AsciiDoc only; `\date` and docinfo fields travel as metadata, not as a revision
+|Document attributes |✓ |Partial |- |- |✓ |✓ |✓ |LaTeX: `\documentclass`, `\author`, `\date` as metadata entries
+|Custom IDs |✓ |✓ |✓ |✓ |✓ |✓ |✓ |LaTeX: `\label`; RST: an internal target anchors the block after it; Selagraph: `[[id]]`
+|Roles/classes |✓ |Partial |✓ |- |- |✓ |✓ |RST: an interpreted-text role travels as an element attribute; Selagraph: role spans and block attributes
+|===
 
 == Block Elements
 
-| Feature | AsciiDoc | Markdown | HTML | DOCX | Notes |
-|---------|:--------:|:--------:|:----:|:----:|-------|
-| Paragraphs | ✓ | ✓ | ✓ | ✓ | |
-| Code blocks (fenced) | ✓ | ✓ | ✓ | ✓ | DOCX: style detection |
-| Code blocks (indented) | ✓ | ✓ | ✓ | - | Markdown style |
-| Quote blocks | ✓ | ✓ | ✓ | ✓ | DOCX: quote style |
-| Example blocks | ✓ | - | - | - | AsciiDoc only |
-| Sidebar blocks | ✓ | - | - | - | AsciiDoc only |
-| Pass blocks | ✓ | - | - | - | Raw HTML pass-through |
-| Literal blocks | ✓ | ✓ | ✓ | ✓ | Preformatted |
-| Open blocks | ✓ | - | - | - | Generic container |
-| Admonitions | ✓ | Partial | ✓ | - | NOTE, TIP, WARNING, etc. |
-| Thematic breaks | ✓ | ✓ | ✓ | ✓ | DOCX: section breaks |
-| Math (OMML) | - | - | - | ✓ | Via Plurimath/LaTeX |
+[%header,cols="2,^1,^1,^1,^1,^1,^1,^1,4"]
+|===
+|Feature |AsciiDoc |Markdown |HTML |DOCX |LaTeX |RST |Selagraph |Notes
+
+|Paragraphs |✓ |✓ |✓ |✓ |✓ |✓ |✓ |
+|Code blocks (fenced) |✓ |✓ |✓ |✓ |✓ |✓ |✓ |DOCX: style detection; LaTeX: `verbatim`, `lstlisting`; RST: literal block; Selagraph: `[source]` with a fence
+|Code blocks (indented) |✓ |✓ |✓ |- |- |- |- |An indented RST body is a block quote, not code
+|Quote blocks |✓ |✓ |✓ |✓ |✓ |✓ |✓ |LaTeX: `quote`, `quotation`; Selagraph: `[quote]` with a fence
+|Example blocks |✓ |- |- |- |- |- |- |AsciiDoc only
+|Sidebar blocks |✓ |- |- |- |- |- |- |AsciiDoc only
+|Pass blocks |✓ |- |- |- |✓ |✓ |✓ |LaTeX: an unmodelled environment is carried verbatim; RST: a raw directive, an external target, a substitution definition; Selagraph: an insertion or a frame statement
+|Literal blocks |✓ |✓ |✓ |✓ |✓ |✓ |✓ |Preformatted
+|Open blocks |✓ |- |- |- |- |✓ |✓ |RST: an unmodelled directive; Selagraph: a fence with a body
+|Admonitions |✓ |Partial |✓ |- |- |✓ |✓ |NOTE, TIP, WARNING, etc.; RST admonition directives map onto the annotation block
+|Thematic breaks |✓ |✓ |✓ |✓ |- |✓ |- |DOCX: section breaks; RST: transition
+|Math (OMML) |- |- |- |✓ |✓ |- |✓ |DOCX reads OMML via Plurimath; LaTeX and Selagraph carry math natively as a stem block
+|===
 
 == List Features
 
-| Feature | AsciiDoc | Markdown | HTML | DOCX | Notes |
-|---------|:--------:|:--------:|:----:|:----:|-------|
-| Unordered lists | ✓ | ✓ | ✓ | ✓ | DOCX: bullet numbering |
-| Ordered lists | ✓ | ✓ | ✓ | ✓ | DOCX: decimal numbering |
-| Definition lists | ✓ | ✓ | ✓ | - | Term/definition pairs |
-| Nested lists | ✓ | ✓ | ✓ | ✓ | Multiple levels |
-| List continuation | ✓ | - | - | - | Attach blocks to items |
-| Checklists | - | ✓ | ✓ | - | Task lists (GFM) |
-| Custom markers | ✓ | - | - | - | AsciiDoc marker styles |
+[%header,cols="2,^1,^1,^1,^1,^1,^1,^1,4"]
+|===
+|Feature |AsciiDoc |Markdown |HTML |DOCX |LaTeX |RST |Selagraph |Notes
+
+|Unordered lists |✓ |✓ |✓ |✓ |✓ |✓ |✓ |DOCX: bullet numbering
+|Ordered lists |✓ |✓ |✓ |✓ |✓ |✓ |✓ |DOCX: decimal numbering
+|Definition lists |✓ |✓ |✓ |- |Partial |✓ |✓ |LaTeX: a `description` environment is read as an unordered list
+|Nested lists |✓ |✓ |✓ |✓ |- |✓ |✓ |LaTeX: a list nested inside an item is not modelled, and the transform raises on it
+|List continuation |✓ |- |- |- |- |- |- |Attach blocks to items
+|Checklists |- |✓ |✓ |- |- |- |- |Task lists (GFM)
+|Custom markers |✓ |- |- |- |✓ |✓ |✓ |LaTeX: the `\item` label becomes the item marker; RST: bullet and enumerated markers
+|===
 
 == Table Features
 
-| Feature | AsciiDoc | Markdown | HTML | DOCX | Notes |
-|---------|:--------:|:--------:|:----:|:----:|-------|
-| Basic tables | ✓ | ✓ | ✓ | ✓ | Rows and cells |
-| Header rows | ✓ | ✓ | ✓ | ✓ | |
-| Cell alignment | ✓ | Partial | ✓ | ✓ | Left/center/right |
-| Colspan | ✓ | - | ✓ | ✓ | Cell spanning columns |
-| Rowspan | ✓ | - | ✓ | ✓ | Cell spanning rows |
-| Cell styles | ✓ | - | - | - | Strong, emphasis, monospace |
-| Cell colors | ✓ | - | ✓ | - | Bgcolor, text color |
-| Variable delimiters | ✓ | - | - | - | `|===`, `!===`, etc. |
-| Nested tables | Partial | - | ✓ | - | Limited support |
-| Column specifications | ✓ | - | - | - | Widths, alignment per column |
+[%header,cols="2,^1,^1,^1,^1,^1,^1,^1,4"]
+|===
+|Feature |AsciiDoc |Markdown |HTML |DOCX |LaTeX |RST |Selagraph |Notes
+
+|Basic tables |✓ |✓ |✓ |✓ |✓ |✓ |✓ |LaTeX: `tabular`, `longtable`; RST: grid and simple tables; Selagraph: PSV
+|Header rows |✓ |✓ |✓ |✓ |- |✓ |✓ |Selagraph: the `h` cell style
+|Cell alignment |✓ |Partial |✓ |✓ |Partial |- |✓ |LaTeX: the `tabular` preamble is kept as `cols`; Selagraph: the `^`, `<`, `>` cell specifiers
+|Colspan |✓ |- |✓ |✓ |- |✓ |✓ |Selagraph: the `+` span
+|Rowspan |✓ |- |✓ |✓ |- |- |✓ |Selagraph: the `.` span
+|Cell styles |✓ |- |- |- |- |- |- |Strong, emphasis, monospace; a Selagraph cell format string is kept verbatim but not mapped
+|Cell colors |✓ |- |✓ |- |- |- |- |Bgcolor, text color
+|Variable delimiters |✓ |- |- |- |- |Partial |Partial |AsciiDoc: `\|===`, `!===`; RST reads both table syntaxes; Selagraph reads any `=` run
+|Nested tables |Partial |- |✓ |- |- |- |- |Limited support
+|Column specifications |✓ |- |- |- |✓ |- |Partial |Selagraph reads `cols=` but does not write it back
+|===
 
 == Inline Formatting
 
-| Feature | AsciiDoc | Markdown | HTML | DOCX | Notes |
-|---------|:--------:|:--------:|:----:|:----:|-------|
-| Bold | ✓ | ✓ | ✓ | ✓ | Strong text |
-| Italic | ✓ | ✓ | ✓ | ✓ | Emphasis |
-| Monospace | ✓ | ✓ | ✓ | ✓ | DOCX: code style |
-| Underline | ✓ | - | ✓ | ✓ | |
-| Strikethrough | - | ✓ | ✓ | ✓ | GFM extension |
-| Highlight | ✓ | - | - | ✓ | Mark/highlight |
-| Subscript | ✓ | - | ✓ | ✓ | |
-| Superscript | ✓ | - | ✓ | ✓ | |
-| Inline images | ✓ | - | ✓ | ✓ | DOCX: drawings |
-| Links | ✓ | ✓ | ✓ | ✓ | External URLs |
-| Cross-references | ✓ | - | - | ✓ | DOCX: bookmark anchors |
-| Footnotes | ✓ | ✓ | - | ✓ | Reference notes |
+[%header,cols="2,^1,^1,^1,^1,^1,^1,^1,4"]
+|===
+|Feature |AsciiDoc |Markdown |HTML |DOCX |LaTeX |RST |Selagraph |Notes
+
+|Bold |✓ |✓ |✓ |✓ |✓ |✓ |✓ |Strong text
+|Italic |✓ |✓ |✓ |✓ |✓ |✓ |✓ |Emphasis
+|Monospace |✓ |✓ |✓ |✓ |✓ |✓ |✓ |DOCX: code style
+|Underline |✓ |- |✓ |✓ |✓ |- |- |LaTeX: `\underline`
+|Strikethrough |- |✓ |✓ |✓ |✓ |- |- |GFM extension; LaTeX: `\sout`
+|Highlight |✓ |- |- |✓ |- |- |- |Mark/highlight
+|Subscript |✓ |- |✓ |✓ |- |Partial |✓ |RST: a `:sub:` role travels as an attribute, not a typed subscript
+|Superscript |✓ |- |✓ |✓ |- |Partial |✓ |RST: a `:sup:` role travels as an attribute, not a typed superscript
+|Inline images |✓ |- |✓ |✓ |- |- |- |DOCX: drawings
+|Links |✓ |✓ |✓ |✓ |✓ |✓ |✓ |LaTeX: `\url`, `\href`; RST: a hyperlink reference
+|Cross-references |✓ |- |- |✓ |✓ |✓ |✓ |DOCX: bookmark anchors; LaTeX: `\ref`; Selagraph: `<<target>>`
+|Footnotes |✓ |✓ |- |✓ |✓ |✓ |✓ |Reference notes
+|Citations |Partial |Partial |- |- |✓ |Partial |Partial |CoreModel has a typed inline citation node. LaTeX `\cite` round-trips as `\cite`; RST and Selagraph carry a citation as a cross-reference with a citation argument; AsciiDoc and Markdown cannot express a citation, so a citation degrades to the cross-reference those lanes can write
+|===
 
 == Image Features
 
-| Feature | AsciiDoc | Markdown | HTML | DOCX | Notes |
-|---------|:--------:|:--------:|:----:|:----:|-------|
-| Block images | ✓ | ✓ | ✓ | ✓ | |
-| Inline images | ✓ | ✓ | ✓ | ✓ | |
-| Alt text | ✓ | ✓ | ✓ | - | |
-| Image sizing | ✓ | - | ✓ | ✓ | Width/height |
-| Image links | ✓ | - | ✓ | - | Clickable images |
-| Image captions | ✓ | - | ✓ | - | Title attribute |
-| Data URIs | ✓ | ✓ | ✓ | - | Embedded images |
+[%header,cols="2,^1,^1,^1,^1,^1,^1,^1,4"]
+|===
+|Feature |AsciiDoc |Markdown |HTML |DOCX |LaTeX |RST |Selagraph |Notes
+
+|Block images |✓ |✓ |✓ |✓ |✓ |✓ |✓ |LaTeX: a `figure` float; RST: the `image` and `figure` directives
+|Inline images |✓ |✓ |✓ |✓ |- |- |- |
+|Alt text |✓ |✓ |✓ |- |- |Partial |✓ |RST reads `:alt:` but does not write it back; Selagraph: the first positional attribute
+|Image sizing |✓ |- |✓ |✓ |- |✓ |- |Width/height; RST: the `:width:` and `:height:` options
+|Image links |✓ |- |✓ |- |- |- |- |Clickable images
+|Image captions |✓ |- |✓ |- |✓ |✓ |✓ |LaTeX: `\caption` inside a float; Selagraph: a block title
+|Data URIs |✓ |✓ |✓ |- |- |- |- |Embedded images
+|===
 
 == DOCX-Specific Pipeline
 
@@ -137,36 +235,51 @@ DOCX file
 
 === Supported OOXML Elements
 
-| OOXML Element | Style/Condition | CoreModel Target |
-|---------------|-----------------|------------------|
-| `w:p` (Heading style) | pStyle=HeadingN | StructuralElement (section) |
-| `w:p` (numPr) | numbering reference | ListBlock + ListItem |
-| `w:p` (Quote style) | style detection | Block (quote) |
-| `w:p` (Code style) | style detection | Block (source/listing) |
-| `w:p` (default) | - | Block (paragraph) |
-| `w:r` (bold) | rPr/bold | InlineElement (bold) |
-| `w:r` (italic) | rPr/italic | InlineElement (italic) |
-| `w:r` (underline) | rPr/underline | InlineElement (underline) |
-| `w:r` (strike) | rPr/strike | InlineElement (strikethrough) |
-| `w:r` (sub/sup) | rPr/vertAlign | InlineElement (subscript/superscript) |
-| `w:hyperlink` | r:id or w:anchor | InlineElement (link) |
-| `w:tbl` | - | Table |
-| `w:drawing` / `w:pict` | inline or anchor | Image |
-| `m:oMathPara` / `m:oMath` | - | Block or InlineElement (stem) |
-| `w:footnoteReference` | - | FootnoteReference |
+[%header,cols="2,2,3"]
+|===
+|OOXML Element |Style/Condition |CoreModel Target
+
+|`w:p` (Heading style) |pStyle=HeadingN |StructuralElement (section)
+|`w:p` (numPr) |numbering reference |ListBlock + ListItem
+|`w:p` (Quote style) |style detection |Block (quote)
+|`w:p` (Code style) |style detection |Block (source/listing)
+|`w:p` (default) |- |Block (paragraph)
+|`w:r` (bold) |rPr/bold |InlineElement (bold)
+|`w:r` (italic) |rPr/italic |InlineElement (italic)
+|`w:r` (underline) |rPr/underline |InlineElement (underline)
+|`w:r` (strike) |rPr/strike |InlineElement (strikethrough)
+|`w:r` (sub/sup) |rPr/vertAlign |InlineElement (subscript/superscript)
+|`w:hyperlink` |r:id or w:anchor |InlineElement (link)
+|`w:tbl` |- |Table
+|`w:drawing` / `w:pict` |inline or anchor |Image
+|`m:oMathPara` / `m:oMath` |- |Block or InlineElement (stem)
+|`w:footnoteReference` |- |FootnoteReference
+|===
 
 == Cross-Format Conversion
 
-| From → To | Fidelity | Notes |
-|-----------|:--------:|-------|
-| AsciiDoc → HTML | ✓ High | Full semantic conversion |
-| HTML → AsciiDoc | ✓ High | Preserves structure |
-| Markdown → HTML | ✓ High | Full conversion |
-| HTML → Markdown | ✓ Medium | Some loss of semantics |
-| AsciiDoc → Markdown | ✓ Medium | Loss of AsciiDoc-specific features |
-| Markdown → AsciiDoc | ✓ High | Clean conversion |
-| DOCX → AsciiDoc | ✓ High | Preserves structure and formatting |
-| DOCX → Markdown | ✓ High | Preserves structure and formatting |
+[%header,cols="2,1,3"]
+|===
+|From → To |Fidelity |Notes
+
+|AsciiDoc → HTML |✓ High |Full semantic conversion
+|HTML → AsciiDoc |✓ High |Preserves structure
+|Markdown → HTML |✓ High |Full conversion
+|HTML → Markdown |✓ Medium |Some loss of semantics
+|AsciiDoc → Markdown |✓ Medium |Loss of AsciiDoc-specific features
+|Markdown → AsciiDoc |✓ High |Clean conversion
+|DOCX → AsciiDoc |✓ High |Preserves structure and formatting
+|DOCX → Markdown |✓ High |Preserves structure and formatting
+|===
+
+NOTE: Every format that both parses and serializes converts through CoreModel,
+so LaTeX, reStructuredText and Selagraph take the same paths as the rows
+above (LaTeX → AsciiDoc, Selagraph → HTML, reStructuredText → Markdown, and
+the reverse). What survives is bounded by what the target format can express:
+a LaTeX `\cite` becomes a cross-reference in AsciiDoc and Markdown, and a
+Selagraph `type:` attribute becomes a plain element attribute anywhere else.
+The rows above are the paths with an explicit parity suite; the newer formats
+have per-format parse, transform and round-trip suites instead.
 
 == Known Limitations
 
@@ -174,10 +287,12 @@ DOCX file
 
 1. **Serialization target** - CoreModel → DOCX produces a Uniword
    `DocumentRoot`; writing a `.docx` file is supported through `output_path:`.
-2. **Print layout** - Page size, margins, headers/footers as page regions are discarded (CoreModel is semantic, not print layout)
-3. **Complex fields** - Field characters (TOC, PAGE) are partially handled
-4. **Tracked changes** - Deleted text is currently skipped
-5. **VML shapes** - Only inline drawings are extracted
+2. **Ractor** - Building the document model works in any Ractor, but
+   saving to a file needs Lutaml import state only the main Ractor can read
+3. **Print layout** - Page size, margins, headers/footers as page regions are discarded (CoreModel is semantic, not print layout)
+4. **Complex fields** - Field characters (TOC, PAGE) are partially handled
+5. **Tracked changes** - Deleted text is currently skipped
+6. **VML shapes** - Only inline drawings are extracted
 
 === AsciiDoc Limitations
 
@@ -200,25 +315,61 @@ DOCX file
 3. **Custom elements** - Web components not supported
 4. **SVG content** - Limited SVG support
 
+=== LaTeX Limitations
+
+1. **Bindings lane** - The LaTeX artifact carries no `model_bindings` table, so LaTeX parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane
+2. **Unmodelled environments** - An environment the grammar has no rule for is carried verbatim, so a `tabular` inside a `table` float round-trips as raw source
+3. **Tables** - `\hline` rules, `\multicolumn` and `\multirow` spans and header rows are not modelled; the `tabular` preamble survives as the table's `cols`
+4. **Images** - Only the path of `\includegraphics` is read: the optional argument (width, height) and alt text are not modelled, and there are no inline images
+5. **Lists** - A `description` environment is read as an unordered list, and a list nested inside an item is not modelled at all — the transform raises on it
+6. **Skipped commands** - `\maketitle`, `\tableofcontents`, `\usepackage`, `\newcommand` and the other layout and preamble commands are skipped, and `\textsc` survives only as plain text
+
+=== reStructuredText Limitations
+
+1. **Bindings lane** - The reStructuredText artifact carries no `model_bindings` table, so the format parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane
+2. **Table flavours** - Both grid and simple tables are read, but CoreModel has one table node, so a simple table comes back as a grid table
+3. **Field lists** - A leading docinfo field list becomes document metadata; any other field list becomes a definition list and comes back as one
+4. **Verbatim passthrough** - An external target and a substitution definition travel through CoreModel as verbatim source and come back unchanged
+5. **Roles** - An interpreted-text role travels as an element attribute, so `:sub:` and `:sup:` are not a typed subscript or superscript
+6. **Citations** - A citation reference is a cross-reference with a citation argument, not the typed citation node
+7. **Images** - Only the `image` and `figure` directives are read; `:alt:` is read but not written back, and there are no inline images
+8. **Internal targets** - An internal target becomes the id of the block it anchors and disappears as a block
+9. **Section adornments** - Adornments are regenerated, so a `---` underline can come back as `-`
+
+=== Selagraph Limitations
+
+1. **Bindings lane** - The Selagraph artifact carries no `model_bindings` table, so the format parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane
+2. **Metadata nesting** - A metadata block's entries flatten into dotted CoreModel metadata keys and are written back in the nested-key form, whatever nesting the source used
+3. **Constructor-form terms** - A `module.term(...)` constructor is written back in the equivalent field form
+4. **Document title** - A `= Title` line becomes the document title and the blocks under it are not converted, so parsing a titled document through CoreModel returns the title and an empty body
+5. **Tables** - The `cols=` attribute and the per-cell format specifiers are read but not written back
+6. **Delimiters** - Fences are normalized: a `----` listing comes back as `--`, and a `____` quote as `_____`
+
 == Performance Characteristics
 
-| Operation | Complexity | Notes |
-|-----------|------------|-------|
-| Parse AsciiDoc | O(n) | Linear with document size |
-| Parse Markdown | O(n) | Linear with document size |
-| Parse HTML | O(n) | Linear with document size |
-| Parse DOCX | O(n) | Linear with document size |
-| Serialize | O(n) | Linear with model size |
-| Round-trip | O(2n) | Parse + serialize |
-| Query | O(n) | Depends on query complexity |
-| Transform | O(n) | Linear with content size |
+[%header,cols="2,1,3"]
+|===
+|Operation |Complexity |Notes
+
+|Parse AsciiDoc |O(n) |Linear with document size
+|Parse Markdown |O(n) |Linear with document size
+|Parse HTML |O(n) |Linear with document size
+|Parse DOCX |O(n) |Linear with document size
+|Serialize |O(n) |Linear with model size
+|Round-trip |O(2n) |Parse + serialize
+|Query |O(n) |Depends on query complexity
+|Transform |O(n) |Linear with content size
+|===
 
 == Ruby Version Support
 
-| Ruby | Support | Notes |
-|------|:-------:|-------|
-| 3.3 | ✓ Full | Primary target |
-| 3.4 | ✓ Full | |
-| 4.0 | ✓ Full | Ractor conformance lane |
-| 4.1 | ✓ Full | CI lane |
-| 3.2 and older | ✗ | Not supported |
+[%header,cols="1,^1,2"]
+|===
+|Ruby |Support |Notes
+
+|3.3 |✓ Full |Primary target
+|3.4 |✓ Full |
+|4.0 |✓ Full |Ractor conformance lane
+|4.1 |✓ Full |CI lane
+|3.2 and older |✗ |Not supported
+|===
