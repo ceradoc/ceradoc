@@ -375,9 +375,33 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
+          # "4.1", not "4.1.0": ruby/setup-ruby resolves both to
+          # 4.1.0-preview2 today, because its ruby-builder-versions.json
+          # lists only 4.1.0-preview1/-preview2 for MRI — no stable 4.1.0.
           ruby-version: "4.1"
 
+      # A preview's ABI cannot load the binary cross-compiled for stable
+      # 4.1.0, so asserting the native lane on one fails the release for a
+      # reason no gem change can fix: the runner simply has no stable 4.1.x
+      # to install. Detect that and let the release through; the assertions
+      # below are what run once a stable 4.1.x is installable. RUBY_PATCHLEVEL
+      # is -1 on preview and development builds, 0 on a release.
+      # Re-check https://github.com/ruby/setup-ruby/blob/master/ruby-builder-versions.json
+      # and delete this guard once a stable 4.1.x appears there.
+      - name: Skip unless a stable Ruby 4.1.x is installable
+        id: stable41
+        run: |
+          desc="$(ruby -e 'print RUBY_DESCRIPTION')"
+          echo "runner ruby: $desc"
+          if ruby -e 'exit(RUBY_PATCHLEVEL == -1 || defined?(RUBY_PREVIEW) ? 0 : 1)'; then
+            echo "::notice title=Ruby 4.1 native smoke skipped::this runner provides '$desc', not a stable 4.1.x"
+            echo "stable=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "stable=yes" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/download-artifact@v4
+        if: steps.stable41.outputs.stable == 'yes'
         with:
           name: cross-gem-x86_64-linux-gnu
           path: pkg/
@@ -387,6 +411,7 @@ jobs:
       # fallback to the FFI lane or to a neighbouring ABI's binary cannot
       # pass.
       - name: Install and test gem
+        if: steps.stable41.outputs.stable == 'yes'
         env:
           REQUIRE_NATIVE: "1"
           REQUIRE_VERSIONED_NATIVE: "1"
