@@ -9,6 +9,11 @@ module Ceradoc
     # separate. Unknown node classes raise ArgumentError — a missing serializer
     # must fail loudly rather than emit a Ruby object dump.
     class Serializer
+      # The interpretive-layer nodes, whose source spellings live in
+      # {#serialize_interpretive}.
+      INTERPRETIVE_NODES = [Model::ModeDirective, Model::ModuleDeclaration,
+                            Model::RuleDeclaration, Model::AssertStatement].freeze
+
       class << self
         def serialize(model)
           new.serialize(model)
@@ -62,6 +67,7 @@ module Ceradoc
           when Model::Interpolation then "{ #{node.path} }"
           when Model::ModuleImport then "use #{node.name}"
           when Model::Preamble then "`#{node.directive}"
+          when *INTERPRETIVE_NODES then serialize_interpretive(node)
           when Model::Shebang then "#!#{node.text}"
           when Model::Assignment then "#{node.name} = #{node.expression}"
           when Model::Attribute then serialize_attribute(node)
@@ -80,6 +86,15 @@ module Ceradoc
           end
 
         attach_header(node, body)
+      end
+
+      def serialize_interpretive(node)
+        case node
+        when Model::ModeDirective then "mode: #{node.mode}"
+        when Model::ModuleDeclaration then serialize_module_declaration(node)
+        when Model::RuleDeclaration then serialize_rule(node)
+        when Model::AssertStatement then "assert #{expression_source(node)}\n"
+        end
       end
 
       def attach_header(node, body)
@@ -254,6 +269,58 @@ module Ceradoc
           out << "\n"
         end
         out
+      end
+
+      # ---- interpretive layer ----
+
+      def serialize_module_declaration(node)
+        out = "module #{node.name} {\n"
+        Array(node.types).each { |type| out << "  #{serialize_type_declaration(type)}\n" }
+        Array(node.metas).each { |meta| out << "  #{serialize_meta_declaration(meta)}\n" }
+        Array(node.functions).each { |function| out << "  #{serialize_function_declaration(function)}\n" }
+        out << "}\n"
+      end
+
+      def serialize_type_declaration(node)
+        properties = type_properties(node)
+        out = "type #{node.name}"
+        out << " extends #{node.extends}" if node.extends
+        out << (properties.empty? ? ' {}' : " { #{properties.join(', ')} }")
+        out
+      end
+
+      def type_properties(node)
+        properties = []
+        properties << "requires: #{Array(node.requires).join(', ')}" if Array(node.requires).any?
+        properties << "allows: [#{Array(node.allows).join(', ')}]" if Array(node.allows).any?
+        properties << "title: #{node.title_mode}" if node.title_mode
+        properties
+      end
+
+      def serialize_meta_declaration(node)
+        fields = Array(node.fields).map { |field| "#{field.name}: #{field.type}" }
+        return "meta #{node.name} {}" if fields.empty?
+
+        "meta #{node.name} { #{fields.join(', ')} }"
+      end
+
+      def serialize_function_declaration(node)
+        params = Array(node.params).map { |param| "#{param.name}: #{param.type}" }
+        "fn #{node.name}(#{params.join(', ')}) -> #{node.result}"
+      end
+
+      def serialize_rule(node)
+        lines = Array(node.expressions).map { |expression| Expression::Display.render(expression) }
+        lines = Array(node.source.to_s.split("\n")) if lines.empty?
+        out = "rule #{node.name}#{node.depth ? " depth: #{node.depth}" : ''} {\n"
+        lines.each { |line| out << "  #{line}\n" }
+        out << "}\n"
+      end
+
+      def expression_source(node)
+        return Expression::Display.render(node.expression) if node.expression
+
+        node.source.to_s
       end
     end
   end

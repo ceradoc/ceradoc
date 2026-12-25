@@ -79,3 +79,9 @@ to_core_model:
     hook: convert_delimited
   Insertion:
     hook: convert_insertion
+  ModuleDeclaration:
+    hook: convert_module_declaration
+  RuleDeclaration:
+    hook: convert_rule_declaration
+  AssertStatement:
+    hook: convert_assert_statement

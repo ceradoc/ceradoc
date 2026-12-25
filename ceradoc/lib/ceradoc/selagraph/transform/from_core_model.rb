@@ -70,6 +70,8 @@ module Ceradoc
 
           preamble = metadata['selagraph.preamble']
           nodes << Model::Preamble.new(directive: preamble) if preamble
+          mode = metadata['selagraph.mode']
+          nodes << Model::ModeDirective.new(mode: mode) if mode
           nodes.concat(metadata_blocks(metadata))
           nodes
         end

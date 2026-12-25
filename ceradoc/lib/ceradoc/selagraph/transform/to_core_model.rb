@@ -65,6 +65,8 @@ module Ceradoc
               flatten_attributes(node.entries, node.module_name, element_attributes)
             when Model::DocumentAttribute
               metadata[node.key] = node.value
+            when Model::ModeDirective
+              metadata['selagraph.mode'] = node.mode
             end
           end
 
@@ -81,7 +83,7 @@ module Ceradoc
         def frame_node?(node)
           case node
           when Model::Shebang, Model::Preamble, Model::ModuleImport, Model::MetadataBlock,
-               Model::ModuleConfig, Model::DocumentAttribute
+               Model::ModuleConfig, Model::DocumentAttribute, Model::ModeDirective
             true
           else
             false
@@ -167,9 +169,34 @@ module Ceradoc
                Model::ModuleImport, Model::MetadataBlock, Model::ModuleConfig,
                Model::DocumentAttribute, Model::Preamble, Model::Shebang
             [CoreModel::PassBlock.new(content: Serializer.new.serialize(node), id: anchor_of(node))]
+          when Model::ModuleDeclaration then [convert_module_declaration(node)]
+          when Model::RuleDeclaration then [convert_rule_declaration(node)]
+          when Model::AssertStatement then [convert_assert_statement(node)]
           else
             []
           end
+        end
+
+        # ---- interpretive declarations ----
+
+        # An interpretive declaration (`module`, `rule`, `assert`) has no
+        # CoreModel counterpart; it passes through with its Selagraph source
+        # spelling, exactly like a method call, and {FromCoreModel} re-reads
+        # it through the parser so the node returns with its own class.
+        def convert_module_declaration(node)
+          pass_through(node)
+        end
+
+        def convert_rule_declaration(node)
+          pass_through(node)
+        end
+
+        def convert_assert_statement(node)
+          pass_through(node)
+        end
+
+        def pass_through(node)
+          CoreModel::PassBlock.new(content: Serializer.new.serialize(node), id: anchor_of(node))
         end
 
         def convert_section(node)

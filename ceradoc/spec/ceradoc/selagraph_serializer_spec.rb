@@ -75,6 +75,47 @@ RSpec.describe Ceradoc::Selagraph::Serializer do
     end
   end
 
+  describe 'the interpretive constructs' do
+    # The program is the document: every interpretive construct must survive
+    # serialization, so an authored module, a rule and an assertion come back
+    # byte for byte.
+    let(:source) do
+      <<~SEL
+        mode: interpretive
+
+        module iso-standard {
+          type clause extends section { requires: title, allows: [paragraph, list] }
+          meta identifier { docnumber: string, edition: integer }
+          fn boilerplate(only: below|above) -> block
+        }
+
+        assert count(sections[type ~= "*.clause"]) > 0
+
+        rule toc depth: 2 {
+          for s in sections where type ~= "*.clause" { entry(s.title, s.id) }
+        }
+      SEL
+    end
+
+    it 'round-trips a mode directive, a module, an assert and a rule' do
+      expect(round_trip(source)).to eq(source)
+    end
+
+    it 'round-trips through CoreModel with the nodes restored to their own classes' do
+      out = hub_round_trip(source)
+
+      expect(out).to eq(source)
+      expect(Ceradoc::Selagraph.parse(out).blocks.grep(Ceradoc::Selagraph::Model::AssertStatement))
+        .not_to be_empty
+    end
+
+    it 'round-trips a rule with no depth bound' do
+      source = "rule toc {\n  text(\"x\")\n}\n"
+
+      expect(round_trip(source)).to eq(source)
+    end
+  end
+
   describe 'the hub round trip' do
     it 'preserves every named construct of rice.sel' do
       source = File.read(File.join(fixture_dir, 'rice.sel'))

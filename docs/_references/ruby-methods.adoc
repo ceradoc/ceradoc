@@ -195,6 +195,52 @@ require 'ceradoc/html'
 html = Ceradoc::Html.serialize_spa(core_model, theme: :modern)
 ----
 
+=== Ceradoc::Selagraph.parse
+
+Parse Selagraph to the Selagraph format model.
+
+.Syntax
+[source,ruby]
+----
+Ceradoc::Selagraph.parse(input, **options) -> Selagraph::Model::Document
+----
+
+=== Ceradoc::Selagraph.evaluate
+
+Evaluate an interpretive Selagraph document. A document that declares
+`mode: interpretive` is also a program: its `rule` blocks derive content,
+its `{ … }` expressions evaluate against the document, and its `assert`
+statements are checked. Evaluation is a pure function of
+`(document, modules, options)` — the input model is never mutated and the
+derived document comes back in the result. A `markup` document (the default
+mode) comes back untouched: nothing evaluates.
+
+.Syntax
+[source,ruby]
+----
+Ceradoc::Selagraph.evaluate(document_or_text, modules: [], options: {}) -> Selagraph::EvaluationResult
+----
+
+`modules` may hold `Selagraph::Model::ModuleDeclaration` instances, parsed
+documents, or Selagraph source text; each contributes the vocabularies it
+declares. `options[:max_depth]` bounds rule recursion for the whole
+evaluation (default `8`); a rule's own `depth:` slot may state a tighter one.
+
+.Examples
+[source,ruby]
+----
+result = Ceradoc::Selagraph.evaluate(source, modules: [vocabulary_source])
+
+result.mode                    # => "interpretive"
+result.document                # the derived Selagraph document
+result.diagnostics             # [Selagraph::Diagnostic] — unresolved paths, unknown
+                               #   modules, a rule that hit its depth bound
+result.assertions              # [Selagraph::Assertion] — one per `assert`
+result.assertions_passed?      # false when one failed
+result.failed_assertion_messages # names each failed assertion
+result.ok?                     # no diagnostics and no failed assertion
+----
+
 == CoreModel Methods
 
 === StructuralElement
