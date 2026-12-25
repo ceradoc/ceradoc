@@ -453,12 +453,15 @@ RSpec.describe Ceradoc::Selagraph do
       it 'finds every typed section the corpus declares' do
         sections = model_kinds(described_class.parse(rice), Ceradoc::Selagraph::Model::Section)
         types = sections.map(&:semantic_type).compact
-        expect(types).to eq(
-          %w[
-            iso-standard.section.scope
-            iso-standard.section.normref
-            iso-standard.section.terms_and_defs
-          ]
+        expect(types.tally).to eq(
+          'iso-standard.section.foreword' => 1,
+          'iso-standard.section.introduction' => 1,
+          'iso-standard.section.scope' => 1,
+          'iso-standard.section.normref' => 1,
+          'iso-standard.section.terms_and_defs' => 1,
+          'iso-standard.section.clause' => 33,
+          'iso-standard.section.annex' => 5,
+          'iso-standard.section.bibliography' => 1
         )
       end
     end
