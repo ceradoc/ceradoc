@@ -59,7 +59,7 @@ RSpec.describe 'Code-block variants (source / literal / pass / stem)', :asciidoc
     expect(text).to eq('x^2 + y^2 = z^2')
   end
 
-  context 'round-trip (mirror → CoreModel)' do
+  context 'when round-tripping (mirror → CoreModel)' do
     def round_trip(adoc)
       core = Ceradoc.parse(adoc, format: :asciidoc)
       json = JSON.parse(Ceradoc.serialize(core, to: :mirror_json))

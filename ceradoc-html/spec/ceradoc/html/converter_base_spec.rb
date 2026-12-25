@@ -99,6 +99,7 @@ RSpec.describe Ceradoc::Html::ConverterBase do
         attr_accessor :name, :level
 
         def initialize(name: 'default', level: 1)
+          super
           @name = name
           @level = level
         end

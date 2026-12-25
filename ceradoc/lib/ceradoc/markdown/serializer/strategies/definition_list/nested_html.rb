@@ -14,7 +14,7 @@ module Ceradoc
           class NestedHtml < Base
             class << self
               def applies?(list, _ctx)
-                list.items.any? { |term| term.nested }
+                list.items.any?(&:nested)
               end
 
               def render(list, ctx)

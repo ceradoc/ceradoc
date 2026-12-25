@@ -24,12 +24,15 @@ RSpec.describe Ceradoc::CoreModel::HasChildren do
   # Classes that should NOT satisfy HasChildren — they carry their own
   # named collection (e.g. Table#rows) or are leaf nodes with no
   # children.
-  exclude_examples = [
-    [Ceradoc::CoreModel::TextContent, false],
-    [Ceradoc::CoreModel::Table, false], # has :rows, not :children
-    [Ceradoc::CoreModel::Image, false],
-    [Ceradoc::CoreModel::Metadata, false],
-    [Ceradoc::CoreModel::ElementAttribute, false]
+  # Classes that should NOT satisfy HasChildren — they carry their own
+  # named collection (e.g. Table#rows) or are leaf nodes with no
+  # children.
+  excluded_classes = [
+    Ceradoc::CoreModel::TextContent,
+    Ceradoc::CoreModel::Table, # has :rows, not :children
+    Ceradoc::CoreModel::Image,
+    Ceradoc::CoreModel::Metadata,
+    Ceradoc::CoreModel::ElementAttribute
   ].freeze
 
   include_examples.each do |klass, expected|
@@ -39,15 +42,15 @@ RSpec.describe Ceradoc::CoreModel::HasChildren do
       rescue StandardError
         klass.new(children: [])
       end
-      expect(instance.is_a?(Ceradoc::CoreModel::HasChildren)).to eq(expected)
+      expect(instance.is_a?(described_class)).to eq(expected)
       expect(instance.has_children?).to eq(expected)
     end
   end
 
-  exclude_examples.each do |klass, _expected|
+  excluded_classes.each do |klass|
     it "#{klass} does NOT satisfy HasChildren" do
       instance = klass.new
-      expect(instance.is_a?(Ceradoc::CoreModel::HasChildren)).to be(false)
+      expect(instance.is_a?(described_class)).to be(false)
     end
   end
 end

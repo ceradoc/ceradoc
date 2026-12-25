@@ -243,7 +243,7 @@ RSpec.describe Ceradoc::CLI do
     end
   end
 
-  describe '#convert' do
+  describe '#convert with an unsupported target format' do
     context 'when converting to docx' do
       it 'rejects docx as target format' do
         expect do

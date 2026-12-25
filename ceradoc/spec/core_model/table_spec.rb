@@ -32,21 +32,21 @@ RSpec.describe Ceradoc::CoreModel::Table do
   end
 
   describe '#semantically_equivalent?' do
-    let(:cell1) { Ceradoc::CoreModel::TableCell.new(content: 'A') }
-    let(:cell2) { Ceradoc::CoreModel::TableCell.new(content: 'B') }
-    let(:row1) { Ceradoc::CoreModel::TableRow.new(cells: [cell1]) }
-    let(:row2) { Ceradoc::CoreModel::TableRow.new(cells: [cell2]) }
+    let(:cell_a) { Ceradoc::CoreModel::TableCell.new(content: 'A') }
+    let(:cell_b) { Ceradoc::CoreModel::TableCell.new(content: 'B') }
+    let(:row_a) { Ceradoc::CoreModel::TableRow.new(cells: [cell_a]) }
+    let(:row_b) { Ceradoc::CoreModel::TableRow.new(cells: [cell_b]) }
 
-    let(:table1) { described_class.new(rows: [row1]) }
-    let(:table2) { described_class.new(rows: [row1]) }
-    let(:table3) { described_class.new(rows: [row2]) }
+    let(:table) { described_class.new(rows: [row_a]) }
+    let(:duplicate) { described_class.new(rows: [row_a]) }
+    let(:table_with_other_row) { described_class.new(rows: [row_b]) }
 
     it 'returns true for identical tables' do
-      expect(table1.semantically_equivalent?(table2)).to be true
+      expect(table.semantically_equivalent?(duplicate)).to be true
     end
 
     it 'returns false for tables with different rows' do
-      expect(table1.semantically_equivalent?(table3)).to be false
+      expect(table.semantically_equivalent?(table_with_other_row)).to be false
     end
   end
 

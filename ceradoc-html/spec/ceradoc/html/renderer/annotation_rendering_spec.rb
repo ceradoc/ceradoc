@@ -3,7 +3,7 @@
 require 'spec_helper'
 require 'ceradoc/html/renderer'
 
-RSpec.describe Ceradoc::Html::Renderer, 'annotation rendering' do
+RSpec.describe Ceradoc::Html::Renderer, '#render' do
   let(:renderer) { described_class.new }
 
   it 'renders NOTE annotation with correct type class' do

@@ -42,21 +42,21 @@ RSpec.describe Ceradoc::CoreModel::InlineElement do
   end
 
   describe '#semantically_equivalent?' do
-    let(:bold1) { described_class.new(format_type: 'bold', content: 'text') }
-    let(:bold2) { described_class.new(format_type: 'bold', content: 'text') }
+    let(:bold) { described_class.new(format_type: 'bold', content: 'text') }
+    let(:duplicate) { described_class.new(format_type: 'bold', content: 'text') }
     let(:italic) { described_class.new(format_type: 'italic', content: 'text') }
     let(:different_content) { described_class.new(format_type: 'bold', content: 'other') }
 
     it 'returns true for identical elements' do
-      expect(bold1.semantically_equivalent?(bold2)).to be true
+      expect(bold.semantically_equivalent?(duplicate)).to be true
     end
 
     it 'returns false for different format types' do
-      expect(bold1.semantically_equivalent?(italic)).to be false
+      expect(bold.semantically_equivalent?(italic)).to be false
     end
 
     it 'returns false for different content' do
-      expect(bold1.semantically_equivalent?(different_content)).to be false
+      expect(bold.semantically_equivalent?(different_content)).to be false
     end
   end
 

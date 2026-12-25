@@ -48,11 +48,11 @@ module Ceradoc
           end
         end
 
-        def clamp(n, max:)
-          return nil if n < 1
-          return max if n > max
+        def clamp(number, max:)
+          return nil if number < 1
+          return max if number > max
 
-          n
+          number
         end
       end
     end

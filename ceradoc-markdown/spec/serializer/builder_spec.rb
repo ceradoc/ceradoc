@@ -27,13 +27,13 @@ RSpec.describe Ceradoc::Markdown::Serializer::Builder do
     it 'captures suppress_comments overrides' do
       builder = described_class.new
       builder.suppress_comments = false
-      expect(builder.runner.config.suppress_comments).to eq(false)
+      expect(builder.runner.config.suppress_comments).to be(false)
     end
 
     it 'captures autolinks overrides' do
       builder = described_class.new
       builder.autolinks = false
-      expect(builder.runner.config.autolinks).to eq(false)
+      expect(builder.runner.config.autolinks).to be(false)
     end
 
     it 'captures definition_list_nested overrides' do
@@ -47,7 +47,7 @@ RSpec.describe Ceradoc::Markdown::Serializer::Builder do
     it 'merges a hash of overrides' do
       runner = described_class.new.apply(admonition_style: :html, autolinks: false).runner
       expect(runner.config.admonition_style).to eq(:html)
-      expect(runner.config.autolinks).to eq(false)
+      expect(runner.config.autolinks).to be(false)
     end
   end
 
@@ -62,7 +62,7 @@ RSpec.describe Ceradoc::Markdown::Serializer::Builder do
       runner = Ceradoc::Markdown::Serializer.build(:gfm) do |config|
         config.suppress_comments = false
       end
-      expect(runner.config.suppress_comments).to eq(false)
+      expect(runner.config.suppress_comments).to be(false)
     end
   end
 end

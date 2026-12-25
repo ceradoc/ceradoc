@@ -48,7 +48,7 @@ RSpec.describe Ceradoc::CoreModel::IdGenerator do
       end
     end
 
-    context 'uniqueness with parent context' do
+    context 'with different parent contexts' do
       it 'generates different IDs for same-titled sections under different parents' do
         id1 = described_class.generate_from_title('Syntax', parent_id: '_inline_markers')
         id2 = described_class.generate_from_title('Syntax', parent_id: '_annotation_entries')

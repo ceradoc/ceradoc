@@ -35,21 +35,21 @@ RSpec.describe Ceradoc::CoreModel::Block do
   end
 
   describe '#semantically_equivalent?' do
-    let(:block1) do
+    let(:block) do
       described_class.new(
         block_semantic_type: :example,
         content: 'Same content'
       )
     end
 
-    let(:block2) do
+    let(:duplicate) do
       described_class.new(
         block_semantic_type: :example,
         content: 'Same content'
       )
     end
 
-    let(:block3) do
+    let(:different_type) do
       described_class.new(
         block_semantic_type: :sidebar,
         content: 'Same content'
@@ -57,11 +57,11 @@ RSpec.describe Ceradoc::CoreModel::Block do
     end
 
     it 'returns true for blocks with same type and content' do
-      expect(block1.semantically_equivalent?(block2)).to be true
+      expect(block.semantically_equivalent?(duplicate)).to be true
     end
 
     it 'returns false for blocks with different semantic types' do
-      expect(block1.semantically_equivalent?(block3)).to be false
+      expect(block.semantically_equivalent?(different_type)).to be false
     end
   end
 

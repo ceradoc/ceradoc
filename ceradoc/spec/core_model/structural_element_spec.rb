@@ -77,26 +77,26 @@ RSpec.describe Ceradoc::CoreModel::StructuralElement do
   end
 
   describe '#semantically_equivalent?' do
-    let(:section1) { Ceradoc::CoreModel::SectionElement.new(level: 1, title: 'Introduction') }
-    let(:section2) { Ceradoc::CoreModel::SectionElement.new(level: 1, title: 'Introduction') }
-    let(:section3) { Ceradoc::CoreModel::SectionElement.new(level: 2, title: 'Introduction') }
-    let(:section4) { Ceradoc::CoreModel::SectionElement.new(level: 1, title: 'Different Title') }
+    let(:section) { Ceradoc::CoreModel::SectionElement.new(level: 1, title: 'Introduction') }
+    let(:duplicate) { Ceradoc::CoreModel::SectionElement.new(level: 1, title: 'Introduction') }
+    let(:deeper_section) { Ceradoc::CoreModel::SectionElement.new(level: 2, title: 'Introduction') }
+    let(:different_title) { Ceradoc::CoreModel::SectionElement.new(level: 1, title: 'Different Title') }
 
     it 'returns true for identical sections' do
-      expect(section1.semantically_equivalent?(section2)).to be true
+      expect(section.semantically_equivalent?(duplicate)).to be true
     end
 
     it 'returns false for sections with different levels' do
-      expect(section1.semantically_equivalent?(section3)).to be false
+      expect(section.semantically_equivalent?(deeper_section)).to be false
     end
 
     it 'returns false for sections with different titles' do
-      expect(section1.semantically_equivalent?(section4)).to be false
+      expect(section.semantically_equivalent?(different_title)).to be false
     end
 
     it 'returns false for different subclasses' do
       document = Ceradoc::CoreModel::DocumentElement.new(level: 1, title: 'Introduction')
-      expect(section1.semantically_equivalent?(document)).to be false
+      expect(section.semantically_equivalent?(document)).to be false
     end
   end
 

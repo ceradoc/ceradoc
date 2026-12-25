@@ -71,9 +71,15 @@ RSpec.describe Ceradoc::CoreModel::InlineContent do
     end
 
     it 'returns content from Base with string content (non-structural)' do
-      Struct.new(:content, :title, :children).new('direct content', nil, nil)
-      # Models without a String content fall through to title.to_s.
-      # Verified via the Base branch of text_of_one.
+      # Callout derives from Base directly, so it reaches the Base branch of
+      # text_of_one rather than an InlineElement/StructuralElement/Block one.
+      callout = Ceradoc::CoreModel::Callout.new(index: 1, content: 'direct content')
+      expect(described_class.text_of(callout)).to eq('direct content')
+    end
+
+    it 'falls back to title for a Base model without string content' do
+      callout = Ceradoc::CoreModel::Callout.new(index: 1, title: 'fallback')
+      expect(described_class.text_of(callout)).to eq('fallback')
     end
 
     it 'never mutates the input array or its elements' do

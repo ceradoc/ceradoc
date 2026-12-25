@@ -31,15 +31,20 @@ module Ceradoc
       end
 
       def self.available_templates
-        @available_templates ||= begin
-          return [] unless DEFAULT_TEMPLATE_DIR.exist?
-
-          DEFAULT_TEMPLATE_DIR
-            .glob('*.liquid')
-            .map { |f| f.basename('.liquid').to_s.to_sym }
-            .sort
-        end
+        @available_templates ||= templates_in(DEFAULT_TEMPLATE_DIR)
       end
+
+      # Returns the template names (+.liquid+ basenames) found in +dir+,
+      # empty when the directory is absent.
+      def self.templates_in(dir)
+        return [] unless dir.exist?
+
+        dir
+          .glob('*.liquid')
+          .map { |f| f.basename('.liquid').to_s.to_sym }
+          .sort
+      end
+      private_class_method :templates_in
 
       def self.template_path_for(name)
         path = DEFAULT_TEMPLATE_DIR.join("#{name}.liquid")

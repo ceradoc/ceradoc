@@ -6,14 +6,15 @@ def ast_from(string)
   RuboCop::ProcessedSource.new(string, RUBY_VERSION.to_f).ast
 end
 
-def is_def?(arr)
-  return unless arr.is_a?(Array)
+# Collects every :def node in +arr+ into +acc+, which is also returned.
+def collect_defs(arr, acc)
+  return acc unless arr.is_a?(Array)
 
   if arr[0] == :def
-    $defs << arr
+    acc << arr
   else
-    arr.each do |e|
-      is_def?(e)
+    arr.each do |element|
+      collect_defs(element, acc)
     end
   end
 end
@@ -21,20 +22,18 @@ end
 path = 'lib/ceradoc/parser/asciidoc/'
 class_files = Dir.entries(path).select { |x| File.file?(path + x) }
 
-$all_defs = {}
+all_defs = {}
 
 class_files.each do |cf|
   a = ast_from(File.read(path + cf))
   next if a.nil?
 
   sexp = a.to_sexp_array
-  $defs = []
-  is_def?(sexp)
-  $all_defs[cf] = $defs
+  all_defs[cf] = collect_defs(sexp, [])
 end
 
-relevant_names = $all_defs.map { |_fn, defs| defs.map { |d| d[1] } }
-                          .flatten
+relevant_names = all_defs.map { |_fn, defs| defs.map { |d| d[1] } }
+                         .flatten
 
 require 'graphviz'
 
@@ -47,7 +46,7 @@ g[:splines] = false
 
 nodes = {}
 
-$all_defs.each do |file_name, defs|
+all_defs.each do |file_name, defs|
   defs.each do |ast_def|
     ast_def[2..].flatten & relevant_names
     node_name = ast_def[1]
@@ -55,7 +54,7 @@ $all_defs.each do |file_name, defs|
   end
 end
 
-$all_defs.each_value do |defs|
+all_defs.each_value do |defs|
   defs.each do |ast_def|
     calls = ast_def[2..].flatten & relevant_names
     node_name = ast_def[1]

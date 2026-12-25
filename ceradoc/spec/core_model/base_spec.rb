@@ -35,22 +35,26 @@ RSpec.describe Ceradoc::CoreModel::Base do
   end
 
   describe '#semantically_equivalent?' do
-    let(:instance1) { test_class.new(id: 'test', title: 'Title', name: 'Name', value: 10) }
-    let(:instance2) { test_class.new(id: 'test', title: 'Title', name: 'Name', value: 10) }
-    let(:instance3) { test_class.new(id: 'other', title: 'Title', name: 'Name', value: 10) }
-    let(:instance4) { test_class.new(id: 'test', title: 'Different', name: 'Name', value: 10) }
+    let(:instance) { test_class.new(id: 'test', title: 'Title', name: 'Name', value: 10) }
+    let(:duplicate) { test_class.new(id: 'test', title: 'Title', name: 'Name', value: 10) }
+    let(:with_other_id) { test_class.new(id: 'other', title: 'Title', name: 'Name', value: 10) }
+    let(:with_other_title) { test_class.new(id: 'test', title: 'Different', name: 'Name', value: 10) }
 
     it 'returns true for identical attributes' do
-      expect(instance1.semantically_equivalent?(instance2)).to be true
+      expect(instance.semantically_equivalent?(duplicate)).to be true
+    end
+
+    it 'returns false for different ids' do
+      expect(instance.semantically_equivalent?(with_other_id)).to be false
     end
 
     it 'returns false for different attributes' do
-      expect(instance1.semantically_equivalent?(instance4)).to be false
+      expect(instance.semantically_equivalent?(with_other_title)).to be false
     end
 
     it 'returns false for different classes' do
       other = Struct.new(:placeholder).new('a non-Base object')
-      expect(instance1.semantically_equivalent?(other)).to be false
+      expect(instance.semantically_equivalent?(other)).to be false
     end
   end
 

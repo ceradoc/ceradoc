@@ -4,14 +4,14 @@ require 'spec_helper'
 
 RSpec.describe Ceradoc::CoreModel::ListBlock do
   describe '.new' do
-    let(:item1) { Ceradoc::CoreModel::ListItem.new(marker: '*', content: 'First') }
-    let(:item2) { Ceradoc::CoreModel::ListItem.new(marker: '*', content: 'Second') }
+    let(:first_item) { Ceradoc::CoreModel::ListItem.new(marker: '*', content: 'First') }
+    let(:second_item) { Ceradoc::CoreModel::ListItem.new(marker: '*', content: 'Second') }
 
     it 'creates an unordered list with items' do
       list = described_class.new(
         marker_type: 'asterisk',
         marker_level: 1,
-        items: [item1, item2]
+        items: [first_item, second_item]
       )
 
       expect(list.marker_type).to eq('asterisk')
@@ -29,17 +29,17 @@ RSpec.describe Ceradoc::CoreModel::ListBlock do
 
   describe '#semantically_equivalent?' do
     let(:item) { Ceradoc::CoreModel::ListItem.new(marker: '*', content: 'Item') }
-    let(:list1) { described_class.new(marker_type: 'asterisk', marker_level: 1, items: [item]) }
-    let(:list2) { described_class.new(marker_type: 'asterisk', marker_level: 2, items: [item]) }
-    let(:list3) { described_class.new(marker_type: 'numbered', marker_level: 1, items: [item]) }
+    let(:list) { described_class.new(marker_type: 'asterisk', marker_level: 1, items: [item]) }
+    let(:deeper_list) { described_class.new(marker_type: 'asterisk', marker_level: 2, items: [item]) }
+    let(:numbered_list) { described_class.new(marker_type: 'numbered', marker_level: 1, items: [item]) }
 
     it 'returns true for lists with same marker type and items' do
       # Different marker_level shouldn't affect equivalence
-      expect(list1.semantically_equivalent?(list2)).to be true
+      expect(list.semantically_equivalent?(deeper_list)).to be true
     end
 
     it 'returns false for lists with different marker types' do
-      expect(list1.semantically_equivalent?(list3)).to be false
+      expect(list.semantically_equivalent?(numbered_list)).to be false
     end
   end
 
@@ -77,21 +77,21 @@ RSpec.describe Ceradoc::CoreModel::ListItem do
   end
 
   describe '#semantically_equivalent?' do
-    let(:item1) { described_class.new(marker: '*', content: 'Item') }
-    let(:item2) { described_class.new(marker: '*', content: 'Item') }
-    let(:item3) { described_class.new(marker: '-', content: 'Item') } # Different marker
-    let(:item4) { described_class.new(marker: '*', content: 'Different') } # Different content
+    let(:item) { described_class.new(marker: '*', content: 'Item') }
+    let(:duplicate) { described_class.new(marker: '*', content: 'Item') }
+    let(:dash_marker_item) { described_class.new(marker: '-', content: 'Item') } # Different marker
+    let(:different_content) { described_class.new(marker: '*', content: 'Different') } # Different content
 
     it 'returns true for items with same content' do
-      expect(item1.semantically_equivalent?(item2)).to be true
+      expect(item.semantically_equivalent?(duplicate)).to be true
     end
 
     it "returns true for items with different markers (marker doesn't affect semantics)" do
-      expect(item1.semantically_equivalent?(item3)).to be true
+      expect(item.semantically_equivalent?(dash_marker_item)).to be true
     end
 
     it 'returns false for items with different content' do
-      expect(item1.semantically_equivalent?(item4)).to be false
+      expect(item.semantically_equivalent?(different_content)).to be false
     end
   end
 

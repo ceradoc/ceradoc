@@ -5,20 +5,19 @@ require 'fileutils'
 require_relative '../spec_helper'
 
 RSpec.describe 'DOCX real-file integration', type: :integration do
+  # One scratch directory per example, removed whatever the example does.
+  let(:tmpdir) { Dir.mktmpdir }
+
   # Helper: create a minimal 1x1 PNG file
   let(:minimal_png) do
     png = "\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\x0f\x00\x00\x01\x01\x00\x05\x18\xd8N\x00\x00\x00\x00IEND\xAEB`\x82".b
-    path = File.join(@tmpdir, 'fixture.png')
+    path = File.join(tmpdir, 'fixture.png')
     File.binwrite(path, png)
     path
   end
 
-  before do
-    @tmpdir = Dir.mktmpdir
-  end
-
   after do
-    FileUtils.remove_entry(@tmpdir)
+    FileUtils.remove_entry(tmpdir)
   end
 
   describe 'Uniword Builder fixture generation + round-trip' do
@@ -30,7 +29,7 @@ RSpec.describe 'DOCX real-file integration', type: :integration do
       doc.paragraph('Content under section one.')
 
       # Write to DOCX
-      docx_path = File.join(@tmpdir, 'heading_test.docx')
+      docx_path = File.join(tmpdir, 'heading_test.docx')
       doc.build.save(docx_path)
       expect(File.exist?(docx_path)).to be true
 
@@ -59,7 +58,7 @@ RSpec.describe 'DOCX real-file integration', type: :integration do
         end
       end
 
-      docx_path = File.join(@tmpdir, 'table_test.docx')
+      docx_path = File.join(tmpdir, 'table_test.docx')
       doc.build.save(docx_path)
 
       loaded = Uniword.load(docx_path)
@@ -79,7 +78,7 @@ RSpec.describe 'DOCX real-file integration', type: :integration do
         p << Uniword::Builder.text('italic text', italic: true)
       end
 
-      docx_path = File.join(@tmpdir, 'format_test.docx')
+      docx_path = File.join(tmpdir, 'format_test.docx')
       doc.build.save(docx_path)
 
       loaded = Uniword.load(docx_path)
@@ -98,7 +97,7 @@ RSpec.describe 'DOCX real-file integration', type: :integration do
         l.item('Third bullet')
       end
 
-      docx_path = File.join(@tmpdir, 'list_test.docx')
+      docx_path = File.join(tmpdir, 'list_test.docx')
       doc.build.save(docx_path)
 
       loaded = Uniword.load(docx_path)
@@ -114,7 +113,7 @@ RSpec.describe 'DOCX real-file integration', type: :integration do
       doc.image(minimal_png, alt_text: 'Test image')
       doc.paragraph('Text after image.')
 
-      docx_path = File.join(@tmpdir, 'image_test.docx')
+      docx_path = File.join(tmpdir, 'image_test.docx')
       doc.build.save(docx_path)
       expect(File.size(docx_path)).to be > 0 # rubocop:disable Style/NumericPredicate
 
@@ -134,7 +133,7 @@ RSpec.describe 'DOCX real-file integration', type: :integration do
       doc.heading('Page Two', level: 1)
       doc.paragraph('Content on page two.')
 
-      docx_path = File.join(@tmpdir, 'pagebreak_test.docx')
+      docx_path = File.join(tmpdir, 'pagebreak_test.docx')
       doc.build.save(docx_path)
 
       loaded = Uniword.load(docx_path)
@@ -176,7 +175,7 @@ RSpec.describe 'DOCX real-file integration', type: :integration do
 
       doc.paragraph('Final paragraph.')
 
-      docx_path = File.join(@tmpdir, 'complex_test.docx')
+      docx_path = File.join(tmpdir, 'complex_test.docx')
       doc.build.save(docx_path)
 
       loaded = Uniword.load(docx_path)
@@ -186,7 +185,7 @@ RSpec.describe 'DOCX real-file integration', type: :integration do
       expect(result).to be_a(Uniword::Wordprocessingml::DocumentRoot)
 
       # Serialize back to a new file to verify full pipeline
-      output_path = File.join(@tmpdir, 'complex_output.docx')
+      output_path = File.join(tmpdir, 'complex_output.docx')
       result.save(output_path)
       expect(File.exist?(output_path)).to be true
       expect(File.size(output_path)).to be > 0 # rubocop:disable Style/NumericPredicate
@@ -211,7 +210,7 @@ RSpec.describe 'DOCX real-file integration', type: :integration do
         ]
       )
 
-      output_path = File.join(@tmpdir, 'serialized.docx')
+      output_path = File.join(tmpdir, 'serialized.docx')
       result = Ceradoc::Docx.serialize(core, output_path: output_path)
 
       expect(result).to eq(output_path)
@@ -234,7 +233,7 @@ RSpec.describe 'DOCX real-file integration', type: :integration do
         ]
       )
 
-      output_path = File.join(@tmpdir, 'with_image.docx')
+      output_path = File.join(tmpdir, 'with_image.docx')
       result = Ceradoc::Docx.serialize(core, output_path: output_path)
 
       expect(result).to eq(output_path)

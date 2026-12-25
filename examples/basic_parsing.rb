@@ -5,6 +5,7 @@
 # This file demonstrates how to parse AsciiDoc documents using Ceradoc.
 
 require_relative '../lib/ceradoc'
+require 'fileutils'
 
 # Helper method to find first actual Section
 def find_first_section(doc)
@@ -131,6 +132,6 @@ end
 puts
 
 # Cleanup
-File.delete(temp_file) if File.exist?(temp_file)
+FileUtils.rm_f(temp_file)
 
 puts '=== All examples completed ==='

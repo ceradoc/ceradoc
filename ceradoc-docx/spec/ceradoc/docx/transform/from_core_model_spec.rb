@@ -286,10 +286,12 @@ RSpec.describe Ceradoc::Docx::Transform::FromCoreModel do
     end
 
     context 'with Image (real file)' do
+      # Scratch directory for the image fixture; materialized only when the
+      # example needs a real file on disk, and always cleaned up afterwards.
+      let(:tmpdir) { Dir.mktmpdir }
+
       let(:core_model) do
-        require 'tmpdir'
-        @tmpdir = Dir.mktmpdir
-        img_path = File.join(@tmpdir, 'test.png')
+        img_path = File.join(tmpdir, 'test.png')
         # Minimal 1x1 PNG
         File.binwrite(img_path,
                       "\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\x0f\x00\x00\x01\x01\x00\x05\x18\xd8N\x00\x00\x00\x00IEND\xAEB`\x82".b)
@@ -297,7 +299,7 @@ RSpec.describe Ceradoc::Docx::Transform::FromCoreModel do
       end
 
       after do
-        FileUtils.remove_entry(@tmpdir) if @tmpdir && File.exist?(@tmpdir)
+        FileUtils.remove_entry(tmpdir)
       end
 
       it 'produces a Paragraph with a Drawing element' do

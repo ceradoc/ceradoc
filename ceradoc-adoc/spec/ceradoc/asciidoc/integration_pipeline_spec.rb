@@ -538,7 +538,7 @@ RSpec.describe 'Integration pipeline fixes' do
       expect(list).not_to be_nil
       expect(list.marker_type).to eq('unordered')
       expect(list.items.length).to eq(3)
-      expect(list.items.map { |i| i.content }).to eq(['Item 1', 'Item 2', 'Item 3'])
+      expect(list.items.map(&:content)).to eq(['Item 1', 'Item 2', 'Item 3'])
     end
 
     it 'parses dash list preceded by a paragraph' do
@@ -589,8 +589,8 @@ RSpec.describe 'Integration pipeline fixes' do
       example = core.children.find { |c| c.is_a?(Ceradoc::CoreModel::ExampleBlock) }
       expect(example).not_to be_nil
 
-      expect(example.children.any?(Ceradoc::CoreModel::Image)).to eq(true)
-      expect(example.children.none?(Ceradoc::CoreModel::ParagraphBlock)).to eq(true)
+      expect(example.children.any?(Ceradoc::CoreModel::Image)).to be(true)
+      expect(example.children.none?(Ceradoc::CoreModel::ParagraphBlock)).to be(true)
 
       image = example.children.find { |c| c.is_a?(Ceradoc::CoreModel::Image) }
       expect(image.src).to eq('foo.png')
@@ -604,8 +604,8 @@ RSpec.describe 'Integration pipeline fixes' do
       open_block = core.children.find { |c| c.is_a?(Ceradoc::CoreModel::OpenBlock) }
       expect(open_block).not_to be_nil
 
-      expect(open_block.children.any?(Ceradoc::CoreModel::Image)).to eq(true)
-      expect(open_block.children.none?(Ceradoc::CoreModel::ParagraphBlock)).to eq(true)
+      expect(open_block.children.any?(Ceradoc::CoreModel::Image)).to be(true)
+      expect(open_block.children.none?(Ceradoc::CoreModel::ParagraphBlock)).to be(true)
     end
 
     it 'preserves alt and caption from positional attributes' do
@@ -628,7 +628,7 @@ RSpec.describe 'Integration pipeline fixes' do
 
       example = json['content'].find { |n| n['type'] == 'example' }
       expect(example['content'].map { |n| n['type'] }).to eq(['image'])
-      expect(example['content'].none? { |n| n['type'] == 'paragraph' }).to eq(true)
+      expect(example['content'].none? { |n| n['type'] == 'paragraph' }).to be(true)
     end
   end
 
@@ -699,12 +699,12 @@ RSpec.describe 'Integration pipeline fixes' do
 
   private
 
-  def find_first_table(el)
-    return el if el.is_a?(Ceradoc::CoreModel::Table)
-    return nil unless el.is_a?(Ceradoc::CoreModel::Base)
+  def find_first_table(element)
+    return element if element.is_a?(Ceradoc::CoreModel::Table)
+    return nil unless element.is_a?(Ceradoc::CoreModel::Base)
 
-    if el.class.attributes.key?(:children) && el.children
-      el.children.each do |child|
+    if element.class.attributes.key?(:children) && element.children
+      element.children.each do |child|
         result = find_first_table(child)
         return result if result
       end
@@ -713,30 +713,30 @@ RSpec.describe 'Integration pipeline fixes' do
     nil
   end
 
-  def find_all_xrefs(el)
+  def find_all_xrefs(element)
     xrefs = []
-    return xrefs unless el
+    return xrefs unless element
 
-    xrefs << el if el.is_a?(Ceradoc::CoreModel::CrossReferenceElement)
-    xrefs << el if el.is_a?(Ceradoc::CoreModel::InlineElement) && el.format_type == 'xref'
+    xrefs << element if element.is_a?(Ceradoc::CoreModel::CrossReferenceElement)
+    xrefs << element if element.is_a?(Ceradoc::CoreModel::InlineElement) && element.format_type == 'xref'
 
-    children = (el.children if el.is_a?(Ceradoc::CoreModel::Base) && el.class.attributes.key?(:children) && el.children)
+    children = (element.children if element.is_a?(Ceradoc::CoreModel::Base) && element.class.attributes.key?(:children) && element.children)
 
-    children&.each { |c| xrefs.concat(find_all_xrefs(c)) }
+    children&.each { |child| xrefs.concat(find_all_xrefs(child)) }
 
     xrefs
   end
 
-  def find_all_lists(el)
+  def find_all_lists(element)
     lists = []
-    return lists unless el
+    return lists unless element
 
-    lists << el if el.is_a?(Ceradoc::CoreModel::ListBlock)
+    lists << element if element.is_a?(Ceradoc::CoreModel::ListBlock)
 
-    if el.is_a?(Ceradoc::CoreModel::ListBlock) && el.items
-      el.items.each { |c| lists.concat(find_all_lists(c)) }
-    elsif el.is_a?(Ceradoc::CoreModel::Base) && el.class.attributes.key?(:children) && el.children
-      el.children.each { |c| lists.concat(find_all_lists(c)) }
+    if element.is_a?(Ceradoc::CoreModel::ListBlock) && element.items
+      element.items.each { |child| lists.concat(find_all_lists(child)) }
+    elsif element.is_a?(Ceradoc::CoreModel::Base) && element.class.attributes.key?(:children) && element.children
+      element.children.each { |child| lists.concat(find_all_lists(child)) }
     end
 
     lists

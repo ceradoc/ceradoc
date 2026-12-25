@@ -231,7 +231,10 @@ module Ceradoc
         # @return [String, nil]
         def [](name)
           name_str = name.to_s
-          named.find { |n| n.name.to_s == name_str }&.value&.first&.to_s
+          found = named.find { |n| n.name.to_s == name_str }
+          return nil if found.nil?
+
+          found.value&.first&.to_s
         end
 
         # Get the full multi-value array for a named attribute.

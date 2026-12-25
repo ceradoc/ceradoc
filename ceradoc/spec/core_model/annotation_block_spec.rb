@@ -40,14 +40,14 @@ RSpec.describe Ceradoc::CoreModel::AnnotationBlock do
   end
 
   describe '#semantically_equivalent?' do
-    let(:note1) do
+    let(:note) do
       described_class.new(
         annotation_type: 'note',
         content: 'Important note'
       )
     end
 
-    let(:note2) do
+    let(:duplicate) do
       described_class.new(
         annotation_type: 'note',
         content: 'Important note'
@@ -69,15 +69,15 @@ RSpec.describe Ceradoc::CoreModel::AnnotationBlock do
     end
 
     it 'returns true for identical annotation blocks' do
-      expect(note1.semantically_equivalent?(note2)).to be true
+      expect(note.semantically_equivalent?(duplicate)).to be true
     end
 
     it 'returns false for different annotation types' do
-      expect(note1.semantically_equivalent?(warning)).to be false
+      expect(note.semantically_equivalent?(warning)).to be false
     end
 
     it 'returns false for different content' do
-      expect(note1.semantically_equivalent?(different_content)).to be false
+      expect(note.semantically_equivalent?(different_content)).to be false
     end
   end
 

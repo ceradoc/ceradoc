@@ -37,11 +37,11 @@ RSpec.describe Ceradoc::CoreModel::IncludeOptions do
     end
 
     it 'defaults tags_wildcard to false' do
-      expect(options.tags_wildcard).to eq(false)
+      expect(options.tags_wildcard).to be(false)
     end
 
     it 'defaults tags_inverted to false' do
-      expect(options.tags_inverted).to eq(false)
+      expect(options.tags_inverted).to be(false)
     end
 
     it 'defaults lines_spec to nil' do
@@ -102,12 +102,12 @@ RSpec.describe Ceradoc::CoreModel::IncludeOptions do
 
     it 'recognizes tags=* as wildcard' do
       options = described_class.from_hash('tags' => '*')
-      expect(options.tags_wildcard).to eq(true)
+      expect(options.tags_wildcard).to be(true)
     end
 
     it 'recognizes tags=** as inverted' do
       options = described_class.from_hash('tags' => '**')
-      expect(options.tags_inverted).to eq(true)
+      expect(options.tags_inverted).to be(true)
     end
 
     it 'parses a relative leveloffset string into IncludeLevelOffset' do
