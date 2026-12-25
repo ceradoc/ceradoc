@@ -157,10 +157,19 @@ module Ceradoc
       end
 
       def convert(text, from:, to:, context: Ceradoc.context, markup_profile: nil, **options)
+        # The pinned engine's asciidoc->asciidoc fast path writes a table
+        # cell's escaped delimiter (`\|`) unescaped; the CoreModel lane's
+        # TableCellEscaping restores it, so route that input there.
+        escaped_table_delimiter =
+          %i[asciidoc adoc].include?(from.to_s.to_sym) &&
+          text.to_s.include?('\\|')
         directive_markdown =
           %i[markdown md].include?(from.to_s.to_sym) &&
           text.to_s.match?(/^(?:include|embed)::/m)
-        if options.empty? && markup_profile.nil? && context.hooks.list.none? && !directive_markdown
+        fast_path_allowed = options.empty? && markup_profile.nil? &&
+                            context.hooks.list.none? && !directive_markdown &&
+                            !escaped_table_delimiter
+        if fast_path_allowed
           fast = Native.convert(text, from: from, to: to)
           return fast if fast
         end

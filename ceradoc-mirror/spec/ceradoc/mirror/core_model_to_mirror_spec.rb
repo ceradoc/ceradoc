@@ -334,6 +334,36 @@ RSpec.describe Ceradoc::Mirror::CoreModelToMirror do
       body = mirror_table.content.last
       expect(body).to be_a(Ceradoc::Mirror::Node::TableBody)
     end
+
+    it 'splices the runs of a mark whose child is a cross-reference' do
+      # feature-matrix.adoc: a monospace run wrapping a cross-reference
+      # returns a list of text nodes, which must not land in the cell's
+      # content collection as a nested array (lutaml rejects it).
+      cell = Ceradoc::CoreModel::TableCell.new(
+        content: 'LaTeX: \ref; Selagraph: <<target>>',
+        children: [
+          Ceradoc::CoreModel::TextContent.new(text: 'LaTeX: '),
+          Ceradoc::CoreModel::MonospaceElement.new(
+            content: '<<target>>',
+            children: [
+              Ceradoc::CoreModel::CrossReferenceElement.new(
+                target: 'target', content: '<<target>>'
+              )
+            ]
+          )
+        ]
+      )
+      table = Ceradoc::CoreModel::Table.new(
+        rows: [Ceradoc::CoreModel::TableRow.new(cells: [cell])]
+      )
+      doc = make_document(children: [table])
+
+      mirror_table = transformer.call(doc).content.first
+      mirror_cell = mirror_table.content.first.content.first.content.first
+
+      expect(mirror_cell.content).to all(be_a(Ceradoc::Mirror::Node))
+      expect(mirror_cell.text_content).to eq('LaTeX: <<target>>')
+    end
   end
 
   describe 'image transformation' do

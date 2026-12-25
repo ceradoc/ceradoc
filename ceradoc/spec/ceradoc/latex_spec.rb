@@ -131,6 +131,16 @@ RSpec.describe Ceradoc::Latex do
     expect(output).to include('\\begin{itemize}')
   end
 
+  it 'serializes an HTML list whose item text is an inline run' do
+    core = Ceradoc.parse('<ul><li>one</li><li>two</li></ul>', format: :html)
+
+    output = described_class.serialize(core)
+
+    expect(output).to include('\\begin{itemize}')
+    expect(output).to include('\\item one')
+    expect(output).to include('\\item two')
+  end
+
   it 'refuses to serialize anything but the LaTeX model' do
     core = Ceradoc.parse(source, format: :latex)
     expect { described_class::Serializer.new.serialize(core) }
