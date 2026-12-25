@@ -232,6 +232,69 @@ RSpec.describe 'Selagraph evaluation' do
       expect(result.diagnostics.map(&:code)).to eq([:rule_depth_exceeded])
       expect(result.diagnostics.first.message).to include('8')
     end
+
+    describe 'an authored `depth:` bound' do
+      let(:source) do
+        <<~SEL
+          mode: interpretive
+
+          ~~ Start
+
+          rule expand depth: 2 {
+            for s in sections { section(s.title) }
+          }
+        SEL
+      end
+
+      it 'reads the bound as part of the rule declaration' do
+        rule = Ceradoc::Selagraph::Tree
+               .collect(Ceradoc::Selagraph.parse(source), Ceradoc::Selagraph::Model::RuleDeclaration)
+               .first
+
+        expect(rule.depth).to eq(2)
+      end
+
+      it 'derives at most that many times and reports the bound it hit' do
+        result = evaluate(source)
+
+        expect(result.diagnostics.map(&:code)).to eq([:rule_depth_exceeded])
+        expect(result.diagnostics.first.message)
+          .to eq('rule expand recursion depth bound (2) exceeded')
+        # The authored section and the two derivations the bound allows.
+        expect(serialize(result.document).scan('~~ Start').size).to eq(3)
+      end
+
+      it 'does not report a rule that settled within its bound' do
+        text = <<~SEL
+          mode: interpretive
+
+          [[scope]]
+          ~~ Scope
+
+          rule toc depth: 1 {
+            for s in sections { entry(s.title, s.id) }
+          }
+        SEL
+        result = evaluate(text)
+
+        expect(result.diagnostics).to eq([])
+        expect(serialize(result.document)).to include("[[scope]]\nScope\n")
+      end
+
+      it 'is overruled by a tighter `max_depth` option' do
+        text = source.sub('depth: 2', 'depth: 6')
+
+        expect(evaluate(text, options: { max_depth: 2 }).diagnostics.map(&:message))
+          .to eq(['rule recursion depth bound (2) exceeded'])
+      end
+
+      it 'survives the round trip, so the bound stays in the document' do
+        derived = serialize(evaluate(source).document)
+
+        expect(derived).to include("rule expand depth: 2 {\n")
+        expect(serialize(Ceradoc::Selagraph.parse(derived))).to eq(derived)
+      end
+    end
   end
 
   describe 'executable conformance' do

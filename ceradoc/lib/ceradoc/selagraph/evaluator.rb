@@ -15,7 +15,8 @@ module Ceradoc
     #   1. the vocabulary is built from the document's `module` blocks (and
     #      any modules passed in), and `use` imports are checked against it;
     #   2. `rule` blocks are evaluated, each rule's product spliced into the
-    #      document after the rule, until a fixpoint or the depth bound;
+    #      document after the rule, until a fixpoint, the rule's own `depth:`
+    #      bound or the evaluation's `max_depth` option;
     #   3. `{ … }` expressions are evaluated against the context stack;
     #   4. sections typed with a declared type are checked against its
     #      slots (the module is the schema);
@@ -25,7 +26,7 @@ module Ceradoc
     class Evaluator
       # The bound on rule derivation: a rule whose product keeps producing
       # new matches stops after this many passes and the bound is reported
-      # as a diagnostic.
+      # as a diagnostic. A rule's own `depth:` slot may state a tighter bound.
       DEFAULT_MAX_DEPTH = 8
 
       # Nodes that are program rather than content when a section is checked
@@ -52,6 +53,12 @@ module Ceradoc
                        Model::DelimitedBlock, Model::Bibliography, Model::Image,
                        Model::ReviewAnnotation, Model::ModuleDeclaration,
                        Model::RuleDeclaration, Model::AssertStatement].freeze
+
+      # What one rule derived in the pass just run: the blocks of its
+      # product, their source signatures (what `changed?` compares), and how
+      # many times the rule has been derived — the state a rule's `depth:`
+      # bound is decided against.
+      RuleState = Struct.new(:product, :signatures, :passes, keyword_init: true)
 
       class << self
         def evaluate(document, modules: [], options: {})
@@ -187,15 +194,15 @@ module Ceradoc
       def derive(document, expressions, diagnostics)
         max_depth = bound
         working = document
-        signatures = {}.compare_by_identity
+        states = {}.compare_by_identity
         depth = 0
         loop do
-          next_signatures = {}.compare_by_identity
-          working = rebuild_rules(working, Context.for_document(working), signatures,
-                                  next_signatures, expressions, diagnostics)
-          break unless derived?(next_signatures) && changed?(signatures, next_signatures)
+          next_states = {}.compare_by_identity
+          working = rebuild_rules(working, Context.for_document(working), states,
+                                  next_states, expressions, diagnostics)
+          break unless derived?(next_states) && changed?(states, next_states)
 
-          signatures = next_signatures
+          states = next_states
           depth += 1
           next unless depth >= max_depth
 
@@ -209,17 +216,20 @@ module Ceradoc
       end
 
       # True when any rule derived a different product than in the previous
-      # pass. The signature tables are identity-keyed on the rule node.
+      # pass. The state tables are identity-keyed on the rule node.
       def changed?(previous, current)
         return true unless previous.size == current.size
 
-        current.any? { |rule, signature| previous[rule] != signature }
+        current.any? do |rule, state|
+          earlier = previous[rule]
+          earlier.nil? || earlier.signatures != state.signatures
+        end
       end
 
       # True when this pass derived any block at all: a pass that derived
       # nothing cannot change what the next pass would match.
-      def derived?(signatures)
-        signatures.values.any?(&:any?)
+      def derived?(states)
+        states.values.any? { |state| state.signatures.any? }
       end
 
       def bound
@@ -227,25 +237,25 @@ module Ceradoc
       end
 
       # One derivation pass: rebuild the document, replacing every rule by
-      # the rule followed by its freshly computed product. The previous
-      # product (skipped by its recorded signature length) is dropped.
-      def rebuild_rules(document, context, previous, next_signatures, expressions, diagnostics)
+      # the rule followed by its product. The previous product (skipped by
+      # its recorded length) is dropped.
+      def rebuild_rules(document, context, previous, next_states, expressions, diagnostics)
         blocks = rebuild_rules_blocks(Array(document.blocks), context, previous,
-                                      next_signatures, expressions, diagnostics)
+                                      next_states, expressions, diagnostics)
         Model::Document.new(shebang: document.shebang, blocks: blocks)
       end
 
-      def rebuild_rules_blocks(blocks, context, previous, next_signatures, expressions, diagnostics)
+      def rebuild_rules_blocks(blocks, context, previous, next_states, expressions, diagnostics)
         out = []
         nodes = Array(blocks)
         index = 0
         while index < nodes.length
           node = nodes[index]
           if node.is_a?(Model::RuleDeclaration)
-            index += derive_rule(node, nodes, index, context, out, previous, next_signatures,
+            index += derive_rule(node, nodes, index, context, out, previous, next_states,
                                  expressions, diagnostics)
           else
-            out.concat(rebuild_rules_node(node, context, previous, next_signatures,
+            out.concat(rebuild_rules_node(node, context, previous, next_states,
                                           expressions, diagnostics))
             index += 1
           end
@@ -253,19 +263,50 @@ module Ceradoc
         out
       end
 
-      # Emits the rule followed by its freshly derived product. The rule's
-      # own previous product — recorded by an earlier pass of this
-      # evaluation, or left in the document by an earlier evaluation — is not
-      # emitted again, so evaluating a derived document is idempotent.
-      def derive_rule(rule, nodes, index, context, out, previous, next_signatures, expressions,
+      # Emits the rule followed by its product. A rule that states `depth: n`
+      # is derived at most n times: past that the product of the last
+      # derivation within the bound stands. The rule's previous product —
+      # recorded by an earlier pass of this evaluation, or left in the
+      # document by an earlier evaluation — is not emitted again, so
+      # evaluating a derived document is idempotent.
+      def derive_rule(rule, nodes, index, context, out, previous, next_states, expressions,
                       diagnostics)
+        state = previous[rule]
         product = rule_product(rule, context.push(rule), expressions, diagnostics)
         signatures = product.map { |block| signature(block) }
-        next_signatures[rule] = signatures
+        passes = (state ? state.passes : 0) + 1
+        if over_bound?(rule, passes)
+          report_rule_bound(rule, Array(state&.signatures), signatures, diagnostics)
+          product = state ? state.product : []
+          signatures = state ? state.signatures : []
+          passes = state ? state.passes : 0
+        end
+        next_states[rule] = RuleState.new(product: product, signatures: signatures, passes: passes)
         out << rule
         out.concat(product)
-        skipped = [Array(previous[rule]).length, matching_after(nodes, index + 1, signatures)].max
+        skipped = [Array(state&.product).length, matching_after(nodes, index + 1, signatures)].max
         skipped + 1
+      end
+
+      # Whether this pass would derive the rule more times than its own
+      # `depth:` slot allows. A rule that states no bound is bounded only by
+      # the evaluation's `max_depth` option.
+      def over_bound?(rule, passes)
+        return false if rule.depth.nil?
+
+        passes > rule.depth
+      end
+
+      # The bound is reported when it stopped something: a rule that would
+      # have derived the same product again is at a fixpoint, not over its
+      # bound.
+      def report_rule_bound(rule, previous_signatures, signatures, diagnostics)
+        return if previous_signatures == signatures
+
+        diagnostics << Diagnostic.new(
+          code: :rule_depth_exceeded,
+          message: "rule #{rule.name} recursion depth bound (#{rule.depth}) exceeded"
+        )
       end
 
       # How many of the blocks that follow a rule are that rule's own
@@ -285,21 +326,21 @@ module Ceradoc
         Serializer.new.serialize(block)
       end
 
-      def rebuild_rules_node(node, context, previous, next_signatures, expressions, diagnostics)
+      def rebuild_rules_node(node, context, previous, next_states, expressions, diagnostics)
         case node
         when Model::Section
           [rebuild(node, blocks: rebuild_rules_blocks(Array(node.blocks), context.push(node),
-                                                      previous, next_signatures,
+                                                      previous, next_states,
                                                       expressions, diagnostics))]
         when Model::ReviewAnnotation
           [rebuild(node, body: rebuild_rules_blocks(Array(node.body), context.push(node),
-                                                    previous, next_signatures,
+                                                    previous, next_states,
                                                     expressions, diagnostics))]
         when Model::DelimitedBlock
           return [node] if Array(node.blocks).empty?
 
           [rebuild(node, blocks: rebuild_rules_blocks(Array(node.blocks), context.push(node),
-                                                      previous, next_signatures,
+                                                      previous, next_states,
                                                       expressions, diagnostics))]
         else
           [node]

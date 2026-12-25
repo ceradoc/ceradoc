@@ -158,8 +158,11 @@ grammar CeradocSelagraph version "0.1.0" {
   fn_param_type = (1*(!("," / ")" / "\n" / "\r") any_char))
 
   # `rule toc { … }` — a derivation. Each non-blank body line is one
-  # expression; the lines are held in source order.
-  rule_declaration = (("rule" 1*" " (name_segment as name) spaces "{" line_ending (*(rule_slot) as statements) brace_gap spaces "}" line_ending) as rule_declaration)
+  # expression; the lines are held in source order. An optional
+  # `depth: <n>` slot states the rule's own recursion bound in the document,
+  # so a rule that derives content a later pass matches again says how far
+  # it may go (`rule expand depth: 2 { … }`).
+  rule_declaration = (("rule" 1*" " (name_segment as name) spaces [(("depth") ":" spaces ((1*%x30-39) as depth) spaces)] "{" line_ending (*(rule_slot) as statements) brace_gap spaces "}" line_ending) as rule_declaration)
   rule_slot = (brace_gap (((*(" ")) as indent) !("}" spaces line_ending) ((1*line_char) as expression) line_ending)) as statement
 
   # `assert <expression>` — an executable conformance statement. The rest of
@@ -352,6 +355,7 @@ grammar CeradocSelagraph version "0.1.0" {
     accept "mode: interpretive\n"
     accept "module m {\n  type clause extends section { requires: title, allows: [paragraph, list] }\n}\n"
     accept "rule toc {\n  for s in sections { entry(s.title, s.id) }\n}\n"
+    accept "rule expand depth: 2 {\n  for s in sections { section(s.title) }\n}\n"
     accept "assert count(sections) > 0\n"
   }
 }

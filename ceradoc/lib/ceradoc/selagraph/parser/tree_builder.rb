@@ -215,6 +215,7 @@ module Ceradoc
           end
           Model::RuleDeclaration.new(
             name: text_of(body, :name),
+            depth: text_of(body, :depth),
             expressions: lines.filter_map { |line| @parser.parse_expression(line) },
             source: lines.join("\n")
           )

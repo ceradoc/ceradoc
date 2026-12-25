@@ -312,7 +312,7 @@ module Ceradoc
       def serialize_rule(node)
         lines = Array(node.expressions).map { |expression| Expression::Display.render(expression) }
         lines = Array(node.source.to_s.split("\n")) if lines.empty?
-        out = "rule #{node.name} {\n"
+        out = "rule #{node.name}#{node.depth ? " depth: #{node.depth}" : ''} {\n"
         lines.each { |line| out << "  #{line}\n" }
         out << "}\n"
       end

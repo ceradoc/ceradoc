@@ -115,6 +115,75 @@ in Ceradoc's canonical form.
 The profile is implemented per format: CHAM, AsciiDoc and Markdown take a
 `markup_profile`, and the other text formats do not.
 
+== Selagraph Modes
+
+Selagraph is a model-authoring language with two modes. A document states the
+mode in a preamble directive; absent the directive the document is `markup`,
+so every existing document stays valid and inert.
+
+[%header,cols="1,3"]
+|===
+|Mode |What the document is
+
+|`markup` (default)
+|A declarative document syntax. `{`, `(` and the tilde sigils are literal text; nothing evaluates and the document round-trips unchanged.
+
+|`interpretive`
+|Also a program: a vocabulary can be authored in the document, `{ … }` is an expression, `rule` blocks derive content and `assert` statements check the document against itself.
+|===
+
+`Ceradoc::Selagraph.evaluate(document_or_text, modules:, options:)` runs an
+interpretive document and returns a result with the derived document, the
+diagnostics raised on the way, and the outcome of every `assert`. A `markup`
+document is returned untouched. Evaluation is a pure function of
+`(document, modules, options)` — no clock, no filesystem, no randomness — so
+it is repeatable and runs in any Ractor.
+
+=== Interpretive mode, implemented
+
+* *Authored vocabulary* — `module <name> { type … extends … { requires: …,
+  allows: […], title: … }  meta … { field: primitive }  fn …(params) ->
+  result }`. A declared module is imported with the existing `use`, its types
+  qualify as `<module>.<type>`, and a declared type is the schema a typed
+  section is checked against (title, required slots, allowed content, along
+  the inheritance chain). Diagnostics report the violation.
+* *Evaluation* — `{ … }` is an expression over a node | list | scalar result
+  algebra: path steps, the axes `this`, `parent`, `root`, `doc`, `types` and
+  `modules`, predicates (`sections[type ~= "*.clause"]`, with `*` and `?`
+  globs), comparisons, `and`/`or`/`not`, `for … in … where … { … }`
+  comprehensions and the built-ins `count`, `join`, `text`, `entry`,
+  `section` and `model.describe`. An unresolved path yields an empty value
+  plus a diagnostic, never silent data loss.
+* *Contexts* — an explicit immutable stack, document → module → section →
+  block → annotation. `this` is the innermost frame, `parent` the node
+  outside it, and name resolution is lexical, innermost frame outward.
+* *Introspection* — `types.available`, `modules.loaded`, `this.path`,
+  `this.type` and `model.describe(<type>)`.
+* *Rules* — `rule name { for s in … where … { … } }` splices its product
+  after the rule as if authored, in declaration order, re-derived to a
+  fixpoint. Recursion is bounded: a rule's `depth: <n>` slot states its own
+  bound, the `max_depth` option (default `8`) bounds the whole evaluation,
+  and a bound that stopped further derivation is reported as a diagnostic.
+* *Conformance* — `assert <expression>` is evaluated; a failure names the
+  assertion (`assertion failed: <expression>`).
+* *Round trip* — the program is the document: a mode directive, a module,
+  a rule and an assert all serialize back to the source spelling and survive
+  CoreModel.
+
+=== Interpretive mode, not implemented
+
+* *LML import* — importing an LML vocabulary into Selagraph is engine work
+  and is tracked in `ceradoc/ceradoc-rs#33`.
+* *`rice.sel` modernization* — the corpus document still uses the
+  pre-module form and is tracked in `ceradoc-ruby#635`.
+* *Function bodies* — `fn` declares a signature only; a call to a declared
+  function reports an unknown function rather than invoking a body.
+* *Call arguments* — an argument on a method call (`from: this.foreword`) is
+  carried as written and is not evaluated; an interpolation `{ … }` is.
+* *Driving `Validation` and `Lint` from a declared module* — the declared
+  type check runs in `Selagraph.evaluate`; the generic `Validation` and
+  `Lint` subsystems are not yet driven from a module.
+
 == Document Structure Features
 
 [%header,cols="2,^1,^1,^1,^1,^1,^1,^1,4"]
@@ -344,6 +413,8 @@ have per-format parse, transform and round-trip suites instead.
 4. **Document title attributes** - An attribute line written directly under a `= Title` line is not carried: the title becomes the document element's own title and the blocks under it become the body
 5. **Tables** - The `cols=` attribute and the per-cell format specifiers are read but not written back
 6. **Delimiters** - Fences are normalized: a `----` listing comes back as `--`, and a `____` quote as `_____`
+7. **Interpretive mode** - Authored modules, evaluation, contexts, introspection, rules and assertions are implemented; LML import, function bodies and call-argument evaluation are not — see the Selagraph Modes section
+8. **Corpus** - The `rice.sel` corpus document still uses the pre-module form (`ceradoc-ruby#635`)
 
 == Performance Characteristics
 

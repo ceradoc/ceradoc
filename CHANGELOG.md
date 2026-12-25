@@ -1,5 +1,35 @@
 ## [Unreleased]
 
+### Added
+
+- Selagraph is a model-authoring language with an interpretive mode. A
+  preamble directive states the mode — `mode: markup` is the default, so every
+  existing document stays valid and inert, with `{`, `(` and the tilde sigils
+  as literal text — and `mode: interpretive` makes the document a program
+  (#630).
+- An interpretive document authors its own vocabulary:
+  `module <name> { type … extends … { requires: …, allows: […], title: … }
+  meta … { field: primitive }  fn …(params) -> result }`. A declared module is
+  imported with the existing `use`, its types qualify as `<module>.<type>`, and
+  a declared type is the schema a typed section is checked against, so adding
+  semantics is writing a document rather than editing a schema file (#630).
+- In interpretive mode `{ … }` is an expression over a node | list | scalar
+  result algebra — path steps, the axes `this`, `parent`, `root`, `doc`,
+  `types` and `modules`, predicates, comparisons and comprehensions — evaluated
+  against an explicit immutable context stack (document → module → section →
+  block → annotation) with lexical name resolution. An unresolved path yields a
+  diagnostic instead of disappearing (#630).
+- A document can inspect its own model (`types.available`, `modules.loaded`,
+  `this.path`, `this.type`, `model.describe(<type>)`), derive content with
+  `rule` blocks whose product is spliced as if authored, and state executable
+  conformance with `assert <expression>`. A rule's `depth: <n>` slot bounds its
+  own recursion (#630).
+- `Ceradoc::Selagraph.evaluate(document_or_text, modules:, options:)` runs an
+  interpretive document as a pure function of `(document, modules, options)`:
+  the input model is never mutated and the result carries the derived document,
+  the diagnostics and the assertion outcomes. Evaluation works in any Ractor
+  (#630).
+
 ### Fixed
 
 - A Selagraph document opened with `= Title` no longer loses its body: the
