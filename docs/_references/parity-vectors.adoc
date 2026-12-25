@@ -1,0 +1,239 @@
+---
+title: Parity Vectors
+parent: References
+nav_order: 42
+---
+
+= Parity Vectors Reference
+
+== Purpose
+
+The sealed vector corpus under `roundtrip/vectors/` is what gives a format a
+*parity lane*: the same input, checked against a sealed baseline, so a
+divergence is a failure rather than a silent drift. This page records the
+layout, the ledgers, and — plainly — which formats have a native parity leg
+and which do not.
+
+The round-trip harness (`roundtrip/CANONICAL_FORM.md`) *checks* properties and
+throws the answer away. The vector corpus *stores* the answer: it pins the
+exact bytes each layer's generated serialization produced when the vector was
+sealed.
+
+== What a vector is
+
+One vector is one input text at one layer, pinned to the bytes its generated
+serialization produced at seal time.
+
+[cols="1,3"]
+|===
+|Layer |The model the vector pins
+
+|`hub`
+|CoreModel — `Ceradoc.parse(text, format:)`
+
+|`format-model`
+|The grammar's own output model, before the transform to CoreModel —
+`Ceradoc::AsciiDoc.parse`, `Ceradoc::Markdown.parse`,
+`Ceradoc::Latex.parse`, `Ceradoc::Rst.parse`, `Ceradoc::Selagraph.parse`
+|===
+
+Each vector is sealed in two serialization formats (`json`, `yaml`), produced
+only by lutaml-generated serialization and reloaded only by the
+lutaml-generated loader. No hand-rolled data shaping enters a vector.
+
+A vector id is `<case-id>@<layer>`, where `<case-id>` is
+`<format>:<path relative to the format>`.
+
+== Layout
+
+[source]
+----
+roundtrip/vectors/
+  manifest.yml                     checksum manifest (generated)
+  loader_gaps.yml                  generated-loader ratchet (generated)
+  producer_gaps.yml                generated-serializer ratchet (generated)
+  expected_downgrades.yml          documented-loss ledger (hand-maintained)
+  <format>/<layer>/<case>.input    the input text
+  <format>/<layer>/<case>.json     sealed serialization
+  <format>/<layer>/<case>.yaml     sealed serialization
+----
+
+Five format trees, one per sealed format: `asciidoc/`, `latex/`, `markdown/`,
+`rst/` and `selagraph/`, each with a `hub/` and a `format-model/` sub-tree.
+The corpus each tree is sealed from is `roundtrip/corpus.yml` (fixture files)
+plus the generated edge cases (`Ceradoc::Roundtrip::EdgeCases`) and the
+adversarial cases (`Ceradoc::Roundtrip::Vector::Adversarial`).
+
+Everything in the directory is written by the sealer and checksummed by the
+manifest, except `expected_downgrades.yml`. Hand edits anywhere else are
+caught by `rake roundtrip:vectors:verify`.
+
+== Which formats have a native parity leg
+
+[cols="1,1,3"]
+|===
+|Format |Native leg |What a vector for it proves
+
+|AsciiDoc
+|✓
+|The Ruby lane and the ceradoc-rs engine parse the same input; a sealed
+vector means both produced an equivalent model tree.
+
+|Markdown
+|✓
+|Same as AsciiDoc.
+
+|LaTeX
+|—
+|The artifact carries no `model_bindings` table, so the format parses through
+`Parsanol::PARG::Artifact` (ceradoc-rs#30). A vector seals the Ruby lane
+against itself.
+
+|RST
+|—
+|Same as LaTeX.
+
+|Selagraph
+|—
+|Same as LaTeX.
+|===
+
+For LaTeX, RST and Selagraph there is **one** implementation of the parse
+lane, so there is no second runtime to disagree with. Their vectors are a
+regression net — "the Ruby lane still produces these bytes" — and must never
+be read as "native agrees with Ruby". The cross-runtime leg for these formats
+lands with ceradoc-rs#30.
+
+The manifest records this (`native_lane_formats`) so the statement travels
+with the sealed data, and the vector spec fails if it drifts from
+`Ceradoc::Roundtrip::Vector::Capabilities::NATIVE_LANE_FORMATS`.
+
+== Sealing is deliberate
+
+[source]
+----
+bundle exec rake roundtrip:vectors:seal     # rewrite the sealed set
+bundle exec rake roundtrip:vectors:verify   # roundtrip/spec/vector_spec.rb
+----
+
+Nothing seals automatically. A change to a parser, a transform or a serializer
+changes the bytes, the suite fails on the sealed baseline, and a person
+decides whether the new bytes are correct — then re-seals and commits them
+with the reason.
+
+The sealer refuses to seal a corpus that does not round-trip
+(`vector corpus must round-trip; unstable cases: …`), with one deliberate
+exception: a case listed in `expected_downgrades.yml`.
+
+== The three ledgers
+
+[cols="2,1,3"]
+|===
+|Ledger |Written by |Role
+
+|`loader_gaps.yml`
+|the sealer
+|Bistable ratchet. `(vector, serialization)` pairs whose generated loader
+cannot reload the sealed bytes. The spec `pending`s a listed gap and fails on
+an unlisted one, so the list can only shrink.
+
+|`producer_gaps.yml`
+|the sealer
+|Bistable ratchet. Pairs whose generated serializer raises. A serialization
+that cannot generate is recorded, never silently omitted.
+
+|`expected_downgrades.yml`
+|a person
+|Cases whose *current* output is sealed on purpose, because a documented
+format limitation or a filed defect makes it lossy today. Hand-maintained:
+an entry says "this output is expected and someone wrote down why".
+|===
+
+An expected-downgrade entry names a corpus case, not a vector: the sealer
+records its reason next to *every* vector it seals for that case
+(`expected_downgrade` in `manifest.yml`), so a reader of the sealed tree never
+has to guess whether a shape is intended.
+
+Two rules keep that ledger truthful, both enforced by the vector spec: every
+entry names a corpus case and has a sealed vector, and every entry whose case
+the round-trip harness still fails is also listed in
+`roundtrip/known_failures.yml` — that is where the harness pends it.
+
+Retiring an entry is how a fix is recorded: the case must then round-trip like
+any other, and the vectors are re-sealed.
+
+== Expected downgrades sealed today
+
+[cols="3,2"]
+|===
+|Case |Reason
+
+|`latex:…/article.tex`
+|`\url` is written back as `\href`, so the link carries a text run after the
+round trip (ceradoc/ceradoc-ruby#646)
+
+|`latex:…/nested.tex`
+|A `description` environment is read as an unordered list (documented)
+
+|`latex:…/tables.tex`
+|`\hline`, `\toprule` and `\multicolumn` are not modelled; the `tabular`
+preamble survives as `cols` (documented)
+
+|`latex:edge/empty`, `latex:edge/blank-lines-only`
+|A fragment with no `\documentclass` is serialized as a complete document
+(ceradoc/ceradoc-ruby#646)
+
+|`latex:edge/smallcaps`
+|`\textsc` survives only as plain text (documented)
+
+|`rst:…/document.rst`, `rst:edge/simple-table`
+|A simple table is `CoreModel::Table` too, so it comes back as a grid table
+(documented)
+
+|`rst:edge/field-list`, `rst:…/document.rst`
+|A non-docinfo field list is a `CoreModel::DefinitionList` and comes back as
+one (documented)
+
+|`rst:…/directives.rst`
+|The `figure` directive's `:alt:` option is read but not written back
+(documented)
+
+|`rst:…/references.rst`, `rst:…/roles.rst`, `rst:edge/internal-target`
+|An internal target becomes the anchored block's `id`, and no serializer writes
+a block id back (ceradoc/ceradoc-ruby#647)
+
+|`rst:edge/grid-table-span`
+|A grid-table column span is not carried (ceradoc/ceradoc-ruby#647)
+
+|`rst:edge/inline-escapes`
+|Backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647)
+
+|`selagraph:…/rice.sel`, `selagraph:edge/table`
+|PSV table rows lose the row-leading `|`, and a cell with a hard line break is
+written as a raw content inspection (ceradoc/ceradoc-ruby#648)
+
+|`selagraph:edge/ordered-list-dot`
+|An ordered list written with `.` comes back with bullet markers
+(ceradoc/ceradoc-ruby#648)
+|===
+
+"Documented" means `docs/_references/feature-matrix.adoc` already records the
+loss under that format's limitations; the other entries reference a filed
+issue. Two RST cases fail before they can be sealed at all —
+`rst:edge/empty` and `rst:edge/blank-lines-only` crash the parser — so they
+appear in `roundtrip/known_failures.yml` only (ceradoc/ceradoc-ruby#647).
+
+== Running one format
+
+[source]
+----
+ROUNDTRIP_FORMAT=rst bundle exec rspec roundtrip/spec/vector_spec.rb
+bundle exec rake roundtrip:vectors:verify
+----
+
+== Related Documentation
+
+* link:/ceradoc/references/feature-matrix/[Feature Matrix] — the per-format
+limitations the "documented" entries point at
+* link:/ceradoc/references/limitations/[Limitations] — format limitations in
+prose

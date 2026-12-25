@@ -258,7 +258,7 @@ children:
         terms:
         - asciidoc, adoc
         definitions:
-        - AsciiDoc format
+        - AsciiDoc format (.adoc, .asciidoc)
         attached_children: []
       - type: DefinitionItem
         source_line: 60
@@ -266,7 +266,7 @@ children:
         terms:
         - markdown, md
         definitions:
-        - CommonMark Markdown
+        - CommonMark Markdown (.md, .markdown, .mdown, .mkd)
         attached_children: []
       - type: DefinitionItem
         source_line: 61
@@ -274,7 +274,7 @@ children:
         terms:
         - html
         definitions:
-        - HTML5
+        - HTML (.html, .htm)
         attached_children: []
       - type: DefinitionItem
         source_line: 62
@@ -282,11 +282,100 @@ children:
         terms:
         - docx
         definitions:
-        - Microsoft Word DOCX (requires ceradoc-docx gem)
+        - Microsoft Word DOCX (.docx)
         attached_children: []
+      - type: DefinitionItem
+        source_line: 63
+        term: cham
+        terms:
+        - cham
+        definitions:
+        - CHAM (.cham, .cham.md, .cham.adoc)
+        attached_children: []
+      - type: DefinitionItem
+        source_line: 64
+        term: latex, tex
+        terms:
+        - latex, tex
+        definitions:
+        - LaTeX (.tex, .latex)
+        attached_children: []
+      - type: DefinitionItem
+        source_line: 65
+        term: rst, restructuredtext
+        terms:
+        - rst, restructuredtext
+        definitions:
+        - reStructuredText (.rst)
+        attached_children: []
+      - type: DefinitionItem
+        source_line: 66
+        term: selagraph, sel
+        terms:
+        - selagraph, sel
+        definitions:
+        - Selagraph (.sel)
+        attached_children: []
+      - type: DefinitionItem
+        source_line: 67
+        term: odt
+        terms:
+        - odt
+        definitions:
+        - ODT (.odt) — parse only
+        attached_children: []
+      - type: DefinitionItem
+        source_line: 68
+        term: oscal
+        terms:
+        - oscal
+        definitions:
+        - OSCAL catalog output (.oscal, .oscal.yaml, .oscal.yml, .oscal.json, .oscal.xml)
+          — output only
+        attached_children: []
+      - type: DefinitionItem
+        source_line: 69
+        term: mirror_json, mirror_yaml
+        terms:
+        - mirror_json, mirror_yaml
+        definitions:
+        - Mirror JSON and YAML output — output only
+        attached_children: []
+    - type: ParagraphBlock
+      source_line: 71
+      children:
+      - type: TextContent
+        text: 'Run '
+      - type: MonospaceElement
+        source_line: 71
+        children: []
+        content: ceradoc formats
+        constraint: constrained
+      - type: TextContent
+        text: " for the list a given install reports; the per-feature detail is in
+          the feature support matrix: "
+      - type: LinkElement
+        source_line: 73
+        children: []
+        content: https://www.ceradoc.org/ceradoc-ruby/references/feature-matrix
+        target: https://www.ceradoc.org/ceradoc-ruby/references/feature-matrix
+        edges:
+        - kind: link
+          address:
+            scheme: url
+            target: https://www.ceradoc.org/ceradoc-ruby/references/feature-matrix
+          label: https://www.ceradoc.org/ceradoc-ruby/references/feature-matrix
+          options:
+            type: LinkOptions
+      content: 'Run ceradoc formats for the list a given install reports; the per-feature
+        detail is in the feature support matrix: https://www.ceradoc.org/ceradoc-ruby/references/feature-matrix'
+      lines:
+      - 'Run ceradoc formats for the list a given install reports; the per-feature
+        detail is in the feature support matrix: https://www.ceradoc.org/ceradoc-ruby/references/feature-matrix'
+      callouts: []
     - type: SourceBlock
       title: Examples
-      source_line: 64
+      source_line: 75
       children: []
       content: |-
         # Convert Markdown to HTML (output to stdout)
@@ -295,7 +384,7 @@ children:
         ceradoc convert document.md -o output.html
         # Convert AsciiDoc to Markdown
         ceradoc convert input.adoc --to markdown -o output.md
-        # Convert DOCX to AsciiDoc (requires ceradoc-docx gem)
+        # Convert DOCX to AsciiDoc
         ceradoc convert document.docx -o output.adoc
         # Convert DOCX to Markdown
         ceradoc convert document.docx -o output.md
@@ -314,7 +403,7 @@ children:
       - ceradoc convert document.md -o output.html
       - "# Convert AsciiDoc to Markdown"
       - ceradoc convert input.adoc --to markdown -o output.md
-      - "# Convert DOCX to AsciiDoc (requires ceradoc-docx gem)"
+      - "# Convert DOCX to AsciiDoc"
       - ceradoc convert document.docx -o output.adoc
       - "# Convert DOCX to Markdown"
       - ceradoc convert document.docx -o output.md
@@ -329,10 +418,10 @@ children:
       callouts: []
     - type: DefinitionList
       title: Exit Codes
-      source_line: 94
+      source_line: 105
       items:
       - type: DefinitionItem
-        source_line: 96
+        source_line: 107
         term: '0'
         terms:
         - '0'
@@ -340,7 +429,7 @@ children:
         - Success
         attached_children: []
       - type: DefinitionItem
-        source_line: 97
+        source_line: 108
         term: '1'
         terms:
         - '1'
@@ -348,7 +437,7 @@ children:
         - General error (file not found, parse error, etc.)
         attached_children: []
       - type: DefinitionItem
-        source_line: 98
+        source_line: 109
         term: '2'
         terms:
         - '2'
@@ -356,7 +445,7 @@ children:
         - Validation error
         attached_children: []
       - type: DefinitionItem
-        source_line: 99
+        source_line: 110
         term: '3'
         terms:
         - '3'
@@ -364,7 +453,7 @@ children:
         - Unsupported format
         attached_children: []
     - type: ParagraphBlock
-      source_line: 101
+      source_line: 112
       children:
       - type: TextContent
         text: "---"
@@ -375,11 +464,11 @@ children:
   - type: SectionElement
     id: _commands_parse
     title: parse
-    source_line: 103
+    source_line: 114
     level: 2
     children:
     - type: ParagraphBlock
-      source_line: 105
+      source_line: 116
       children:
       - type: TextContent
         text: Parse a document and output the document structure.
@@ -389,7 +478,7 @@ children:
       callouts: []
     - type: SourceBlock
       title: Syntax
-      source_line: 107
+      source_line: 118
       children: []
       content: ceradoc parse INPUT [OPTIONS]
       lines:
@@ -397,10 +486,10 @@ children:
       callouts: []
     - type: DefinitionList
       title: Arguments
-      source_line: 112
+      source_line: 123
       items:
       - type: DefinitionItem
-        source_line: 114
+        source_line: 125
         term: INPUT
         terms:
         - INPUT
@@ -409,10 +498,10 @@ children:
         attached_children: []
     - type: DefinitionList
       title: Options
-      source_line: 116
+      source_line: 127
       items:
       - type: DefinitionItem
-        source_line: 118
+        source_line: 129
         term: "--format, -f FORMAT"
         terms:
         - "--format, -f FORMAT"
@@ -420,7 +509,7 @@ children:
         - Source format (auto-detected)
         attached_children: []
       - type: DefinitionItem
-        source_line: 119
+        source_line: 130
         term: "--output, -o FILE"
         terms:
         - "--output, -o FILE"
@@ -428,7 +517,7 @@ children:
         - Output file for structure dump
         attached_children: []
       - type: DefinitionItem
-        source_line: 120
+        source_line: 131
         term: "--json"
         terms:
         - "--json"
@@ -436,7 +525,7 @@ children:
         - Output as JSON
         attached_children: []
       - type: DefinitionItem
-        source_line: 121
+        source_line: 132
         term: "--yaml"
         terms:
         - "--yaml"
@@ -444,7 +533,7 @@ children:
         - Output as YAML
         attached_children: []
       - type: DefinitionItem
-        source_line: 122
+        source_line: 133
         term: "--show-model"
         terms:
         - "--show-model"
@@ -452,7 +541,7 @@ children:
         - Show CoreModel structure
         attached_children: []
       - type: DefinitionItem
-        source_line: 123
+        source_line: 134
         term: "--show-ast"
         terms:
         - "--show-ast"
@@ -461,7 +550,7 @@ children:
         attached_children: []
     - type: SourceBlock
       title: Examples
-      source_line: 125
+      source_line: 136
       children: []
       content: |-
         # Parse and show document structure
@@ -483,7 +572,7 @@ children:
       - ceradoc parse input.md --show-ast
       callouts: []
     - type: ParagraphBlock
-      source_line: 140
+      source_line: 151
       children:
       - type: TextContent
         text: "---"
@@ -494,11 +583,11 @@ children:
   - type: SectionElement
     id: _commands_formats
     title: formats
-    source_line: 142
+    source_line: 153
     level: 2
     children:
     - type: ParagraphBlock
-      source_line: 144
+      source_line: 155
       children:
       - type: TextContent
         text: List supported formats and their capabilities.
@@ -508,7 +597,7 @@ children:
       callouts: []
     - type: SourceBlock
       title: Syntax
-      source_line: 146
+      source_line: 157
       children: []
       content: ceradoc formats [OPTIONS]
       lines:
@@ -516,10 +605,10 @@ children:
       callouts: []
     - type: DefinitionList
       title: Options
-      source_line: 151
+      source_line: 162
       items:
       - type: DefinitionItem
-        source_line: 153
+        source_line: 164
         term: "--json"
         terms:
         - "--json"
@@ -527,7 +616,7 @@ children:
         - Output as JSON
         attached_children: []
       - type: DefinitionItem
-        source_line: 154
+        source_line: 165
         term: "--detailed"
         terms:
         - "--detailed"
@@ -536,7 +625,7 @@ children:
         attached_children: []
     - type: SourceBlock
       title: Examples
-      source_line: 156
+      source_line: 167
       children: []
       content: |-
         # List supported formats
@@ -555,39 +644,73 @@ children:
       callouts: []
     - type: SourceBlock
       title: Output Format
-      source_line: 168
+      source_line: 179
       children: []
       content: |-
-        Supported Formats:
-          asciidoc (.adoc, .asciidoc)
-            - Parse: ✓
-            - Serialize: ✓
-            - Features: tables, lists, blocks, continuation
-          markdown (.md, .markdown)
-            - Parse: ✓
-            - Serialize: ✓
-            - Features: tables, lists, code blocks
-          html (.html, .htm)
-            - Parse: ✓
-            - Serialize: ✓
-            - Features: semantic HTML, tables
+        Supported formats:
+          Source formats (can read):
+            - asciidoc
+            - markdown
+            - cham
+            - selagraph
+            - latex
+            - rst
+            - odt
+            - html
+            - docx
+            - oscal
+            - mirror_json
+            - mirror_yaml
+          Target formats (can write):
+            - asciidoc
+            - ...
       lines:
-      - 'Supported Formats:'
-      - "  asciidoc (.adoc, .asciidoc)"
-      - "    - Parse: ✓"
-      - "    - Serialize: ✓"
-      - "    - Features: tables, lists, blocks, continuation"
-      - "  markdown (.md, .markdown)"
-      - "    - Parse: ✓"
-      - "    - Serialize: ✓"
-      - "    - Features: tables, lists, code blocks"
-      - "  html (.html, .htm)"
-      - "    - Parse: ✓"
-      - "    - Serialize: ✓"
-      - "    - Features: semantic HTML, tables"
+      - 'Supported formats:'
+      - "  Source formats (can read):"
+      - "    - asciidoc"
+      - "    - markdown"
+      - "    - cham"
+      - "    - selagraph"
+      - "    - latex"
+      - "    - rst"
+      - "    - odt"
+      - "    - html"
+      - "    - docx"
+      - "    - oscal"
+      - "    - mirror_json"
+      - "    - mirror_yaml"
+      - "  Target formats (can write):"
+      - "    - asciidoc"
+      - "    - ..."
       callouts: []
+    - type: AnnotationBlock
+      source_line: 202
+      children:
+      - type: ParagraphBlock
+        source_line: 202
+        children:
+        - type: TextContent
+          text: 'The read list reports every format whose module defines a parse entry
+            point, so OSCAL and Mirror JSON/YAML appear there even though they are
+            output-only — parsing them raises '
+        - type: MonospaceElement
+          source_line: 204
+          children: []
+          content: Ceradoc::UnsupportedFormatError
+          constraint: constrained
+        - type: TextContent
+          text: "."
+        content: The read list reports every format whose module defines a parse entry
+          point, so OSCAL and Mirror JSON/YAML appear there even though they are output-only
+          — parsing them raises Ceradoc::UnsupportedFormatError.
+        callouts: []
+      content: The read list reports every format whose module defines a parse entry
+        point, so OSCAL and Mirror JSON/YAML appear there even though they are output-only
+        — parsing them raises Ceradoc::UnsupportedFormatError.
+      callouts: []
+      annotation_type: NOTE
     - type: ParagraphBlock
-      source_line: 187
+      source_line: 206
       children:
       - type: TextContent
         text: "---"
@@ -598,11 +721,11 @@ children:
   - type: SectionElement
     id: _commands_validate
     title: validate
-    source_line: 189
+    source_line: 208
     level: 2
     children:
     - type: ParagraphBlock
-      source_line: 191
+      source_line: 210
       children:
       - type: TextContent
         text: Validate a document against its format specification.
@@ -612,7 +735,7 @@ children:
       callouts: []
     - type: SourceBlock
       title: Syntax
-      source_line: 193
+      source_line: 212
       children: []
       content: ceradoc validate INPUT [OPTIONS]
       lines:
@@ -620,10 +743,10 @@ children:
       callouts: []
     - type: DefinitionList
       title: Arguments
-      source_line: 198
+      source_line: 217
       items:
       - type: DefinitionItem
-        source_line: 200
+        source_line: 219
         term: INPUT
         terms:
         - INPUT
@@ -632,10 +755,10 @@ children:
         attached_children: []
     - type: DefinitionList
       title: Options
-      source_line: 202
+      source_line: 221
       items:
       - type: DefinitionItem
-        source_line: 204
+        source_line: 223
         term: "--format, -f FORMAT"
         terms:
         - "--format, -f FORMAT"
@@ -643,7 +766,7 @@ children:
         - Source format (auto-detected)
         attached_children: []
       - type: DefinitionItem
-        source_line: 205
+        source_line: 224
         term: "--schema FILE"
         terms:
         - "--schema FILE"
@@ -651,7 +774,7 @@ children:
         - Custom validation schema
         attached_children: []
       - type: DefinitionItem
-        source_line: 206
+        source_line: 225
         term: "--strict"
         terms:
         - "--strict"
@@ -659,7 +782,7 @@ children:
         - Enable strict validation
         attached_children: []
       - type: DefinitionItem
-        source_line: 207
+        source_line: 226
         term: "--warnings"
         terms:
         - "--warnings"
@@ -668,7 +791,7 @@ children:
         attached_children: []
     - type: SourceBlock
       title: Examples
-      source_line: 209
+      source_line: 228
       children: []
       content: |-
         # Validate a document
@@ -687,10 +810,10 @@ children:
       callouts: []
     - type: DefinitionList
       title: Exit Codes
-      source_line: 221
+      source_line: 240
       items:
       - type: DefinitionItem
-        source_line: 223
+        source_line: 242
         term: '0'
         terms:
         - '0'
@@ -698,7 +821,7 @@ children:
         - Valid
         attached_children: []
       - type: DefinitionItem
-        source_line: 224
+        source_line: 243
         term: '1'
         terms:
         - '1'
@@ -706,7 +829,7 @@ children:
         - Invalid (errors found)
         attached_children: []
       - type: DefinitionItem
-        source_line: 225
+        source_line: 244
         term: '2'
         terms:
         - '2'
@@ -714,7 +837,7 @@ children:
         - Schema error
         attached_children: []
     - type: ParagraphBlock
-      source_line: 227
+      source_line: 246
       children:
       - type: TextContent
         text: "---"
@@ -725,11 +848,11 @@ children:
   - type: SectionElement
     id: _commands_version
     title: version
-    source_line: 229
+    source_line: 248
     level: 2
     children:
     - type: ParagraphBlock
-      source_line: 231
+      source_line: 250
       children:
       - type: TextContent
         text: Show version information.
@@ -739,7 +862,7 @@ children:
       callouts: []
     - type: SourceBlock
       title: Syntax
-      source_line: 233
+      source_line: 252
       children: []
       content: ceradoc version [OPTIONS]
       lines:
@@ -747,10 +870,10 @@ children:
       callouts: []
     - type: DefinitionList
       title: Options
-      source_line: 238
+      source_line: 257
       items:
       - type: DefinitionItem
-        source_line: 240
+        source_line: 259
         term: "--short"
         terms:
         - "--short"
@@ -758,7 +881,7 @@ children:
         - Show version number only
         attached_children: []
       - type: DefinitionItem
-        source_line: 241
+        source_line: 260
         term: "--all"
         terms:
         - "--all"
@@ -767,7 +890,7 @@ children:
         attached_children: []
     - type: SourceBlock
       title: Examples
-      source_line: 243
+      source_line: 262
       children: []
       content: |-
         # Full version info
@@ -793,16 +916,16 @@ children:
 - type: SectionElement
   id: _configuration_file
   title: Configuration File
-  source_line: 257
+  source_line: 276
   level: 1
   children:
   - type: ParagraphBlock
-    source_line: 259
+    source_line: 278
     children:
     - type: TextContent
       text: 'Create '
     - type: MonospaceElement
-      source_line: 259
+      source_line: 278
       children: []
       content: ".ceradoc.yml"
       constraint: constrained
@@ -813,7 +936,7 @@ children:
     - 'Create .ceradoc.yml in your project directory:'
     callouts: []
   - type: SourceBlock
-    source_line: 261
+    source_line: 280
     children: []
     content: |-
       # Default format settings
@@ -856,14 +979,14 @@ children:
 - type: SectionElement
   id: _environment_variables
   title: Environment Variables
-  source_line: 285
+  source_line: 304
   level: 1
   children:
   - type: DefinitionList
-    source_line: 287
+    source_line: 306
     items:
     - type: DefinitionItem
-      source_line: 288
+      source_line: 307
       term: CERADOC_CONFIG
       terms:
       - CERADOC_CONFIG
@@ -871,7 +994,7 @@ children:
       - Path to configuration file
       attached_children: []
     - type: DefinitionItem
-      source_line: 289
+      source_line: 308
       term: CERADOC_THEME
       terms:
       - CERADOC_THEME
@@ -879,7 +1002,7 @@ children:
       - Default HTML theme
       attached_children: []
     - type: DefinitionItem
-      source_line: 290
+      source_line: 309
       term: CERADOC_VERBOSE
       terms:
       - CERADOC_VERBOSE
@@ -887,7 +1010,7 @@ children:
       - Enable verbose mode (1 or 0)
       attached_children: []
     - type: DefinitionItem
-      source_line: 291
+      source_line: 310
       term: CERADOC_FORMAT
       terms:
       - CERADOC_FORMAT
@@ -896,7 +1019,7 @@ children:
       attached_children: []
   - type: SourceBlock
     title: Example
-    source_line: 293
+    source_line: 312
     children: []
     content: |-
       export CERADOC_THEME=modern
@@ -911,22 +1034,22 @@ children:
 - type: SectionElement
   id: _shell_integration
   title: Shell Integration
-  source_line: 301
+  source_line: 320
   level: 1
   children:
   - type: SectionElement
     id: _shell_integration_bash_completion
     title: Bash Completion
-    source_line: 303
+    source_line: 322
     level: 2
     children:
     - type: ParagraphBlock
-      source_line: 305
+      source_line: 324
       children:
       - type: TextContent
         text: 'Add to '
       - type: MonospaceElement
-        source_line: 305
+        source_line: 324
         children: []
         content: "~/.bashrc"
         constraint: constrained
@@ -937,7 +1060,7 @@ children:
       - 'Add to ~/.bashrc:'
       callouts: []
     - type: SourceBlock
-      source_line: 307
+      source_line: 326
       children: []
       content: eval "$(ceradoc completion bash)"
       lines:
@@ -947,16 +1070,16 @@ children:
   - type: SectionElement
     id: _shell_integration_zsh_completion
     title: Zsh Completion
-    source_line: 312
+    source_line: 331
     level: 2
     children:
     - type: ParagraphBlock
-      source_line: 314
+      source_line: 333
       children:
       - type: TextContent
         text: 'Add to '
       - type: MonospaceElement
-        source_line: 314
+        source_line: 333
         children: []
         content: "~/.zshrc"
         constraint: constrained
@@ -967,7 +1090,7 @@ children:
       - 'Add to ~/.zshrc:'
       callouts: []
     - type: SourceBlock
-      source_line: 316
+      source_line: 335
       children: []
       content: eval "$(ceradoc completion zsh)"
       lines:
@@ -977,17 +1100,17 @@ children:
 - type: SectionElement
   id: _cicd_integration
   title: CI/CD Integration
-  source_line: 321
+  source_line: 340
   level: 1
   children:
   - type: SectionElement
     id: _cicd_integration_github_actions
     title: GitHub Actions
-    source_line: 323
+    source_line: 342
     level: 2
     children:
     - type: SourceBlock
-      source_line: 325
+      source_line: 344
       children: []
       content: |-
         name: Convert Docs
@@ -1034,11 +1157,11 @@ children:
   - type: SectionElement
     id: _cicd_integration_gitlab_ci
     title: GitLab CI
-    source_line: 349
+    source_line: 368
     level: 2
     children:
     - type: SourceBlock
-      source_line: 351
+      source_line: 370
       children: []
       content: |-
         convert-docs:
@@ -1068,11 +1191,11 @@ children:
   - type: SectionElement
     id: _cicd_integration_makefile
     title: Makefile
-    source_line: 365
+    source_line: 384
     level: 2
     children:
     - type: SourceBlock
-      source_line: 367
+      source_line: 386
       children: []
       content: ".SUFFIXES: .adoc .html .md\nADOC_FILES := $(wildcard docs/*.adoc)\nHTML_FILES
         := $(patsubst %.adoc,build/%.html,$(ADOC_FILES))\nall: $(HTML_FILES)\nbuild/%.html:
@@ -1094,25 +1217,25 @@ children:
 - type: SectionElement
   id: _troubleshooting
   title: Troubleshooting
-  source_line: 386
+  source_line: 405
   level: 1
   children:
   - type: SectionElement
     id: _troubleshooting_common_errors
     title: Common Errors
-    source_line: 388
+    source_line: 407
     level: 2
     children:
     - type: SourceBlock
       title: File Not Found
-      source_line: 390
+      source_line: 409
       children: []
       content: 'Error: File not found: document.adoc'
       lines:
       - 'Error: File not found: document.adoc'
       callouts: []
     - type: ParagraphBlock
-      source_line: 394
+      source_line: 413
       children:
       - type: TextContent
         text: Check file path and current directory.
@@ -1122,19 +1245,19 @@ children:
       callouts: []
     - type: SourceBlock
       title: Unsupported Format
-      source_line: 396
+      source_line: 415
       children: []
       content: 'Error: Unsupported format: .xyz'
       lines:
       - 'Error: Unsupported format: .xyz'
       callouts: []
     - type: ParagraphBlock
-      source_line: 400
+      source_line: 419
       children:
       - type: TextContent
         text: 'Use '
       - type: MonospaceElement
-        source_line: 400
+        source_line: 419
         children: []
         content: ceradoc formats
         constraint: constrained
@@ -1146,7 +1269,7 @@ children:
       callouts: []
     - type: SourceBlock
       title: Parse Error
-      source_line: 402
+      source_line: 421
       children: []
       content: |-
         Parse error at line 42, column 15:
@@ -1158,7 +1281,7 @@ children:
       - "              ^"
       callouts: []
     - type: ParagraphBlock
-      source_line: 408
+      source_line: 427
       children:
       - type: TextContent
         text: Check syntax in the input file.
@@ -1168,19 +1291,19 @@ children:
       callouts: []
     - type: SourceBlock
       title: Validation Error
-      source_line: 410
+      source_line: 429
       children: []
       content: 'Validation error: Missing required attribute ''title'''
       lines:
       - 'Validation error: Missing required attribute ''title'''
       callouts: []
     - type: ParagraphBlock
-      source_line: 414
+      source_line: 433
       children:
       - type: TextContent
         text: 'Fix the document or use '
       - type: MonospaceElement
-        source_line: 414
+        source_line: 433
         children: []
         content: "--no-validate"
         constraint: constrained
@@ -1193,16 +1316,16 @@ children:
   - type: SectionElement
     id: _troubleshooting_debugging
     title: Debugging
-    source_line: 416
+    source_line: 435
     level: 2
     children:
     - type: ParagraphBlock
-      source_line: 418
+      source_line: 437
       children:
       - type: TextContent
         text: 'Use '
       - type: MonospaceElement
-        source_line: 418
+        source_line: 437
         children: []
         content: "--verbose"
         constraint: constrained
@@ -1213,7 +1336,7 @@ children:
       - 'Use --verbose for detailed output:'
       callouts: []
     - type: SourceBlock
-      source_line: 420
+      source_line: 439
       children: []
       content: ceradoc convert input.adoc -o output.html --verbose
       lines:
@@ -1221,7 +1344,7 @@ children:
       language: bash
       callouts: []
     - type: ParagraphBlock
-      source_line: 425
+      source_line: 444
       children:
       - type: TextContent
         text: 'Check document structure:'
@@ -1230,7 +1353,7 @@ children:
       - 'Check document structure:'
       callouts: []
     - type: SourceBlock
-      source_line: 427
+      source_line: 446
       children: []
       content: ceradoc parse input.adoc --show-model
       lines:
@@ -1240,11 +1363,11 @@ children:
   - type: SectionElement
     id: _troubleshooting_getting_help
     title: Getting Help
-    source_line: 432
+    source_line: 451
     level: 2
     children:
     - type: SourceBlock
-      source_line: 434
+      source_line: 453
       children: []
       content: |-
         # General help

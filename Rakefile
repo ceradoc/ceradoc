@@ -52,7 +52,8 @@ namespace :roundtrip do
   desc 'Run the round-trip harness for every format'
   task(:all) { sh 'bundle exec rspec roundtrip/spec --format progress' }
 
-  { adoc: 'asciidoc', markdown: 'markdown' }.each do |task, format|
+  { adoc: 'asciidoc', markdown: 'markdown', latex: 'latex', rst: 'rst',
+    selagraph: 'selagraph' }.each do |task, format|
     desc "Run the round-trip harness for #{format}"
     task(task) { sh({ 'ROUNDTRIP_FORMAT' => format }, 'bundle exec rspec roundtrip/spec --format progress') }
   end

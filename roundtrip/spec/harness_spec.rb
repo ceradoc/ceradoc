@@ -77,21 +77,25 @@ RSpec.describe Ceradoc::Roundtrip do
       expect(described_class.cases(format: :markdown).map(&:format).uniq).to eq([:markdown])
     end
 
-    it 'includes generated edge cases for both formats' do
+    it 'includes generated edge cases for every sealed format' do
       ids = described_class.cases.map(&:id)
 
-      expect(ids).to include('asciidoc:edge/empty', 'markdown:edge/empty')
+      expect(ids).to include(*Ceradoc::Roundtrip::FORMATS.map { |format| "#{format}:edge/empty" })
     end
 
     it 'adds an external corpus by extension' do
       Dir.mktmpdir do |dir|
         File.write(File.join(dir, 'a.adoc'), "= A\n")
         File.write(File.join(dir, 'b.md'), "# B\n")
+        File.write(File.join(dir, 'd.tex'), "\\documentclass{article}\n")
+        File.write(File.join(dir, 'e.rst'), "T\n=\n")
+        File.write(File.join(dir, 'f.sel'), "= F\n")
         File.write(File.join(dir, 'c.txt'), 'ignored')
 
         ids = described_class.cases(extra: dir).map(&:id)
 
-        expect(ids).to include('asciidoc:a.adoc', 'markdown:b.md')
+        expect(ids).to include('asciidoc:a.adoc', 'markdown:b.md', 'latex:d.tex', 'rst:e.rst',
+                               'selagraph:f.sel')
         expect(ids).not_to include('c.txt')
       end
     end

@@ -1,0 +1,40 @@
+# The expected-downgrade ledger — HAND-MAINTAINED, unlike every other file
+# in this directory. A person reads a format's correspondence table or its
+# limitations list, decides that a loss is expected, and writes the reason
+# here. The sealer then records the reason next to every vector it seals for
+# that case (`manifest.yml`) and keeps sealing the case even when the
+# round-trip harness reports it, so a later fix is a deliberate re-seal
+# rather than a surprise.
+#
+# case id => why the shape this corpus seals today is the expected shape.
+#
+# Two rules, enforced by roundtrip/spec/vector_spec.rb:
+#
+# - every id names a corpus case, and every one of them has a sealed vector;
+# - a case the round-trip harness still fails must ALSO be listed in
+#   roundtrip/known_failures.yml, because that is where the harness pends it.
+#   A case that is not a known failure is an annotation on a case that
+#   already round-trips: the loss is in what the format can express, not in
+#   the harness's own properties.
+#
+# Never add an entry to make CI green: an entry says "this output is expected
+# and someone wrote down why". Retire the entry when the loss is fixed.
+---
+latex:ceradoc/spec/fixtures/latex/article.tex: '\url is written back as \href, so the link carries a text run after the round trip (ceradoc/ceradoc-ruby#646 finding 1)'
+latex:ceradoc/spec/fixtures/latex/nested.tex: 'a description environment is read as an unordered list, so the item labels come back as list markers (docs/_references/feature-matrix.adoc, LaTeX limitations 5)'
+latex:ceradoc/spec/fixtures/latex/tables.tex: '\hline, \toprule and \multicolumn are not modelled; the tabular preamble survives as the table''s cols (docs/_references/feature-matrix.adoc, LaTeX limitations 3)'
+latex:edge/blank-lines-only: 'a fragment with no \documentclass is serialized as a complete document, so it gains document metadata on re-parse (ceradoc/ceradoc-ruby#646 finding 2)'
+latex:edge/empty: 'a fragment with no \documentclass is serialized as a complete document, so it gains document metadata on re-parse (ceradoc/ceradoc-ruby#646 finding 2)'
+latex:edge/smallcaps: '\textsc survives only as plain text (docs/_references/feature-matrix.adoc, LaTeX limitations 6)'
+rst:ceradoc/spec/fixtures/rst/directives.rst: 'the figure directive''s :alt: option is read but not written back (docs/_references/feature-matrix.adoc, RST limitations 7)'
+rst:ceradoc/spec/fixtures/rst/document.rst: 'a simple table comes back as a grid table and a docinfo field list as metadata (docs/_references/feature-matrix.adoc, RST limitations 2 and 3); adjacent enumerated lists with different enumerator families merge into one (ceradoc/ceradoc-ruby#647 finding 2)'
+rst:ceradoc/spec/fixtures/rst/references.rst: 'an internal target becomes the id of the block it anchors and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647 finding 5)'
+rst:ceradoc/spec/fixtures/rst/roles.rst: 'an internal target becomes the id of the block it anchors and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647 finding 5)'
+rst:edge/field-list: 'a non-docinfo field list is a CoreModel::DefinitionList and comes back as one (docs/_references/feature-matrix.adoc, RST limitations 3)'
+rst:edge/grid-table-span: 'a grid-table column span is not carried (ceradoc/ceradoc-ruby#647 finding 3)'
+rst:edge/inline-escapes: 'backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647 finding 4)'
+rst:edge/internal-target: 'an internal target becomes the id of the block it anchors and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647 finding 5)'
+rst:edge/simple-table: 'both table flavours are CoreModel::Table, so a simple table comes back as a grid table (docs/_references/feature-matrix.adoc, RST limitations 2)'
+selagraph:ceradoc/spec/fixtures/selagraph/rice.sel: 'PSV table rows lose the row-leading | and a cell with a hard line break is written as a raw content inspection, so the serialization does not re-parse (ceradoc/ceradoc-ruby#648 findings 1 and 2); the edition-4 constructs of #638 are carried'
+selagraph:edge/ordered-list-dot: 'an ordered list written with . comes back with bullet markers (ceradoc/ceradoc-ruby#648 finding 3)'
+selagraph:edge/table: 'PSV table rows lose the row-leading |, so the serialization does not re-parse (ceradoc/ceradoc-ruby#648 finding 1)'

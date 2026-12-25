@@ -1184,12 +1184,387 @@ sections:
       delimiter_len: 4
     sections: []
     attribute_list:
+  - model: Section
+    source_line: 192
+    title:
+      model: Title
+      source_line: 192
+      content: Ceradoc::Selagraph.parse
+      level_int: 2
+      line_break: "\n\n"
+    attrs: []
+    contents:
+    - model: Paragraph
+      source_line: 194
+      content:
+      - model: TextElement
+        source_line: 194
+        content:
+        - Parse Selagraph to the Selagraph format model.
+        line_break: "\n"
+      attributes:
+      tdsinglepara: false
+      trailing_newlines:
+    - model: Block::SourceCode
+      source_line: 196
+      title: Syntax
+      attributes:
+        model: AttributeList
+        source_line: 197
+        positional:
+        - model: AttributeListAttribute
+          value: source
+        - model: AttributeListAttribute
+          value: ruby
+        named: []
+        rejected_positional: []
+        rejected_named: []
+      lines:
+      - model: TextElement
+        source_line: 199
+        content:
+        - Ceradoc::Selagraph.parse(input, **options) -> Selagraph::Model::Document
+        line_break: "\n"
+      delimiter_char: "-"
+      delimiter_len: 4
+    sections: []
+    attribute_list:
+  - model: Section
+    source_line: 202
+    title:
+      model: Title
+      source_line: 202
+      content: Ceradoc::Selagraph.evaluate
+      level_int: 2
+      line_break: "\n\n"
+    attrs: []
+    contents:
+    - model: Paragraph
+      source_line: 204
+      content:
+      - model: TextElement
+        source_line: 204
+        content:
+        - Evaluate an interpretive Selagraph document. A document that declares
+        line_break: "\n"
+      - model: TextElement
+        source_line: 205
+        content:
+        - model: Inline::Monospace
+          source_line: 205
+          content:
+          - model: TextElement
+            source_line: 205
+            content:
+            - 'mode: interpretive'
+            line_break: ''
+          unconstrained: false
+        - model: TextElement
+          source_line: 205
+          content:
+          - " is also a program: its "
+          line_break: ''
+        - model: Inline::Monospace
+          source_line: 205
+          content:
+          - model: TextElement
+            source_line: 205
+            content:
+            - rule
+            line_break: ''
+          unconstrained: false
+        - model: TextElement
+          source_line: 205
+          content:
+          - " blocks derive content,"
+          line_break: ''
+        line_break: "\n"
+      - model: TextElement
+        source_line: 206
+        content:
+        - model: TextElement
+          source_line: 206
+          content:
+          - 'its '
+          line_break: ''
+        - model: Inline::Monospace
+          source_line: 206
+          content:
+          - model: TextElement
+            source_line: 206
+            content:
+            - "{ … }"
+            line_break: ''
+          unconstrained: false
+        - model: TextElement
+          source_line: 206
+          content:
+          - " expressions evaluate against the document, and its "
+          line_break: ''
+        - model: Inline::Monospace
+          source_line: 206
+          content:
+          - model: TextElement
+            source_line: 206
+            content:
+            - assert
+            line_break: ''
+          unconstrained: false
+        line_break: "\n"
+      - model: TextElement
+        source_line: 207
+        content:
+        - statements are checked. Evaluation is a pure function of
+        line_break: "\n"
+      - model: TextElement
+        source_line: 208
+        content:
+        - model: Inline::Monospace
+          source_line: 208
+          content:
+          - model: TextElement
+            source_line: 208
+            content:
+            - "(document, modules, options)"
+            line_break: ''
+          unconstrained: false
+        - model: TextElement
+          source_line: 208
+          content:
+          - " — the input model is never mutated and the"
+          line_break: ''
+        line_break: "\n"
+      - model: TextElement
+        source_line: 209
+        content:
+        - model: TextElement
+          source_line: 209
+          content:
+          - 'derived document comes back in the result. A '
+          line_break: ''
+        - model: Inline::Monospace
+          source_line: 209
+          content:
+          - model: TextElement
+            source_line: 209
+            content:
+            - markup
+            line_break: ''
+          unconstrained: false
+        - model: TextElement
+          source_line: 209
+          content:
+          - " document (the default"
+          line_break: ''
+        line_break: "\n"
+      - model: TextElement
+        source_line: 210
+        content:
+        - 'mode) comes back untouched: nothing evaluates.'
+        line_break: "\n"
+      attributes:
+      tdsinglepara: false
+      trailing_newlines:
+    - model: Block::SourceCode
+      source_line: 212
+      title: Syntax
+      attributes:
+        model: AttributeList
+        source_line: 213
+        positional:
+        - model: AttributeListAttribute
+          value: source
+        - model: AttributeListAttribute
+          value: ruby
+        named: []
+        rejected_positional: []
+        rejected_named: []
+      lines:
+      - model: TextElement
+        source_line: 215
+        content:
+        - 'Ceradoc::Selagraph.evaluate(document_or_text, modules: [], options: {})
+          -> Selagraph::EvaluationResult'
+        line_break: "\n"
+      delimiter_char: "-"
+      delimiter_len: 4
+    - model: Paragraph
+      source_line: 218
+      content:
+      - model: TextElement
+        source_line: 218
+        content:
+        - model: Inline::Monospace
+          source_line: 218
+          content:
+          - model: TextElement
+            source_line: 218
+            content:
+            - modules
+            line_break: ''
+          unconstrained: false
+        - model: TextElement
+          source_line: 218
+          content:
+          - " may hold "
+          line_break: ''
+        - model: Inline::Monospace
+          source_line: 218
+          content:
+          - model: TextElement
+            source_line: 218
+            content:
+            - Selagraph::Model::ModuleDeclaration
+            line_break: ''
+          unconstrained: false
+        - model: TextElement
+          source_line: 218
+          content:
+          - " instances, parsed"
+          line_break: ''
+        line_break: "\n"
+      - model: TextElement
+        source_line: 219
+        content:
+        - documents, or Selagraph source text; each contributes the vocabularies it
+        line_break: "\n"
+      - model: TextElement
+        source_line: 220
+        content:
+        - model: TextElement
+          source_line: 220
+          content:
+          - 'declares. '
+          line_break: ''
+        - model: Inline::Monospace
+          source_line: 220
+          content:
+          - model: TextElement
+            source_line: 220
+            content:
+            - options[:max_depth]
+            line_break: ''
+          unconstrained: false
+        - model: TextElement
+          source_line: 220
+          content:
+          - " bounds rule recursion for the whole"
+          line_break: ''
+        line_break: "\n"
+      - model: TextElement
+        source_line: 221
+        content:
+        - model: TextElement
+          source_line: 221
+          content:
+          - 'evaluation (default '
+          line_break: ''
+        - model: Inline::Monospace
+          source_line: 221
+          content:
+          - model: TextElement
+            source_line: 221
+            content:
+            - '8'
+            line_break: ''
+          unconstrained: false
+        - model: TextElement
+          source_line: 221
+          content:
+          - "); a rule's own "
+          line_break: ''
+        - model: Inline::Monospace
+          source_line: 221
+          content:
+          - model: TextElement
+            source_line: 221
+            content:
+            - 'depth:'
+            line_break: ''
+          unconstrained: false
+        - model: TextElement
+          source_line: 221
+          content:
+          - " slot may state a tighter one."
+          line_break: ''
+        line_break: "\n"
+      attributes:
+      tdsinglepara: false
+      trailing_newlines:
+    - model: Block::SourceCode
+      source_line: 223
+      title: Examples
+      attributes:
+        model: AttributeList
+        source_line: 224
+        positional:
+        - model: AttributeListAttribute
+          value: source
+        - model: AttributeListAttribute
+          value: ruby
+        named: []
+        rejected_positional: []
+        rejected_named: []
+      lines:
+      - model: TextElement
+        source_line: 226
+        content:
+        - 'result = Ceradoc::Selagraph.evaluate(source, modules: [vocabulary_source])'
+        line_break: "\n"
+      - model: LineBreak
+        source_line: 227
+        line_break: "\n"
+      - model: TextElement
+        source_line: 228
+        content:
+        - 'result.mode                    # => "interpretive"'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 229
+        content:
+        - 'result.document                # the derived Selagraph document'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 230
+        content:
+        - 'result.diagnostics             # [Selagraph::Diagnostic] — unresolved paths,
+          unknown'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 231
+        content:
+        - "                               #   modules, a rule that hit its depth bound"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 232
+        content:
+        - 'result.assertions              # [Selagraph::Assertion] — one per `assert`'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 233
+        content:
+        - 'result.assertions_passed?      # false when one failed'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 234
+        content:
+        - 'result.failed_assertion_messages # names each failed assertion'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 235
+        content:
+        - 'result.ok?                     # no diagnostics and no failed assertion'
+        line_break: "\n"
+      delimiter_char: "-"
+      delimiter_len: 4
+    sections: []
+    attribute_list:
   attribute_list:
 - model: Section
-  source_line: 192
+  source_line: 238
   title:
     model: Title
-    source_line: 192
+    source_line: 238
     content: CoreModel Methods
     level_int: 1
     line_break: "\n\n"
@@ -1197,21 +1572,21 @@ sections:
   contents: []
   sections:
   - model: Section
-    source_line: 194
+    source_line: 240
     title:
       model: Title
-      source_line: 194
+      source_line: 240
       content: StructuralElement
       level_int: 2
       line_break: "\n\n"
     attrs: []
     contents:
     - model: Block::SourceCode
-      source_line: 196
+      source_line: 242
       title:
       attributes:
         model: AttributeList
-        source_line: 196
+        source_line: 242
         positional:
         - model: AttributeListAttribute
           value: source
@@ -1222,294 +1597,72 @@ sections:
         rejected_named: []
       lines:
       - model: TextElement
-        source_line: 198
+        source_line: 244
         content:
         - "# Create a document"
         line_break: "\n"
       - model: TextElement
-        source_line: 199
+        source_line: 245
         content:
         - doc = Ceradoc::CoreModel::StructuralElement.new(
         line_break: "\n"
       - model: TextElement
-        source_line: 200
+        source_line: 246
         content:
         - '  element_type: "document",'
         line_break: "\n"
       - model: TextElement
-        source_line: 201
+        source_line: 247
         content:
         - '  title: "My Document",'
         line_break: "\n"
       - model: TextElement
-        source_line: 202
+        source_line: 248
         content:
         - '  id: "my-doc",'
         line_break: "\n"
       - model: TextElement
-        source_line: 203
-        content:
-        - "  children: []"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 204
-        content:
-        - ")"
-        line_break: "\n"
-      - model: LineBreak
-        source_line: 205
-        line_break: "\n"
-      - model: TextElement
-        source_line: 206
-        content:
-        - "# Create a section"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 207
-        content:
-        - section = Ceradoc::CoreModel::StructuralElement.new(
-        line_break: "\n"
-      - model: TextElement
-        source_line: 208
-        content:
-        - '  element_type: "section",'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 209
-        content:
-        - "  level: 1,"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 210
-        content:
-        - '  title: "Introduction",'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 211
-        content:
-        - "  children: []"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 212
-        content:
-        - ")"
-        line_break: "\n"
-      - model: LineBreak
-        source_line: 213
-        line_break: "\n"
-      - model: TextElement
-        source_line: 214
-        content:
-        - "# Access methods"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 215
-        content:
-        - 'doc.element_type  # => "document"'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 216
-        content:
-        - 'doc.title         # => "My Document"'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 217
-        content:
-        - 'doc.id            # => "my-doc"'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 218
-        content:
-        - 'doc.children      # => []'
-        line_break: "\n"
-      delimiter_char: "-"
-      delimiter_len: 4
-    sections: []
-    attribute_list:
-  - model: Section
-    source_line: 221
-    title:
-      model: Title
-      source_line: 221
-      content: Block
-      level_int: 2
-      line_break: "\n\n"
-    attrs: []
-    contents:
-    - model: Block::SourceCode
-      source_line: 223
-      title:
-      attributes:
-        model: AttributeList
-        source_line: 223
-        positional:
-        - model: AttributeListAttribute
-          value: source
-        - model: AttributeListAttribute
-          value: ruby
-        named: []
-        rejected_positional: []
-        rejected_named: []
-      lines:
-      - model: TextElement
-        source_line: 225
-        content:
-        - "# Paragraph"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 226
-        content:
-        - para = Ceradoc::CoreModel::Block.new(
-        line_break: "\n"
-      - model: TextElement
-        source_line: 227
-        content:
-        - '  element_type: "paragraph",'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 228
-        content:
-        - '  content: "Text content"'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 229
-        content:
-        - ")"
-        line_break: "\n"
-      - model: LineBreak
-        source_line: 230
-        line_break: "\n"
-      - model: TextElement
-        source_line: 231
-        content:
-        - "# Code block"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 232
-        content:
-        - code = Ceradoc::CoreModel::Block.new(
-        line_break: "\n"
-      - model: TextElement
-        source_line: 233
-        content:
-        - '  element_type: "block",'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 234
-        content:
-        - '  delimiter_type: "----",'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 235
-        content:
-        - '  content: "def hello; end",'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 236
-        content:
-        - '  language: "ruby"'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 237
-        content:
-        - ")"
-        line_break: "\n"
-      - model: LineBreak
-        source_line: 238
-        line_break: "\n"
-      - model: TextElement
-        source_line: 239
-        content:
-        - "# Quote block"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 240
-        content:
-        - quote = Ceradoc::CoreModel::Block.new(
-        line_break: "\n"
-      - model: TextElement
-        source_line: 241
-        content:
-        - '  element_type: "block",'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 242
-        content:
-        - '  delimiter_type: "____",'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 243
-        content:
-        - '  content: "Quote text"'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 244
-        content:
-        - ")"
-        line_break: "\n"
-      delimiter_char: "-"
-      delimiter_len: 4
-    sections: []
-    attribute_list:
-  - model: Section
-    source_line: 247
-    title:
-      model: Title
-      source_line: 247
-      content: ListBlock and ListItem
-      level_int: 2
-      line_break: "\n\n"
-    attrs: []
-    contents:
-    - model: Block::SourceCode
-      source_line: 249
-      title:
-      attributes:
-        model: AttributeList
         source_line: 249
-        positional:
-        - model: AttributeListAttribute
-          value: source
-        - model: AttributeListAttribute
-          value: ruby
-        named: []
-        rejected_positional: []
-        rejected_named: []
-      lines:
-      - model: TextElement
-        source_line: 251
         content:
-        - "# Unordered list"
+        - "  children: []"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 250
+        content:
+        - ")"
+        line_break: "\n"
+      - model: LineBreak
+        source_line: 251
         line_break: "\n"
       - model: TextElement
         source_line: 252
         content:
-        - list = Ceradoc::CoreModel::ListBlock.new(
+        - "# Create a section"
         line_break: "\n"
       - model: TextElement
         source_line: 253
         content:
-        - '  marker_type: "unordered",'
+        - section = Ceradoc::CoreModel::StructuralElement.new(
         line_break: "\n"
       - model: TextElement
         source_line: 254
         content:
-        - "  items: ["
+        - '  element_type: "section",'
         line_break: "\n"
       - model: TextElement
         source_line: 255
         content:
-        - '    Ceradoc::CoreModel::ListItem.new(content: "Item 1", marker: "*"),'
+        - "  level: 1,"
         line_break: "\n"
       - model: TextElement
         source_line: 256
         content:
-        - '    Ceradoc::CoreModel::ListItem.new(content: "Item 2", marker: "*")'
+        - '  title: "Introduction",'
         line_break: "\n"
       - model: TextElement
         source_line: 257
         content:
-        - "  ]"
+        - "  children: []"
         line_break: "\n"
       - model: TextElement
         source_line: 258
@@ -1522,40 +1675,150 @@ sections:
       - model: TextElement
         source_line: 260
         content:
-        - "# Ordered list"
+        - "# Access methods"
         line_break: "\n"
       - model: TextElement
         source_line: 261
         content:
-        - olist = Ceradoc::CoreModel::ListBlock.new(
+        - 'doc.element_type  # => "document"'
         line_break: "\n"
       - model: TextElement
         source_line: 262
         content:
-        - '  marker_type: "ordered",'
+        - 'doc.title         # => "My Document"'
         line_break: "\n"
       - model: TextElement
         source_line: 263
         content:
-        - "  items: ["
+        - 'doc.id            # => "my-doc"'
         line_break: "\n"
       - model: TextElement
         source_line: 264
         content:
-        - '    Ceradoc::CoreModel::ListItem.new(content: "First", marker: "."),'
+        - 'doc.children      # => []'
         line_break: "\n"
+      delimiter_char: "-"
+      delimiter_len: 4
+    sections: []
+    attribute_list:
+  - model: Section
+    source_line: 267
+    title:
+      model: Title
+      source_line: 267
+      content: Block
+      level_int: 2
+      line_break: "\n\n"
+    attrs: []
+    contents:
+    - model: Block::SourceCode
+      source_line: 269
+      title:
+      attributes:
+        model: AttributeList
+        source_line: 269
+        positional:
+        - model: AttributeListAttribute
+          value: source
+        - model: AttributeListAttribute
+          value: ruby
+        named: []
+        rejected_positional: []
+        rejected_named: []
+      lines:
       - model: TextElement
-        source_line: 265
+        source_line: 271
         content:
-        - '    Ceradoc::CoreModel::ListItem.new(content: "Second", marker: ".")'
+        - "# Paragraph"
         line_break: "\n"
       - model: TextElement
-        source_line: 266
+        source_line: 272
         content:
-        - "  ]"
+        - para = Ceradoc::CoreModel::Block.new(
         line_break: "\n"
       - model: TextElement
-        source_line: 267
+        source_line: 273
+        content:
+        - '  element_type: "paragraph",'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 274
+        content:
+        - '  content: "Text content"'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 275
+        content:
+        - ")"
+        line_break: "\n"
+      - model: LineBreak
+        source_line: 276
+        line_break: "\n"
+      - model: TextElement
+        source_line: 277
+        content:
+        - "# Code block"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 278
+        content:
+        - code = Ceradoc::CoreModel::Block.new(
+        line_break: "\n"
+      - model: TextElement
+        source_line: 279
+        content:
+        - '  element_type: "block",'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 280
+        content:
+        - '  delimiter_type: "----",'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 281
+        content:
+        - '  content: "def hello; end",'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 282
+        content:
+        - '  language: "ruby"'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 283
+        content:
+        - ")"
+        line_break: "\n"
+      - model: LineBreak
+        source_line: 284
+        line_break: "\n"
+      - model: TextElement
+        source_line: 285
+        content:
+        - "# Quote block"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 286
+        content:
+        - quote = Ceradoc::CoreModel::Block.new(
+        line_break: "\n"
+      - model: TextElement
+        source_line: 287
+        content:
+        - '  element_type: "block",'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 288
+        content:
+        - '  delimiter_type: "____",'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 289
+        content:
+        - '  content: "Quote text"'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 290
         content:
         - ")"
         line_break: "\n"
@@ -1564,21 +1827,133 @@ sections:
     sections: []
     attribute_list:
   - model: Section
-    source_line: 270
+    source_line: 293
     title:
       model: Title
-      source_line: 270
+      source_line: 293
+      content: ListBlock and ListItem
+      level_int: 2
+      line_break: "\n\n"
+    attrs: []
+    contents:
+    - model: Block::SourceCode
+      source_line: 295
+      title:
+      attributes:
+        model: AttributeList
+        source_line: 295
+        positional:
+        - model: AttributeListAttribute
+          value: source
+        - model: AttributeListAttribute
+          value: ruby
+        named: []
+        rejected_positional: []
+        rejected_named: []
+      lines:
+      - model: TextElement
+        source_line: 297
+        content:
+        - "# Unordered list"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 298
+        content:
+        - list = Ceradoc::CoreModel::ListBlock.new(
+        line_break: "\n"
+      - model: TextElement
+        source_line: 299
+        content:
+        - '  marker_type: "unordered",'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 300
+        content:
+        - "  items: ["
+        line_break: "\n"
+      - model: TextElement
+        source_line: 301
+        content:
+        - '    Ceradoc::CoreModel::ListItem.new(content: "Item 1", marker: "*"),'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 302
+        content:
+        - '    Ceradoc::CoreModel::ListItem.new(content: "Item 2", marker: "*")'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 303
+        content:
+        - "  ]"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 304
+        content:
+        - ")"
+        line_break: "\n"
+      - model: LineBreak
+        source_line: 305
+        line_break: "\n"
+      - model: TextElement
+        source_line: 306
+        content:
+        - "# Ordered list"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 307
+        content:
+        - olist = Ceradoc::CoreModel::ListBlock.new(
+        line_break: "\n"
+      - model: TextElement
+        source_line: 308
+        content:
+        - '  marker_type: "ordered",'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 309
+        content:
+        - "  items: ["
+        line_break: "\n"
+      - model: TextElement
+        source_line: 310
+        content:
+        - '    Ceradoc::CoreModel::ListItem.new(content: "First", marker: "."),'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 311
+        content:
+        - '    Ceradoc::CoreModel::ListItem.new(content: "Second", marker: ".")'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 312
+        content:
+        - "  ]"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 313
+        content:
+        - ")"
+        line_break: "\n"
+      delimiter_char: "-"
+      delimiter_len: 4
+    sections: []
+    attribute_list:
+  - model: Section
+    source_line: 316
+    title:
+      model: Title
+      source_line: 316
       content: Table, TableRow, TableCell
       level_int: 2
       line_break: "\n\n"
     attrs: []
     contents:
     - model: Block::SourceCode
-      source_line: 272
+      source_line: 318
       title:
       attributes:
         model: AttributeList
-        source_line: 272
+        source_line: 318
         positional:
         - model: AttributeListAttribute
           value: source
@@ -1589,135 +1964,135 @@ sections:
         rejected_named: []
       lines:
       - model: TextElement
-        source_line: 274
+        source_line: 320
         content:
         - "# Create a table"
         line_break: "\n"
       - model: TextElement
-        source_line: 275
+        source_line: 321
         content:
         - table = Ceradoc::CoreModel::Table.new(
         line_break: "\n"
       - model: TextElement
-        source_line: 276
+        source_line: 322
         content:
         - '  frame: "all",'
         line_break: "\n"
       - model: TextElement
-        source_line: 277
+        source_line: 323
         content:
         - '  grid: "all",'
         line_break: "\n"
       - model: TextElement
-        source_line: 278
+        source_line: 324
         content:
         - "  rows: ["
         line_break: "\n"
       - model: TextElement
-        source_line: 279
+        source_line: 325
         content:
         - "    Ceradoc::CoreModel::TableRow.new("
         line_break: "\n"
       - model: TextElement
-        source_line: 280
+        source_line: 326
         content:
         - "      header: true,"
         line_break: "\n"
       - model: TextElement
-        source_line: 281
+        source_line: 327
         content:
         - "      cells: ["
         line_break: "\n"
       - model: TextElement
-        source_line: 282
+        source_line: 328
         content:
         - '        Ceradoc::CoreModel::TableCell.new(content: "Name", header: true),'
         line_break: "\n"
       - model: TextElement
-        source_line: 283
+        source_line: 329
         content:
         - '        Ceradoc::CoreModel::TableCell.new(content: "Value", header: true)'
         line_break: "\n"
       - model: TextElement
-        source_line: 284
+        source_line: 330
         content:
         - "      ]"
         line_break: "\n"
       - model: TextElement
-        source_line: 285
+        source_line: 331
         content:
         - "    ),"
         line_break: "\n"
       - model: TextElement
-        source_line: 286
+        source_line: 332
         content:
         - "    Ceradoc::CoreModel::TableRow.new("
         line_break: "\n"
       - model: TextElement
-        source_line: 287
+        source_line: 333
         content:
         - "      cells: ["
         line_break: "\n"
       - model: TextElement
-        source_line: 288
+        source_line: 334
         content:
         - '        Ceradoc::CoreModel::TableCell.new(content: "Item"),'
         line_break: "\n"
       - model: TextElement
-        source_line: 289
+        source_line: 335
         content:
         - '        Ceradoc::CoreModel::TableCell.new(content: "100")'
         line_break: "\n"
       - model: TextElement
-        source_line: 290
+        source_line: 336
         content:
         - "      ]"
         line_break: "\n"
       - model: TextElement
-        source_line: 291
+        source_line: 337
         content:
         - "    )"
         line_break: "\n"
       - model: TextElement
-        source_line: 292
+        source_line: 338
         content:
         - "  ]"
         line_break: "\n"
       - model: TextElement
-        source_line: 293
+        source_line: 339
         content:
         - ")"
         line_break: "\n"
       - model: LineBreak
-        source_line: 294
+        source_line: 340
         line_break: "\n"
       - model: TextElement
-        source_line: 295
+        source_line: 341
         content:
         - "# Cell with formatting"
         line_break: "\n"
       - model: TextElement
-        source_line: 296
+        source_line: 342
         content:
         - cell = Ceradoc::CoreModel::TableCell.new(
         line_break: "\n"
       - model: TextElement
-        source_line: 297
+        source_line: 343
         content:
         - '  content: "Centered",'
         line_break: "\n"
       - model: TextElement
-        source_line: 298
+        source_line: 344
         content:
         - '  alignment: "center",'
         line_break: "\n"
       - model: TextElement
-        source_line: 299
+        source_line: 345
         content:
         - "  colspan: 2"
         line_break: "\n"
       - model: TextElement
-        source_line: 300
+        source_line: 346
         content:
         - ")"
         line_break: "\n"
@@ -1726,21 +2101,21 @@ sections:
     sections: []
     attribute_list:
   - model: Section
-    source_line: 303
+    source_line: 349
     title:
       model: Title
-      source_line: 303
+      source_line: 349
       content: InlineElement
       level_int: 2
       line_break: "\n\n"
     attrs: []
     contents:
     - model: Block::SourceCode
-      source_line: 305
+      source_line: 351
       title:
       attributes:
         model: AttributeList
-        source_line: 305
+        source_line: 351
         positional:
         - model: AttributeListAttribute
           value: source
@@ -1751,88 +2126,88 @@ sections:
         rejected_named: []
       lines:
       - model: TextElement
-        source_line: 307
+        source_line: 353
         content:
         - "# Bold"
         line_break: "\n"
       - model: TextElement
-        source_line: 308
+        source_line: 354
         content:
         - bold = Ceradoc::CoreModel::InlineElement.new(
         line_break: "\n"
       - model: TextElement
-        source_line: 309
+        source_line: 355
         content:
         - '  format_type: "bold",'
         line_break: "\n"
       - model: TextElement
-        source_line: 310
+        source_line: 356
         content:
         - '  content: "Important text"'
         line_break: "\n"
       - model: TextElement
-        source_line: 311
+        source_line: 357
         content:
         - ")"
         line_break: "\n"
       - model: LineBreak
-        source_line: 312
+        source_line: 358
         line_break: "\n"
       - model: TextElement
-        source_line: 313
+        source_line: 359
         content:
         - "# Link"
         line_break: "\n"
       - model: TextElement
-        source_line: 314
+        source_line: 360
         content:
         - link = Ceradoc::CoreModel::InlineElement.new(
         line_break: "\n"
       - model: TextElement
-        source_line: 315
+        source_line: 361
         content:
         - '  format_type: "link",'
         line_break: "\n"
       - model: TextElement
-        source_line: 316
+        source_line: 362
         content:
         - '  content: "Click here",'
         line_break: "\n"
       - model: TextElement
-        source_line: 317
+        source_line: 363
         content:
         - '  target: "https://example.com"'
         line_break: "\n"
       - model: TextElement
-        source_line: 318
+        source_line: 364
         content:
         - ")"
         line_break: "\n"
       - model: LineBreak
-        source_line: 319
+        source_line: 365
         line_break: "\n"
       - model: TextElement
-        source_line: 320
+        source_line: 366
         content:
         - "# Italic"
         line_break: "\n"
       - model: TextElement
-        source_line: 321
+        source_line: 367
         content:
         - italic = Ceradoc::CoreModel::InlineElement.new(
         line_break: "\n"
       - model: TextElement
-        source_line: 322
+        source_line: 368
         content:
         - '  format_type: "italic",'
         line_break: "\n"
       - model: TextElement
-        source_line: 323
+        source_line: 369
         content:
         - '  content: "Emphasized text"'
         line_break: "\n"
       - model: TextElement
-        source_line: 324
+        source_line: 370
         content:
         - ")"
         line_break: "\n"
@@ -1842,10 +2217,10 @@ sections:
     attribute_list:
   attribute_list:
 - model: Section
-  source_line: 327
+  source_line: 373
   title:
     model: Title
-    source_line: 327
+    source_line: 373
     content: Document Manipulator
     level_int: 1
     line_break: "\n\n"
@@ -1853,21 +2228,21 @@ sections:
   contents: []
   sections:
   - model: Section
-    source_line: 329
+    source_line: 375
     title:
       model: Title
-      source_line: 329
+      source_line: 375
       content: DocumentManipulator
       level_int: 2
       line_break: "\n\n"
     attrs: []
     contents:
     - model: Block::SourceCode
-      source_line: 331
+      source_line: 377
       title:
       attributes:
         model: AttributeList
-        source_line: 331
+        source_line: 377
         positional:
         - model: AttributeListAttribute
           value: source
@@ -1878,111 +2253,111 @@ sections:
         rejected_named: []
       lines:
       - model: TextElement
-        source_line: 333
+        source_line: 379
         content:
         - require 'ceradoc/document_manipulator'
         line_break: "\n"
       - model: LineBreak
-        source_line: 334
+        source_line: 380
         line_break: "\n"
       - model: TextElement
-        source_line: 335
+        source_line: 381
         content:
         - "# Create manipulator"
         line_break: "\n"
       - model: TextElement
-        source_line: 336
+        source_line: 382
         content:
         - manipulator = Ceradoc::DocumentManipulator.new(doc)
         line_break: "\n"
       - model: LineBreak
-        source_line: 337
+        source_line: 383
         line_break: "\n"
       - model: TextElement
-        source_line: 338
+        source_line: 384
         content:
         - "# Chain operations"
         line_break: "\n"
       - model: TextElement
-        source_line: 339
+        source_line: 385
         content:
         - result = manipulator
         line_break: "\n"
       - model: TextElement
-        source_line: 340
+        source_line: 386
         content:
         - "  .transform_text(&:upcase)"
         line_break: "\n"
       - model: TextElement
-        source_line: 341
+        source_line: 387
         content:
         - "  .transform_headings(&:upcase)"
         line_break: "\n"
       - model: TextElement
-        source_line: 342
+        source_line: 388
         content:
         - "  .add_toc(levels: 3, position: :top)"
         line_break: "\n"
       - model: TextElement
-        source_line: 343
+        source_line: 389
         content:
         - '  .add_metadata("processed_at" => Time.now.iso8601)'
         line_break: "\n"
       - model: TextElement
-        source_line: 344
+        source_line: 390
         content:
         - "  .remove_elements(:comment_line)"
         line_break: "\n"
       - model: TextElement
-        source_line: 345
+        source_line: 391
         content:
         - "  .to_html"
         line_break: "\n"
       - model: LineBreak
-        source_line: 346
+        source_line: 392
         line_break: "\n"
       - model: TextElement
-        source_line: 347
+        source_line: 393
         content:
         - "# Available methods"
         line_break: "\n"
       - model: TextElement
-        source_line: 348
+        source_line: 394
         content:
         - 'manipulator.transform_text(&:method)     # Transform all text'
         line_break: "\n"
       - model: TextElement
-        source_line: 349
+        source_line: 395
         content:
         - 'manipulator.transform_headings(&:method) # Transform headings'
         line_break: "\n"
       - model: TextElement
-        source_line: 350
+        source_line: 396
         content:
         - 'manipulator.add_toc(options)             # Add table of contents'
         line_break: "\n"
       - model: TextElement
-        source_line: 351
+        source_line: 397
         content:
         - 'manipulator.add_metadata(hash)           # Add metadata'
         line_break: "\n"
       - model: TextElement
-        source_line: 352
+        source_line: 398
         content:
         - 'manipulator.remove_elements(type)        # Remove element types'
         line_break: "\n"
       - model: TextElement
-        source_line: 353
+        source_line: 399
         content:
         - 'manipulator.to_html                      # Output as HTML'
         line_break: "\n"
       - model: TextElement
-        source_line: 354
+        source_line: 400
         content:
         - 'manipulator.to_markdown                  # Output as Markdown'
         line_break: "\n"
       - model: TextElement
-        source_line: 355
+        source_line: 401
         content:
         - 'manipulator.to_asciidoc                  # Output as AsciiDoc'
         line_break: "\n"
@@ -1992,10 +2367,10 @@ sections:
     attribute_list:
   attribute_list:
 - model: Section
-  source_line: 358
+  source_line: 404
   title:
     model: Title
-    source_line: 358
+    source_line: 404
     content: Query API
     level_int: 1
     line_break: "\n\n"
@@ -2003,21 +2378,21 @@ sections:
   contents: []
   sections:
   - model: Section
-    source_line: 360
+    source_line: 406
     title:
       model: Title
-      source_line: 360
+      source_line: 406
       content: Query Methods
       level_int: 2
       line_break: "\n\n"
     attrs: []
     contents:
     - model: Block::SourceCode
-      source_line: 362
+      source_line: 408
       title:
       attributes:
         model: AttributeList
-        source_line: 362
+        source_line: 408
         positional:
         - model: AttributeListAttribute
           value: source
@@ -2028,115 +2403,115 @@ sections:
         rejected_named: []
       lines:
       - model: TextElement
-        source_line: 364
+        source_line: 410
         content:
         - "# Parse document"
         line_break: "\n"
       - model: TextElement
-        source_line: 365
+        source_line: 411
         content:
         - 'doc = Ceradoc.parse(input, format: :asciidoc)'
         line_break: "\n"
       - model: LineBreak
-        source_line: 366
+        source_line: 412
         line_break: "\n"
       - model: TextElement
-        source_line: 367
+        source_line: 413
         content:
         - "# Find by element type"
         line_break: "\n"
       - model: TextElement
-        source_line: 368
+        source_line: 414
         content:
         - sections = doc.query('section')
         line_break: "\n"
       - model: TextElement
-        source_line: 369
+        source_line: 415
         content:
         - paragraphs = doc.query('paragraph')
         line_break: "\n"
       - model: TextElement
-        source_line: 370
+        source_line: 416
         content:
         - tables = doc.query('table')
         line_break: "\n"
       - model: LineBreak
-        source_line: 371
+        source_line: 417
         line_break: "\n"
       - model: TextElement
-        source_line: 372
+        source_line: 418
         content:
         - "# Find by ID"
         line_break: "\n"
       - model: TextElement
-        source_line: 373
+        source_line: 419
         content:
         - intro = doc.query('#intro').first
         line_break: "\n"
       - model: LineBreak
-        source_line: 374
+        source_line: 420
         line_break: "\n"
       - model: TextElement
-        source_line: 375
+        source_line: 421
         content:
         - "# Find by class/role"
         line_break: "\n"
       - model: TextElement
-        source_line: 376
+        source_line: 422
         content:
         - examples = doc.query('.example')
         line_break: "\n"
       - model: LineBreak
-        source_line: 377
+        source_line: 423
         line_break: "\n"
       - model: TextElement
-        source_line: 378
+        source_line: 424
         content:
         - "# Complex selectors"
         line_break: "\n"
       - model: TextElement
-        source_line: 379
+        source_line: 425
         content:
         - results = doc.query('section > paragraph:first-child')
         line_break: "\n"
       - model: LineBreak
-        source_line: 380
+        source_line: 426
         line_break: "\n"
       - model: TextElement
-        source_line: 381
+        source_line: 427
         content:
         - "# Query within element"
         line_break: "\n"
       - model: TextElement
-        source_line: 382
+        source_line: 428
         content:
         - section = sections.first
         line_break: "\n"
       - model: TextElement
-        source_line: 383
+        source_line: 429
         content:
         - paras = doc.query_within(section, 'paragraph')
         line_break: "\n"
       - model: LineBreak
-        source_line: 384
+        source_line: 430
         line_break: "\n"
       - model: TextElement
-        source_line: 385
+        source_line: 431
         content:
         - "# Chain queries"
         line_break: "\n"
       - model: TextElement
-        source_line: 386
+        source_line: 432
         content:
         - doc.query('section')
         line_break: "\n"
       - model: TextElement
-        source_line: 387
+        source_line: 433
         content:
         - "   .filter { |s| s.level == 1 }"
         line_break: "\n"
       - model: TextElement
-        source_line: 388
+        source_line: 434
         content:
         - "   .map { |s| s.title }"
         line_break: "\n"
@@ -2145,20 +2520,20 @@ sections:
     sections: []
     attribute_list:
   - model: Section
-    source_line: 391
+    source_line: 437
     title:
       model: Title
-      source_line: 391
+      source_line: 437
       content: Selector Syntax
       level_int: 2
       line_break: "\n\n"
     attrs: []
     contents:
     - model: List::Definition
-      source_line: 393
+      source_line: 439
       attrs:
         model: AttributeList
-        source_line: 393
+        source_line: 439
         positional:
         - model: AttributeListAttribute
           value: horizontal
@@ -2167,15 +2542,15 @@ sections:
         rejected_named: []
       items:
       - model: List::DefinitionItem
-        source_line: 394
+        source_line: 440
         terms:
         - "`element`"
         contents:
         - model: TextElement
-          source_line: 394
+          source_line: 440
           content:
           - model: TextElement
-            source_line: 394
+            source_line: 440
             content:
             - Element type (section, paragraph, table)
             line_break: ''
@@ -2184,15 +2559,15 @@ sections:
         attached: []
         nested: []
       - model: List::DefinitionItem
-        source_line: 395
+        source_line: 441
         terms:
         - "`#id`"
         contents:
         - model: TextElement
-          source_line: 395
+          source_line: 441
           content:
           - model: TextElement
-            source_line: 395
+            source_line: 441
             content:
             - ID selector
             line_break: ''
@@ -2201,15 +2576,15 @@ sections:
         attached: []
         nested: []
       - model: List::DefinitionItem
-        source_line: 396
+        source_line: 442
         terms:
         - "`.class`"
         contents:
         - model: TextElement
-          source_line: 396
+          source_line: 442
           content:
           - model: TextElement
-            source_line: 396
+            source_line: 442
             content:
             - Class/role selector
             line_break: ''
@@ -2218,15 +2593,15 @@ sections:
         attached: []
         nested: []
       - model: List::DefinitionItem
-        source_line: 397
+        source_line: 443
         terms:
         - "`[attr=value]`"
         contents:
         - model: TextElement
-          source_line: 397
+          source_line: 443
           content:
           - model: TextElement
-            source_line: 397
+            source_line: 443
             content:
             - Attribute selector
             line_break: ''
@@ -2235,15 +2610,15 @@ sections:
         attached: []
         nested: []
       - model: List::DefinitionItem
-        source_line: 398
+        source_line: 444
         terms:
         - "`:first-child`"
         contents:
         - model: TextElement
-          source_line: 398
+          source_line: 444
           content:
           - model: TextElement
-            source_line: 398
+            source_line: 444
             content:
             - Pseudo-class selectors
             line_break: ''
@@ -2252,15 +2627,15 @@ sections:
         attached: []
         nested: []
       - model: List::DefinitionItem
-        source_line: 399
+        source_line: 445
         terms:
         - "`>`"
         contents:
         - model: TextElement
-          source_line: 399
+          source_line: 445
           content:
           - model: TextElement
-            source_line: 399
+            source_line: 445
             content:
             - Child combinator
             line_break: ''
@@ -2269,15 +2644,15 @@ sections:
         attached: []
         nested: []
       - model: List::DefinitionItem
-        source_line: 400
+        source_line: 446
         terms:
         - "(space)"
         contents:
         - model: TextElement
-          source_line: 400
+          source_line: 446
           content:
           - model: TextElement
-            source_line: 400
+            source_line: 446
             content:
             - Descendant combinator
             line_break: ''
@@ -2290,10 +2665,10 @@ sections:
     attribute_list:
   attribute_list:
 - model: Section
-  source_line: 402
+  source_line: 448
   title:
     model: Title
-    source_line: 402
+    source_line: 448
     content: Streaming API
     level_int: 1
     line_break: "\n\n"
@@ -2301,21 +2676,21 @@ sections:
   contents: []
   sections:
   - model: Section
-    source_line: 404
+    source_line: 450
     title:
       model: Title
-      source_line: 404
+      source_line: 450
       content: Streaming Methods
       level_int: 2
       line_break: "\n\n"
     attrs: []
     contents:
     - model: Block::SourceCode
-      source_line: 406
+      source_line: 452
       title:
       attributes:
         model: AttributeList
-        source_line: 406
+        source_line: 452
         positional:
         - model: AttributeListAttribute
           value: source
@@ -2326,131 +2701,131 @@ sections:
         rejected_named: []
       lines:
       - model: TextElement
-        source_line: 408
+        source_line: 454
         content:
         - require 'ceradoc/streaming'
         line_break: "\n"
       - model: LineBreak
-        source_line: 409
+        source_line: 455
         line_break: "\n"
       - model: TextElement
-        source_line: 410
+        source_line: 456
         content:
         - "# Stream parse large file"
         line_break: "\n"
       - model: TextElement
-        source_line: 411
+        source_line: 457
         content:
         - 'Ceradoc::Streaming.parse_large_file("large.adoc", format: :asciidoc,'
         line_break: "\n"
       - model: TextElement
-        source_line: 412
+        source_line: 458
         content:
         - "                                    chunk_size: 100) do |chunk|"
         line_break: "\n"
       - model: TextElement
-        source_line: 413
+        source_line: 459
         content:
         - "  chunk.each { |element| process_element(element) }"
         line_break: "\n"
       - model: TextElement
-        source_line: 414
+        source_line: 460
         content:
         - end
         line_break: "\n"
       - model: LineBreak
-        source_line: 415
+        source_line: 461
         line_break: "\n"
       - model: TextElement
-        source_line: 416
+        source_line: 462
         content:
         - "# Transform in chunks"
         line_break: "\n"
       - model: TextElement
-        source_line: 417
+        source_line: 463
         content:
         - 'results = Ceradoc::Streaming.transform_in_chunks(elements, chunk_size:
           50) do |chunk|'
         line_break: "\n"
       - model: TextElement
-        source_line: 418
+        source_line: 464
         content:
         - "  chunk.map { |el| transform_element(el) }"
         line_break: "\n"
       - model: TextElement
-        source_line: 419
+        source_line: 465
         content:
         - end
         line_break: "\n"
       - model: LineBreak
-        source_line: 420
+        source_line: 466
         line_break: "\n"
       - model: TextElement
-        source_line: 421
+        source_line: 467
         content:
         - "# Incremental serialization"
         line_break: "\n"
       - model: TextElement
-        source_line: 422
+        source_line: 468
         content:
         - File.open("output.html", "w") do |file|
         line_break: "\n"
       - model: TextElement
-        source_line: 423
+        source_line: 469
         content:
         - "  Ceradoc::Streaming.serialize_incremental(document, format: :html) do
           |chunk|"
         line_break: "\n"
       - model: TextElement
-        source_line: 424
+        source_line: 470
         content:
         - "    file.write(chunk)"
         line_break: "\n"
       - model: TextElement
-        source_line: 425
+        source_line: 471
         content:
         - "  end"
         line_break: "\n"
       - model: TextElement
-        source_line: 426
+        source_line: 472
         content:
         - end
         line_break: "\n"
       - model: LineBreak
-        source_line: 427
+        source_line: 473
         line_break: "\n"
       - model: TextElement
-        source_line: 428
+        source_line: 474
         content:
         - "# Memory-limited processing"
         line_break: "\n"
       - model: TextElement
-        source_line: 429
+        source_line: 475
         content:
         - progress = Ceradoc::Streaming.process_with_memory_limit(
         line_break: "\n"
       - model: TextElement
-        source_line: 430
+        source_line: 476
         content:
         - '  "input.adoc", "output.html",'
         line_break: "\n"
       - model: TextElement
-        source_line: 431
+        source_line: 477
         content:
         - "  format: :asciidoc, output_format: :html,"
         line_break: "\n"
       - model: TextElement
-        source_line: 432
+        source_line: 478
         content:
         - "  max_memory: 50 * 1024 * 1024  # 50MB"
         line_break: "\n"
       - model: TextElement
-        source_line: 433
+        source_line: 479
         content:
         - ")"
         line_break: "\n"
       - model: TextElement
-        source_line: 434
+        source_line: 480
         content:
         - 'puts progress.to_s  # "100 processed (100.0%) at 10.0/sec"'
         line_break: "\n"
@@ -2460,10 +2835,10 @@ sections:
     attribute_list:
   attribute_list:
 - model: Section
-  source_line: 437
+  source_line: 483
   title:
     model: Title
-    source_line: 437
+    source_line: 483
     content: Validation API
     level_int: 1
     line_break: "\n\n"
@@ -2471,21 +2846,21 @@ sections:
   contents: []
   sections:
   - model: Section
-    source_line: 439
+    source_line: 485
     title:
       model: Title
-      source_line: 439
+      source_line: 485
       content: Validation Methods
       level_int: 2
       line_break: "\n\n"
     attrs: []
     contents:
     - model: Block::SourceCode
-      source_line: 441
+      source_line: 487
       title:
       attributes:
         model: AttributeList
-        source_line: 441
+        source_line: 487
         positional:
         - model: AttributeListAttribute
           value: source
@@ -2496,363 +2871,65 @@ sections:
         rejected_named: []
       lines:
       - model: TextElement
-        source_line: 443
+        source_line: 489
         content:
         - require 'ceradoc/validation'
         line_break: "\n"
       - model: LineBreak
-        source_line: 444
+        source_line: 490
         line_break: "\n"
       - model: TextElement
-        source_line: 445
+        source_line: 491
         content:
         - "# Define a schema"
         line_break: "\n"
       - model: TextElement
-        source_line: 446
+        source_line: 492
         content:
         - schema = Ceradoc::Validation::Schema.define do
         line_break: "\n"
       - model: TextElement
-        source_line: 447
+        source_line: 493
         content:
         - "  required :title, type: String, min_length: 1"
         line_break: "\n"
       - model: TextElement
-        source_line: 448
+        source_line: 494
         content:
         - "  required :sections, type: Array, min_count: 1"
         line_break: "\n"
       - model: TextElement
-        source_line: 449
+        source_line: 495
         content:
         - "  optional :author, type: String"
         line_break: "\n"
       - model: LineBreak
-        source_line: 450
-        line_break: "\n"
-      - model: TextElement
-        source_line: 451
-        content:
-        - "  rule :check_references do |doc|"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 452
-        content:
-        - "    refs = doc.query('xref')"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 453
-        content:
-        - "    missing = refs.reject { |r| doc.resolve_reference(r) }"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 454
-        content:
-        - '    missing.map { |r| "Unresolved reference: #{r.target}" }'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 455
-        content:
-        - "  end"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 456
-        content:
-        - end
-        line_break: "\n"
-      - model: LineBreak
-        source_line: 457
-        line_break: "\n"
-      - model: TextElement
-        source_line: 458
-        content:
-        - "# Validate document"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 459
-        content:
-        - result = schema.validate(document)
-        line_break: "\n"
-      - model: LineBreak
-        source_line: 460
-        line_break: "\n"
-      - model: TextElement
-        source_line: 461
-        content:
-        - if result.valid?
-        line_break: "\n"
-      - model: TextElement
-        source_line: 462
-        content:
-        - '  puts "Document is valid"'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 463
-        content:
-        - else
-        line_break: "\n"
-      - model: TextElement
-        source_line: 464
-        content:
-        - '  result.errors.each { |e| puts "#{e.path}: #{e.message}" }'
-        line_break: "\n"
-      - model: TextElement
-        source_line: 465
-        content:
-        - end
-        line_break: "\n"
-      delimiter_char: "-"
-      delimiter_len: 4
-    sections: []
-    attribute_list:
-  - model: Section
-    source_line: 468
-    title:
-      model: Title
-      source_line: 468
-      content: Built-in Validation Rules
-      level_int: 2
-      line_break: "\n\n"
-    attrs: []
-    contents:
-    - model: List::Definition
-      source_line: 470
-      attrs:
-        model: AttributeList
-        source_line: 470
-        positional:
-        - model: AttributeListAttribute
-          value: horizontal
-        named: []
-        rejected_positional: []
-        rejected_named: []
-      items:
-      - model: List::DefinitionItem
-        source_line: 471
-        terms:
-        - "`required`"
-        contents:
-        - model: TextElement
-          source_line: 471
-          content:
-          - model: TextElement
-            source_line: 471
-            content:
-            - Field must be present
-            line_break: ''
-          line_break: "\n"
-        delimiter: "::"
-        attached: []
-        nested: []
-      - model: List::DefinitionItem
-        source_line: 472
-        terms:
-        - "`type`"
-        contents:
-        - model: TextElement
-          source_line: 472
-          content:
-          - model: TextElement
-            source_line: 472
-            content:
-            - Field must be specific type
-            line_break: ''
-          line_break: "\n"
-        delimiter: "::"
-        attached: []
-        nested: []
-      - model: List::DefinitionItem
-        source_line: 473
-        terms:
-        - "`min_length`/`max_length`"
-        contents:
-        - model: TextElement
-          source_line: 473
-          content:
-          - model: TextElement
-            source_line: 473
-            content:
-            - String/collection length bounds
-            line_break: ''
-          line_break: "\n"
-        delimiter: "::"
-        attached: []
-        nested: []
-      - model: List::DefinitionItem
-        source_line: 474
-        terms:
-        - "`min_count`/`max_count`"
-        contents:
-        - model: TextElement
-          source_line: 474
-          content:
-          - model: TextElement
-            source_line: 474
-            content:
-            - Collection count bounds
-            line_break: ''
-          line_break: "\n"
-        delimiter: "::"
-        attached: []
-        nested: []
-      - model: List::DefinitionItem
-        source_line: 475
-        terms:
-        - "`format`"
-        contents:
-        - model: TextElement
-          source_line: 475
-          content:
-          - model: TextElement
-            source_line: 475
-            content:
-            - Match against regex pattern
-            line_break: ''
-          line_break: "\n"
-        delimiter: "::"
-        attached: []
-        nested: []
-      - model: List::DefinitionItem
-        source_line: 476
-        terms:
-        - "`rule`"
-        contents:
-        - model: TextElement
-          source_line: 476
-          content:
-          - model: TextElement
-            source_line: 476
-            content:
-            - Custom validation block
-            line_break: ''
-          line_break: "\n"
-        delimiter: "::"
-        attached: []
-        nested: []
-      delimiter: "::"
-    sections: []
-    attribute_list:
-  attribute_list:
-- model: Section
-  source_line: 478
-  title:
-    model: Title
-    source_line: 478
-    content: Lazy Evaluation API
-    level_int: 1
-    line_break: "\n\n"
-  attrs: []
-  contents: []
-  sections:
-  - model: Section
-    source_line: 480
-    title:
-      model: Title
-      source_line: 480
-      content: Lazy Methods
-      level_int: 2
-      line_break: "\n\n"
-    attrs: []
-    contents:
-    - model: Block::SourceCode
-      source_line: 482
-      title:
-      attributes:
-        model: AttributeList
-        source_line: 482
-        positional:
-        - model: AttributeListAttribute
-          value: source
-        - model: AttributeListAttribute
-          value: ruby
-        named: []
-        rejected_positional: []
-        rejected_named: []
-      lines:
-      - model: TextElement
-        source_line: 484
-        content:
-        - require 'ceradoc/lazy'
-        line_break: "\n"
-      - model: LineBreak
-        source_line: 485
-        line_break: "\n"
-      - model: TextElement
-        source_line: 486
-        content:
-        - "# Wrap document for lazy iteration"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 487
-        content:
-        - wrapper = Ceradoc::Lazy.wrap(document)
-        line_break: "\n"
-      - model: TextElement
-        source_line: 488
-        content:
-        - wrapper.each_section do |section|
-        line_break: "\n"
-      - model: TextElement
-        source_line: 489
-        content:
-        - "  process_section(section)  # Processed on-demand"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 490
-        content:
-        - end
-        line_break: "\n"
-      - model: LineBreak
-        source_line: 491
-        line_break: "\n"
-      - model: TextElement
-        source_line: 492
-        content:
-        - "# Lazy transformation pipeline"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 493
-        content:
-        - result = Ceradoc::Lazy.transform(sections) do |p|
-        line_break: "\n"
-      - model: TextElement
-        source_line: 494
-        content:
-        - "  p.map { |s| transform_section(s) }"
-        line_break: "\n"
-      - model: TextElement
-        source_line: 495
-        content:
-        - "   .select { |s| s.visible? }"
-        line_break: "\n"
-      - model: TextElement
         source_line: 496
-        content:
-        - "   .take(10)"
         line_break: "\n"
       - model: TextElement
         source_line: 497
         content:
-        - 'end.to_a  # Only evaluates when to_a is called'
+        - "  rule :check_references do |doc|"
         line_break: "\n"
-      - model: LineBreak
+      - model: TextElement
         source_line: 498
+        content:
+        - "    refs = doc.query('xref')"
         line_break: "\n"
       - model: TextElement
         source_line: 499
         content:
-        - "# Process in batches"
+        - "    missing = refs.reject { |r| doc.resolve_reference(r) }"
         line_break: "\n"
       - model: TextElement
         source_line: 500
         content:
-        - wrapper.each_batch(10) do |batch|
+        - '    missing.map { |r| "Unresolved reference: #{r.target}" }'
         line_break: "\n"
       - model: TextElement
         source_line: 501
         content:
-        - "  batch.each { |section| process(section) }"
+        - "  end"
         line_break: "\n"
       - model: TextElement
         source_line: 502
@@ -2865,25 +2942,323 @@ sections:
       - model: TextElement
         source_line: 504
         content:
-        - "# Lazy reference resolution"
+        - "# Validate document"
         line_break: "\n"
       - model: TextElement
         source_line: 505
         content:
-        - 'resolver = Ceradoc::Lazy.resolver(document, loader: ->(ref, _) {'
+        - result = schema.validate(document)
         line_break: "\n"
-      - model: TextElement
+      - model: LineBreak
         source_line: 506
-        content:
-        - "  load_include_file(ref)"
         line_break: "\n"
       - model: TextElement
         source_line: 507
         content:
-        - "})"
+        - if result.valid?
         line_break: "\n"
       - model: TextElement
         source_line: 508
+        content:
+        - '  puts "Document is valid"'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 509
+        content:
+        - else
+        line_break: "\n"
+      - model: TextElement
+        source_line: 510
+        content:
+        - '  result.errors.each { |e| puts "#{e.path}: #{e.message}" }'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 511
+        content:
+        - end
+        line_break: "\n"
+      delimiter_char: "-"
+      delimiter_len: 4
+    sections: []
+    attribute_list:
+  - model: Section
+    source_line: 514
+    title:
+      model: Title
+      source_line: 514
+      content: Built-in Validation Rules
+      level_int: 2
+      line_break: "\n\n"
+    attrs: []
+    contents:
+    - model: List::Definition
+      source_line: 516
+      attrs:
+        model: AttributeList
+        source_line: 516
+        positional:
+        - model: AttributeListAttribute
+          value: horizontal
+        named: []
+        rejected_positional: []
+        rejected_named: []
+      items:
+      - model: List::DefinitionItem
+        source_line: 517
+        terms:
+        - "`required`"
+        contents:
+        - model: TextElement
+          source_line: 517
+          content:
+          - model: TextElement
+            source_line: 517
+            content:
+            - Field must be present
+            line_break: ''
+          line_break: "\n"
+        delimiter: "::"
+        attached: []
+        nested: []
+      - model: List::DefinitionItem
+        source_line: 518
+        terms:
+        - "`type`"
+        contents:
+        - model: TextElement
+          source_line: 518
+          content:
+          - model: TextElement
+            source_line: 518
+            content:
+            - Field must be specific type
+            line_break: ''
+          line_break: "\n"
+        delimiter: "::"
+        attached: []
+        nested: []
+      - model: List::DefinitionItem
+        source_line: 519
+        terms:
+        - "`min_length`/`max_length`"
+        contents:
+        - model: TextElement
+          source_line: 519
+          content:
+          - model: TextElement
+            source_line: 519
+            content:
+            - String/collection length bounds
+            line_break: ''
+          line_break: "\n"
+        delimiter: "::"
+        attached: []
+        nested: []
+      - model: List::DefinitionItem
+        source_line: 520
+        terms:
+        - "`min_count`/`max_count`"
+        contents:
+        - model: TextElement
+          source_line: 520
+          content:
+          - model: TextElement
+            source_line: 520
+            content:
+            - Collection count bounds
+            line_break: ''
+          line_break: "\n"
+        delimiter: "::"
+        attached: []
+        nested: []
+      - model: List::DefinitionItem
+        source_line: 521
+        terms:
+        - "`format`"
+        contents:
+        - model: TextElement
+          source_line: 521
+          content:
+          - model: TextElement
+            source_line: 521
+            content:
+            - Match against regex pattern
+            line_break: ''
+          line_break: "\n"
+        delimiter: "::"
+        attached: []
+        nested: []
+      - model: List::DefinitionItem
+        source_line: 522
+        terms:
+        - "`rule`"
+        contents:
+        - model: TextElement
+          source_line: 522
+          content:
+          - model: TextElement
+            source_line: 522
+            content:
+            - Custom validation block
+            line_break: ''
+          line_break: "\n"
+        delimiter: "::"
+        attached: []
+        nested: []
+      delimiter: "::"
+    sections: []
+    attribute_list:
+  attribute_list:
+- model: Section
+  source_line: 524
+  title:
+    model: Title
+    source_line: 524
+    content: Lazy Evaluation API
+    level_int: 1
+    line_break: "\n\n"
+  attrs: []
+  contents: []
+  sections:
+  - model: Section
+    source_line: 526
+    title:
+      model: Title
+      source_line: 526
+      content: Lazy Methods
+      level_int: 2
+      line_break: "\n\n"
+    attrs: []
+    contents:
+    - model: Block::SourceCode
+      source_line: 528
+      title:
+      attributes:
+        model: AttributeList
+        source_line: 528
+        positional:
+        - model: AttributeListAttribute
+          value: source
+        - model: AttributeListAttribute
+          value: ruby
+        named: []
+        rejected_positional: []
+        rejected_named: []
+      lines:
+      - model: TextElement
+        source_line: 530
+        content:
+        - require 'ceradoc/lazy'
+        line_break: "\n"
+      - model: LineBreak
+        source_line: 531
+        line_break: "\n"
+      - model: TextElement
+        source_line: 532
+        content:
+        - "# Wrap document for lazy iteration"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 533
+        content:
+        - wrapper = Ceradoc::Lazy.wrap(document)
+        line_break: "\n"
+      - model: TextElement
+        source_line: 534
+        content:
+        - wrapper.each_section do |section|
+        line_break: "\n"
+      - model: TextElement
+        source_line: 535
+        content:
+        - "  process_section(section)  # Processed on-demand"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 536
+        content:
+        - end
+        line_break: "\n"
+      - model: LineBreak
+        source_line: 537
+        line_break: "\n"
+      - model: TextElement
+        source_line: 538
+        content:
+        - "# Lazy transformation pipeline"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 539
+        content:
+        - result = Ceradoc::Lazy.transform(sections) do |p|
+        line_break: "\n"
+      - model: TextElement
+        source_line: 540
+        content:
+        - "  p.map { |s| transform_section(s) }"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 541
+        content:
+        - "   .select { |s| s.visible? }"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 542
+        content:
+        - "   .take(10)"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 543
+        content:
+        - 'end.to_a  # Only evaluates when to_a is called'
+        line_break: "\n"
+      - model: LineBreak
+        source_line: 544
+        line_break: "\n"
+      - model: TextElement
+        source_line: 545
+        content:
+        - "# Process in batches"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 546
+        content:
+        - wrapper.each_batch(10) do |batch|
+        line_break: "\n"
+      - model: TextElement
+        source_line: 547
+        content:
+        - "  batch.each { |section| process(section) }"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 548
+        content:
+        - end
+        line_break: "\n"
+      - model: LineBreak
+        source_line: 549
+        line_break: "\n"
+      - model: TextElement
+        source_line: 550
+        content:
+        - "# Lazy reference resolution"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 551
+        content:
+        - 'resolver = Ceradoc::Lazy.resolver(document, loader: ->(ref, _) {'
+        line_break: "\n"
+      - model: TextElement
+        source_line: 552
+        content:
+        - "  load_include_file(ref)"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 553
+        content:
+        - "})"
+        line_break: "\n"
+      - model: TextElement
+        source_line: 554
         content:
         - content = resolver.resolve("include::chapter1.adoc[]")
         line_break: "\n"
@@ -2893,10 +3268,10 @@ sections:
     attribute_list:
   attribute_list:
 - model: Section
-  source_line: 511
+  source_line: 557
   title:
     model: Title
-    source_line: 511
+    source_line: 557
     content: Error Handling
     level_int: 1
     line_break: "\n\n"
@@ -2904,21 +3279,21 @@ sections:
   contents: []
   sections:
   - model: Section
-    source_line: 513
+    source_line: 559
     title:
       model: Title
-      source_line: 513
+      source_line: 559
       content: Error Classes
       level_int: 2
       line_break: "\n\n"
     attrs: []
     contents:
     - model: Block::SourceCode
-      source_line: 515
+      source_line: 561
       title:
       attributes:
         model: AttributeList
-        source_line: 515
+        source_line: 561
         positional:
         - model: AttributeListAttribute
           value: source
@@ -2929,95 +3304,95 @@ sections:
         rejected_named: []
       lines:
       - model: TextElement
-        source_line: 517
+        source_line: 563
         content:
         - "# Error hierarchy"
         line_break: "\n"
       - model: TextElement
-        source_line: 518
+        source_line: 564
         content:
         - 'Ceradoc::Error                          # Base error class'
         line_break: "\n"
       - model: TextElement
-        source_line: 519
+        source_line: 565
         content:
         - "├── Ceradoc::ParseError                 # Parsing errors"
         line_break: "\n"
       - model: TextElement
-        source_line: 520
+        source_line: 566
         content:
         - "├── Ceradoc::ValidationError            # Validation errors"
         line_break: "\n"
       - model: TextElement
-        source_line: 521
+        source_line: 567
         content:
         - "├── Ceradoc::TransformationError        # Transform errors"
         line_break: "\n"
       - model: TextElement
-        source_line: 522
+        source_line: 568
         content:
         - "├── Ceradoc::UnsupportedFormatError     # Unknown format"
         line_break: "\n"
       - model: TextElement
-        source_line: 523
+        source_line: 569
         content:
         - "└── Ceradoc::ConfigurationError         # Config errors"
         line_break: "\n"
       - model: LineBreak
-        source_line: 524
+        source_line: 570
         line_break: "\n"
       - model: TextElement
-        source_line: 525
+        source_line: 571
         content:
         - "# Handling errors"
         line_break: "\n"
       - model: TextElement
-        source_line: 526
+        source_line: 572
         content:
         - begin
         line_break: "\n"
       - model: TextElement
-        source_line: 527
+        source_line: 573
         content:
         - "  doc = Ceradoc.parse(input, format: :asciidoc, strict: true)"
         line_break: "\n"
       - model: TextElement
-        source_line: 528
+        source_line: 574
         content:
         - rescue Ceradoc::ParseError => e
         line_break: "\n"
       - model: TextElement
-        source_line: 529
+        source_line: 575
         content:
         - '  puts "Parse error at line #{e.line}, column #{e.column}"'
         line_break: "\n"
       - model: TextElement
-        source_line: 530
+        source_line: 576
         content:
         - "  puts e.message"
         line_break: "\n"
       - model: TextElement
-        source_line: 531
+        source_line: 577
         content:
         - rescue Ceradoc::ValidationError => e
         line_break: "\n"
       - model: TextElement
-        source_line: 532
+        source_line: 578
         content:
         - '  puts "Validation failed: #{e.message}"'
         line_break: "\n"
       - model: TextElement
-        source_line: 533
+        source_line: 579
         content:
         - rescue Ceradoc::UnsupportedFormatError => e
         line_break: "\n"
       - model: TextElement
-        source_line: 534
+        source_line: 580
         content:
         - '  puts "Unknown format: #{e.format}"'
         line_break: "\n"
       - model: TextElement
-        source_line: 535
+        source_line: 581
         content:
         - end
         line_break: "\n"
@@ -3027,10 +3402,10 @@ sections:
     attribute_list:
   attribute_list:
 - model: Section
-  source_line: 538
+  source_line: 584
   title:
     model: Title
-    source_line: 538
+    source_line: 584
     content: Configuration
     level_int: 1
     line_break: "\n\n"
@@ -3038,21 +3413,21 @@ sections:
   contents: []
   sections:
   - model: Section
-    source_line: 540
+    source_line: 586
     title:
       model: Title
-      source_line: 540
+      source_line: 586
       content: Global Configuration
       level_int: 2
       line_break: "\n\n"
     attrs: []
     contents:
     - model: Block::SourceCode
-      source_line: 542
+      source_line: 588
       title:
       attributes:
         model: AttributeList
-        source_line: 542
+        source_line: 588
         positional:
         - model: AttributeListAttribute
           value: source
@@ -3063,63 +3438,63 @@ sections:
         rejected_named: []
       lines:
       - model: TextElement
-        source_line: 544
+        source_line: 590
         content:
         - "# Configure globally"
         line_break: "\n"
       - model: TextElement
-        source_line: 545
+        source_line: 591
         content:
         - Ceradoc.configure do |config|
         line_break: "\n"
       - model: TextElement
-        source_line: 546
+        source_line: 592
         content:
         - "  config.default_format = :asciidoc"
         line_break: "\n"
       - model: TextElement
-        source_line: 547
+        source_line: 593
         content:
         - "  config.strict = false"
         line_break: "\n"
       - model: TextElement
-        source_line: 548
+        source_line: 594
         content:
         - "  config.warn_on_undefined = true"
         line_break: "\n"
       - model: TextElement
-        source_line: 549
+        source_line: 595
         content:
         - "  config.parser_options = { preserve_whitespace: true }"
         line_break: "\n"
       - model: TextElement
-        source_line: 550
+        source_line: 596
         content:
         - end
         line_break: "\n"
       - model: LineBreak
-        source_line: 551
+        source_line: 597
         line_break: "\n"
       - model: TextElement
-        source_line: 552
+        source_line: 598
         content:
         - "# Access configuration"
         line_break: "\n"
       - model: TextElement
-        source_line: 553
+        source_line: 599
         content:
         - 'Ceradoc.config.default_format  # => :asciidoc'
         line_break: "\n"
       - model: LineBreak
-        source_line: 554
+        source_line: 600
         line_break: "\n"
       - model: TextElement
-        source_line: 555
+        source_line: 601
         content:
         - "# Debug mode"
         line_break: "\n"
       - model: TextElement
-        source_line: 556
+        source_line: 602
         content:
         - Ceradoc.debug = true
         line_break: "\n"

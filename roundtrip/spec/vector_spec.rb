@@ -15,6 +15,7 @@ RSpec.describe 'Parity vectors' do
   vectors = Ceradoc::Roundtrip::Vector::Store.load
   loader_gaps = Ceradoc::Roundtrip::Vector::Gaps.load(Ceradoc::Roundtrip::Vector::Store::LOADER_GAPS)
   producer_gaps = Ceradoc::Roundtrip::Vector::Gaps.load(Ceradoc::Roundtrip::Vector::Store::PRODUCER_GAPS)
+  downgrades = Ceradoc::Roundtrip::Vector::ExpectedDowngrades.load
 
   wanted = ENV['ROUNDTRIP_FORMAT']&.to_sym
   selected = vectors.vectors.select { |v| wanted.nil? || v.format == wanted }
@@ -34,6 +35,54 @@ RSpec.describe 'Parity vectors' do
         formats.keys.select { |format| wanted.nil? || format == wanted }.map { |format| [layer, format] }
       end
       expect(sealed).to include(*expected)
+    end
+
+    # The parity statement, part of the sealed data: only these formats have
+    # a native engine parse to compare the Ruby parse against. A format
+    # added here without a native lane in ceradoc-rs would turn every
+    # Ruby-only vector into a false cross-runtime claim.
+    it 'records which formats have a native parity leg' do
+      expect(vectors.manifest.fetch('native_lane_formats'))
+        .to match_array(Ceradoc::Roundtrip::Vector::Capabilities::NATIVE_LANE_FORMATS.map(&:to_s))
+    end
+  end
+
+  # The expected-downgrade ledger (roundtrip/vectors/expected_downgrades.yml)
+  # is hand-maintained, so the spec is what keeps it truthful: every entry
+  # names a corpus case, seals a vector, is recorded next to that vector in
+  # the manifest, and — when the round-trip harness still fails the case —
+  # is also a known failure, because the harness pends it there.
+  describe 'expected downgrades' do
+    it 'names only cases that exist in the corpus' do
+      ids = Ceradoc::Roundtrip::Corpus.cases.map(&:id)
+
+      expect(downgrades.ids - ids).to eq([])
+    end
+
+    it 'seals a vector for every entry' do
+      sealed = vectors.vectors.map(&:case_id)
+
+      expect(downgrades.ids - sealed).to eq([])
+    end
+
+    it 'records the reason next to exactly the vectors an entry names' do
+      recorded = vectors.manifest.fetch('entries').filter_map do |id, entry|
+        [id, entry['expected_downgrade']] if entry.key?('expected_downgrade')
+      end.to_h
+
+      expect(recorded).to eq(vectors.vectors.filter_map do |vector|
+        reason = downgrades.reason(vector.case_id)
+        [vector.id, reason] if reason
+      end.to_h)
+    end
+
+    it 'is a known failure too wherever the harness still fails the case' do
+      known = Ceradoc::Roundtrip::KnownFailures.new
+      failing = downgrades.select(Ceradoc::Roundtrip::Corpus.cases).filter_map do |kase|
+        kase.id if Ceradoc::Roundtrip::Checker.new.call(kase)
+      end
+
+      expect(failing - known.ids).to eq([])
     end
   end
 
