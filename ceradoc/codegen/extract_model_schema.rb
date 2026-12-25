@@ -15,6 +15,7 @@ $LOAD_PATH.unshift File.join(ROOT, 'ceradoc/lib')
 require 'ceradoc'
 Ceradoc.const_get(:AsciiDoc)
 Ceradoc.const_get(:Markdown)
+Ceradoc.const_get(:Latex)
 
 module CeradocCodegen
   SCALARS = {
@@ -58,6 +59,17 @@ module CeradocCodegen
         attr.polymorphic? || attr.options[:polymorphic].is_a?(Array) ||
           attr.type == Ceradoc::Markdown::Base
       }
+    },
+    {
+      id: 'latex',
+      wire_key: 'type',
+      discriminator_attr: :type,
+      prefix: 'Latex',
+      root: 'Document',
+      registry: Ceradoc::Latex::Model::TYPE_TO_CLASS.transform_values do |n|
+        Object.const_get(n)
+      end,
+      poly_marker: ->(attr, _klass) { attr.polymorphic? }
     }
   ].freeze
 
@@ -142,6 +154,7 @@ module CeradocCodegen
       wire = type_name.delete_prefix('Ceradoc::CoreModel::')
                       .delete_prefix('Ceradoc::AsciiDoc::Model::')
                       .delete_prefix('Ceradoc::Markdown::')
+                      .delete_prefix('Ceradoc::Latex::Model::')
       return record(attr, :model, collection, render_nil: render_nil, model_wire: wire) if known_wires.include?(wire)
     end
 

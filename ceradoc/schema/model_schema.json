@@ -14117,6 +14117,648 @@
           "attributes": []
         }
       }
+    },
+    {
+      "id": "latex",
+      "wire_key": "type",
+      "discriminator_attr": "type",
+      "prefix": "Latex",
+      "root": "Document",
+      "classes": {
+        "Block": [],
+        "BlockContainer": [
+          {
+            "name": "blocks",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Bold": [
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Caption": [
+          {
+            "name": "inlines",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Citation": [
+          {
+            "name": "target",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "locator",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "CrossReference": [
+          {
+            "name": "target",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "Document": [
+          {
+            "name": "metadata",
+            "kind": "model",
+            "scalar": null,
+            "model_wire": "Metadata",
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "blocks",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Environment": [
+          {
+            "name": "blocks",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "Figure": [
+          {
+            "name": "blocks",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          },
+          {
+            "name": "caption",
+            "kind": "model",
+            "scalar": null,
+            "model_wire": "Caption",
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "label",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "Footnote": [
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Image": [
+          {
+            "name": "src",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "alt",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "caption",
+            "kind": "model",
+            "scalar": null,
+            "model_wire": "Caption",
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "label",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "Inline": [],
+        "InlineContainer": [
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "InlineMath": [
+          {
+            "name": "content",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "Italic": [
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "LineBreak": [],
+        "Link": [
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          },
+          {
+            "name": "target",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "ListItem": [
+          {
+            "name": "blocks",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          },
+          {
+            "name": "label",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "MathBlock": [
+          {
+            "name": "content",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "language",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "Metadata": [
+          {
+            "name": "title",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "author",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "date",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "document_class",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "Monospace": [
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "OrderedList": [
+          {
+            "name": "items",
+            "kind": "model",
+            "scalar": null,
+            "model_wire": "ListItem",
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Paragraph": [
+          {
+            "name": "inlines",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "QuoteBlock": [
+          {
+            "name": "blocks",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "RawBlock": [
+          {
+            "name": "content",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "RawEnvironment": [
+          {
+            "name": "name",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "content",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "RawInline": [
+          {
+            "name": "content",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "Section": [
+          {
+            "name": "level",
+            "kind": "scalar",
+            "scalar": "integer",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "label",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "inlines",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Smallcaps": [
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Strikethrough": [
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Table": [
+          {
+            "name": "columns",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "rows",
+            "kind": "model",
+            "scalar": null,
+            "model_wire": "TableRow",
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "TableCell": [
+          {
+            "name": "inlines",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "TableRow": [
+          {
+            "name": "cells",
+            "kind": "model",
+            "scalar": null,
+            "model_wire": "TableCell",
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Text": [
+          {
+            "name": "content",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
+        "Underline": [
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "UnorderedList": [
+          {
+            "name": "items",
+            "kind": "model",
+            "scalar": null,
+            "model_wire": "ListItem",
+            "collection": true,
+            "render_nil": false
+          }
+        ],
+        "Verbatim": [
+          {
+            "name": "content",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "language",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ]
+      },
+      "default_wire": {
+        "Block": {
+          "type": "Block"
+        },
+        "BlockContainer": {
+          "type": "BlockContainer",
+          "blocks": []
+        },
+        "Bold": {
+          "type": "Bold",
+          "children": []
+        },
+        "Caption": {
+          "type": "Caption",
+          "inlines": []
+        },
+        "Citation": {
+          "type": "Citation"
+        },
+        "CrossReference": {
+          "type": "CrossReference"
+        },
+        "Document": {
+          "type": "Document",
+          "blocks": []
+        },
+        "Environment": {
+          "type": "Environment",
+          "blocks": []
+        },
+        "Figure": {
+          "type": "Figure",
+          "blocks": []
+        },
+        "Footnote": {
+          "type": "Footnote",
+          "children": []
+        },
+        "Image": {
+          "type": "Image"
+        },
+        "Inline": {
+          "type": "Inline"
+        },
+        "InlineContainer": {
+          "type": "InlineContainer",
+          "children": []
+        },
+        "InlineMath": {
+          "type": "InlineMath"
+        },
+        "Italic": {
+          "type": "Italic",
+          "children": []
+        },
+        "LineBreak": {
+          "type": "LineBreak"
+        },
+        "Link": {
+          "type": "Link",
+          "children": []
+        },
+        "ListItem": {
+          "type": "ListItem",
+          "blocks": []
+        },
+        "MathBlock": {
+          "type": "MathBlock",
+          "language": "latex"
+        },
+        "Metadata": {
+          "type": "Metadata"
+        },
+        "Monospace": {
+          "type": "Monospace",
+          "children": []
+        },
+        "OrderedList": {
+          "type": "OrderedList",
+          "items": []
+        },
+        "Paragraph": {
+          "type": "Paragraph",
+          "inlines": []
+        },
+        "QuoteBlock": {
+          "type": "QuoteBlock",
+          "blocks": []
+        },
+        "RawBlock": {
+          "type": "RawBlock"
+        },
+        "RawEnvironment": {
+          "type": "RawEnvironment"
+        },
+        "RawInline": {
+          "type": "RawInline"
+        },
+        "Section": {
+          "type": "Section",
+          "level": 1,
+          "inlines": []
+        },
+        "Smallcaps": {
+          "type": "Smallcaps",
+          "children": []
+        },
+        "Strikethrough": {
+          "type": "Strikethrough",
+          "children": []
+        },
+        "Table": {
+          "type": "Table",
+          "rows": []
+        },
+        "TableCell": {
+          "type": "TableCell",
+          "inlines": []
+        },
+        "TableRow": {
+          "type": "TableRow",
+          "cells": []
+        },
+        "Text": {
+          "type": "Text"
+        },
+        "Underline": {
+          "type": "Underline",
+          "children": []
+        },
+        "UnorderedList": {
+          "type": "UnorderedList",
+          "items": []
+        },
+        "Verbatim": {
+          "type": "Verbatim"
+        }
+      }
     }
   ]
 }

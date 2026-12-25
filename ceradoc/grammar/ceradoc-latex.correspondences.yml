@@ -1,0 +1,124 @@
+# Correspondence table (SSOT stage 3, ceradoc#387): the LaTeX dispatch
+# skeleton. Keys are class short names under Ceradoc::Latex::Model (the
+# to_core_model direction) or under Ceradoc::CoreModel (the from_core_model
+# direction); `hook` names the transformer method that owns the semantics for
+# the pair. Lookup walks the class ancestors, so a subclass entry wins over
+# its parent's.
+version: '1.0'
+
+to_core_model:
+  Document:
+    hook: transform
+  Section:
+    hook: convert_section
+  Paragraph:
+    hook: convert_paragraph
+  OrderedList:
+    hook: convert_list
+  UnorderedList:
+    hook: convert_list
+  QuoteBlock:
+    hook: convert_quote_block
+  Verbatim:
+    hook: convert_verbatim
+  MathBlock:
+    hook: convert_math_block
+  Image:
+    hook: convert_image
+  Figure:
+    hook: convert_figure
+  Environment:
+    hook: convert_environment
+  RawEnvironment:
+    hook: convert_raw_environment
+  Table:
+    hook: convert_table
+  RawBlock:
+    hook: convert_raw_block
+  Text:
+    hook: convert_text
+  Bold:
+    hook: convert_bold
+  Italic:
+    hook: convert_italic
+  Monospace:
+    hook: convert_monospace
+  Underline:
+    hook: convert_underline
+  Strikethrough:
+    hook: convert_strikethrough
+  Smallcaps:
+    hook: convert_smallcaps
+  CrossReference:
+    hook: convert_cross_reference
+  Citation:
+    hook: convert_citation
+  Link:
+    hook: convert_link
+  InlineMath:
+    hook: convert_inline_math
+  Footnote:
+    hook: convert_footnote
+  LineBreak:
+    hook: convert_line_break
+  RawInline:
+    hook: convert_raw_inline
+
+from_core_model:
+  DocumentElement:
+    hook: convert_document
+  SectionElement:
+    hook: convert_section
+  ParagraphBlock:
+    hook: convert_paragraph
+  ListBlock:
+    hook: convert_list
+  QuoteBlock:
+    hook: convert_quote_block
+  SourceBlock:
+    hook: convert_source_block
+  StemBlock:
+    hook: convert_stem_block
+  Block:
+    hook: convert_block
+  # The hand-coded case/when tested CoreModel::Block before PassBlock, so a
+  # PassBlock has always landed on the generic Block conversion; the entry
+  # keeps that dispatch identical (no separate PassBlock hook).
+  PassBlock:
+    hook: convert_block
+  Image:
+    hook: convert_image
+  Table:
+    hook: convert_table
+  StructuralElement:
+    hook: convert_structural_element
+  TextContent:
+    hook: convert_text_content
+  BoldElement:
+    hook: convert_bold
+  ItalicElement:
+    hook: convert_italic
+  MonospaceElement:
+    hook: convert_monospace
+  UnderlineElement:
+    hook: convert_underline
+  StrikethroughElement:
+    hook: convert_strikethrough
+  CrossReferenceElement:
+    hook: convert_cross_reference
+  CitationElement:
+    hook: convert_citation
+  LinkElement:
+    hook: convert_link
+  StemElement:
+    hook: convert_stem
+  Footnote:
+    hook: convert_footnote
+  FootnoteElement:
+    hook: convert_footnote
+  HardLineBreakElement:
+    hook: convert_line_break
+  RawInlineElement:
+    hook: convert_raw_inline
+  InlineElement:
+    hook: convert_inline_element
