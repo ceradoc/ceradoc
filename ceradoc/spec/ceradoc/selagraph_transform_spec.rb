@@ -27,6 +27,12 @@ RSpec.describe Ceradoc::Selagraph::Transform do
     out
   end
 
+  # The flat text an inline node carries: TextContent keeps it in `text`,
+  # every other inline in `content`.
+  def inline_text(node)
+    node.is_a?(Ceradoc::CoreModel::TextContent) ? node.text : node.content
+  end
+
   describe 'ToCoreModel' do
     subject(:core) { described_class::ToCoreModel.transform(model) }
 
@@ -115,6 +121,83 @@ RSpec.describe Ceradoc::Selagraph::Transform do
         span = deep_collect(core, Ceradoc::CoreModel::SpanElement).first
         expect(span.content).to eq('iso-standard.meta.identifier.docnumber')
         expect(Array(span.element_attributes).first.name).to eq('interpolate')
+      end
+    end
+
+    context 'with a document title' do
+      let(:source) do
+        <<~SEL
+          = Some Title
+
+          Hello body.
+
+          ~~ Section
+
+          More text.
+        SEL
+      end
+      let(:model) { Ceradoc::Selagraph.parse(source) }
+
+      it 'takes the title and keeps the blocks under it as the body' do
+        expect(core.title).to eq('Some Title')
+        expect(core.children.map(&:class)).to eq([Ceradoc::CoreModel::ParagraphBlock,
+                                                  Ceradoc::CoreModel::SectionElement])
+        expect(core.children.first.content).to eq('Hello body.')
+        expect(core.children.last.title).to eq('Section')
+        expect(core.children.last.children.first.content).to eq('More text.')
+      end
+
+      it 'keeps the frame that follows the title' do
+        document = Ceradoc::Selagraph.parse("= Some Title\n\nmeta {\n  language: en\n}\n\nBody.\n")
+        transformed = described_class::ToCoreModel.transform(document)
+        expect(transformed.attributes['meta.language']).to eq('en')
+        expect(transformed.children.map(&:class)).to eq([Ceradoc::CoreModel::ParagraphBlock])
+      end
+
+      it 'round-trips with its body' do
+        out = Ceradoc.convert(source, from: :selagraph, to: :selagraph)
+        expect(out).to include("= Some Title\n\nHello body.")
+        expect(out).to include('~~ Section')
+        expect(out).to include('More text.')
+
+        # The body is still there on a second pass, so the first one carried
+        # the whole document rather than a title and a stub.
+        expect(Ceradoc.convert(out, from: :selagraph, to: :selagraph)).to eq(out)
+      end
+
+      it 'reaches AsciiDoc and Markdown with the body present' do
+        adoc = Ceradoc.convert(source, from: :selagraph, to: :asciidoc)
+        expect(adoc).to include('Hello body.')
+        expect(adoc).to include('More text.')
+
+        md = Ceradoc.convert(source, from: :selagraph, to: :markdown)
+        expect(md).to include('Hello body.')
+        expect(md).to include('More text.')
+      end
+    end
+
+    context 'with inline styles' do
+      let(:model) { Ceradoc::Selagraph.parse("prose *bold* and _italic_ and `mono` here\n") }
+
+      it 'carries the flat text of every styled run in content' do
+        expect(core.children.first.children.map { |node| [node.class, inline_text(node)] })
+          .to contain_exactly(
+            [Ceradoc::CoreModel::TextContent, 'prose '],
+            [Ceradoc::CoreModel::BoldElement, 'bold'],
+            [Ceradoc::CoreModel::TextContent, ' and '],
+            [Ceradoc::CoreModel::ItalicElement, 'italic'],
+            [Ceradoc::CoreModel::TextContent, ' and '],
+            [Ceradoc::CoreModel::MonospaceElement, 'mono'],
+            [Ceradoc::CoreModel::TextContent, ' here']
+          )
+      end
+
+      it 'keeps the styled run text when it is written to Markdown' do
+        md = Ceradoc.convert("prose *bold* and _italic_ and `mono` here\n", from: :selagraph,
+                                                                            to: :markdown)
+        expect(md).to include('**bold**')
+        expect(md).to include('*italic*')
+        expect(md).to include('`mono`')
       end
     end
 

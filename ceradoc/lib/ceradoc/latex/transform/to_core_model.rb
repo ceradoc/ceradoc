@@ -126,27 +126,42 @@ module Ceradoc
         end
 
         def convert_list(block, **_context)
-          items = Array(block.items).map do |item|
-            item_blocks = Array(item.blocks)
-            if item_blocks.all?(Model::Paragraph)
-              inlines = item_blocks.flat_map { |b| Array(b.inlines) }
-              Ceradoc::CoreModel::ListItem.new(
-                content: plain_text(inlines).strip,
-                marker: item.label,
-                children: convert_inlines(inlines)
-              )
-            else
-              Ceradoc::CoreModel::ListItem.new(
-                content: item_text(item_blocks),
-                marker: item.label,
-                children: convert_blocks(item_blocks)
-              )
-            end
-          end
           Ceradoc::CoreModel::ListBlock.new(
             marker_type: block.is_a?(Model::OrderedList) ? 'ordered' : 'unordered',
-            items: items
+            items: Array(block.items).map { |item| convert_list_item(item) }
           )
+        end
+
+        # A `\item` holds its own prose plus any blocks attached to it. A
+        # nested list environment goes to the canonical `nested_list` slot
+        # every other lane reads and the engine renders; the remaining
+        # blocks stay its children. (The first list is the nested one; a
+        # second stays an attached block, exactly as the HTML lane does.)
+        def convert_list_item(item)
+          blocks = Array(item.blocks)
+          nested = blocks.find { |block| list_block?(block) }
+          blocks = blocks.reject { |block| block.equal?(nested) } if nested
+
+          if blocks.all?(Model::Paragraph)
+            inlines = blocks.flat_map { |block| Array(block.inlines) }
+            Ceradoc::CoreModel::ListItem.new(
+              content: plain_text(inlines).strip,
+              marker: item.label,
+              children: convert_inlines(inlines),
+              nested_list: nested && convert_list(nested)
+            )
+          else
+            Ceradoc::CoreModel::ListItem.new(
+              content: item_text(blocks),
+              marker: item.label,
+              children: convert_blocks(blocks),
+              nested_list: nested && convert_list(nested)
+            )
+          end
+        end
+
+        def list_block?(block)
+          block.is_a?(Model::OrderedList) || block.is_a?(Model::UnorderedList)
         end
 
         def convert_image(block, **_context)
@@ -189,6 +204,15 @@ module Ceradoc
 
         # ---- inline correspondence hooks ----
 
+        # A CoreModel inline carries its flat text in `content` — the field
+        # every lane's renderer reads, the engine's Markdown and HTML ports
+        # included — and its structured run in `children` for the lanes that
+        # can express one. Emitting the children alone leaves the run empty
+        # everywhere that reads `content` (#626).
+        def styled_inline(klass, children)
+          klass.new(content: plain_text(children), children: convert_inlines(children))
+        end
+
         def convert_inlines(inlines)
           Array(inlines).filter_map do |inline|
             hook = Correspondence.to_core(inline.class)
@@ -203,23 +227,23 @@ module Ceradoc
         end
 
         def convert_bold(inline)
-          Ceradoc::CoreModel::BoldElement.new(children: convert_inlines(inline.children))
+          styled_inline(Ceradoc::CoreModel::BoldElement, inline.children)
         end
 
         def convert_italic(inline)
-          Ceradoc::CoreModel::ItalicElement.new(children: convert_inlines(inline.children))
+          styled_inline(Ceradoc::CoreModel::ItalicElement, inline.children)
         end
 
         def convert_monospace(inline)
-          Ceradoc::CoreModel::MonospaceElement.new(children: convert_inlines(inline.children))
+          styled_inline(Ceradoc::CoreModel::MonospaceElement, inline.children)
         end
 
         def convert_underline(inline)
-          Ceradoc::CoreModel::UnderlineElement.new(children: convert_inlines(inline.children))
+          styled_inline(Ceradoc::CoreModel::UnderlineElement, inline.children)
         end
 
         def convert_strikethrough(inline)
-          Ceradoc::CoreModel::StrikethroughElement.new(children: convert_inlines(inline.children))
+          styled_inline(Ceradoc::CoreModel::StrikethroughElement, inline.children)
         end
 
         def convert_smallcaps(inline)
@@ -244,7 +268,10 @@ module Ceradoc
         end
 
         def convert_link(inline)
-          Ceradoc::CoreModel::LinkElement.new(target: inline.target,
+          # `\url{…}` has no labelled run: its own target is the text.
+          text = plain_text(inline.children)
+          text = inline.target.to_s if text.empty?
+          Ceradoc::CoreModel::LinkElement.new(target: inline.target, content: text,
                                               children: convert_inlines(inline.children))
         end
 
@@ -283,8 +310,19 @@ module Ceradoc
           end.join
         end
 
+        # Flat text of an item's attached blocks — the rendering
+        # ListItem#content needs. A block container contributes the text of
+        # its own blocks rather than a `content` it does not have (#626).
         def item_text(blocks)
-          blocks.map { |block| block.is_a?(Model::Paragraph) ? plain_text(block.inlines) : block.content.to_s }.join
+          blocks.map do |block|
+            case block
+            when Model::Paragraph then plain_text(block.inlines)
+            when Model::BlockContainer then item_text(Array(block.blocks))
+            when Model::Verbatim, Model::MathBlock, Model::RawBlock, Model::RawEnvironment
+              block.content.to_s
+            else ''
+            end
+          end.join
         end
 
         # `\cite{a,b}` cites two entries: the key list is comma separated

@@ -130,13 +130,20 @@ module Ceradoc
 
         def convert_list(node, **_context)
           items = Array(node.items).map do |item|
-            children = convert_nodes(item.children)
+            children = convert_nodes(item.children) + nested_list_blocks(item)
             children = [Model::Paragraph.new(inlines: [Model::Text.new(content: item.content.to_s)])] \
               if children.empty? && !item.content.to_s.empty?
             Model::ListItem.new(label: item.marker, blocks: children)
           end
           list = node.marker_type == 'ordered' ? Model::OrderedList : Model::UnorderedList
           [list.new(items: items)]
+        end
+
+        # A nested list lives in the canonical `nested_list` slot, not among
+        # the item's children, so it is read back as its own environment
+        # (#626).
+        def nested_list_blocks(item)
+          item.nested_list.nil? ? [] : convert_nodes([item.nested_list])
         end
 
         # ---- inline correspondence hooks ----
@@ -159,23 +166,23 @@ module Ceradoc
         end
 
         def convert_bold(node, **_context)
-          [Model::Bold.new(children: convert_inlines(node.children))]
+          [Model::Bold.new(children: inline_children(node))]
         end
 
         def convert_italic(node, **_context)
-          [Model::Italic.new(children: convert_inlines(node.children))]
+          [Model::Italic.new(children: inline_children(node))]
         end
 
         def convert_monospace(node, **_context)
-          [Model::Monospace.new(children: convert_inlines(node.children))]
+          [Model::Monospace.new(children: inline_children(node))]
         end
 
         def convert_underline(node, **_context)
-          [Model::Underline.new(children: convert_inlines(node.children))]
+          [Model::Underline.new(children: inline_children(node))]
         end
 
         def convert_strikethrough(node, **_context)
-          [Model::Strikethrough.new(children: convert_inlines(node.children))]
+          [Model::Strikethrough.new(children: inline_children(node))]
         end
 
         def convert_cross_reference(node, **_context)
@@ -189,7 +196,7 @@ module Ceradoc
         end
 
         def convert_link(node, **_context)
-          [Model::Link.new(target: node.target, children: convert_inlines(node.children))]
+          [Model::Link.new(target: node.target, children: inline_children(node))]
         end
 
         def convert_stem(node, **_context)
@@ -214,6 +221,19 @@ module Ceradoc
 
         def caption_from(caption)
           caption.nil? ? nil : Model::Caption.new(inlines: [Model::Text.new(content: caption.to_s)])
+        end
+
+        # The inline run of a node, from its children where the source lane
+        # declared them. A lane that carries only flat text (AsciiDoc and
+        # Markdown do) leaves the children empty, and its text still has to
+        # reach the LaTeX model — otherwise `\textbf{x}` written from `*x*`
+        # comes back as `\textbf{}` (#626).
+        def inline_children(node)
+          children = convert_inlines(node.children)
+          return children unless children.empty?
+          return children if node.content.to_s.empty?
+
+          [Model::Text.new(content: node.content.to_s)]
         end
 
         # The correspondence-declared hooks are the dispatch surface: the

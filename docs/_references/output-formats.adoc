@@ -179,8 +179,7 @@ adoc = Ceradoc.convert(tex_text, from: :latex, to: :asciidoc)
 * An environment the grammar has no rule for is carried verbatim
 * Table rules, spans and header rows are not modelled
 * `\includegraphics` keeps only its path — no sizing, no alt text, no inline images
-* A `description` environment is read as an unordered list, and a list nested
-  inside an item is not modelled
+* A `description` environment is read as an unordered list
 
 === reStructuredText (:rst)
 
@@ -225,8 +224,6 @@ html = Ceradoc.convert(sel_text, from: :selagraph, to: :html)
 * Metadata nesting is normalized: entries flatten into dotted metadata keys and
   are written back in the nested-key form
 * A constructor-form term is written back in the equivalent field form
-* A document title takes the blocks under it with it, so a titled document
-  parses to the title and an empty body
 * The `cols=` table attribute and the per-cell format specifiers are read but
   not written back
 

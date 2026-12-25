@@ -46,6 +46,12 @@ RSpec.describe Ceradoc::Latex do
     document.blocks.map(&:class)
   end
 
+  # The flat text an inline node carries: TextContent keeps it in `text`,
+  # every other inline in `content`.
+  def inline_text(node)
+    node.is_a?(Ceradoc::CoreModel::TextContent) ? node.text : node.content
+  end
+
   it 'parses through the sealed PARG artifact into the typed LaTeX model' do
     expect(File).to exist(described_class::Parser::ARTIFACT_PATH)
     model = described_class.parse(source)
@@ -492,6 +498,114 @@ RSpec.describe Ceradoc::Latex do
 
     expect(with_locator.locator).to eq('p.~3')
     expect(without.locator).to be_nil
+  end
+
+  describe 'a list nested inside a list item' do
+    let(:tex) do
+      <<~'TEX'
+        \begin{document}
+        \begin{itemize}
+        \item outer
+        \begin{itemize}
+        \item inner
+        \end{itemize}
+        \end{itemize}
+        \end{document}
+      TEX
+    end
+
+    it 'converts to nested ListBlock/ListItem nodes instead of raising' do
+      core = described_class.to_core(described_class.parse(tex))
+
+      outer = deep_find(core, Ceradoc::CoreModel::ListBlock)
+      expect(outer.items.map(&:content)).to eq(['outer'])
+
+      nested = outer.items.first.nested_list
+      expect(nested).to be_a(Ceradoc::CoreModel::ListBlock)
+      expect(nested.items.map(&:content)).to eq(['inner'])
+    end
+
+    it 'carries the flat text of an attached non-paragraph block' do
+      core = described_class.to_core(described_class.parse(<<~'TEX'))
+        \begin{document}
+        \begin{itemize}
+        \item
+        \begin{quote}
+        quoted
+        \end{quote}
+        \end{itemize}
+        \end{document}
+      TEX
+
+      item = deep_find(core, Ceradoc::CoreModel::ListBlock).items.first
+      expect(item.content).to eq('quoted')
+      expect(deep_find(item, Ceradoc::CoreModel::QuoteBlock)).not_to be_nil
+    end
+
+    it 'round-trips the nesting back to LaTeX' do
+      latex = Ceradoc.serialize(described_class.parse_to_core(tex), to: :latex)
+      expect(latex.scan('\\begin{itemize}').length).to eq(2)
+      expect(latex.scan('\\end{itemize}').length).to eq(2)
+      expect(latex).to include('\item outer')
+      expect(latex).to include('\item inner')
+    end
+  end
+
+  describe 'inline runs' do
+    it 'carries the flat text of every styled run in content' do
+      core = described_class.to_core(described_class.parse(<<~'TEX'))
+        \begin{document}
+        \textbf{bold} \emph{emph} \textit{ital} \texttt{code} \underline{under} \sout{gone}
+        \end{document}
+      TEX
+
+      inlines = core.children.first.children
+      expect(inlines.map { |node| [node.class, inline_text(node)] }).to contain_exactly(
+        [Ceradoc::CoreModel::BoldElement, 'bold'],
+        [Ceradoc::CoreModel::ItalicElement, 'emph'],
+        [Ceradoc::CoreModel::ItalicElement, 'ital'],
+        [Ceradoc::CoreModel::MonospaceElement, 'code'],
+        [Ceradoc::CoreModel::UnderlineElement, 'under'],
+        [Ceradoc::CoreModel::StrikethroughElement, 'gone'],
+        [Ceradoc::CoreModel::TextContent, ' '],
+        [Ceradoc::CoreModel::TextContent, ' '],
+        [Ceradoc::CoreModel::TextContent, ' '],
+        [Ceradoc::CoreModel::TextContent, ' '],
+        [Ceradoc::CoreModel::TextContent, ' ']
+      )
+    end
+
+    it 'carries a hyperlink label in content, and the target for a bare \url' do
+      core = described_class.to_core(described_class.parse(<<~'TEX'))
+        \begin{document}
+        \href{https://example.org}{label} and \url{https://example.net}.
+        \end{document}
+      TEX
+
+      links = deep_find_all(core, Ceradoc::CoreModel::LinkElement)
+      expect(links.map(&:content)).to eq(['label', 'https://example.net'])
+      expect(links.map(&:target)).to eq(%w[https://example.org https://example.net])
+    end
+
+    it 'keeps the styled run text when it is written to Markdown' do
+      expect(Ceradoc.convert('\\textbf{x}', from: :latex, to: :markdown)).to eq('**x**')
+      expect(Ceradoc.convert('\\emph{x}', from: :latex, to: :markdown)).to eq('*x*')
+      expect(Ceradoc.convert('\\textit{x}', from: :latex, to: :markdown)).to eq('*x*')
+      expect(Ceradoc.convert('\\texttt{x}', from: :latex, to: :markdown)).to eq('`x`')
+      expect(Ceradoc.convert('\\sout{x}', from: :latex, to: :markdown)).to eq('~~x~~')
+      expect(Ceradoc.convert('\\href{https://example.org}{label}', from: :latex, to: :markdown))
+        .to eq('[label](https://example.org)')
+    end
+
+    it 'keeps the styled run text when it is written to HTML' do
+      html = Ceradoc.convert('A \\textbf{bold} run.', from: :latex, to: :html)
+      expect(html).to include('<strong>bold</strong>')
+    end
+
+    it 'reads a lane that carries only flat text back into a styled run' do
+      latex = Ceradoc.convert('*x*', from: :asciidoc, to: :latex)
+      expect(latex).to include('\textbf{x}')
+    end
   end
 
   it 'keeps the sealed PARG artifact in sync with the grammar source' do
