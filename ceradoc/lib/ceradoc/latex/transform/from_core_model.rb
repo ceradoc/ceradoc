@@ -1,0 +1,232 @@
+# frozen_string_literal: true
+
+module Ceradoc
+  module Latex
+    module Transform
+      # CoreModel tree -> Latex::Model tree, so the LaTeX serializer only ever
+      # sees the LaTeX model (the reverse seam is not its job). Dispatch is on
+      # the CoreModel class through the declared correspondence table (see
+      # {Correspondence}).
+      class FromCoreModel
+        def self.transform(core)
+          new.transform(core)
+        end
+
+        def transform(core)
+          hook = Correspondence.from_core(core.class)
+          return public_send(hook, core) if hook == :convert_document
+
+          # Historical behaviour for a non-document root: read it as a
+          # document frame (its metadata and children become the document).
+          document_from(core)
+        end
+
+        private
+
+        def document_from(core)
+          Model::Document.new(
+            metadata: convert_metadata(core),
+            blocks: convert_nodes(core.children)
+          )
+        end
+
+        def convert_document(core, **_context)
+          document_from(core)
+        end
+
+        def convert_metadata(core)
+          Model::Metadata.new(
+            title: core.title,
+            **read_metadata_entries(core.attributes)
+          )
+        end
+
+        # Inverse of ToCoreModel::METADATA_KEYS — the same table, so a
+        # renamed key cannot silently drop a value.
+        def read_metadata_entries(metadata)
+          return {} unless metadata.is_a?(Ceradoc::CoreModel::Metadata)
+
+          ToCoreModel::METADATA_KEYS.each_with_object({}) do |(attribute, key), attrs|
+            entry = Array(metadata.entries).find { |candidate| candidate.key == key }
+            attrs[attribute] = entry&.value if entry
+          end
+        end
+
+        # ---- node correspondence hooks ----
+
+        def convert_node(node)
+          hook = Correspondence.from_core(node.class)
+          raise ArgumentError, "unmodelled CoreModel node: #{node.class}" unless hook
+
+          public_send(hook, node)
+        end
+
+        def convert_nodes(nodes)
+          Array(nodes).flat_map { |node| convert_node(node) }
+        end
+
+        def convert_section(node, **_context)
+          title = node.title.to_s
+          [
+            Model::Section.new(level: node.level || 1, label: node.id,
+                               inlines: [Model::Text.new(content: title)]),
+            *convert_nodes(node.children)
+          ]
+        end
+
+        def convert_paragraph(node, **_context)
+          [Model::Paragraph.new(inlines: convert_inlines(node.children))]
+        end
+
+        def convert_quote_block(node, **_context)
+          [Model::QuoteBlock.new(blocks: convert_nodes(node.children))]
+        end
+
+        def convert_source_block(node, **_context)
+          [Model::Verbatim.new(content: node.content.to_s, language: node.language)]
+        end
+
+        def convert_stem_block(node, **_context)
+          [Model::MathBlock.new(content: node.content.to_s, language: node.language)]
+        end
+
+        # A generic CoreModel::Block carries no structure beyond its text, so
+        # it becomes a paragraph — never a fake table or a typed node whose
+        # shape the source did not have.
+        def convert_block(node, **_context)
+          return [] if node.content.to_s.empty?
+
+          [Model::Paragraph.new(inlines: [Model::Text.new(content: node.content.to_s)])]
+        end
+
+        def convert_image(node, **_context)
+          [Model::Image.new(src: node.src, alt: node.alt,
+                            caption: caption_from(node.caption), label: node.id)]
+        end
+
+        def convert_table(node, **_context)
+          rows = Array(node.rows).map do |row|
+            cells = Array(row.cells).map do |cell|
+              inlines = convert_inlines(cell.children)
+              inlines = [Model::Text.new(content: cell.content.to_s)] if inlines.empty? && !cell.content.to_s.empty?
+              Model::TableCell.new(inlines: inlines)
+            end
+            Model::TableRow.new(cells: cells)
+          end
+          Model::Table.new(rows: rows, columns: Array(node.cols).join)
+        end
+
+        def convert_structural_element(node, **_context)
+          convert_nodes(node.children)
+        end
+
+        def convert_text_content(node, inline: false, **_context)
+          if inline
+            [Model::Text.new(content: node.text)]
+          else
+            [Model::Paragraph.new(inlines: [Model::Text.new(content: node.text.to_s)])]
+          end
+        end
+
+        def convert_list(node, **_context)
+          items = Array(node.items).map do |item|
+            children = convert_nodes(item.children)
+            children = [Model::Paragraph.new(inlines: [Model::Text.new(content: item.content.to_s)])] \
+              if children.empty? && !item.content.to_s.empty?
+            Model::ListItem.new(label: item.marker, blocks: children)
+          end
+          list = node.marker_type == 'ordered' ? Model::OrderedList : Model::UnorderedList
+          [list.new(items: items)]
+        end
+
+        # ---- inline correspondence hooks ----
+
+        def convert_inlines(nodes)
+          Array(nodes).flat_map do |node|
+            if node.is_a?(String)
+              [Model::Text.new(content: node)]
+            else
+              dispatch_inline(node)
+            end
+          end
+        end
+
+        def dispatch_inline(node)
+          hook = Correspondence.from_core(node.class)
+          raise ArgumentError, "unmodelled CoreModel inline: #{node.class}" unless hook
+
+          public_send(hook, node, inline: true)
+        end
+
+        def convert_bold(node, **_context)
+          [Model::Bold.new(children: convert_inlines(node.children))]
+        end
+
+        def convert_italic(node, **_context)
+          [Model::Italic.new(children: convert_inlines(node.children))]
+        end
+
+        def convert_monospace(node, **_context)
+          [Model::Monospace.new(children: convert_inlines(node.children))]
+        end
+
+        def convert_underline(node, **_context)
+          [Model::Underline.new(children: convert_inlines(node.children))]
+        end
+
+        def convert_strikethrough(node, **_context)
+          [Model::Strikethrough.new(children: convert_inlines(node.children))]
+        end
+
+        def convert_cross_reference(node, **_context)
+          [Model::CrossReference.new(target: node.target)]
+        end
+
+        # The typed citation comes back out as `\cite`, never `\ref`.
+        def convert_citation(node, **_context)
+          [Model::Citation.new(target: Array(node.keys).join(','),
+                               locator: node.locator)]
+        end
+
+        def convert_link(node, **_context)
+          [Model::Link.new(target: node.target, children: convert_inlines(node.children))]
+        end
+
+        def convert_stem(node, **_context)
+          [Model::InlineMath.new(content: node.content)]
+        end
+
+        def convert_footnote(node, **_context)
+          [Model::Footnote.new(children: [Model::Text.new(content: node.content.to_s)])]
+        end
+
+        def convert_line_break(_node, **_context)
+          [Model::LineBreak.new]
+        end
+
+        def convert_raw_inline(node, **_context)
+          [Model::RawInline.new(content: node.content.to_s)]
+        end
+
+        def convert_inline_element(node, **_context)
+          [Model::Text.new(content: node.content.to_s)]
+        end
+
+        def caption_from(caption)
+          caption.nil? ? nil : Model::Caption.new(inlines: [Model::Text.new(content: caption.to_s)])
+        end
+
+        # The correspondence-declared hooks are the dispatch surface: the
+        # table names them, so they stay public to the dispatcher.
+        public :convert_document, :convert_section, :convert_paragraph,
+               :convert_list, :convert_quote_block, :convert_source_block,
+               :convert_stem_block, :convert_block, :convert_image, :convert_table,
+               :convert_structural_element, :convert_text_content,
+               :convert_bold, :convert_italic, :convert_monospace,
+               :convert_underline, :convert_strikethrough, :convert_cross_reference,
+               :convert_citation, :convert_link, :convert_stem, :convert_footnote,
+               :convert_line_break, :convert_raw_inline, :convert_inline_element
+      end
+    end
+  end
+end

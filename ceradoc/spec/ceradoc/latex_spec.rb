@@ -504,4 +504,21 @@ RSpec.describe Ceradoc::Latex do
     expect(compiled['semantics_hash']).to eq(committed['semantics_hash'])
     expect(compiled['source_hash']).to eq(committed['source_hash'])
   end
+
+  describe Ceradoc::Latex::Transform::Correspondence do
+    it 'loads LaTeX correspondence hooks for both dispatch directions' do
+      expect(described_class.to_core(Ceradoc::Latex::Model::Paragraph)).to eq(:convert_paragraph)
+      expect(described_class.to_core(Ceradoc::Latex::Model::Citation)).to eq(:convert_citation)
+      expect(described_class.from_core(Ceradoc::CoreModel::ParagraphBlock)).to eq(:convert_paragraph)
+      expect(described_class.from_core(Ceradoc::CoreModel::CitationElement)).to eq(:convert_citation)
+    end
+
+    it 'walks class ancestors so an unlisted subclass inherits its parent hook' do
+      expect(described_class.from_core(Ceradoc::CoreModel::LiteralBlock)).to eq(:convert_block)
+    end
+
+    it 'keeps the loaded table frozen' do
+      expect(described_class.table).to be_frozen
+    end
+  end
 end
