@@ -2,7 +2,7 @@
 
 module Ceradoc
   module CoreModel
-    # The document-adoption directive (metanorma `embed::`, #397): a
+    # The document-adoption directive (`embed::`, #397): a
     # whole document embedded at the directive position — the
     # document-grain sibling of Include. Parse yields the link node;
     # adoption (header-metadata merge, top-level clause dedup) happens

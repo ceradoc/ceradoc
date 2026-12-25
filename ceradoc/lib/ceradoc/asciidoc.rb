@@ -35,7 +35,6 @@ module Ceradoc
     autoload :Serializer, "#{__dir__}/asciidoc/serializer"
     autoload :Transform, "#{__dir__}/asciidoc/transform"
     autoload :Builder, "#{__dir__}/asciidoc/builder"
-    autoload :MetanormaInput, "#{__dir__}/asciidoc/metanorma_input"
     # Registration is a load-time side effect.
     autoload :ReferenceMaterializers, "#{__dir__}/asciidoc/reference_materializers"
     # This format's native materialization layer (#610).

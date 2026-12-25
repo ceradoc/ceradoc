@@ -10,7 +10,7 @@ module Ceradoc
     # tagged ancestor are the document's base tree. `select` returns a
     # deep copy of the tree in which only sections whose effective
     # language matches survive — the aligned-mode "pick one language's
-    # tree" operation behind metanorma/coradoc#127.
+    # tree" operation behind coradoc#127.
     module LanguageSelector
       module_function
 

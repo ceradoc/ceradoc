@@ -37,10 +37,6 @@ module Ceradoc
           Ceradoc::Markdown.parse(input)
         end
 
-        def self.parse_metanorma_inline(input, **)
-          postprocess_inline(artifact.parse('metanorma_inline', input, **))
-        end
-
         def self.postprocess_inline(raw)
           InlinePostProcessor.process(raw)
         end

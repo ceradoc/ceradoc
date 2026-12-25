@@ -92,8 +92,6 @@ module Ceradoc
     autoload :TocGenerator, 'ceradoc/markdown/toc_generator'
 
     autoload :Parser, 'ceradoc/markdown/parser'
-    autoload :MetanormaInlineParser, 'ceradoc/markdown/metanorma_inline_parser'
-    autoload :MetanormaInput, 'ceradoc/markdown/metanorma_input'
     autoload :Serialization, 'ceradoc/markdown/serialization'
     # This format's native materialization layer (#610).
     autoload :NativeLayer, 'ceradoc/markdown/native_layer'

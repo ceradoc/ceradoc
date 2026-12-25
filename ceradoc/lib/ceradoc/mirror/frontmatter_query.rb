@@ -5,7 +5,7 @@ module Ceradoc
     # Public read-API: extract a flat Ruby Hash from a Mirror document's
     # frontmatter node.
     #
-    # Why this exists: site generators (e.g. metanorma.org's convert-adoc.rb)
+    # Why this exists: site generators (e.g. a static-site convert-adoc.rb)
     # need frontmatter as a plain Hash for templating VitePress/Jekyll
     # frontmatter output. Without this, callers would either (a) re-parse
     # the source YAML — violating FrontmatterBlock::Codec's "single source

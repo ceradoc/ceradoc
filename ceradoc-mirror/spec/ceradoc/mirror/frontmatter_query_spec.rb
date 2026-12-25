@@ -3,7 +3,7 @@
 require 'spec_helper'
 
 # FrontmatterQuery is the public read-API for downstream consumers (e.g.
-# metanorma.org's convert-adoc.rb) that need a flat Ruby Hash of a Mirror
+# a static-site convert-adoc.rb) that need a flat Ruby Hash of a Mirror
 # doc's frontmatter without re-parsing source YAML. Locks in:
 #   1. Round-trip fidelity (CoreModel frontmatter data → mirror → flat Hash)
 #   2. Graceful nil/empty handling

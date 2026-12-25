@@ -10,8 +10,8 @@ module Ceradoc
     end
 
     # A CHAM annotation range attached to a CoreModel document. This is a
-    # typed parsing-model layer; Metanorma semantic annotation policy is
-    # handled downstream.
+    # typed parsing-model layer; semantic annotation policy is handled
+    # downstream.
     class AnnotationSpan < Base
       attribute :section_name, :string
       attribute :target, :string

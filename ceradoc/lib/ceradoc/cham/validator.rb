@@ -3,7 +3,7 @@
 module Ceradoc
   module Cham
     # Format-level CHAM validation (parsing-model validity), separate from
-    # Metanorma document-class business requirements. Returns the typed
+    # document-class business requirements. Returns the typed
     # diagnostic currency with source line/column locations.
     class Validator
       ROLES = %w[author editor annotator translator commentator].freeze

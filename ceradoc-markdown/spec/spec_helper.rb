@@ -89,7 +89,6 @@ module Ceradoc
       autoload :ParsanolAtoms, "#{DSL_DIR}/parsanol_atoms"
       autoload :BlockParser, "#{DSL_DIR}/block_parser"
       autoload :InlineParser, "#{DSL_DIR}/inline_parser"
-      autoload :MetanormaInlineParser, "#{DSL_DIR}/metanorma_inline_parser"
     end
   end
 end
