@@ -75,7 +75,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
       '../../../roundtrip/vectors/asciidoc/hub', __dir__
     )
     files = vector_files(hub_root)
-    expect(files.size).to eq(113)
+    expect(files.size).to eq(114)
 
     with_engine(artifact) do |engine|
       mismatches = files.filter_map do |json_path|
@@ -89,23 +89,65 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     end
   end
 
+  # Sealed hub vectors the pinned engine's AsciiDoc output does not reproduce,
+  # each with the issue that tracks it. Every other vector is compared hard;
+  # the ratchet example below fails when a listed vector starts agreeing, so
+  # this list can only shrink. Never add an entry to make CI green.
+  native_divergences = {
+    'docs/_references/feature-matrix.adoc' =>
+      'engine writes a table cell\'s escaped delimiter unescaped (`\|===` comes back ' \
+      'as `|===`); the Ruby serializer escapes it (#628) — ceradoc/ceradoc-ruby#652'
+  }.freeze
+
+  def vector_rel(json_path, root)
+    json_path.delete_prefix("#{root}/").delete_suffix('.json')
+  end
+
+  def ruby_adoc_output(json_path)
+    core = Ceradoc::Native::Materializer.from_json('core', File.read(json_path))
+    Ceradoc::AsciiDoc::Serializer.serialize(
+      Ceradoc::AsciiDoc::Transform::FromCoreModel.transform(core)
+    )
+  end
+
   it 'round-trips AsciiDoc text through the Rust FromCoreModel + serializer' do
     hub_root = File.expand_path('../../../roundtrip/vectors/asciidoc/hub', __dir__)
     files = vector_files(hub_root)
-    expect(files.size).to eq(113)
+    expect(files.size).to eq(114)
 
     with_engine(artifact) do |engine|
-      failures = files.filter_map do |json_path|
+      failures = files.reject { |p| native_divergences.key?(vector_rel(p, hub_root)) }
+                      .filter_map do |json_path|
         input = File.read(json_path.sub(/\.json\z/, '.input'))
-        core = Ceradoc::Native::Materializer.from_json('core', File.read(json_path))
-        expected = Ceradoc::AsciiDoc::Serializer.serialize(
-          Ceradoc::AsciiDoc::Transform::FromCoreModel.transform(core)
-        )
+        expected = ruby_adoc_output(json_path)
         actual = engine.to_adoc(input)
-        core_json_actual = engine.serialize_core_to_adoc(core.to_json)
+        core_json_actual = engine.serialize_core_to_adoc(
+          Ceradoc::Native::Materializer.from_json('core', File.read(json_path)).to_json
+        )
         json_path unless actual == expected && core_json_actual == expected
       end
       expect(failures).to be_empty, failures.first(5).join("\n")
+    end
+  end
+
+  it 'native divergences still diverge, so the list can only shrink' do
+    hub_root = File.expand_path('../../../roundtrip/vectors/asciidoc/hub', __dir__)
+    expect(native_divergences.keys.map { |rel| File.join(hub_root, "#{rel}.json") })
+      .to all(satisfy { |path| File.exist?(path) })
+
+    with_engine(artifact) do |engine|
+      agreeing = native_divergences.keys.filter_map do |rel|
+        json_path = File.join(hub_root, "#{rel}.json")
+        input = File.read(json_path.sub(/\.json\z/, '.input'))
+        expected = ruby_adoc_output(json_path)
+        core_json = Ceradoc::Native::Materializer.from_json('core', File.read(json_path)).to_json
+        rel if engine.to_adoc(input) == expected && engine.serialize_core_to_adoc(core_json) == expected
+      end
+
+      expect(agreeing).to eq([]), <<~TEXT
+        these vectors now agree with the Ruby serializer — retire their entries:
+          #{agreeing.join(', ')}
+      TEXT
     end
   end
 
