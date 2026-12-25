@@ -20,6 +20,40 @@ module Ceradoc
     FFI_LIBRARY_NAME = 'libceradoc'
     FFI_ENV = 'CERADOC_NATIVE_FFI_LIB'
 
+    # Per-ABI binaries the platform gems ship, keyed by `host_os` pattern,
+    # that this gem must never `require`. Each entry is a binary that loads
+    # cleanly and then aborts the VM, so no `rescue LoadError` can contain it.
+    #
+    # darwin / 4.1: the rake-compiler-dock cross build leaves
+    # `impl_rstring_len` and `impl_rstring_ptr` *undefined* in
+    # `lib/ceradoc/4.1/ceradoc_native.bundle`. They are rb-sys's Ruby 4.1
+    # "stable API" shim — rb-sys 0.9.130 ships no Rust implementation for
+    # 4.1 (`src/stable_api/ruby_4_1.rs` does not exist), so magnus falls
+    # back to a C shim (`rb-sys/src/stable_api/compiled.c`) that the
+    # extension is supposed to compile and link in. Released Ruby 4.1.0
+    # exports neither symbol. The shim *is* linked on x86_64-linux-gnu,
+    # aarch64-linux-gnu and x64-mingw-ucrt, but rb-sys also passes
+    # `-Wl,-undefined,dynamic_lookup` on macOS only, so there the link
+    # succeeds with the two symbols unresolved and `dyld` kills the process
+    # at the first call that reads a Ruby String:
+    #
+    #   dyld[...]: missing symbol called
+    #   <call site>: [BUG] Aborted at 0x...
+    #   ruby 4.1.0 ... [arm64-darwin23]
+    #
+    # Ruby 4.1 on macOS therefore keeps the pure-Ruby lane (or the Fiddle
+    # lane where libceradoc is installed) instead of a process abort; every
+    # other platform still loads its own 4.1 binary.
+    #
+    # Re-check: `nm -u lib/ceradoc/4.1/ceradoc_native.bundle | grep impl_`
+    # against a released darwin platform gem. Drop this entry, and the
+    # darwin rows it guards, once that prints nothing. Root fix belongs in
+    # rb-sys (link the compiled stable-API shim on darwin cross builds, or
+    # ship `ruby_4_1.rs`); it is not reachable from this gem.
+    UNSAFE_VERSIONED_EXTENSIONS = {
+      /darwin/ => %w[4.1]
+    }.freeze
+
     # Fiddle-backed C ABI backend (the FFI fallback tier).
     class Ffi
       def self.library_path
@@ -327,6 +361,34 @@ module Ceradoc
         !extension.nil?
       end
 
+      # The `require` candidates for the magnus extension, most specific
+      # first. The per-ABI platform-gem binary is first unless
+      # {unsafe_versioned_extension?} excludes it for this host.
+      def extension_candidates(ruby_version = abi_version,
+                               host_os = RbConfig::CONFIG['host_os'])
+        candidates = []
+        candidates << "ceradoc/#{ruby_version}/ceradoc_native" unless unsafe_versioned_extension?(ruby_version, host_os)
+        candidates << 'ceradoc/ceradoc_native'
+        candidates << EXTENSION_PATH
+        candidates
+      end
+
+      # Whether the per-ABI binary shipped for `ruby_version` is one of
+      # {UNSAFE_VERSIONED_EXTENSIONS} on `host_os` — true means it must not
+      # be loaded, whatever its file name suggests.
+      def unsafe_versioned_extension?(ruby_version = abi_version,
+                                      host_os = RbConfig::CONFIG['host_os'])
+        UNSAFE_VERSIONED_EXTENSIONS.any? do |os_pattern, versions|
+          host_os =~ os_pattern && versions.include?(ruby_version)
+        end
+      end
+
+      # The major.minor ABI directory the platform gems key their binaries
+      # by (`lib/ceradoc/<major.minor>/`).
+      def abi_version
+        RUBY_VERSION.split('.').take(2).join('.')
+      end
+
       def parse_document(artifact_json, input, model_class = nil)
         json = extension!.parse_document(artifact_json, input)
         model_class ? model_class.from_json(json) : json
@@ -481,6 +543,12 @@ module Ceradoc
       #    (lib/ceradoc/<ruby>/ceradoc_native.*);
       # 2. the `rake compile` output (lib/ceradoc/ceradoc_native.*);
       # 3. the legacy in-tree install path (lib/ceradoc/native/).
+      #
+      # Tier 1 is skipped for the (host, ABI) pairs in
+      # {UNSAFE_VERSIONED_EXTENSIONS}: those binaries load, and then abort
+      # the whole VM on first use. `rescue LoadError` below cannot contain
+      # that, so they must never be required at all.
+      #
       # Load the magnus extension from the main Ractor. On Ruby 3.3
       # RubyGems' Kernel#require cannot run off the main Ractor
       # (RUBYGEMS_ACTIVATION_MONITOR is not shareable); once the
@@ -490,10 +558,7 @@ module Ceradoc
         return ::CeradocNative if defined?(::CeradocNative)
         return nil unless RactorSupport.main_ractor?
 
-        ruby_version = RUBY_VERSION.split('.').take(2).join('.')
-        ["ceradoc/#{ruby_version}/ceradoc_native",
-         'ceradoc/ceradoc_native',
-         EXTENSION_PATH].each do |path|
+        extension_candidates.each do |path|
           require path
           return ::CeradocNative
         rescue LoadError
