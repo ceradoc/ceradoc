@@ -38,6 +38,8 @@ module Ceradoc
     autoload :MetanormaInput, "#{__dir__}/asciidoc/metanorma_input"
     # Registration is a load-time side effect.
     autoload :ReferenceMaterializers, "#{__dir__}/asciidoc/reference_materializers"
+    # This format's native materialization layer (#610).
+    autoload :NativeLayer, "#{__dir__}/asciidoc/native_layer"
   end
 end
 
@@ -194,6 +196,22 @@ module Ceradoc
       name: :asciidoc,
       aliases: %w[adoc asciidoc].freeze,
       extensions: %w[.adoc .asciidoc].freeze
+    }.freeze
+  end
+end
+
+# Declarative registration read by Ceradoc::Native::Materializer (see
+# Ceradoc::Native::LayerCatalog). Constants are named so the table stays
+# pure data and each one loads on the Ractor that resolves the layer.
+module Ceradoc
+  module AsciiDoc
+    NATIVE_LAYER_REGISTRATION = {
+      name: :adoc,
+      root: 'Ceradoc::AsciiDoc::Model::Document',
+      discriminator: 'model',
+      nodes: 'Ceradoc::AsciiDoc::Model::DataSerialization::TYPE_TO_CLASS',
+      normalizers: %w[Ceradoc::AsciiDoc::NativeLayer].freeze,
+      restorers: %w[Ceradoc::AsciiDoc::NativeLayer].freeze
     }.freeze
   end
 end

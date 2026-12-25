@@ -151,6 +151,11 @@ module RactorConformanceProbe
       rescue Ceradoc::Error => e
         e.message
       end
+    when :native_layers
+      Ceradoc::Native::LayerCatalog.registered_layers
+    when :native_materialize
+      layer, wire = args
+      Ceradoc::Native::Materializer.from_json(layer, wire).to_json
     end
   end
 end
@@ -258,6 +263,8 @@ RSpec.describe 'Ractor conformance',
       expect(Ractor.shareable?(Ceradoc::Mirror::ReverseBuilder::FILE_TO_CLASS)).to be(true)
       expect(Ractor.shareable?(Ceradoc::Reference::Materializer::Registry::GLOBAL_BUILTINS)).to be(true)
       expect(Ractor.shareable?(Ceradoc::Docx::RactorCompat::ZIP_BUILTIN_DECOMPRESSORS)).to be(true)
+      expect(Ractor.shareable?(Ceradoc::Native::LayerCatalog::LAYER_LOADERS)).to be(true)
+      expect(Ractor.shareable?(Ceradoc::Native::LayerCatalog::BUILTIN)).to be(true)
     end
 
     it 'reports HTML rendering as a main-Ractor operation' do
@@ -291,6 +298,17 @@ RSpec.describe 'Ractor conformance',
         .to eq(JSON.parse(Ceradoc::Cham.parse(cham).to_json))
       expect(JSON.parse(in_ractor(:parse_models, :latex, latex)))
         .to eq(JSON.parse(Ceradoc::Latex.parse(latex).to_json))
+    end
+
+    it 'reads the sealed materialization layers and materializes wire JSON in a worker' do
+      core_wire = Ceradoc.parse(asciidoc, format: :asciidoc).to_json
+      adoc_wire = Ceradoc::AsciiDoc.parse(asciidoc).to_json
+
+      expect(in_ractor(:native_layers)).to eq(%w[adoc md core])
+      expect(in_ractor(:native_materialize, 'core', core_wire))
+        .to eq(Ceradoc::Native::Materializer.from_json('core', core_wire).to_json)
+      expect(in_ractor(:native_materialize, 'adoc', adoc_wire))
+        .to eq(Ceradoc::Native::Materializer.from_json('adoc', adoc_wire).to_json)
     end
 
     it 'serializes to Markdown, AsciiDoc and Mirror JSON in a worker' do

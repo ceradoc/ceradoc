@@ -13,6 +13,8 @@ module Ceradoc
   # compiled artifact and its bindings table live in Rust, addressed
   # from Ruby by an integer handle.
   module Native
+    autoload :Layer, "#{__dir__}/native/layer"
+    autoload :LayerCatalog, "#{__dir__}/native/layer_catalog"
     autoload :Materializer, "#{__dir__}/native/materializer"
     EXTENSION_PATH = 'ceradoc/native/ceradoc_native'
     FFI_LIBRARY_NAME = 'libceradoc'

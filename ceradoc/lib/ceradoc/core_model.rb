@@ -113,5 +113,24 @@ module Ceradoc
     # registered, because the walker const_gets each model constant.
     autoload :Serialization, "#{__dir__}/core_model/serialization"
     const_get(:Serialization)
+
+    # The hub's native materialization layer (#610).
+    autoload :NativeLayer, "#{__dir__}/core_model/native_layer"
+  end
+end
+
+# Declarative registration read by Ceradoc::Native::Materializer (see
+# Ceradoc::Native::LayerCatalog). Constants are named so the table stays
+# pure data and each one loads on the Ractor that resolves the layer.
+module Ceradoc
+  module CoreModel
+    NATIVE_LAYER_REGISTRATION = {
+      name: :core,
+      root: 'Ceradoc::CoreModel::DocumentElement',
+      discriminator: 'type',
+      nodes: 'Ceradoc::CoreModel::TYPE_TO_CLASS',
+      normalizers: %w[Ceradoc::CoreModel::NativeLayer].freeze,
+      restorers: %w[Ceradoc::CoreModel::NativeLayer].freeze
+    }.freeze
   end
 end
