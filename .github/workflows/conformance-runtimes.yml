@@ -1,0 +1,119 @@
+# Cross-runtime conformance gate (#670): replay this commit's sealed parity
+# vector corpus (roundtrip/vectors/) through the Rust, Python and TypeScript
+# runtimes. Every job reads the corpus in place, so the three runtimes and the
+# Ruby lane always test the identical vectors.
+#
+# Coverage is generated from the manifest's `native_lane_formats`: a format
+# without a native lane is reported as "not covered", never as a pass, and a
+# failure names the vector id and the diverging node path. Each job uploads
+# its JSON report as an artifact so a drift is inspectable after the fact.
+name: conformance-runtimes
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    paths:
+      - 'roundtrip/vectors/**'
+      - '.github/workflows/conformance-runtimes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conformance-runtimes-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The runtime revisions the gate replays against. Bump a pin together with
+  # the engine pin it tracks; the gate is only meaningful when every runtime
+  # is a known revision.
+  CERADOC_RS_REV: c0eed7cce85474bb842acd0aca13d1c68f4e7ac9
+  CERADOC_PY_REV: 26bb0832e9846c13e8c51050bc11692011092c69
+  CERADOC_TS_REV: 305088b959cfea98b1e39d367c8ee1ecc9b6dab3
+  VECTORS: roundtrip/vectors
+  CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Clone ceradoc-rs at the pinned revision
+        run: |
+          git clone https://github.com/ceradoc/ceradoc-rs.git
+          git -C ceradoc-rs checkout --detach "$CERADOC_RS_REV"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ceradoc-rs
+      - name: Replay the corpus (Rust)
+        run: cargo run -p conformance --manifest-path ceradoc-rs/Cargo.toml -- --vectors "$GITHUB_WORKSPACE/$VECTORS" --report conformance-report-rs.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conformance-report-rs
+          path: conformance-report-rs.json
+          if-no-files-found: ignore
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Clone ceradoc-py at the pinned revision
+        run: |
+          git clone https://github.com/ceradoc/ceradoc-py.git
+          git -C ceradoc-py checkout --detach "$CERADOC_PY_REV"
+      - name: Build and install the wheel
+        working-directory: ceradoc-py
+        run: |
+          python -m pip install --upgrade pip maturin
+          maturin build --release --out dist
+          python -m pip install dist/*.whl
+      - name: Replay the corpus (Python)
+        run: python ceradoc-py/tests/conformance.py --vectors "$GITHUB_WORKSPACE/$VECTORS" --report conformance-report-py.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conformance-report-py
+          path: conformance-report-py.json
+          if-no-files-found: ignore
+
+  typescript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: 'v0.13.1'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Clone ceradoc-ts at the pinned revision
+        run: |
+          git clone https://github.com/ceradoc/ceradoc-ts.git
+          git -C ceradoc-ts checkout --detach "$CERADOC_TS_REV"
+      - name: Build the WASM package
+        working-directory: ceradoc-ts
+        run: |
+          npm install
+          npm run build
+      - name: Replay the corpus (TypeScript)
+        run: node ceradoc-ts/examples/conformance-node.mjs --vectors "$GITHUB_WORKSPACE/$VECTORS" --report conformance-report-ts.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conformance-report-ts
+          path: conformance-report-ts.json
+          if-no-files-found: ignore
