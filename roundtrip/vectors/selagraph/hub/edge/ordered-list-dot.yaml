@@ -3,7 +3,7 @@ type: DocumentElement
 title: T
 children:
 - type: ListBlock
-  marker_type: unordered
+  marker_type: ordered
   marker_level: 1
   items:
   - type: ListItem

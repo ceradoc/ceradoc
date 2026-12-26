@@ -16,6 +16,3 @@ rst:edge/empty: 'format defect: empty input raises NoMethodError in Parser#build
 rst:edge/grid-table-span: 'format defect: a grid-table column span is not carried (ceradoc/ceradoc-ruby#647)'
 rst:edge/inline-escapes: 'format defect: backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647)'
 rst:edge/internal-target: 'format defect: an internal target''s id is not written back (ceradoc/ceradoc-ruby#647)'
-selagraph:ceradoc/spec/fixtures/selagraph/rice.sel: 'format defect: PSV table rows lose the row-leading | and a cell with a hard break is written as a raw content inspection (ceradoc/ceradoc-ruby#648)'
-selagraph:edge/ordered-list-dot: 'format defect: an ordered list written with . comes back with bullet markers (ceradoc/ceradoc-ruby#648)'
-selagraph:edge/table: 'format defect: PSV table rows lose the row-leading |, so the serialization does not re-parse (ceradoc/ceradoc-ruby#648)'

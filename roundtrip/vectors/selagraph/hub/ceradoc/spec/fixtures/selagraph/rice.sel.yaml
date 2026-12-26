@@ -479,16 +479,14 @@ children:
   - type: Term
     element_attributes:
     - type: ElementAttribute
-      name: term
-      value: paddy
-    - type: ElementAttribute
       name: alt
-      value: "[paddy rice, rough rice]"
+      value: paddy rice, rough rice
     - type: ElementAttribute
-      name: definition
+      name: def
       value: rice retaining its husk after threshing
     - type: ElementAttribute
       name: source
+      value: iso7301.section(3.1)
     text: paddy
     term_type: term
     definition: rice retaining its husk after threshing
@@ -498,19 +496,17 @@ children:
     id: husked_rice
     element_attributes:
     - type: ElementAttribute
-      name: anchor
+      name: r
       value: husked_rice
-    - type: ElementAttribute
-      name: term
-      value: husked rice
     - type: ElementAttribute
       name: deprecated
       value: cargo rice
     - type: ElementAttribute
-      name: definition
+      name: def
       value: _paddy_ (<<paddy>>) from which the husk only has been removed
     - type: ElementAttribute
       name: source
+      value: iso7301.section(3.2)
     text: husked rice
     term_type: term
     definition: _paddy_ (<<paddy>>) from which the husk only has been removed
@@ -519,17 +515,15 @@ children:
   - type: Term
     element_attributes:
     - type: ElementAttribute
-      name: term
-      value: milled rice
-    - type: ElementAttribute
       name: alt
       value: white rice
     - type: ElementAttribute
-      name: definition
+      name: def
       value: _husked rice_ (<<husked_rice>>) from which almost all of the bran and
         embryo
     - type: ElementAttribute
       name: source
+      value: iso7301.section(3.3)
     text: milled rice
     term_type: term
     definition: _husked rice_ (<<husked_rice>>) from which almost all of the bran
@@ -708,6 +702,9 @@ children:
     id: gelatinization
     element_attributes:
     - type: ElementAttribute
+      name: r
+      value: gelatinization
+    - type: ElementAttribute
       name: source
       value: "<<iso14864,section 3.1>>"
     text: gelatinization
@@ -746,6 +743,9 @@ children:
   - type: Term
     id: gel_state
     element_attributes:
+    - type: ElementAttribute
+      name: r
+      value: gel_state
     - type: ElementAttribute
       name: source
       value: "<<iso14864,section 3.1>>"
@@ -1064,6 +1064,11 @@ children:
         callouts: []
       - type: Table
         id: table1
+        title: Maximum permissible mass fraction of defects
+        element_attributes:
+        - type: ElementAttribute
+          name: selagraph.block_attribute
+          value: cols="<,^,^,^,^",options="header,footer",headerrows=2
         rows:
         - type: TableRow
           cells:
@@ -1072,34 +1077,21 @@ children:
             - type: TextContent
               text: Defect
             content: Defect
-            colspan: 2
+            rowspan: 2
             header: false
           - type: TableCell
             children:
             - type: TextContent
-              text: "["
-            - type: SpanElement
-              element_attributes:
-              - type: ElementAttribute
-                name: interpolate
-                value: 'text: " Maximum permissible mass fraction of defects in husked
-                  rice "@11140'
+              text: 'Maximum permissible mass fraction of defects in husked rice +
+
+                '
+            - type: StemElement
               children: []
-              content: 'text: " Maximum permissible mass fraction of defects in husked
-                rice "@11140'
-            - type: TextContent
-              text: ", "
-            - type: SpanElement
-              element_attributes:
-              - type: ElementAttribute
-                name: interpolate
-                value: 'text: "stem:[w_max]"@11203'
-              children: []
-              content: 'text: "stem:[w_max]"@11203'
-            - type: TextContent
-              text: "]"
-            content: '[{text: " Maximum permissible mass fraction of defects in husked
-              rice "@11140}, {text: "stem:[w_max]"@11203}]'
+              content: w_max
+              stem_type: asciimath
+            content: |-
+              Maximum permissible mass fraction of defects in husked rice +
+              stem:[w_max]
             alignment: center
             colspan: 4
             header: false
@@ -1659,6 +1651,7 @@ children:
               in extraneous matter.
             colspan: 5
             header: false
+            style: asciidoc
           header: false
         cols:
         - "<"
@@ -2154,6 +2147,10 @@ children:
             than 5 % of cases:'
           callouts: []
         - type: StemBlock
+          element_attributes:
+          - type: ElementAttribute
+            name: selagraph.block_attribute
+            value: stem
           children: []
           delimiter_type: "++++"
           content: r = 1 %
@@ -2202,6 +2199,10 @@ children:
             study in more than 5 % of cases:'
           callouts: []
         - type: StemBlock
+          element_attributes:
+          - type: ElementAttribute
+            name: selagraph.block_attribute
+            value: stem
           children: []
           delimiter_type: "++++"
           content: R = 3 %
@@ -2238,7 +2239,11 @@ children:
     content: 'For each test method, the test report shall specify the following:'
     callouts: []
   - type: ListBlock
-    marker_type: unordered
+    element_attributes:
+    - type: ElementAttribute
+      name: selagraph.block_attribute
+      value: loweralpha
+    marker_type: ordered
     marker_level: 1
     items:
     - type: ListItem
@@ -2395,8 +2400,8 @@ children:
     name: type
     value: iso-standard.section.annex
   - type: ElementAttribute
-    name: appendix,obligation
-    value: normative
+    name: selagraph.block_attribute
+    value: appendix,obligation=normative
   level: 2
   children:
   - type: SectionElement
@@ -2438,7 +2443,8 @@ children:
       title: Sample divider,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -2469,7 +2475,8 @@ children:
       title: Sieve,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -2482,21 +2489,24 @@ children:
       title: Tweezers.
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children: []
     - type: SectionElement
       title: Scalpel.
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children: []
     - type: SectionElement
       title: Paintbrush.
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children: []
     - type: SectionElement
@@ -2504,7 +2514,8 @@ children:
       title: Steel bowls,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -2517,7 +2528,8 @@ children:
       title: Balance,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -2709,6 +2721,10 @@ children:
       callouts: []
     - type: StemBlock
       id: formulaA-1,A.1
+      element_attributes:
+      - type: ElementAttribute
+        name: selagraph.block_attribute
+        value: stem
       children: []
       delimiter_type: "++++"
       content: w = (m_D) / (m_s)
@@ -2783,8 +2799,8 @@ children:
     name: type
     value: iso-standard.section.annex
   - type: ElementAttribute
-    name: appendix,obligation
-    value: informative
+    name: selagraph.block_attribute
+    value: appendix,obligation=informative
   level: 2
   children:
   - type: SectionElement
@@ -2822,7 +2838,8 @@ children:
       title: Balance,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -2836,7 +2853,8 @@ children:
       title: Glass beaker,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -2850,7 +2868,8 @@ children:
       title: Small white colour bowls,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -2864,7 +2883,8 @@ children:
       title: Wire sieve,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -2895,7 +2915,8 @@ children:
       title: Stirrer rod.
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children: []
     - type: SectionElement
@@ -2903,7 +2924,8 @@ children:
       title: Tweezers or forceps.
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children: []
     - type: SectionElement
@@ -2911,7 +2933,8 @@ children:
       title: Tissue paper.
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children: []
   - type: SectionElement
@@ -2938,7 +2961,8 @@ children:
       title: Deionized water,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -2966,7 +2990,8 @@ children:
       title: Iodine stock solution,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -2991,7 +3016,8 @@ children:
       title: Iodine working solution,
       element_attributes:
       - type: ElementAttribute
-        name: "%inline-header"
+        name: selagraph.block_attribute
+        value: "%inline-header"
       level: 4
       children:
       - type: ParagraphBlock
@@ -3287,6 +3313,10 @@ children:
       callouts: []
     - type: StemBlock
       id: formulaB-1,B.1
+      element_attributes:
+      - type: ElementAttribute
+        name: selagraph.block_attribute
+        value: stem
       children: []
       delimiter_type: "++++"
       content: w_(wax) = (m_1) / (m_1 + m_2) xx 100
@@ -3367,8 +3397,8 @@ children:
     name: type
     value: iso-standard.section.annex
   - type: ElementAttribute
-    name: appendix,obligation
-    value: informative
+    name: selagraph.block_attribute
+    value: appendix,obligation=informative
   level: 2
   children:
   - type: ParagraphBlock
@@ -3528,8 +3558,8 @@ children:
     name: type
     value: iso-standard.section.annex
   - type: ElementAttribute
-    name: appendix,obligation
-    value: informative
+    name: selagraph.block_attribute
+    value: appendix,obligation=informative
   level: 2
   children:
   - type: ParagraphBlock
@@ -3602,6 +3632,11 @@ children:
     callouts: []
   - type: Table
     id: tableD-1
+    title: Repeatability and reproducibility of husked rice yield
+    element_attributes:
+    - type: ElementAttribute
+      name: selagraph.block_attribute
+      value: cols="<,^,^,^,^"
     rows:
     - type: TableRow
       cells:
@@ -3610,7 +3645,7 @@ children:
         - type: TextContent
           text: Description
         content: Description
-        colspan: 2
+        rowspan: 2
         header: false
       - type: TableCell
         children:
@@ -3964,8 +3999,8 @@ children:
     name: type
     value: iso-standard.section.annex
   - type: ElementAttribute
-    name: appendix,obligation
-    value: informative
+    name: selagraph.block_attribute
+    value: appendix,obligation=informative
   level: 2
   children:
   - type: ParagraphBlock
@@ -3984,6 +4019,10 @@ children:
       that document: block quotes, source code, and examples.
     callouts: []
   - type: QuoteBlock
+    element_attributes:
+    - type: ElementAttribute
+      name: selagraph.block_attribute
+      value: quote, ISO, "iso7301,section 1"
     children: []
     delimiter_type: _____
     content: 'This International Standard gives the minimum specifications for rice
@@ -3997,6 +4036,10 @@ children:
     title: Sample Code
     children:
     - type: SourceBlock
+      element_attributes:
+      - type: ElementAttribute
+        name: selagraph.block_attribute
+        value: source,ruby
       children: []
       delimiter_type: "--"
       content: puts "Hello, world."
@@ -4011,7 +4054,8 @@ children:
     name: type
     value: iso-standard.section.bibliography
   - type: ElementAttribute
-    name: bibliography
+    name: selagraph.block_attribute
+    value: bibliography
   level: 2
   children:
   - type: Bibliography
@@ -4019,63 +4063,61 @@ children:
     - type: BibliographyEntry
       anchor_name: iso3696
       document_id: ISO 3696
-      ref_text: ", _Water for analytical laboratory use -- Specification and test
-        methods_"
+      ref_text: _Water for analytical laboratory use -- Specification and test methods_
   - type: Bibliography
     entries:
     - type: BibliographyEntry
       anchor_name: iso5725-1
       document_id: ISO 5725-1
-      ref_text: ", _Accuracy (trueness and precision) of measurement methods and results
-        -- Part 1: General principles and definitions_"
+      ref_text: '_Accuracy (trueness and precision) of measurement methods and results
+        -- Part 1: General principles and definitions_'
   - type: Bibliography
     entries:
     - type: BibliographyEntry
       anchor_name: iso5725-2
       document_id: ISO 5725-2
-      ref_text: ", _Accuracy (trueness and precision) of measurement methods and results
+      ref_text: '_Accuracy (trueness and precision) of measurement methods and results
         -- Part 2: Basic method for the determination of repeatability and reproducibility
-        of a standard measurement method_"
+        of a standard measurement method_'
   - type: Bibliography
     entries:
     - type: BibliographyEntry
       anchor_name: iso6322-1
       document_id: ISO 6322-1
-      ref_text: ", _Storage of cereals and pulses -- Part 1: General recommendations
-        for the keeping of cereals_"
+      ref_text: '_Storage of cereals and pulses -- Part 1: General recommendations
+        for the keeping of cereals_'
   - type: Bibliography
     entries:
     - type: BibliographyEntry
       anchor_name: iso6322-2
       document_id: ISO 6322-2
-      ref_text: ", _Storage of cereals and pulses -- Part 2: Practical recommendations_"
+      ref_text: '_Storage of cereals and pulses -- Part 2: Practical recommendations_'
   - type: Bibliography
     entries:
     - type: BibliographyEntry
       anchor_name: iso6322-3
       document_id: ISO 6322-3
-      ref_text: ", _Storage of cereals and pulses -- Part 3: Control of attack by
-        pests_"
+      ref_text: '_Storage of cereals and pulses -- Part 3: Control of attack by pests_'
   - type: Bibliography
     entries:
     - type: BibliographyEntry
       anchor_name: iso7301
       document_id: ISO 7301:2011
-      ref_text: ", _Rice -- Specification_"
+      ref_text: _Rice -- Specification_
   - type: Bibliography
     entries:
     - type: BibliographyEntry
       anchor_name: iso14864
       document_id: ISO 14864:1998
-      ref_text: ", _Rice -- Evaluation of gelatinization time of kernels during cooking_"
+      ref_text: _Rice -- Evaluation of gelatinization time of kernels during cooking_
   - type: Bibliography
     entries:
     - type: BibliographyEntry
       anchor_name: IEC61010-2
       document_id: IEC 61010-2:1998
-      ref_text: ", _Safety requirements for electric equipment for measurement, control,
+      ref_text: '_Safety requirements for electric equipment for measurement, control,
         and laboratory use -- Part 2: Particular requirements for laboratory equipment
-        for the heating of material_"
+        for the heating of material_'
   - type: Bibliography
     entries:
     - type: BibliographyEntry

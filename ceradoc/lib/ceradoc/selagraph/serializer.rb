@@ -190,13 +190,9 @@ module Ceradoc
         out = +''
         out << "[[#{term.anchor}]]\n" if term.anchor && !Array(term.anchors).include?(term.anchor)
         out << "~~~ #{term.text}\n"
-        out << "r: #{term.anchor}\n" if term.anchor
-        out << "alt: #{term.alternatives.join(', ')}\n" if Array(term.alternatives).any?
-        out << "deprecated: #{term.deprecated}\n" if term.deprecated
-        out << "domain: #{term.domain}\n" if term.domain
-        out << "def: #{term.definition}\n" if term.definition
-        out << "example: #{term.example}\n" if term.example
-        out << "source: #{term.source}\n" if term.source
+        TermFields.of(term).each do |name, value|
+          out << (value.nil? || value.to_s.empty? ? "#{name}:\n" : "#{name}: #{value}\n")
+        end
         out << "\n" << serialize_children(term.body) if Array(term.body).any?
         out
       end
@@ -226,12 +222,18 @@ module Ceradoc
       def serialize_table(table)
         out = +"|===\n"
         Array(table.rows).each do |row|
-          out << Array(row.cells).map do |cell|
-            "#{cell.format}#{cell.format ? '|' : ''}#{cell.text}"
-          end.join(' | ')
+          out << Array(row.cells).map { |cell| serialize_table_cell(cell) }.join(' ')
           out << "\n"
         end
         out << "|===\n"
+      end
+
+      # Every PSV cell begins with its own `|`; a span/alignment specifier
+      # sits immediately before that `|` (`4+^| text`), so the two are one
+      # unit. A cell body may span lines at a `+` hard break, and the
+      # model's text carries that spelling, so it is written as one.
+      def serialize_table_cell(cell)
+        "#{cell.format}| #{cell.text}"
       end
 
       def serialize_list(list)

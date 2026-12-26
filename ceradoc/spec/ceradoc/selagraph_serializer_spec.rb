@@ -73,6 +73,72 @@ RSpec.describe Ceradoc::Selagraph::Serializer do
       expect(out).to include('a')
       expect(out).to include('b')
     end
+
+    it 'writes every PSV row with its leading pipe and format specifier' do
+      source = <<~SEL
+        [cols="<,^"]
+        .Maximum permissible
+        |===
+        .2+|Defect 4+^| Maximum +
+        stem:[w_max]
+        | in husked rice | in milled rice
+        |===
+      SEL
+
+      expect(round_trip(source)).to eq(<<~SEL)
+        [cols="<,^"]
+        .Maximum permissible
+        |===
+        .2+| Defect 4+^| Maximum +
+        stem:[w_max]
+        | in husked rice | in milled rice
+        |===
+      SEL
+    end
+
+    it 'round-trips a table header cell with a format specifier' do
+      source = "|===\nh| a h| b\n|===\n"
+      expect(round_trip(source)).to eq(source)
+    end
+
+    it 'keeps an ordered list marker written as `.`' do
+      output = round_trip("= T\n\n. a\n. b\n")
+
+      expect(output).to include(". a\n. b\n")
+      expect(Ceradoc::Selagraph.parse(output).blocks.first.blocks.first.ordered).to be(true)
+    end
+  end
+
+  describe 'the format-model round trip over the corpus' do
+    let(:rice) { File.read(File.join(fixture_dir, 'rice.sel')) }
+
+    def tables_in(node, out = [])
+      return out unless node.is_a?(Ceradoc::Selagraph::Model::Base)
+
+      out << node if node.is_a?(Ceradoc::Selagraph::Model::Table)
+      node.class.attributes.each_key do |name|
+        Array(node.public_send(name)).each { |child| tables_in(child, out) }
+      end
+      out
+    end
+
+    it 're-parses the serialized corpus into the same tables' do
+      model = Ceradoc::Selagraph.parse(rice)
+      serialized = described_class.serialize(model)
+      reparsed = Ceradoc::Selagraph.parse(serialized)
+
+      expect(described_class.serialize(reparsed)).to eq(serialized)
+      expect(tables_in(reparsed).map(&:to_json)).to eq(tables_in(model).map(&:to_json))
+    end
+
+    it 'writes a hard-break cell as re-parseable cell text, not an inspection' do
+      serialized = described_class.serialize(Ceradoc::Selagraph.parse(rice))
+
+      expect(serialized)
+        .to include(".2+| Defect 4+^| Maximum permissible mass fraction of defects in husked rice +\nstem:[w_max]")
+      expect(serialized).not_to match(/\{text:/)
+      expect(serialized).not_to match(/@\d+/)
+    end
   end
 
   describe 'the interpretive constructs' do

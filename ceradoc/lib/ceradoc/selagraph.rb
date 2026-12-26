@@ -25,6 +25,15 @@ module Ceradoc
     autoload :Transform, "#{__dir__}/selagraph/transform"
     # The declaration-list spelling, shared by the parser and serializer.
     autoload :DeclarationList, "#{__dir__}/selagraph/declaration_list"
+    # The PSV cell format specifier, shared by the hub transforms.
+    autoload :TableCellFormat, "#{__dir__}/selagraph/table_cell_format"
+    # The canonical field lines of a term, shared by the serializer and hub.
+    autoload :TermFields, "#{__dir__}/selagraph/term_fields"
+
+    # Element-attribute name that carries a block's non-declaration block
+    # attribute line (`[cols=…]`, `[appendix,obligation=normative]`, …)
+    # verbatim through CoreModel, beside the typed declarations and fields.
+    BLOCK_ATTRIBUTE_KEY = 'selagraph.block_attribute'
 
     # Interpretive evaluation: modes, authored modules, contexts,
     # expressions, introspection, rules and assertions.

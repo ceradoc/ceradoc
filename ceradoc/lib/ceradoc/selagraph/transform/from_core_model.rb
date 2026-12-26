@@ -163,6 +163,8 @@ module Ceradoc
           declarations, fields = declarations_and_fields(node)
           rebuilt.declarations = declarations unless declarations.empty?
           rebuilt.fields = fields if rebuilt.is_a?(Model::DelimitedBlock) && fields.any?
+          block_attributes = block_attributes_for(node)
+          rebuilt.block_attributes = block_attributes unless block_attributes.empty?
           rebuilt
         end
 
@@ -170,6 +172,8 @@ module Ceradoc
           declarations = []
           fields = []
           Array(node.element_attributes).each do |attribute|
+            next if attribute.name == BLOCK_ATTRIBUTE_KEY
+
             if DeclarationList.declaration_key?(attribute.name)
               declarations << Model::Attribute.new(key: attribute.name, value: attribute.value)
             else
@@ -179,6 +183,11 @@ module Ceradoc
           [declarations, fields]
         end
 
+        def block_attributes_for(node)
+          Array(node.element_attributes).select { |attribute| attribute.name == BLOCK_ATTRIBUTE_KEY }
+                                        .map(&:value)
+        end
+
         # Rebuild a delimited block from its CoreModel node, keeping the raw
         # delimiter ToCoreModel carried, so a typed block's `~~~~` body and
         # a `====` localization variant come back with their own fence
@@ -186,6 +195,8 @@ module Ceradoc
         def delimited_block(node, delimiter, block_attributes: [], lines: nil, blocks: [])
           Model::DelimitedBlock.new(
             delimiter: node.delimiter_type || delimiter,
+            anchors: node.id ? [node.id] : [],
+            title: node.title,
             block_attributes: block_attributes,
             lines: lines,
             blocks: blocks
@@ -207,7 +218,7 @@ module Ceradoc
           when CoreModel::Table then [convert_table(node)]
           when CoreModel::ListBlock then [convert_list(node)]
           when CoreModel::Bibliography then [convert_bibliography(node)]
-          when CoreModel::DefinitionList then Array(node.items).map { |item| convert_definition(item) }
+          when CoreModel::DefinitionList then convert_definition_list(node)
           when CoreModel::SourceBlock
             [delimited_block(node, '--',
                              block_attributes: ["source,#{node.language}".delete_suffix(',')],
@@ -241,10 +252,14 @@ module Ceradoc
         end
 
         def convert_section(node)
+          attributes = Array(node.element_attributes).reject do |attribute|
+            attribute.name == BLOCK_ATTRIBUTE_KEY
+          end
           section = Model::Section.new(level: node.level, blocks: [],
-                                       anchors: node.id ? [node.id] : [])
+                                       anchors: node.id ? [node.id] : [],
+                                       block_attributes: block_attributes_for(node))
           section.title = node.title
-          section.attributes = Array(node.element_attributes).map do |attribute|
+          section.attributes = attributes.map do |attribute|
             Model::Attribute.new(key: attribute.name, value: attribute.value)
           end
           section.blocks = convert_all(Array(node.children))
@@ -257,7 +272,8 @@ module Ceradoc
           # nodes; the text still has to survive the conversion.
           inlines = [Model::Text.new(text: node.content.to_s)] if inlines.empty? && !node.content.to_s.empty?
           text = inline_text(inlines)
-          Model::Paragraph.new(lines: text.split("\n"), inlines: inlines)
+          Model::Paragraph.new(lines: text.split("\n"), inlines: inlines,
+                               anchors: node.id ? [node.id] : [], title: node.title)
         end
 
         def convert_term(node)
@@ -278,6 +294,7 @@ module Ceradoc
             language: node.lang,
             source: node.source,
             fields: fields,
+            block_attributes: block_attributes_for(node),
             body: convert_all(Array(node.children))
           )
         end
@@ -300,6 +317,8 @@ module Ceradoc
 
         def convert_table(node)
           Model::Table.new(
+            anchors: node.id ? [node.id] : [],
+            title: node.title,
             rows: Array(node.rows).map do |row|
               Model::TableRow.new(
                 cells: Array(row.cells).map do |cell|
@@ -312,22 +331,21 @@ module Ceradoc
         end
 
         def cell_format(cell)
-          spec = +''
-          spec << '.' if cell.rowspan
-          spec << cell.rowspan.to_i.to_s if cell.rowspan
-          spec << '+' if cell.rowspan
-          spec << (case cell.alignment
-                   when 'center' then '^'
-                   when 'left' then '<'
-                   when 'right' then '>'
-                   else ''
-                   end)
-          spec.empty? ? nil : spec
+          TableCellFormat.render(
+            colspan: cell.colspan,
+            rowspan: cell.rowspan,
+            alignment: cell.alignment,
+            vertical_alignment: cell.vertical_alignment,
+            style: cell.style,
+            header: cell.header
+          )
         end
 
         def convert_list(node)
           Model::List.new(
             ordered: node.marker_type == 'ordered',
+            anchors: node.id ? [node.id] : [],
+            title: node.title,
             items: Array(node.items).map do |item|
               inlines = convert_inlines(item.children)
               inlines = [Model::Text.new(text: item.content.to_s)] if inlines.empty? && !item.content.to_s.empty?
@@ -339,6 +357,8 @@ module Ceradoc
 
         def convert_bibliography(node)
           Model::Bibliography.new(
+            anchors: node.id ? [node.id] : [],
+            title: node.title,
             entries: Array(node.entries).map do |entry|
               Model::BibliographyEntry.new(anchor_name: entry.anchor_name,
                                            document_id: entry.document_id,
@@ -349,6 +369,19 @@ module Ceradoc
 
         def convert_definition(item)
           Model::Definition.new(term: item.term.to_s, definition: Array(item.definitions).first.to_s)
+        end
+
+        # A Selagraph definition line is one item; the CoreModel list's
+        # block-header id/title belongs to that definition on the way back.
+        def convert_definition_list(node)
+          Array(node.items).each_with_index.map do |item, index|
+            definition = convert_definition(item)
+            next definition unless index.zero?
+
+            definition.anchors = node.id ? [node.id] : []
+            definition.title = node.title
+            definition
+          end
         end
 
         # ---- inline ----

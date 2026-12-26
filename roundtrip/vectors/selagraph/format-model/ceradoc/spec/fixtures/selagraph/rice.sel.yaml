@@ -1406,20 +1406,17 @@ blocks:
               text: Defect
           - model: TableCell
             format: 4+^
-            text: '[{text: " Maximum permissible mass fraction of defects in husked
-              rice "@11140}, {text: "stem:[w_max]"@11203}]'
+            text: |-
+              Maximum permissible mass fraction of defects in husked rice +
+              stem:[w_max]
             inlines:
             - model: Text
-              text: "["
-            - model: Interpolation
-              path: 'text: " Maximum permissible mass fraction of defects in husked
-                rice "@11140'
-            - model: Text
-              text: ", "
-            - model: Interpolation
-              path: 'text: "stem:[w_max]"@11203'
-            - model: Text
-              text: "]"
+              text: 'Maximum permissible mass fraction of defects in husked rice +
+
+                '
+            - model: Stem
+              stem_type: stem
+              content: w_max
         - model: TableRow
           cells:
           - model: TableCell
@@ -2403,7 +2400,7 @@ blocks:
     block_attributes:
     - loweralpha
     declarations: []
-    ordered: false
+    ordered: true
     items:
     - model: ListItem
       marker: "."
@@ -4163,11 +4160,8 @@ blocks:
     - model: BibliographyEntry
       anchor_name: iso3696
       document_id: ISO 3696
-      ref_text: ", _Water for analytical laboratory use -- Specification and test
-        methods_"
+      ref_text: _Water for analytical laboratory use -- Specification and test methods_
       inlines:
-      - model: Text
-        text: ", "
       - model: Italic
         children:
         - model: Text
@@ -4180,11 +4174,9 @@ blocks:
     - model: BibliographyEntry
       anchor_name: iso5725-1
       document_id: ISO 5725-1
-      ref_text: ", _Accuracy (trueness and precision) of measurement methods and results
-        -- Part 1: General principles and definitions_"
+      ref_text: '_Accuracy (trueness and precision) of measurement methods and results
+        -- Part 1: General principles and definitions_'
       inlines:
-      - model: Text
-        text: ", "
       - model: Italic
         children:
         - model: Text
@@ -4198,12 +4190,10 @@ blocks:
     - model: BibliographyEntry
       anchor_name: iso5725-2
       document_id: ISO 5725-2
-      ref_text: ", _Accuracy (trueness and precision) of measurement methods and results
+      ref_text: '_Accuracy (trueness and precision) of measurement methods and results
         -- Part 2: Basic method for the determination of repeatability and reproducibility
-        of a standard measurement method_"
+        of a standard measurement method_'
       inlines:
-      - model: Text
-        text: ", "
       - model: Italic
         children:
         - model: Text
@@ -4218,11 +4208,9 @@ blocks:
     - model: BibliographyEntry
       anchor_name: iso6322-1
       document_id: ISO 6322-1
-      ref_text: ", _Storage of cereals and pulses -- Part 1: General recommendations
-        for the keeping of cereals_"
+      ref_text: '_Storage of cereals and pulses -- Part 1: General recommendations
+        for the keeping of cereals_'
       inlines:
-      - model: Text
-        text: ", "
       - model: Italic
         children:
         - model: Text
@@ -4236,10 +4224,8 @@ blocks:
     - model: BibliographyEntry
       anchor_name: iso6322-2
       document_id: ISO 6322-2
-      ref_text: ", _Storage of cereals and pulses -- Part 2: Practical recommendations_"
+      ref_text: '_Storage of cereals and pulses -- Part 2: Practical recommendations_'
       inlines:
-      - model: Text
-        text: ", "
       - model: Italic
         children:
         - model: Text
@@ -4252,11 +4238,8 @@ blocks:
     - model: BibliographyEntry
       anchor_name: iso6322-3
       document_id: ISO 6322-3
-      ref_text: ", _Storage of cereals and pulses -- Part 3: Control of attack by
-        pests_"
+      ref_text: '_Storage of cereals and pulses -- Part 3: Control of attack by pests_'
       inlines:
-      - model: Text
-        text: ", "
       - model: Italic
         children:
         - model: Text
@@ -4269,10 +4252,8 @@ blocks:
     - model: BibliographyEntry
       anchor_name: iso7301
       document_id: ISO 7301:2011
-      ref_text: ", _Rice -- Specification_"
+      ref_text: _Rice -- Specification_
       inlines:
-      - model: Text
-        text: ", "
       - model: Italic
         children:
         - model: Text
@@ -4285,10 +4266,8 @@ blocks:
     - model: BibliographyEntry
       anchor_name: iso14864
       document_id: ISO 14864:1998
-      ref_text: ", _Rice -- Evaluation of gelatinization time of kernels during cooking_"
+      ref_text: _Rice -- Evaluation of gelatinization time of kernels during cooking_
       inlines:
-      - model: Text
-        text: ", "
       - model: Italic
         children:
         - model: Text
@@ -4301,12 +4280,10 @@ blocks:
     - model: BibliographyEntry
       anchor_name: IEC61010-2
       document_id: IEC 61010-2:1998
-      ref_text: ", _Safety requirements for electric equipment for measurement, control,
+      ref_text: '_Safety requirements for electric equipment for measurement, control,
         and laboratory use -- Part 2: Particular requirements for laboratory equipment
-        for the heating of material_"
+        for the heating of material_'
       inlines:
-      - model: Text
-        text: ", "
       - model: Italic
         children:
         - model: Text
