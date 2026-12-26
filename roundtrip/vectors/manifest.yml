@@ -861,9 +861,9 @@ entries:
       json: asciidoc/format-model/docs/_references/parity-vectors.adoc.json
       yaml: asciidoc/format-model/docs/_references/parity-vectors.adoc.yaml
     sha256:
-      input: 81292a44fca387ce3577b12975ec637627b0a657d67cae6fb3e3bd3174d8e2f9
-      json: e54667e296b1144674fc74e2d722309e6d471bd2f582219c3df03bf2b6533a18
-      yaml: 58d4990783d3d507b1ded5ca855b8f0701e080da978f7700432c79f5cff98d57
+      input: ccb274ee58802e8608e3a1aa2f6fd3d91c4d8e20a06d064f6fb2e1de9327294f
+      json: 7d08a125e40f20d70f00a573803057d50855eada373e3709e5c2fb5f1ed12aa9
+      yaml: 02a16f82a291846bb25226602a0a5eb58f2f94524a29b44eda406f7a4184f7d9
   asciidoc:docs/_references/parity-vectors.adoc@hub:
     layer: hub
     format: asciidoc
@@ -872,9 +872,9 @@ entries:
       json: asciidoc/hub/docs/_references/parity-vectors.adoc.json
       yaml: asciidoc/hub/docs/_references/parity-vectors.adoc.yaml
     sha256:
-      input: 81292a44fca387ce3577b12975ec637627b0a657d67cae6fb3e3bd3174d8e2f9
-      json: 330cbb5d243669b47a51d565eba799eb69d88fa37ed9b7f5e35579227cef715d
-      yaml: c107f2cb88d54ba5ec97776d2a8c432849b6e5c9045332f61633dbc50e0c98d4
+      input: ccb274ee58802e8608e3a1aa2f6fd3d91c4d8e20a06d064f6fb2e1de9327294f
+      json: f9adc1cb7ec5191a60c2a895470ef9676520ef70e9a1b4564289b1721b03dddf
+      yaml: 57f10270ac38e67307c60c4b3ba841abafb6d0b98faea151d9491cbfa30c84e6
   asciidoc:docs/_references/ruby-methods.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -9487,8 +9487,8 @@ entries:
       yaml: selagraph/hub/adversarial/admonition-with-title.yaml
     sha256:
       input: 27f5f84708ca5225d09f5df862c7fd6c2c9c992de64787af415f0f6068239625
-      json: c6b74fa556be43717e02e041cd9aec970fb8d71959df83bbcff0d854d3590e22
-      yaml: 8fc5047332ef750fcbe41b37058f50e9872ff459eb7619365e913885d9ae30d3
+      json: 25df8be86de27c6ca0865807cb7c04bda66553d2371181204cb7e0e9a44138ec
+      yaml: 562c9b2579816e1739136d5ee0147b180977c67f3ff51d2f130fe85b35a79528
   selagraph:adversarial/footnote-in-xref@format-model:
     layer: format-model
     format: selagraph
@@ -9531,8 +9531,8 @@ entries:
       yaml: selagraph/hub/adversarial/listing-with-language.yaml
     sha256:
       input: 0bf61b525dba421ad2ce72f89c9e5e7747fce82dc8694c084aef379e40c4702c
-      json: a0de705d7ea85148c02dcff0a46d6643851906b67010af4bd94caf02f5b1f094
-      yaml: 7447f9ba7365a8f0f7fc3d08ba9a50c3302533369e03275caeb26b7fc3e000bd
+      json: 784695537a67464c7aeb03a72ca8e70dad60e61581ed893733c839eadfd3a0a3
+      yaml: 80483b3f384f387c4d98f5002607dd83cf015f445ff6004217e774330c946d8f
   selagraph:adversarial/metadata-nested@format-model:
     layer: format-model
     format: selagraph
@@ -9608,12 +9608,8 @@ entries:
       yaml: selagraph/format-model/ceradoc/spec/fixtures/selagraph/rice.sel.yaml
     sha256:
       input: 10becb05eea37040e95b188a12396adafc2fb9a52cd9c5e272fe9b59ff6fd525
-      json: 3b64cd51249f06af308874096193ba03e5077254812819ea7d0d1a2f1cf4ea98
-      yaml: db3b978a8b3e4c8738e269f1365d4e92844d571c2fff2f97f60134e34ecb3f8d
-    expected_downgrade: 'PSV table rows lose the row-leading | and a cell with a hard
-      line break is written as a raw content inspection, so the serialization does
-      not re-parse (ceradoc/ceradoc-ruby#648 findings 1 and 2); the edition-4 constructs
-      of #638 are carried'
+      json: 88f927b583c647300ec35685828704075614e1f7a13f71de8de26ce10eb0bde2
+      yaml: 47174fc3a7b41420a547bc66a758caa77e42224a426e2bb0ad6db4b0d1cb375d
   selagraph:ceradoc/spec/fixtures/selagraph/rice.sel@hub:
     layer: hub
     format: selagraph
@@ -9623,12 +9619,8 @@ entries:
       yaml: selagraph/hub/ceradoc/spec/fixtures/selagraph/rice.sel.yaml
     sha256:
       input: 10becb05eea37040e95b188a12396adafc2fb9a52cd9c5e272fe9b59ff6fd525
-      json: 05763267c71c19fafd30df0dd92dad992bae629a4423ce5dd8e0dde0edf95c98
-      yaml: da71dbb767532ccb754e26077a397f52a67cf8d73b4507ebc83a10e5dc0e68b1
-    expected_downgrade: 'PSV table rows lose the row-leading | and a cell with a hard
-      line break is written as a raw content inspection, so the serialization does
-      not re-parse (ceradoc/ceradoc-ruby#648 findings 1 and 2); the edition-4 constructs
-      of #638 are carried'
+      json: 7cb72a9a169fe9f62f410d71eef8944d0f59f811e9bba2c9dd51218b80fa1628
+      yaml: 6c7109fd1c0a4d32058903c64fd4a3e107816f575bb90fed5910348159b10e77
   selagraph:ceradoc/spec/fixtures/selagraph/sample.sel@format-model:
     layer: format-model
     format: selagraph
@@ -9671,8 +9663,8 @@ entries:
       yaml: selagraph/hub/edge/admonition.yaml
     sha256:
       input: 10d27a5cc7fdb78c3d7867ff0a2fb99c834c6be28686abc1dd7b217cb9988b17
-      json: 8af28e6037ace450a2f742cb7759df161a918e8419d3dc96136cb0a739af1b13
-      yaml: 04a0a946690cede8d161c5dc0ff124b21a8953b182f618b3980036274c694bd7
+      json: d3c2ef344653babed93397b4913292a750c31501d3894111f8b44cf4d1b49e88
+      yaml: caa14ede3c9fdcee66ac78fb15913ebd02f1cae0a5a13d3a50e71e7defe3e523
   selagraph:edge/blank-lines-only@format-model:
     layer: format-model
     format: selagraph
@@ -9825,8 +9817,8 @@ entries:
       yaml: selagraph/hub/edge/listing-block.yaml
     sha256:
       input: add3cc6800d4f9073a4e0132ac0c165362d778e9fbb746e286635058a1ed689c
-      json: c6f3f78ea5f3f80d444932585e5296a83fbd534d5bbbda39bd5d7cf8a3dc4c84
-      yaml: 3d7db88b9f1dc26ab05fde0e2e59e70565f9841e8f12fc78b4e75cd23fd17209
+      json: 6eb860cf4783cfc8576919a1b212951d363343c61e08c93f219c4f0d647c3920
+      yaml: 4242ad52332a2f8957133e4f8bd69c92ada1b58616d185344ec2f892d3c56ccf
   selagraph:edge/metadata-block@format-model:
     layer: format-model
     format: selagraph
@@ -9946,10 +9938,8 @@ entries:
       yaml: selagraph/format-model/edge/ordered-list-dot.yaml
     sha256:
       input: 9c66534c5eb5dbce2d87366c76128803b2039986edfb89a3d2f8cd815e4110b3
-      json: ac97d0cc48c298071e0378000d1eef217cc7264155a16b427cc8f8b428834056
-      yaml: 5d61afa5053af4350d7f6623ccde5fdd27c118ca064468ed4e14911a81c8d5e8
-    expected_downgrade: an ordered list written with . comes back with bullet markers
-      (ceradoc/ceradoc-ruby#648 finding 3)
+      json: ee2ebb104fb66eb87f9d56c4cf7855b6ca0ae1ac0aab8ac3fa3cc0e1d82fa921
+      yaml: e2e43205eb5b8f1798e043702ef156983e34202e7cc261233ccccb1ad6451af4
   selagraph:edge/ordered-list-dot@hub:
     layer: hub
     format: selagraph
@@ -9959,10 +9949,8 @@ entries:
       yaml: selagraph/hub/edge/ordered-list-dot.yaml
     sha256:
       input: 9c66534c5eb5dbce2d87366c76128803b2039986edfb89a3d2f8cd815e4110b3
-      json: 706d281559cc64e2d6d0c49229305f2978c7c87eae4c670cfb7095b6f024a507
-      yaml: 34d68fff7352d7f5165d956a2d501571201002d8b15608b9be48235b3082d8e4
-    expected_downgrade: an ordered list written with . comes back with bullet markers
-      (ceradoc/ceradoc-ruby#648 finding 3)
+      json: deb2950543d3c77f3ba70039a804f1312ae283952d84bbf7b31581b584b7b127
+      yaml: b2fd32d2353b45a732442d776624c11ce6dfee6703f3e6fba12c6693eb28c62e
   selagraph:edge/paragraph-no-trailing-newline@format-model:
     layer: format-model
     format: selagraph
@@ -10005,8 +9993,8 @@ entries:
       yaml: selagraph/hub/edge/quote-block.yaml
     sha256:
       input: ac25a9304d0948521e92337a7130759b5a2fc1079121decc6fee0a4050bba3fa
-      json: c318dce24a74027f013a045f8dc1a89bceec32ec17dd175210e215b7aa7b8aa6
-      yaml: c09c9ec85a56c269ce2474f7160f54bf3f0cfa58720133f7ee956936df21f9b2
+      json: 4552ba741dcfd4f033ffbe3dec84c0473ba9ed6be069d1dbcc426e15b350cc23
+      yaml: 16ad4330d745d749136d4b43da42199ac34a0271c51ad896dd799a76f3604d47
   selagraph:edge/table@format-model:
     layer: format-model
     format: selagraph
@@ -10018,8 +10006,6 @@ entries:
       input: 929256b6651fb0f4eed2e5fcd150f4daed66145dadacee5cf550264b1ecb72b7
       json: 07f6f00cabc36bac892bc611335e84ed2df74b423f4a22c7189e9657edb0dd64
       yaml: a3df08f111ffde979fc89f89d5e743b55a39f3561e9e570b93bce1389faaffe0
-    expected_downgrade: PSV table rows lose the row-leading |, so the serialization
-      does not re-parse (ceradoc/ceradoc-ruby#648 finding 1)
   selagraph:edge/table@hub:
     layer: hub
     format: selagraph
@@ -10031,8 +10017,6 @@ entries:
       input: 929256b6651fb0f4eed2e5fcd150f4daed66145dadacee5cf550264b1ecb72b7
       json: 5c345c28af9e29d92caeff4e11a1064f72268716fd9012b36a4a188bd82f4e2c
       yaml: 366427ef739d57c7f110f4567ca782e215dc969d8006547077bb7d5d1ea26da5
-    expected_downgrade: PSV table rows lose the row-leading |, so the serialization
-      does not re-parse (ceradoc/ceradoc-ruby#648 finding 1)
   selagraph:edge/typed-section@format-model:
     layer: format-model
     format: selagraph
