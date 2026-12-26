@@ -9670,8 +9670,8 @@ entries:
       yaml: selagraph/format-model/ceradoc/spec/fixtures/selagraph/rice.sel.yaml
     sha256:
       input: 10becb05eea37040e95b188a12396adafc2fb9a52cd9c5e272fe9b59ff6fd525
-      json: 88f927b583c647300ec35685828704075614e1f7a13f71de8de26ce10eb0bde2
-      yaml: 47174fc3a7b41420a547bc66a758caa77e42224a426e2bb0ad6db4b0d1cb375d
+      json: 9dd90b0c4343604f884c92302c0782407c1dc45be2274fd0ab97767bd9d10906
+      yaml: fbdfbf81e7132e5c4848f510a2577b27b9111a34dd33defb3c6dca8858341afb
   selagraph:ceradoc/spec/fixtures/selagraph/rice.sel@hub:
     layer: hub
     format: selagraph
@@ -9681,8 +9681,8 @@ entries:
       yaml: selagraph/hub/ceradoc/spec/fixtures/selagraph/rice.sel.yaml
     sha256:
       input: 10becb05eea37040e95b188a12396adafc2fb9a52cd9c5e272fe9b59ff6fd525
-      json: 7cb72a9a169fe9f62f410d71eef8944d0f59f811e9bba2c9dd51218b80fa1628
-      yaml: 6c7109fd1c0a4d32058903c64fd4a3e107816f575bb90fed5910348159b10e77
+      json: 90b5e14d2497f68bf3d421ffa6b9c91a6a163eeed067d11ecc96f4a5c042e8b6
+      yaml: 5c6cf6aa42e6aa49d5d288b1fbccf637a2ab0d8e7fcf302d2bdcdf34b403ae7d
   selagraph:ceradoc/spec/fixtures/selagraph/sample.sel@format-model:
     layer: format-model
     format: selagraph
