@@ -461,13 +461,15 @@ jobs:
   # Smoke test the Ruby 4.1 darwin binary the platform gem ships
   # (lib/ceradoc/4.1/ceradoc_native.bundle). The 4.1 shim is linked by
   # ceradoc/ext/ceradoc_native/build.rs; REQUIRE_VERSIONED_NATIVE makes the
-  # leg prove the per-ABI bundle loaded on stable 4.1.0.
+  # leg prove the per-ABI bundle loaded on stable 4.1.0. It gates publish:
+  # the dock cross build once shipped a bundle that only this leg caught
+  # (#679, every other smoke was green).
   smoke-macos-ruby41:
     name: Smoke test macOS ARM64 (Ruby 4.1)
     needs: [prepare-version, build]
     if: needs.prepare-version.outputs.release == 'true'
     # Same arm64 capacity note as smoke-macos-arm: macos-26 is the current
-    # arm64 standard image; this leg runs in parallel with the release.
+    # arm64 standard image.
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
@@ -578,9 +580,12 @@ jobs:
     name: Release ceradoc
     # macOS ARM64 hosted-runner capacity can leave the macOS ARM smoke legs
     # (smoke-macos-arm, smoke-macos-ruby41) queued past GitHub's
-    # runner-acquisition limit, so they run in parallel without gating the
-    # publish step; the other platform smokes remain required.
-    needs: [prepare-version, build, stub-x64-mingw32, smoke-linux, smoke-linux-ruby41, smoke-linux-arm, smoke-macos-intel, smoke-windows, smoke-windows-arm]
+    # runner-acquisition limit. smoke-macos-ruby41 still gates publish
+    # (#679): it is the only leg that loads the shipped
+    # lib/ceradoc/4.1/ceradoc_native.bundle, and 3.0.36 shipped one that
+    # failed dlopen in exactly this leg while every other smoke passed.
+    # The Ruby 3.4 smoke-macos-arm leg keeps running in parallel.
+    needs: [prepare-version, build, stub-x64-mingw32, smoke-linux, smoke-linux-ruby41, smoke-linux-arm, smoke-macos-ruby41, smoke-macos-intel, smoke-windows, smoke-windows-arm]
     if: needs.prepare-version.outputs.release == 'true'
     runs-on: ubuntu-22.04
     steps:

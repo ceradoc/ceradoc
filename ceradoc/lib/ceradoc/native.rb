@@ -25,14 +25,17 @@ module Ceradoc
     # cleanly and then aborts the VM, so no `rescue LoadError` can contain it.
     #
     # Empty today. The darwin 4.1 binary is fixed on our side: the
-    # extension's build.rs makes the macOS linker resolve rb-sys's Ruby 4.1
-    # stable-API shim (every `impl_*` from `stable_api/compiled.c`, including
-    # `impl_rstring_len` and `impl_rstring_ptr`) with `-Wl,-u` and
-    # `-Wl,-exported_symbol` instead of leaving them undefined under
-    # `-Wl,-undefined,dynamic_lookup`; `nm -gU` shows them defined in the
-    # built bundle. The map stays so a future (host, ABI) binary that loads
-    # and then aborts the VM can be blocked by name without touching the
-    # loader.
+    # extension's build.rs compiles rb-sys's Ruby 4.1 stable-API shim
+    # (`stable_api/compiled.c`, defining `impl_rstring_len`,
+    # `impl_rstring_ptr` and the other `impl_*` helpers) into its own
+    # static archive and links it beside the rb-sys rlib. The archive
+    # member is loaded whenever the rlib does not already define those
+    # symbols — which is what happened in the rake-compiler-dock cross
+    # build before #679, leaving them undefined under
+    # `-Wl,-undefined,dynamic_lookup`. `nm -u` lists no `impl_*` symbol in
+    # the built bundle. The map stays so a future (host, ABI) binary that
+    # loads and then aborts the VM can be blocked by name without touching
+    # the loader.
     UNSAFE_VERSIONED_EXTENSIONS = {}.freeze
 
     # Fiddle-backed C ABI backend (the FFI fallback tier).
