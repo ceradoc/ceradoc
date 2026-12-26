@@ -101,6 +101,15 @@ RSpec.describe Ceradoc::Selagraph::Serializer do
       expect(round_trip(source)).to eq(source)
     end
 
+    it 'round-trips both rows of a table with a comment between them' do
+      # The table model carries rows only, so the `//` note is not written
+      # back — but the row it sits in front of survives the round trip
+      # (ceradoc/ceradoc-ruby#669).
+      output = round_trip("|===\n| a\n// note\n| b\n|===\n")
+
+      expect(output).to eq("|===\n| a\n| b\n|===\n")
+    end
+
     it 'keeps an ordered list marker written as `.`' do
       output = round_trip("= T\n\n. a\n. b\n")
 

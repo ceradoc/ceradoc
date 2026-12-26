@@ -350,6 +350,48 @@ RSpec.describe Ceradoc::Selagraph do
       end
     end
 
+    context 'with a PSV table carrying a comment between rows' do
+      let(:source) do
+        <<~SEL
+          |===
+          | a
+          // a note between rows
+          | b
+          |===
+        SEL
+      end
+
+      it 'keeps the row that follows the comment' do
+        table = document.blocks.first
+        expect(table).to be_a(Ceradoc::Selagraph::Model::Table)
+        expect(table.rows.map { |row| row.cells.map(&:text) }).to eq([['a'], ['b']])
+      end
+
+      it 'reads the comment as its own row-loop item' do
+        raw = described_class::Parser.artifact.parse('document', source.to_s)
+        items = raw[:document][:blocks].first[:table][:rows]
+        expect(items.map { |node| node.keys.first }).to eq(%i[row comment row])
+        expect(items[1][:comment][:text].to_s.strip).to eq('a note between rows')
+      end
+    end
+
+    context 'with a PSV table carrying comments around blank lines' do
+      it 'keeps every row whatever the gaps are made of' do
+        gaps = ["\n", "// note\n", "\n// note\n\n", "// one\n// two\n"]
+        gaps.each do |gap|
+          source = "|===\n| a\n#{gap}| b\n|===\n"
+          table = described_class.parse(source).blocks.first
+          expect(table.rows.map { |row| row.cells.map(&:text) }).to eq([['a'], ['b']])
+        end
+      end
+
+      it 'closes the table on a trailing comment' do
+        table = described_class.parse("|===\n| a\n// last\n|===\n").blocks.first
+        expect(table).to be_a(Ceradoc::Selagraph::Model::Table)
+        expect(table.rows.map { |row| row.cells.map(&:text) }).to eq([['a']])
+      end
+    end
+
     context 'with prose blocks' do
       let(:source) do
         <<~SEL
