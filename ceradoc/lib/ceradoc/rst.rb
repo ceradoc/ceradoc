@@ -16,6 +16,8 @@ module Ceradoc
     autoload :TableBuilder, "#{__dir__}/rst/table_builder"
     autoload :Serializer, "#{__dir__}/rst/serializer"
     autoload :Transform, "#{__dir__}/rst/transform"
+    # Lint rule set (#671): read by Context#lint through Lint::RULES.
+    autoload :Lint, "#{__dir__}/rst/lint"
 
     class << self
       # Parse reStructuredText text into the typed RST model.
@@ -64,6 +66,12 @@ module Ceradoc
       # edge cannot be represented.
       def preserves_unresolved_includes?
         false
+      end
+
+      # Canonical formatting (#671): the RST model serialized canonically
+      # (title underlines re-derived), then the shared layout policy.
+      def format(text)
+        Formatter::Rst.call(text)
       end
     end
   end
