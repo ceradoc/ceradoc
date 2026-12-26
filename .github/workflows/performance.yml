@@ -10,6 +10,7 @@ on:
     paths:
       - 'ceradoc/lib/**'
       - 'ceradoc/lib/ceradoc/html/**'
+      - 'ceradoc/ext/**'
       - 'ceradoc/spec/**'
       - 'ceradoc/Cargo.toml'
       - 'ceradoc/Cargo.lock'
@@ -17,6 +18,10 @@ on:
       - 'scripts/render_performance.rb'
       - 'docs/_data/performance/**'
       - '.github/workflows/performance.yml'
+  # Weekly full ledger: benchmark matrix, comparators and the budget gate
+  # run on a fixed runner even when no pull request touches the code.
+  schedule:
+    - cron: '0 3 * * 0'
   workflow_dispatch:
 
 permissions:
