@@ -6,13 +6,23 @@ module Ceradoc
       module Serializers
         # Inline markup.
         class Inline < Base
-          # Text: escaped so no markup character is read back as markup.
           def serialize(node)
             node.text.to_s
           end
         end
 
+        # Text: markup characters are backslash-escaped so the parser reads
+        # them back as literal text instead of opening inline markup.
         class Text < Inline
+          # Every character that can start an inline construct in the RST
+          # grammar: the escape itself, a backtick (literal, interpreted,
+          # reference), a star (emphasis, strong), a bar (substitution
+          # reference) and a bracket (footnote/citation reference).
+          MARKUP = Regexp.union('\\', '`', '*', '|', '[').freeze
+
+          def serialize(node)
+            node.text.to_s.gsub(MARKUP) { |char| "\\#{char}" }
+          end
         end
 
         # `*emphasis*`
@@ -45,8 +55,11 @@ module Ceradoc
 
           private
 
+          # The grammar captures interpreted-text content literally (no
+          # escape processing), so the source spelling is what round-trips.
           def inline_text(node)
-            emit_inlines(node.children).empty? ? node.text.to_s : emit_inlines(node.children)
+            text = node.text.to_s
+            text.empty? ? emit_inlines(node.children) : text
           end
         end
 
@@ -63,7 +76,8 @@ module Ceradoc
           private
 
           def inline_text(node)
-            emit_inlines(node.children).empty? ? node.text.to_s : emit_inlines(node.children)
+            text = node.text.to_s
+            text.empty? ? emit_inlines(node.children) : text
           end
         end
 

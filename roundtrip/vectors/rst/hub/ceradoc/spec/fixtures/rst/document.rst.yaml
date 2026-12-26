@@ -100,6 +100,10 @@ children:
       text: auto two
     marker: "#."
     content: auto two
+- type: ListBlock
+  marker_type: ordered
+  marker_level: 1
+  items:
   - type: ListItem
     children:
     - type: TextContent

@@ -408,7 +408,7 @@ itself: a regression net, not a cross-runtime claim.
 5. **Roles** - An interpreted-text role travels as an element attribute, so `:sub:` and `:sup:` are not a typed subscript or superscript
 6. **Citations** - A citation reference is a cross-reference with a citation argument, not the typed citation node
 7. **Images** - Only the `image` and `figure` directives are read; `:alt:` is read but not written back, and there are no inline images
-8. **Internal targets** - An internal target becomes the id of the block it anchors and disappears as a block
+8. **Internal targets** - An internal target becomes the id of the block it anchors and is written back before that block
 9. **Section adornments** - Adornments are regenerated, so a `---` underline can come back as `-`
 
 === Selagraph Limitations

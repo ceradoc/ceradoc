@@ -8,18 +8,46 @@ module Ceradoc
         module TableGeometry
           private
 
+          def colspan(cell)
+            value = cell.colspan.to_i
+            value.positive? ? value : 1
+          end
+
           def column_count(rows)
-            rows.map { |row| Array(row.cells).length }.max || 0
+            rows.map { |row| Array(row.cells).sum { |cell| colspan(cell) } }.max || 0
           end
 
           def column_widths(rows, minimum)
             Array.new(column_count(rows), minimum).tap do |widths|
               rows.each do |row|
-                Array(row.cells).each_with_index do |cell, index|
-                  widths[index] = [widths[index], cell.text.to_s.length].max
+                index = 0
+                Array(row.cells).each do |cell|
+                  remaining = widths.length - index
+                  break if remaining <= 0
+
+                  span = [colspan(cell), remaining].min
+                  widen(widths, index, span, cell.text.to_s.length)
+                  index += span
                 end
               end
             end
+          end
+
+          # A spanning cell needs its whole covered column run to be wide
+          # enough: merging two adjacent cells into one drops a `| ` + ` `
+          # separator pair, i.e. 3 characters.
+          def widen(widths, index, span, length)
+            if span == 1
+              widths[index] = [widths[index], length].max
+            else
+              available = widths[index, span].sum + (3 * (span - 1))
+              deficit = length - available
+              widths[index + span - 1] += deficit if deficit.positive?
+            end
+          end
+
+          def span_width(widths, index, span)
+            widths[index, span].sum + (3 * (span - 1))
           end
 
           # The border closing a header row is the header separator, but only
@@ -59,8 +87,19 @@ module Ceradoc
           end
 
           def row_line(row, widths)
-            cells = Array(row.cells).each_with_index.map do |cell, index|
-              "#{BAR} #{cell.text.to_s.ljust(widths[index])} "
+            cells = []
+            index = 0
+            Array(row.cells).each do |cell|
+              break if index >= widths.length
+
+              span = [colspan(cell), widths.length - index].min
+              width = span_width(widths, index, span)
+              cells << "#{BAR} #{cell.text.to_s.ljust(width)} "
+              index += span
+            end
+            while index < widths.length
+              cells << "#{BAR} #{''.ljust(widths[index])} "
+              index += 1
             end
             "#{cells.join}#{BAR}"
           end

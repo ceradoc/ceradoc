@@ -76,7 +76,23 @@ module Ceradoc
         end
 
         def convert_blocks(nodes)
-          Array(nodes).flat_map { |node| Array(convert_node(node)) }
+          Array(nodes).flat_map do |node|
+            converted = Array(convert_node(node))
+            anchor = anchor_target(node)
+            anchor && !converted.empty? ? [anchor, *converted] : converted
+          end
+        end
+
+        # ToCoreModel folds an internal target (`.. _id:`) into the id of
+        # the block it anchors. Write the target back before that block so
+        # the anchor survives the hub. A Footnote's id is its label, not an
+        # anchor, so it is not written as a target.
+        def anchor_target(node)
+          return nil unless node.is_a?(CoreModel::Base)
+          return nil if node.is_a?(CoreModel::Footnote)
+
+          id = node.id.to_s
+          id.empty? ? nil : Model::Target.new(name: id)
         end
 
         def convert_node(node)
@@ -202,13 +218,29 @@ module Ceradoc
             items: Array(node.items).map do |item|
               Model::DefinitionTerm.new(
                 text: item.term.to_s,
-                children: text_nodes(item.term.to_s),
-                definitions: Array(item.definitions).map do |text|
-                  Model::Definition.new(blocks: [paragraph_text(text.to_s)])
-                end
+                children: term_children(item),
+                definitions: definition_blocks(item)
               )
             end
           )
+        end
+
+        # Typed term/definition children, when the lane carried them, keep
+        # inline markup and block structure instead of flattening to the
+        # plain strings in `term`/`definitions`.
+        def term_children(item)
+          raw = Array(item.term_children)
+          children = raw.any? ? convert_inlines(raw) : []
+          children.empty? ? text_nodes(item.term.to_s) : children
+        end
+
+        def definition_blocks(item)
+          children = Array(item.definition_children)
+          return [Model::Definition.new(blocks: convert_blocks(children))] if children.any? && children.all?(CoreModel::Block)
+
+          Array(item.definitions).map do |text|
+            Model::Definition.new(blocks: [paragraph_text(text.to_s)])
+          end
         end
 
         # Formats differ on whether a block carries its text in `content`

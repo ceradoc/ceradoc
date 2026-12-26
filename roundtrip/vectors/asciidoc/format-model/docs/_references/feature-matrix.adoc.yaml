@@ -12781,8 +12781,8 @@ sections:
           - model: TextElement
             source_line: 405
             content:
-            - " - An internal target becomes the id of the block it anchors and disappears
-              as a block"
+            - " - An internal target becomes the id of the block it anchors and is
+              written back before that block"
             line_break: ''
           line_break: "\n"
         marker: '8.'

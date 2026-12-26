@@ -14,12 +14,13 @@ joined the round-trip corpus and the sealed vector set (#631). Their defects
 are filed as ceradoc/ceradoc-ruby#646 (LaTeX), #647 (reStructuredText) and
 #648 (Selagraph); the Selagraph entries were retired when #648 was fixed, and
 the LaTeX and RST cases are also sealed as expected downgrades in
-`roundtrip/vectors/expected_downgrades.yml` — see
-`docs/_references/parity-vectors.adoc`.
+`roundtrip/vectors/expected_downgrades.yml` — see`docs/_references/parity-vectors.adoc`.
 
-Two RST cases have no sealed vector at all: `rst:edge/empty` and
-`rst:edge/blank-lines-only` crash the parser, so there is nothing to seal
-until ceradoc/ceradoc-ruby#647 lands.
+The RST defects of ceradoc/ceradoc-ruby#647 are fixed: `rst:edge/empty` and
+`rst:edge/blank-lines-only` now seal vectors, the enumerated-family,
+grid-table-span, inline-escape and internal-target cases round-trip, and the
+remaining RST entries are documented downgrades (feature-matrix RST
+limitations 2, 3 and 7).
 
 The `asciidoc:` and `markdown:` entries below are engine-independent
 source-fixture or policy cases rather than Rust-parser or transform parity

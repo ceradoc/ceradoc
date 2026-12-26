@@ -222,6 +222,29 @@ RSpec.describe Ceradoc::Rst::Serializer do
         ===  ===
       RST
     end
+
+    it 'emits a grid table cell spanning its columns' do
+      spanning = Ceradoc::Rst::Model::TableCell.new(
+        text: '1 + 2',
+        children: [Ceradoc::Rst::Model::Text.new(text: '1 + 2')],
+        colspan: 2
+      )
+      table = Ceradoc::Rst::Model::GridTable.new(
+        rows: [
+          Ceradoc::Rst::Model::TableRow.new(cells: cells(%w[a b])),
+          Ceradoc::Rst::Model::TableRow.new(cells: [spanning])
+        ]
+      )
+      emitted = rst(block(table))
+      expect(emitted).to eq(<<~RST)
+        +-----+-----+
+        | a   | b   |
+        +-----+-----+
+        | 1 + 2     |
+        +-----+-----+
+      RST
+      expect(Ceradoc::Rst.parse("#{emitted}\n").blocks.first.rows.last.cells.first.colspan).to eq(2)
+    end
   end
 
   describe 'inline markup' do
@@ -273,6 +296,19 @@ RSpec.describe Ceradoc::Rst::Serializer do
         Ceradoc::Rst::Model::InlineTarget.new(name: 'anchor')
       ]
       expect(rst(block(paragraph(*nodes)))).to eq("[1]_ [CIT]_ |sub| _`anchor`\n")
+    end
+
+    it 'escapes markup characters in literal text' do
+      expect(rst(block(paragraph(text('Not emphasis: *stars* stay literal.')))))
+        .to eq("Not emphasis: \\*stars\\* stay literal.\n")
+    end
+
+    it 'round-trips escaped literal text as plain text' do
+      emitted = rst(block(paragraph(text('Not emphasis: *stars* stay literal.'))))
+      parsed = Ceradoc::Rst.parse(emitted)
+      expect(parsed.blocks.first.children).to eq(
+        [Ceradoc::Rst::Model::Text.new(text: 'Not emphasis: *stars* stay literal.')]
+      )
     end
   end
 

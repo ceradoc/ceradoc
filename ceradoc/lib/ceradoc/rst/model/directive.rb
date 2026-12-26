@@ -9,7 +9,10 @@ module Ceradoc
         attribute :name, :string
         attribute :argument, :string
         attribute :options, DirectiveOption, collection: true, default: []
-        attribute :content, :string
+        # An empty body is the empty string, not nil: the parser records the
+        # directive's body text, and the generated loader must rebuild the
+        # same value when the mapping omits an empty content.
+        attribute :content, :string, default: -> { '' }
         attribute :blocks, Base, collection: true, default: []
 
         key_value do

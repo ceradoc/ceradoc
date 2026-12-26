@@ -25,7 +25,7 @@ module Ceradoc
 
       def parse(source)
         @adornment_levels = {}
-        blocks = build_blocks(artifact.parse('document', source.to_s))
+        blocks = build_blocks(document_tree(source))
         document = Model::Document.new(blocks: blocks)
         promote_document_title(document)
         normalize_section_levels(document.blocks)
@@ -47,6 +47,14 @@ module Ceradoc
         RactorSupport.fetch(:rst_grammar_artifact) do
           Parsanol::PARG::Artifact.load(ARTIFACT_PATH)
         end
+      end
+
+      # The document rule is a star repetition of blocks. When it matches
+      # nothing (empty input, blank lines only) the engine yields the
+      # zero-length slice instead of an empty node list.
+      def document_tree(source)
+        tree = artifact.parse('document', source.to_s)
+        tree.is_a?(Array) ? tree : []
       end
 
       # ---- grammar-tree accessors ----
@@ -193,7 +201,34 @@ module Ceradoc
 
       def build_enumerated_list(payload)
         items = items_of(payload).map { |item| build_list_item(item) }
-        Model::EnumeratedList.new(enumerator: items.first&.marker, items: items)
+        split_enumerator_families(items).map do |group|
+          Model::EnumeratedList.new(enumerator: group.first&.marker, items: group)
+        end
+      end
+
+      # The grammar gathers every blank-line-separated enumerated item
+      # into one list; docutils starts a new list whenever the enumerator
+      # family changes (`#.` auto vs `1.` arabic vs `a.` alpha, and the
+      # `.` vs `)` suffix), so the merged run splits back apart here.
+      def split_enumerator_families(items)
+        items.chunk_while do |left, right|
+          enumerator_family(left.marker) == enumerator_family(right.marker)
+        end.to_a
+      end
+
+      def enumerator_family(marker)
+        text = marker.to_s
+        body = text[/\A[^.)]*/].to_s
+        suffix = text.end_with?(')') ? ')' : '.'
+        kind =
+          case body
+          when /\A#+\z/ then :auto
+          when /\A\d+\z/ then :arabic
+          when /\A[a-z]+\z/ then :lower_alpha
+          when /\A[A-Z]+\z/ then :upper_alpha
+          else :other
+          end
+        [kind, suffix]
       end
 
       def items_of(payload)
@@ -327,7 +362,7 @@ module Ceradoc
         text = body_text(value)
         return [] if text.strip.empty?
 
-        build_blocks(artifact.parse('document', text))
+        build_blocks(document_tree(text))
       end
 
       def trim_trailing_blanks(lines)

@@ -59,6 +59,19 @@ RSpec.describe Ceradoc::Rst::Parser do
       expect(levels).to eq([1, 2, 3, 2, 1])
     end
 
+    it 'parses empty input to an empty document' do
+      document = parser.parse('')
+      expect(document).to be_a(Ceradoc::Rst::Model::Document)
+      expect(document.title).to be_nil
+      expect(document.blocks).to eq([])
+    end
+
+    it 'parses blank lines only to an empty document' do
+      document = parser.parse("\n\n\n")
+      expect(document.title).to be_nil
+      expect(document.blocks).to eq([])
+    end
+
     it 'supports an overline section' do
       document = parser.parse("=====\nTitle\n=====\n\n=====\nOther\n=====\n")
       section = document.blocks.first
@@ -95,6 +108,19 @@ RSpec.describe Ceradoc::Rst::Parser do
     it 'parses an alphabetic enumerator' do
       list = block_of(parser.parse("a. one\nb. two\n"), Ceradoc::Rst::Model::EnumeratedList)
       expect(list.enumerator).to eq('a.')
+    end
+
+    it 'starts a new enumerated list when the enumerator family changes' do
+      document = parser.parse("#. auto\n\n1. first\n2. second\n")
+      lists = document.blocks.grep(Ceradoc::Rst::Model::EnumeratedList)
+      expect(lists.map(&:enumerator)).to eq(['#.', '1.'])
+      expect(lists.map { |list| list.items.map(&:text) }).to eq([['auto'], %w[first second]])
+    end
+
+    it 'starts a new enumerated list when the marker suffix changes' do
+      document = parser.parse("1. first\n\n1) second\n")
+      lists = document.blocks.grep(Ceradoc::Rst::Model::EnumeratedList)
+      expect(lists.map(&:enumerator)).to eq(['1.', '1)'])
     end
 
     it 'parses a definition list with term and definition' do
