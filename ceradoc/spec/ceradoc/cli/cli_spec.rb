@@ -98,6 +98,93 @@ RSpec.describe Ceradoc::CLI do
     end
   end
 
+  describe '#convert --batch' do
+    let(:temp_dir) { Dir.mktmpdir('ceradoc_cli_batch_spec') }
+    let(:output_dir) { File.join(temp_dir, 'out') }
+    let(:cli) { described_class.new }
+    let(:glob) { File.join(temp_dir, '*.adoc') }
+
+    before do
+      3.times do |i|
+        File.write(File.join(temp_dir, "doc-#{i}.adoc"), "= Doc #{i}\n\nHello *world*.\n\n* a\n* b\n")
+      end
+    end
+
+    after do
+      FileUtils.remove_entry(temp_dir) if File.directory?(temp_dir)
+    end
+
+    # Stdout plus stderr and the exit status (nil when the command
+    # returned normally) — the summary prints failures on stderr, and
+    # SystemExit must not escape into RSpec.
+    def run_batch(source, **options)
+      original_stdout = $stdout
+      original_stderr = $stderr
+      $stdout = StringIO.new
+      $stderr = StringIO.new
+      cli.options = { batch: source, verbose: false }.merge(options)
+      cli.convert
+      [$stdout.string, $stderr.string, nil]
+    rescue SystemExit => e
+      [$stdout.string, $stderr.string, e.status]
+    ensure
+      $stdout = original_stdout
+      $stderr = original_stderr
+    end
+
+    it 'converts a glob across worker Ractors, writes the outputs and exits 0' do
+      output, _stderr, status = run_batch(glob, from: 'asciidoc', to: 'markdown', output_dir: output_dir, workers: 2)
+
+      expect(status).to be_nil
+      expect(output).to include('Converted 3 of 3 documents to markdown')
+      expect(output).to include('parallel') if RUBY_ENGINE == 'ruby' && defined?(Ractor) && !Gem::Platform.local.os.match?(/mingw|mswin|windows/)
+      expect(output).to include('no diagnostics')
+      expect(Dir.children(output_dir).sort).to eq(['doc-0.md', 'doc-1.md', 'doc-2.md'])
+      expect(File.read(File.join(output_dir, 'doc-0.md'))).to include('Hello **world**')
+    end
+
+    it 'reads a YAML manifest with per-entry formats and output names' do
+      manifest = File.join(temp_dir, 'manifest.yml')
+      File.write(manifest, { 'from' => 'asciidoc', 'to' => 'markdown', 'inputs' => [
+        { 'path' => File.join(temp_dir, 'doc-0.adoc'), 'output' => 'renamed.md' },
+        { 'text' => "= Inline\n\nHi.\n", 'output' => 'inline.md' }
+      ] }.to_yaml)
+
+      output, _stderr, status = run_batch(manifest, output_dir: output_dir)
+
+      expect(status).to be_nil
+      expect(output).to include('Converted 2 of 2 documents to markdown')
+      expect(Dir.children(output_dir).sort).to eq(['inline.md', 'renamed.md'])
+    end
+
+    it 'reports a failing input by severity and exits 1' do
+      File.write(File.join(temp_dir, 'broken.docx'), 'not a zip')
+      mixed = File.join(temp_dir, '*.{adoc,docx}')
+
+      output, stderr, status = run_batch(mixed, to: 'markdown', output_dir: output_dir)
+
+      expect(status).to eq(1)
+      expect(output).to include('Converted 3 of 4 documents to markdown')
+      expect(output).to include('error: 1')
+      expect(stderr).to include('failed:').and include('broken.docx').and include('CorruptedFileError')
+      expect(Dir.children(output_dir).sort).to eq(['doc-0.md', 'doc-1.md', 'doc-2.md'])
+    end
+
+    it 'requires --to' do
+      _output, stderr, status = run_batch(glob, from: 'asciidoc')
+
+      expect(status).to eq(1)
+      expect(stderr).to include('--to is required')
+    end
+
+    it 'requires FILE when --batch is absent' do
+      _output, stderr, status = run_batch(nil)
+
+      expect(status).to eq(1)
+      expect(stderr).to include('FILE is required')
+    end
+  end
+
   describe '#validate' do
     let(:temp_dir) { Dir.mktmpdir('ceradoc_cli_spec') }
 
