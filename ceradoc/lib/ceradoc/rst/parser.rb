@@ -49,12 +49,15 @@ module Ceradoc
         end
       end
 
-      # The document rule is a star repetition of blocks. When it matches
-      # nothing (empty input, blank lines only) the engine yields the
-      # zero-length slice instead of an empty node list.
+      # The document rule is a star repetition of blocks, wrapped in one
+      # named capture so the sealed artifact's `model_bindings` table has a
+      # node to hang the Document on. When it matches nothing (empty input,
+      # blank lines only) the engine yields the zero-length slice instead of
+      # an empty node list.
       def document_tree(source)
         tree = artifact.parse('document', source.to_s)
-        tree.is_a?(Array) ? tree : []
+        blocks = tree.is_a?(Hash) ? tree[:document] : tree
+        blocks.is_a?(Array) ? blocks : []
       end
 
       # ---- grammar-tree accessors ----

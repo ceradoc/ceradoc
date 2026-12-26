@@ -17,6 +17,7 @@ Ceradoc.const_get(:AsciiDoc)
 Ceradoc.const_get(:Markdown)
 Ceradoc.const_get(:Latex)
 Ceradoc.const_get(:Selagraph)
+Ceradoc.const_get(:Rst)
 
 module CeradocCodegen
   SCALARS = {
@@ -90,6 +91,17 @@ module CeradocCodegen
         (model_typed && !attr.collection?) ||
           (!attr.collection? && attr.options.key?(:default))
       }
+    },
+    {
+      id: 'rst',
+      wire_key: 'type',
+      discriminator_attr: :type,
+      prefix: 'Rst',
+      root: 'Document',
+      registry: Ceradoc::Rst::Model::Base::TYPE_TO_CLASS.transform_values do |n|
+        Object.const_get(n)
+      end,
+      poly_marker: ->(attr, _klass) { attr.polymorphic? }
     }
   ].freeze
 
@@ -176,6 +188,7 @@ module CeradocCodegen
                       .delete_prefix('Ceradoc::Markdown::')
                       .delete_prefix('Ceradoc::Latex::Model::')
                       .delete_prefix('Ceradoc::Selagraph::Model::')
+                      .delete_prefix('Ceradoc::Rst::Model::')
       return record(attr, :model, collection, render_nil: render_nil, model_wire: wire) if known_wires.include?(wire)
     end
 

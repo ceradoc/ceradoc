@@ -25,7 +25,8 @@ module Ceradoc
         md: %i[Markdown].freeze,
         core: %i[CoreModel].freeze,
         latex: %i[Latex].freeze,
-        selagraph: %i[Selagraph].freeze
+        selagraph: %i[Selagraph].freeze,
+        rst: %i[Rst].freeze
       }.freeze
 
       # Layer name -> Layer, populated on the main Ractor and frozen by
