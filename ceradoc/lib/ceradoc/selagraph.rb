@@ -116,3 +116,17 @@ module Ceradoc
     }.freeze
   end
 end
+
+# Declarative registration read by Ceradoc::Native::Materializer (see
+# Ceradoc::Native::LayerCatalog). Constants are named so the table stays
+# pure data and each one loads on the Ractor that resolves the layer.
+module Ceradoc
+  module Selagraph
+    NATIVE_LAYER_REGISTRATION = {
+      name: :selagraph,
+      root: 'Ceradoc::Selagraph::Model::Document',
+      discriminator: 'model',
+      nodes: 'Ceradoc::Selagraph::Model::TYPE_TO_CLASS'
+    }.freeze
+  end
+end
