@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require 'thor'
+require 'yaml'
+require 'fileutils'
 
 module Ceradoc
   class CLI < Thor
@@ -10,10 +12,15 @@ module Ceradoc
       true
     end
 
-    desc 'convert FILE', 'Convert a document from one format to another'
+    desc 'convert FILE', 'Convert a document (or a --batch of documents) from one format to another'
     option :to, aliases: '-t', desc: 'Target format (adoc, html, md)', type: :string
     option :output, aliases: '-o', desc: 'Output file path (default: stdout)', type: :string
     option :from, aliases: '-f', desc: 'Source format (auto-detected from extension)', type: :string
+    option :batch, desc: 'Convert many documents in parallel (#674): a file glob or a YAML manifest',
+                   type: :string
+    option :workers, desc: 'Worker Ractors for --batch (default: the processor count)', type: :numeric
+    option :output_dir, desc: 'Directory --batch writes each output to (default: outputs are not written)',
+                        type: :string
     option :theme, desc: 'HTML theme (classic, modern)', type: :string, default: 'classic'
     option :verbose, desc: 'Enable verbose output', type: :boolean, default: false
     option :asset_delivery, desc: 'Asset delivery mode (embedded, external)', type: :string, default: 'embedded'
@@ -35,7 +42,14 @@ module Ceradoc
     option :allow_unresolved_includes, desc: 'Allow serialization with unresolved includes ' \
                                              '(formats that cannot represent them drop them)',
                                        type: :boolean, default: false
-    def convert(file)
+    def convert(file = nil)
+      return batch_convert(options[:batch]) if options[:batch]
+
+      unless file
+        error 'Error: FILE is required unless --batch is given.'
+        exit 1
+      end
+
       source_format = resolve_format(file, :from)
       target_format = options[:to] ? Ceradoc.normalize_format(options[:to]) : Ceradoc.resolve_output_format(options[:output])
 
@@ -400,6 +414,76 @@ module Ceradoc
         allow_unsafe: options[:allow_unsafe_includes],
         source_path: File.expand_path(source_file)
       )
+    end
+
+    # --batch (#674): convert a glob or a YAML manifest through
+    # Ceradoc::Batch, write the outputs, and summarize. A failing input
+    # is data in the summary; the exit code reflects it.
+    def batch_convert(source)
+      inputs, outputs, manifest = load_batch(source)
+      from = Ceradoc.normalize_format(options[:from] || manifest[:from]) if options[:from] || manifest[:from]
+      to = Ceradoc.normalize_format(options[:to] || manifest[:to]) if options[:to] || manifest[:to]
+      unless to
+        error 'Error: --to is required with --batch.'
+        exit 1
+      end
+      if inputs.empty?
+        error "Error: --batch matched no documents: #{source}"
+        exit 1
+      end
+
+      batch = Ceradoc::Batch.new(workers: options[:workers])
+      verbose_log "Converting #{inputs.size} documents (#{from || 'auto'} -> #{to}) with up to #{batch.workers} workers"
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      results = batch.convert_all(inputs, from: from, to: to)
+      write_batch_outputs(results, outputs, to) if options[:output_dir]
+      report_batch(results, batch, to, Process.clock_gettime(Process::CLOCK_MONOTONIC) - started)
+
+      exit 1 if results.any? { |result| !result.ok? }
+    end
+
+    # The inputs of a --batch source: a YAML manifest (from/to/inputs,
+    # each entry a path or a map of path, format, options and output) or
+    # a file glob. Returns the inputs, their explicit output names (nil
+    # for a glob) and the manifest's from/to.
+    def load_batch(source)
+      return [Dir.glob(source).map { |path| Ceradoc::Batch::Input.new(path: path) }, nil, {}] unless
+        File.file?(source) && source.match?(/\.ya?ml\z/i)
+
+      manifest = YAML.safe_load_file(source) || {}
+      entries = Array(manifest['inputs']).map { |entry| entry.is_a?(Hash) ? entry : { 'path' => entry } }
+      outputs = entries.map { |entry| entry.delete('output') }
+      [entries.map { |entry| Ceradoc::Batch::Input.coerce(entry) }, outputs,
+       { from: manifest['from'], to: manifest['to'] }]
+    end
+
+    def write_batch_outputs(results, outputs, to)
+      extension = Ceradoc.context.registry.options_for(to)&.fetch(:extensions)&.first || ".#{to}"
+      FileUtils.mkdir_p(options[:output_dir])
+      results.each_with_index do |result, index|
+        next unless result.ok?
+        next unless result.input.path || outputs&.dig(index)
+
+        name = outputs&.dig(index) || "#{File.basename(result.input.path, '.*')}#{extension}"
+        target = File.join(options[:output_dir], name)
+        FileUtils.mkdir_p(File.dirname(target))
+        File.write(target, result.output)
+      end
+      verbose_log "Outputs written to: #{options[:output_dir]}"
+    end
+
+    def report_batch(results, batch, to, elapsed)
+      failed = results.reject(&:ok?)
+      diagnostics = results.flat_map(&:diagnostics)
+      puts "Converted #{results.size - failed.size} of #{results.size} documents to #{to} " \
+           "in #{elapsed.round(2)}s (#{batch.execution}, #{batch.workers} workers)"
+      puts 'Outputs not written: pass --output-dir DIR to write them.' unless options[:output_dir]
+      Ceradoc::Lint::Diagnostic::SEVERITIES.each do |severity|
+        count = diagnostics.count { |diagnostic| diagnostic.severity == severity }
+        puts "  #{severity}: #{count}" if count.positive?
+      end
+      puts '  no diagnostics' if diagnostics.empty?
+      failed.each { |result| error "  failed: #{result.input.anchor}: #{result.error}" }
     end
   end
 end

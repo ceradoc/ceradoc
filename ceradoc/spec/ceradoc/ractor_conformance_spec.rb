@@ -170,6 +170,11 @@ module RactorConformanceProbe
       [Ractor.shareable?(vocabulary),
        Ractor.shareable?(Ceradoc::Selagraph::Model::TYPE_TO_CLASS),
        Ractor.shareable?(Ceradoc::Selagraph::Expression::Evaluator::DOCUMENT_QUERIES)].join('/')
+    when :batch_convert_all
+      inputs = args.first.map { |content| Ceradoc::Batch::Input.new(text: content) }
+      batch = Ceradoc::Batch.new(workers: 2)
+      results = batch.convert_all(inputs, from: :markdown, to: :asciidoc)
+      JSON.generate([batch.execution.to_s, results.map(&:ok?), results.map(&:output)])
     end
   end
 end
@@ -291,6 +296,22 @@ RSpec.describe 'Ractor conformance',
 
     it 'reports Markdown schema generation as a main-Ractor operation' do
       expect(in_ractor(:schema_generated)).to include('lutaml/lutaml#1927')
+    end
+  end
+
+  describe 'batch conversion (#674)' do
+    it 'runs convert_all inside a non-main Ractor with the main Ractor\'s results' do
+      # Ruby 3.3 refuses autoload from a non-main Ractor: load the batch
+      # tree here so the worker never has to.
+      Ceradoc::Batch::Worker.name
+      texts = Array.new(20) { |i| "# Title #{i}\n\nHello *world*.\n\n- a\n- b\n" }
+      reference = texts.map { |text| Ceradoc.convert(text, from: :markdown, to: :asciidoc) }
+
+      execution, oks, outputs = JSON.parse(in_ractor(:batch_convert_all, texts))
+
+      expect(execution).to eq('sequential') # a non-main Ractor is itself a worker: no nested pool
+      expect(oks).to all(be(true))
+      expect(outputs).to eq(reference)
     end
   end
 
