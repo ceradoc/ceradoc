@@ -236,7 +236,7 @@ module Ceradoc
 
         def definition_blocks(item)
           children = Array(item.definition_children)
-          return [Model::Definition.new(blocks: convert_blocks(children))] if children.any? && children.all?(CoreModel::Base)
+          return [Model::Definition.new(blocks: convert_blocks(children))] if children.any? && children.all?(CoreModel::Block)
 
           Array(item.definitions).map do |text|
             Model::Definition.new(blocks: [paragraph_text(text.to_s)])
