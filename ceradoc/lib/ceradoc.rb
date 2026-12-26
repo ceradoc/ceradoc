@@ -48,6 +48,7 @@ module Ceradoc
   autoload :Configurable, "#{__dir__}/ceradoc/configurable"
   autoload :FormatModule, "#{__dir__}/ceradoc/format_module"
   autoload :CoreModel, "#{__dir__}/ceradoc/core_model"
+  autoload :CitationSyntax, "#{__dir__}/ceradoc/citation_syntax"
   autoload :Registry, "#{__dir__}/ceradoc/registry"
   autoload :PerformanceRegression, "#{__dir__}/ceradoc/performance_regression"
   autoload :IncludeResolver, "#{__dir__}/ceradoc/include_resolver"

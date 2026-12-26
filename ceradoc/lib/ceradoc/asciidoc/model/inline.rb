@@ -12,6 +12,7 @@ module Ceradoc
         autoload :Italic, 'ceradoc/asciidoc/model/inline/italic'
         autoload :CrossReference, 'ceradoc/asciidoc/model/inline/cross_reference'
         autoload :CrossReferenceArg, 'ceradoc/asciidoc/model/inline/cross_reference_arg'
+        autoload :Citation, 'ceradoc/asciidoc/model/inline/citation'
         autoload :Monospace, 'ceradoc/asciidoc/model/inline/monospace'
         autoload :Link, 'ceradoc/asciidoc/model/inline/link'
         autoload :Quotation, 'ceradoc/asciidoc/model/inline/quotation'

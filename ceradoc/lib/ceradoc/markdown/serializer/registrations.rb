@@ -30,6 +30,7 @@ module Ceradoc
           Serializers::Superscript,
           Serializers::Underline,
           Serializers::CrossReference,
+          Serializers::Citation,
           Serializers::AttributeList,
           Serializers::Math,
           Serializers::Extension,

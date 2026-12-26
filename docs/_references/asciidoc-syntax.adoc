@@ -516,6 +516,19 @@ link:https://example.com[Link text]
 xref:section-id[Link text]
 ----
 
+=== Citations
+
+Inline bibliographic citations use the `cite:` macro. The attribute list holds
+the cited keys; the optional named entries `locator`, `prefix` and `suffix`
+carry the rest of the citation:
+
+[source,asciidoc]
+----
+cite:[key]
+cite:[a,b]
+cite:[a,b,locator=p.~3,prefix=see,suffix=and the corrigendum]
+----
+
 === Images
 
 Inline images:

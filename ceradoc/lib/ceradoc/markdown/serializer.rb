@@ -37,6 +37,7 @@ module Ceradoc
         autoload :CodeBlock, "#{__dir__}/serializer/serializers/code_block"
         autoload :Comment, "#{__dir__}/serializer/serializers/comment"
         autoload :CrossReference, "#{__dir__}/serializer/serializers/cross_reference"
+        autoload :Citation, "#{__dir__}/serializer/serializers/citation"
         autoload :DefinitionList, "#{__dir__}/serializer/serializers/definition_list"
         autoload :Document, "#{__dir__}/serializer/serializers/document"
         autoload :Emphasis, "#{__dir__}/serializer/serializers/emphasis"

@@ -9165,7 +9165,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - Partial
+          - "✓"
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -9175,7 +9175,7 @@ sections:
         content:
         - model: TextElement
           content:
-          - Partial
+          - "✓"
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -9252,7 +9252,7 @@ sections:
           - model: TextElement
             source_line: 1
             content:
-            - " round-trips as "
+            - " and the AsciiDoc/Markdown "
             line_break: ''
           - model: Inline::Monospace
             source_line: 1
@@ -9260,15 +9260,14 @@ sections:
             - model: TextElement
               source_line: 1
               content:
-              - "\\cite"
+              - cite:[keys]
               line_break: ''
             unconstrained: false
           - model: TextElement
             source_line: 1
             content:
-            - "; RST and Selagraph carry a citation as a cross-reference with a citation
-              argument; AsciiDoc and Markdown cannot express a citation, so a citation
-              degrades to the cross-reference those lanes can write"
+            - " macro round-trip with keys, locator, prefix and suffix; RST and Selagraph
+              carry a citation as a cross-reference with a citation argument"
             line_break: ''
           line_break: ''
         repeat: false

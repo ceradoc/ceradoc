@@ -270,7 +270,7 @@ it is repeatable and runs in any Ractor.
 |Links |✓ |✓ |✓ |✓ |✓ |✓ |✓ |LaTeX: `\url`, `\href`; RST: a hyperlink reference
 |Cross-references |✓ |- |- |✓ |✓ |✓ |✓ |DOCX: bookmark anchors; LaTeX: `\ref`; Selagraph: `<<target>>`
 |Footnotes |✓ |✓ |- |✓ |✓ |✓ |✓ |Reference notes
-|Citations |Partial |Partial |- |- |✓ |Partial |Partial |CoreModel has a typed inline citation node. LaTeX `\cite` round-trips as `\cite`; RST and Selagraph carry a citation as a cross-reference with a citation argument; AsciiDoc and Markdown cannot express a citation, so a citation degrades to the cross-reference those lanes can write
+|Citations |✓ |✓ |- |- |✓ |Partial |Partial |CoreModel has a typed inline citation node. LaTeX `\cite` and the AsciiDoc/Markdown `cite:[keys]` macro round-trip with keys, locator, prefix and suffix; RST and Selagraph carry a citation as a cross-reference with a citation argument
 |===
 
 == Image Features
