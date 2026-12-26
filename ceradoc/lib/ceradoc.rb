@@ -42,6 +42,7 @@ module Ceradoc
   autoload :Error, "#{__dir__}/ceradoc/errors"
   autoload :UnsupportedFormatError, "#{__dir__}/ceradoc/errors"
   autoload :Logger, "#{__dir__}/ceradoc/logger"
+  autoload :Warnings, "#{__dir__}/ceradoc/warnings"
   autoload :Hooks, "#{__dir__}/ceradoc/hooks"
   autoload :Query, "#{__dir__}/ceradoc/query"
   autoload :Validation, "#{__dir__}/ceradoc/validation"
@@ -83,6 +84,11 @@ module Ceradoc
   autoload :Batch, "#{__dir__}/ceradoc/batch"
 
   extend Facade
+
+  # Take ownership of the process warning stream before anything can emit
+  # into it: a dependency's diagnostic notices obey Ceradoc's logging
+  # severity rather than reaching stderr ({Ceradoc::Warnings}).
+  Warnings.install!
 
   # Load the native extension on the main Ractor at require time: a
   # worker Ractor cannot issue its own Kernel#require on Ruby 3.3.
