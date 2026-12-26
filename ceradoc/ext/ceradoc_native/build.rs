@@ -144,13 +144,19 @@ fn run(mut cmd: Command) {
 /// rake-compiler-dock images) then runs through the shell's `ENOEXEC`
 /// fallback, which Rust's `Command` cannot do itself.
 fn shell_wrapper(out_dir: &Path, name: &str, tool: &str) -> PathBuf {
-    use std::os::unix::fs::PermissionsExt;
-
     let path = out_dir.join(name);
     let script = format!("#!/bin/sh\nexec {tool} \"$@\"\n");
     fs::write(&path, script).unwrap_or_else(|e| panic!("ceradoc: write {}: {e}", path.display()));
-    fs::set_permissions(&path, fs::Permissions::from_mode(0o755))
-        .unwrap_or_else(|e| panic!("ceradoc: chmod {}: {e}", path.display()));
+    // Only ever called for a macOS target (the wrapper runs on the build
+    // host, which is Windows when cross-gem builds the mingw gems: there is
+    // no unix mode there, and the function is not reached).
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o755))
+            .unwrap_or_else(|e| panic!("ceradoc: chmod {}: {e}", path.display()));
+    }
     path
 }
 
