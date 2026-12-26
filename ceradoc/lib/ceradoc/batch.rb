@@ -12,11 +12,11 @@ module Ceradoc
   # (the context-enclosure architecture). A failing input becomes a
   # Result carrying `error`; a batch never raises out of one input.
   #
-  # Execution is parallel only when it can be — Ractor available, the
-  # caller on the main Ractor, two or more workers and parallel inputs,
-  # and a Context a worker can replicate (no hooks, no format outside
-  # the built-in catalog). Otherwise the same inputs run sequentially
-  # on the caller's own Context; the results are identical.
+  # Execution is parallel only when it can be — Ractor available on this
+  # platform, the caller on the main Ractor, two or more workers and
+  # parallel inputs, and a Context a worker can replicate (no hooks, no
+  # format outside the built-in catalog). Otherwise the same inputs run
+  # sequentially on the caller's own Context; the results are identical.
   #
   # Inputs that need the main Ractor — HTML rendering (Liquid), DOCX
   # save-to-file, Markdown schema generation; see
@@ -115,7 +115,18 @@ module Ceradoc
     end
 
     def parallelizable?(parallel)
-      defined?(::Ractor) && RactorSupport.main_ractor? && workers > 1 && parallel.size > 1
+      ractors_usable? && workers > 1 && parallel.size > 1
+    end
+
+    # Ractor must exist, the caller must be the main Ractor (a worker
+    # Ractor is itself a pool member, and cannot replicate hooks), and the
+    # platform must support Ractors — Windows Ruby does not (the Ractor
+    # conformance spec skips it too).
+    def ractors_usable?
+      return false unless defined?(::Ractor)
+      return false if /mingw|mswin|windows/.match?(RUBY_PLATFORM)
+
+      RactorSupport.main_ractor?
     end
 
     # Split the inputs into caller-Ractor and worker indexes. An input
