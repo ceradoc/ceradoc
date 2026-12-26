@@ -51,8 +51,10 @@ runs:
 
         recipe_url="https://raw.githubusercontent.com/oxidize-rb/rb-sys/$RECIPE_REV/docker"
         # Ten platform jobs fetch the recipe at once; raw.githubusercontent.com
-        # answers 503 to a burst, so retry.
-        fetch() { curl -fsSL --retry 6 --retry-all-errors --retry-delay 3 --connect-timeout 20 "$1" -o "$2"; }
+        # answers 503 to a burst and keeps answering it for minutes under
+        # fleet load (a 6x3s budget lost the arm-linux-musl leg), so retry
+        # for up to five minutes before giving up.
+        fetch() { curl -fsSL --retry 12 --retry-all-errors --retry-delay 10 --retry-max-time 300 --connect-timeout 20 "$1" -o "$2"; }
         context="$RUNNER_TEMP/rb-sys-dock/$recipe"
         mkdir -p "$context/setup"
         fetch "$recipe_url/Dockerfile.$recipe" "$context/Dockerfile.$recipe"
