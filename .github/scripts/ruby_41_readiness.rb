@@ -8,15 +8,15 @@
 # The workarounds and the upstream fact each one waits on:
 #
 #   gem-build.yml / release.yml cross-build override
-#     RUBY_CC_VERSION and the docker-rake-compiler-dock-1.13 image tag go once
-#     the newest rb_sys depends on rake-compiler-dock >= 1.13 (rake-compiler-dock
-#     1.13.0 shipped 2026-12-26 and bakes Ruby 4.1.0 final, but rb_sys 0.9.130
-#     still pins "= 1.12.0"). The rbsys platform images also publish only the
-#     moving docker-rake-compiler-dock-1.13 tag (the 1.13.0.rc1 image) and no
-#     stable docker-rake-compiler-dock-1.13.0 tag yet, so the override stays
-#     until both constraints move.
-#     Upstream tracker: rake-compiler/rake-compiler-dock#222 (image PR #226,
-#     release v1.13.0).
+#     The local rb-sys-dock-image action (rb-sys's docker/ recipe on the
+#     official ghcr.io/rake-compiler/rake-compiler-dock-image:1.13.0 base)
+#     and the RUBY_CC_VERSION set go once the newest rb_sys depends on
+#     rake-compiler-dock >= 1.13 (rake-compiler-dock 1.13.0 shipped 2026-12-26
+#     and carries the Ruby 4.1.0 final cross rubies, but rb_sys 0.9.130 still
+#     pins "= 1.12.0", so cross-gem's resolver cannot pick the 1.13 image; the
+#     Docker Hub rbsys/* images are still the 1.13.0.rc1 build of 2026-12-07,
+#     whose 4.1 cross ruby is 4.1.0-preview1).
+#     Upstream tracker: rake-compiler/rake-compiler-dock#222 (release v1.13.0).
 #
 #   rake.yml / ceradoc-native.yml Windows 4.1 exclusions
 #     They go once ruby/setup-ruby's windows-versions.json lists a 4.1 build.
@@ -72,14 +72,13 @@ def dock_fact
   requirement = Gem::Requirement.new(dependency.fetch('requirements'))
   ready = dock >= DOCK_WITH_RUBY_41 && requirement.satisfied_by?(dock)
   Fact.new(
-    name: 'Cross-build override (RUBY_CC_VERSION + docker-rake-compiler-dock-1.13 tag)',
+    name: 'Cross-build override (local rb-sys dock image + RUBY_CC_VERSION)',
     ready: ready,
     state: "rake-compiler-dock #{dock} stable; rb_sys #{rb_sys} requires rake-compiler-dock " \
            "#{requirement}; 4.1 needs >= #{DOCK_WITH_RUBY_41}",
-    action: 'Once rb_sys allows rake-compiler-dock >= 1.13 and the rbsys platform images ' \
-            'publish a stable docker-rake-compiler-dock-1.13.0 tag, drop RUBY_CC_VERSION ' \
-            'and the tag override from gem-build.yml and release.yml; let rb_sys pick the ' \
-            'image and the ruby set, then rebuild (rake-compiler-dock#222).'
+    action: 'Once rb_sys allows rake-compiler-dock >= 1.13, drop the local rb-sys-dock-image ' \
+            'action and RUBY_CC_VERSION from gem-build.yml and release.yml; let rb_sys pick ' \
+            'the image and the ruby set, then rebuild (rake-compiler-dock#222).'
   )
 end
 

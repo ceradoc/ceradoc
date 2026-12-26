@@ -54,6 +54,25 @@ concurrency:
   group: release
   cancel-in-progress: false
 
+# The dock image the native build runs in: rake-compiler-dock 1.13.0
+# (released 2026-12-26) on the official
+# ghcr.io/rake-compiler/rake-compiler-dock-image:1.13.0-mri-<platform>
+# base, whose cross rubies include Ruby 4.1.0 final. The rbsys/* image tag
+# `docker-rake-compiler-dock-1.13` on Docker Hub is the 1.13.0.rc1 build of
+# 2026-12-07 (its 4.1 cross ruby is 4.1.0-preview1, and its rbconfig for
+# "4.1.0" points at that preview), so it cannot build the 4.1.0 binary the
+# gem ships; rb_sys 0.9.130 also pins rake-compiler-dock = 1.12.0, so
+# cross-gem's --ruby-versions resolver cannot select a 1.13 image by itself.
+# The local action rebuilds rb-sys's docker/ recipe at a pinned commit on
+# the 1.13.0 base and exports RCD_IMAGE (the amath / semalume shape).
+#
+# The recipe installs the floating `stable` toolchain; pin the compiler the
+# shipped binaries are built with instead (bump deliberately, not passively).
+env:
+  RB_SYS_DOCK_BASE: "1.13.0"
+  RB_SYS_DOCK_RECIPE_REV: "89f7dd964034567155c3dbf9a296402058659a1e"
+  RB_SYS_DOCK_RUST_TOOLCHAIN: "1.100.1"
+
 jobs:
   route:
     name: Route release
@@ -236,20 +255,15 @@ jobs:
 
       # rake-compiler-dock: never ship -linux (glibc) alongside
       # -linux-musl; RubyGems matches bare -linux on musl. Rename the
-      # glibc builds to -linux-gnu. rbsys/arm-linux-gnu has no image, so
-      # the arm gnu leg reuses the alias image rbsys/arm-linux.
+      # glibc builds to -linux-gnu (the canonical dock platform name; the
+      # dock-image action maps it back to the arm-linux image recipe).
       - id: gnu-platforms
         name: Build platform matrix with -linux-gnu glibc targets
         run: |
           platforms="$(echo '${{ steps.fetch.outputs.result }}' | jq -c '
             .["supported-ruby-platforms"]
             | map(if . == "x86_64-linux" or . == "aarch64-linux" or . == "arm-linux" then . + "-gnu" else . end)
-            | map({
-                "ruby-platform": .,
-                "image": (if . == "arm-linux-gnu"
-                          then "rbsys/arm-linux:docker-rake-compiler-dock-1.13"
-                          else "rbsys/" + . + ":docker-rake-compiler-dock-1.13" end)
-              })
+            | map({ "ruby-platform": . })
           ')"
           echo "platforms=$platforms" >> "$GITHUB_OUTPUT"
 
@@ -271,35 +285,65 @@ jobs:
         with:
           ruby-version: "3.4"
 
-      # Ruby 4.1 platform gems. rake-compiler-dock 1.13.0 (stable, released
-      # 2026-12-26) bakes Ruby 4.1.0 final, but the rbsys platform images do
-      # not publish a stable docker-rake-compiler-dock-1.13.0 tag yet:
-      # checked the Docker Hub tag list for every platform image we use on
-      # 2026-12-26 and only the moving docker-rake-compiler-dock-1.13 tag
-      # exists (last pushed 2026-12-07, the 1.13.0.rc1 image from
-      # oxidize-rb/rb-sys#816, which bakes 4.1.0-preview1). Every platform
-      # therefore keeps the moving tag and RUBY_CC_VERSION still supplies the
-      # final 4.1.0.
-      #
-      # The tag override also stays because rb_sys 0.9.130 still pins
-      # rake-compiler-dock = 1.12.0: the --ruby-versions resolver would read
-      # the pinned 1.12.0 map and reject 4.1, so the build selects the image
-      # by tag and passes the ruby set through RUBY_CC_VERSION (rb-sys-dock
-      # reads it directly when --ruby-versions is omitted).
-      #
-      # Upstream: rake-compiler/rake-compiler-dock#222 "Ship Ruby 4.1.0 final
-      # support" (image update PR #226, release v1.13.0) and the rbsys image
-      # rebuild that publishes a stable tag; rb_sys still pins = 1.12.0.
-      # Re-checked 2026-12-26. .github/workflows/ruby-41-readiness.yml
-      # re-checks daily and opens an issue when the override can go.
+      # Build the Ruby 4.1-capable dock image for this platform (the
+      # workflow-level RB_SYS_DOCK_* comment) and point rb-sys-dock at it
+      # through RCD_IMAGE.
+      - uses: ./.github/actions/rb-sys-dock-image
+        with:
+          platform: ${{ matrix.ruby-platform }}
+          base: ${{ env.RB_SYS_DOCK_BASE }}
+          recipe-rev: ${{ env.RB_SYS_DOCK_RECIPE_REV }}
+          rust-toolchain: ${{ env.RB_SYS_DOCK_RUST_TOOLCHAIN }}
+
+      # The dock runs `bundle install` against the Gemfile before the cross
+      # build, which resolves the gemspec's runtime dependencies (lutaml and,
+      # through it, parsanol; leptris; plurimath) on the image's host Ruby
+      # 4.1.0. The cross build itself needs only rake, rake-compiler, rb_sys
+      # and the Rakefile's load-time gems (rspec, through
+      # rspec/core/rake_task), none of which compiles a native extension:
+      # give the dock a build-only Gemfile.
+      - name: Use the build-only Gemfile for the cross-gem bundle
+        working-directory: ceradoc
+        run: |
+          cat > Gemfile <<'GEMFILE'
+          source "https://rubygems.org"
+
+          gem "rake"
+          gem "rake-compiler"
+          gem "rb_sys"
+          gem "rspec"
+          GEMFILE
+          rm -f Gemfile.lock
+
+      # The cross ruby set: 4.1.0 on every platform except mingw-ucrt.
+      # Ruby 4.1 makes rb_len_t 64-bit on 64-bit Windows (NEWS Feature
+      # #22400), so the 1.13 dock builds the mingw cross rubies with
+      # SIZEOF_RB_LEN_T=8; magnus (0.9.x) passes c_long (32-bit there) for
+      # every length argument and does not compile against that ABI. The
+      # Windows platform gems keep the 3.3-4.0 binaries and Ruby 4.1 on
+      # Windows runs the pure-Ruby/FFI lane. Restore 4.1.0 for mingw once
+      # magnus carries rb_len_t.
+      - name: Name the cross ruby set for this platform
+        id: rubies
+        env:
+          PLATFORM: ${{ matrix.ruby-platform }}
+        run: |
+          if [[ "$PLATFORM" == *mingw* ]]; then
+            echo "ruby_cc_version=4.0.7:3.4.11:3.3.12" >> "$GITHUB_OUTPUT"
+          else
+            echo "ruby_cc_version=4.1.0:4.0.7:3.4.11:3.3.12" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pass the ruby set via RUBY_CC_VERSION, which rb-sys-dock reads
+      # directly when --ruby-versions is omitted (the resolver would consult
+      # the rake-compiler-dock map pinned by the installed rb_sys 0.9.130,
+      # whose 1.12.0 dock has no 4.1).
       - uses: oxidize-rb/actions/cross-gem@v1.5.0
         id: cross-gem
         env:
-          RUBY_CC_VERSION: "4.1.0:4.0.7:3.4.11:3.3.12"
-          RCD_IMAGE: ${{ matrix.image }}
+          RUBY_CC_VERSION: ${{ steps.rubies.outputs.ruby_cc_version }}
         with:
           platform: ${{ matrix.ruby-platform }}
-          tag: "docker-rake-compiler-dock-1.13"
           working-directory: ceradoc
 
       - uses: actions/upload-artifact@v4
