@@ -322,6 +322,115 @@ fn ruby_adoc_from_core(core_json: String) -> Result<String, Error> {
     .map_err(runtime_error)
 }
 
+/// The Selagraph lane's parse_to_core and serialize surfaces
+/// (ceradoc/ceradoc-rs#31 milestone 2).
+fn ruby_engine_parse_selagraph_to_core(handle: u64, input: String) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        let value = engine.parse_selagraph_to_core(&input)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_engine_to_selagraph(handle: u64, input: String) -> Result<String, Error> {
+    with_engine(handle, move |engine| engine.to_selagraph(&input)).map_err(runtime_error)
+}
+
+fn ruby_engine_serialize_core_to_selagraph(
+    handle: u64,
+    core_json: String,
+) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        let core: Value =
+            serde_json::from_str(&core_json).map_err(|e| format!("core json: {e}"))?;
+        engine.serialize_core_to_selagraph(&core)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_selagraph_to_core(format_model_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let format_model: Value = serde_json::from_str(&format_model_json)
+            .map_err(|e| format!("format model json: {e}"))?;
+        let value = ceradoc::selagraph_to_core(&format_model)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_selagraph_from_core(core_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let core: Value = serde_json::from_str(&core_json)
+            .map_err(|e| format!("core json: {e}"))?;
+        let value = ceradoc::selagraph_from_core(&core)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_serialize_selagraph_model(format_model_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let format_model: Value = serde_json::from_str(&format_model_json)
+            .map_err(|e| format!("format model json: {e}"))?;
+        ceradoc::serialize_selagraph_model(&format_model)
+    })
+    .map_err(runtime_error)
+}
+
+/// The LaTeX lane's parse_to_core and serialize surfaces.
+fn ruby_engine_parse_latex_to_core(handle: u64, input: String) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        let value = engine.parse_latex_to_core(&input)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_engine_to_latex(handle: u64, input: String) -> Result<String, Error> {
+    with_engine(handle, move |engine| engine.to_latex(&input)).map_err(runtime_error)
+}
+
+fn ruby_engine_serialize_core_to_latex(
+    handle: u64,
+    core_json: String,
+) -> Result<String, Error> {
+    with_engine(handle, move |engine| {
+        let core: Value =
+            serde_json::from_str(&core_json).map_err(|e| format!("core json: {e}"))?;
+        engine.serialize_core_to_latex(&core)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_latex_to_core(format_model_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let format_model: Value = serde_json::from_str(&format_model_json)
+            .map_err(|e| format!("format model json: {e}"))?;
+        let value = ceradoc::latex_to_core(&format_model)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_latex_from_core(core_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let core: Value = serde_json::from_str(&core_json)
+            .map_err(|e| format!("core json: {e}"))?;
+        let value = ceradoc::latex_from_core(&core)?;
+        json_text(&value)
+    })
+    .map_err(runtime_error)
+}
+
+fn ruby_serialize_latex_model(format_model_json: String) -> Result<String, Error> {
+    without_gvl(move || {
+        let format_model: Value = serde_json::from_str(&format_model_json)
+            .map_err(|e| format!("format model json: {e}"))?;
+        ceradoc::serialize_latex_model(&format_model)
+    })
+    .map_err(runtime_error)
+}
+
 fn ruby_needs_provides(core_json: String) -> Result<String, Error> {
     without_gvl(move || {
         let core: Value = serde_json::from_str(&core_json)
@@ -396,6 +505,45 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
     module.define_module_function("md_from_core", function!(ruby_md_from_core, 1))?;
     module.define_module_function("adoc_to_core", function!(ruby_adoc_to_core, 1))?;
     module.define_module_function("adoc_from_core", function!(ruby_adoc_from_core, 1))?;
+    module.define_module_function(
+        "engine_parse_selagraph_to_core",
+        function!(ruby_engine_parse_selagraph_to_core, 2),
+    )?;
+    module.define_module_function(
+        "engine_to_selagraph",
+        function!(ruby_engine_to_selagraph, 2),
+    )?;
+    module.define_module_function(
+        "engine_serialize_core_to_selagraph",
+        function!(ruby_engine_serialize_core_to_selagraph, 2),
+    )?;
+    module.define_module_function(
+        "selagraph_to_core",
+        function!(ruby_selagraph_to_core, 1),
+    )?;
+    module.define_module_function(
+        "selagraph_from_core",
+        function!(ruby_selagraph_from_core, 1),
+    )?;
+    module.define_module_function(
+        "serialize_selagraph_model",
+        function!(ruby_serialize_selagraph_model, 1),
+    )?;
+    module.define_module_function(
+        "engine_parse_latex_to_core",
+        function!(ruby_engine_parse_latex_to_core, 2),
+    )?;
+    module.define_module_function("engine_to_latex", function!(ruby_engine_to_latex, 2))?;
+    module.define_module_function(
+        "engine_serialize_core_to_latex",
+        function!(ruby_engine_serialize_core_to_latex, 2),
+    )?;
+    module.define_module_function("latex_to_core", function!(ruby_latex_to_core, 1))?;
+    module.define_module_function("latex_from_core", function!(ruby_latex_from_core, 1))?;
+    module.define_module_function(
+        "serialize_latex_model",
+        function!(ruby_serialize_latex_model, 1),
+    )?;
     module.define_module_function("needs_provides", function!(ruby_needs_provides, 1))?;
     module.define_module_function(
         "node_needs_provides",

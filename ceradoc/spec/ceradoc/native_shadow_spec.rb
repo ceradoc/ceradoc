@@ -99,6 +99,43 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     json_path.delete_prefix("#{root}/").delete_suffix('.json')
   end
 
+  # The first differing node of two JSON trees, with its path.
+  def first_json_difference(actual, expected, path = '$')
+    return nil if actual == expected
+
+    if actual.is_a?(Hash) && expected.is_a?(Hash)
+      (actual.keys | expected.keys).each do |key|
+        next if actual[key] == expected[key]
+
+        if actual.key?(key) && expected.key?(key)
+          nested = first_json_difference(actual[key], expected[key], "#{path}.#{key}")
+          return nested if nested
+        else
+          return "#{path}.#{key}: native=#{actual[key].inspect} ruby=#{expected[key].inspect}"
+        end
+      end
+      nil
+    elsif actual.is_a?(Array) && expected.is_a?(Array)
+      [actual.size, expected.size].max.times do |index|
+        next if actual[index] == expected[index]
+
+        return "#{path}[#{index}]: native=#{actual[index].inspect} " \
+               "ruby=#{expected[index].inspect}"
+      end
+      nil
+    else
+      "#{path}: native=#{actual.inspect} ruby=#{expected.inspect}"
+    end
+  end
+
+  # The first differing byte of two texts, with the line it sits on.
+  def first_byte_difference(actual, expected)
+    offset = actual.chars.zip(expected.chars).index { |a, b| a != b } ||
+             [actual.length, expected.length].min
+    "line #{actual[0...offset].count("\n") + 1} at byte #{offset}: " \
+      "native=#{actual[offset, 60].inspect} ruby=#{expected[offset, 60].inspect}"
+  end
+
   def ruby_adoc_output(json_path)
     core = Ceradoc::Native::Materializer.from_json('core', File.read(json_path))
     Ceradoc::AsciiDoc::Serializer.serialize(
@@ -428,6 +465,110 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
           end
 
           expect(failures).to be_empty, failures.first(5).join("\n")
+        end
+      end
+
+      hub_root = File.expand_path("../../../roundtrip/vectors/#{label}/hub", __dir__)
+      hub_count = label == 'selagraph' ? 28 : 27
+      hub_serializer = label == 'latex' ? Ceradoc::Latex : Ceradoc::Selagraph
+
+      # The lane's engine surface, selected once per label so the examples
+      # below read the same for both.
+      lane_parse_to_core = lambda do |engine, input|
+        label == 'latex' ? engine.parse_latex_to_core(input) : engine.parse_selagraph_to_core(input)
+      end
+      lane_serialize_core = lambda do |engine, core_json|
+        if label == 'latex'
+          engine.serialize_core_to_latex(core_json)
+        else
+          engine.serialize_core_to_selagraph(core_json)
+        end
+      end
+      lane_to_text = lambda do |engine, input|
+        label == 'latex' ? engine.to_latex(input) : engine.to_selagraph(input)
+      end
+
+      # Sealed hub vectors whose end-to-end bytes the Rust lane does not
+      # reproduce, each with the issue that tracks it. Compared hard by the
+      # ratchet below; the ratchet fails when a listed vector starts
+      # agreeing, so this list can only shrink. Never add an entry to make
+      # CI green.
+      let(:hub_divergences) { [] }
+
+      it "matches the Ruby #{label} -> CoreModel transform for every sealed hub vector" do
+        files = vector_files(hub_root)
+        expect(files.size).to eq(hub_count)
+
+        with_engine(artifact) do |engine|
+          failures = files.filter_map do |json_path|
+            rel = vector_rel(json_path, hub_root)
+            next if lane_divergences.any? { |divergent| rel == divergent }
+
+            expected = JSON.parse(File.read(json_path))
+            actual = JSON.parse(
+              lane_parse_to_core.call(engine, File.read(json_path.sub(/\.json\z/, '.input')))
+            )
+            "#{rel} at #{first_json_difference(actual, expected)}" unless actual == expected
+          end
+
+          expect(failures).to be_empty, failures.first(5).join("\n")
+        end
+      end
+
+      it "serializes the #{label} hub vectors identically to Ruby" do
+        files = vector_files(hub_root)
+        expect(files.size).to eq(hub_count)
+
+        with_engine(artifact) do |engine|
+          failures = files.filter_map do |json_path|
+            rel = vector_rel(json_path, hub_root)
+            core = Ceradoc::Native::Materializer.from_json('core', File.read(json_path))
+            expected = hub_serializer.serialize(core)
+            actual = lane_serialize_core.call(engine, core.to_json)
+            next if actual == expected
+
+            "#{rel}: #{first_byte_difference(actual, expected)}"
+          end
+
+          expect(failures).to be_empty, failures.first(5).join("\n")
+        end
+      end
+
+      it "round-trips #{label} text to the sealed canonical bytes" do
+        files = vector_files(hub_root)
+        compared = files.reject do |path|
+          rel = vector_rel(path, hub_root)
+          lane_divergences.include?(rel) || hub_divergences.include?(rel)
+        end
+
+        with_engine(artifact) do |engine|
+          failures = compared.filter_map do |json_path|
+            rel = vector_rel(json_path, hub_root)
+            expected = hub_serializer.serialize(
+              Ceradoc::Native::Materializer.from_json('core', File.read(json_path))
+            )
+            actual = lane_to_text.call(engine, File.read(json_path.sub(/\.json\z/, '.input')))
+            next if actual == expected
+
+            "#{rel}: #{first_byte_difference(actual, expected)}"
+          end
+
+          expect(failures).to be_empty, failures.first(5).join("\n")
+        end
+      end
+
+      # The ratchet: a listed divergence that starts agreeing fails here, so
+      # the list can only shrink.
+      it 'hub divergences still diverge, so the list can only shrink' do
+        with_engine(artifact) do |engine|
+          hub_divergences.each do |rel|
+            json_path = File.join(hub_root, "#{rel}.json")
+            expected = hub_serializer.serialize(
+              Ceradoc::Native::Materializer.from_json('core', File.read(json_path))
+            )
+            actual = lane_to_text.call(engine, File.read(json_path.sub(/\.json\z/, '.input')))
+            expect(actual).not_to eq(expected), "#{rel} now agrees: retire it"
+          end
         end
       end
     end
