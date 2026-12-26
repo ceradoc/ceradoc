@@ -409,13 +409,24 @@ module Ceradoc
               cell = cell_node[:cell]
               next nil if cell.nil?
 
-              cell_text = text_of(cell, :text).to_s.strip
+              cell_text = cell_text_of(cell).strip
               Model::TableCell.new(format: text_of(cell, :cell_format), text: cell_text,
                                    inlines: @parser.parse_inlines(cell_text))
             end
             Model::TableRow.new(cells: cells)
           end
           Model::Table.new(rows: rows)
+        end
+
+        # A cell's content is captured once per line: the grammar splits
+        # lines at the `+` hard-break rule but leaves the break itself out
+        # of the capture. Rebuild the cell text with the `+\n` spelling
+        # between lines so a hard break survives into the model and back
+        # out through the serializer.
+        def cell_text_of(cell)
+          content = cell.is_a?(Hash) ? cell[:text] : nil
+          parts = content.is_a?(Array) ? content : [content]
+          parts.map { |part| text(part) }.join("+\n")
         end
 
         def build_list(body)
@@ -544,14 +555,16 @@ module Ceradoc
         # ---- raw-tree helpers ----
 
         def text(node)
-          return '' if node.nil?
-
-          if node.is_a?(Hash)
+          case node
+          when nil then ''
+          when Parsanol::Slice, String then node.to_s
+          when Hash
             return text(node.values.first) if node.size == 1
 
             node.values.filter_map { |value| text(value) }.join
+          when Array then node.map { |value| text(value) }.join
           else
-            node.to_s
+            raise ArgumentError, "Unexpected Selagraph capture node: #{node.class}"
           end
         end
 

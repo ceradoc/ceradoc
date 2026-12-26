@@ -1835,99 +1835,6 @@ sections:
         colrowattr: ''
         alignattr: ''
       header: false
-    - model: TableRow
-      columns:
-      - model: TableCell
-        source_line: 192
-        content:
-        - model: TextElement
-          content:
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - selagraph:…/rice.sel
-              line_break: ''
-            unconstrained: false
-          - model: TextElement
-            source_line: 1
-            content:
-            - ", "
-            line_break: ''
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - selagraph:edge/table
-              line_break: ''
-            unconstrained: false
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      - model: TableCell
-        source_line: 193
-        content:
-        - model: TextElement
-          content:
-          - PSV table rows lose the row-leading `
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      header: false
-    - model: TableRow
-      columns:
-      - model: TableCell
-        source_line: 193
-        content:
-        - model: TextElement
-          content:
-          - |-
-            `, and a cell with a hard line break is
-            written as a raw content inspection (ceradoc/ceradoc-ruby#648)
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      - model: TableCell
-        source_line: 196
-        content:
-        - model: TextElement
-          content:
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - selagraph:edge/ordered-list-dot
-              line_break: ''
-            unconstrained: false
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      header: false
-    - model: TableRow
-      columns:
-      - model: TableCell
-        source_line: 197
-        content:
-        - model: TextElement
-          content:
-          - |-
-            An ordered list written with `.` comes back with bullet markers
-            (ceradoc/ceradoc-ruby#648)
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      header: false
     attrs:
       model: AttributeList
       source_line: 161
@@ -1940,95 +1847,95 @@ sections:
       rejected_positional: []
       rejected_named: []
   - model: LineBreak
-    source_line: 200
+    source_line: 192
     line_break: "\n"
   - model: Paragraph
-    source_line: 201
+    source_line: 193
     content:
     - model: TextElement
-      source_line: 201
+      source_line: 193
       content:
       - model: TextElement
-        source_line: 201
+        source_line: 193
         content:
         - '"Documented" means '
         line_break: ''
       - model: Inline::Monospace
-        source_line: 201
+        source_line: 193
         content:
         - model: TextElement
-          source_line: 201
+          source_line: 193
           content:
           - docs/_references/feature-matrix.adoc
           line_break: ''
         unconstrained: false
       - model: TextElement
-        source_line: 201
+        source_line: 193
         content:
         - " already records the"
         line_break: ''
       line_break: "\n"
     - model: TextElement
-      source_line: 202
+      source_line: 194
       content:
       - loss under that format's limitations; the other entries reference a filed
       line_break: "\n"
     - model: TextElement
-      source_line: 203
+      source_line: 195
       content:
       - issue. Two RST cases fail before they can be sealed at all —
       line_break: "\n"
     - model: TextElement
-      source_line: 204
+      source_line: 196
       content:
       - model: Inline::Monospace
-        source_line: 204
+        source_line: 196
         content:
         - model: TextElement
-          source_line: 204
+          source_line: 196
           content:
           - rst:edge/empty
           line_break: ''
         unconstrained: false
       - model: TextElement
-        source_line: 204
+        source_line: 196
         content:
         - " and "
         line_break: ''
       - model: Inline::Monospace
-        source_line: 204
+        source_line: 196
         content:
         - model: TextElement
-          source_line: 204
+          source_line: 196
           content:
           - rst:edge/blank-lines-only
           line_break: ''
         unconstrained: false
       - model: TextElement
-        source_line: 204
+        source_line: 196
         content:
         - " crash the parser — so they"
         line_break: ''
       line_break: "\n"
     - model: TextElement
-      source_line: 205
+      source_line: 197
       content:
       - model: TextElement
-        source_line: 205
+        source_line: 197
         content:
         - 'appear in '
         line_break: ''
       - model: Inline::Monospace
-        source_line: 205
+        source_line: 197
         content:
         - model: TextElement
-          source_line: 205
+          source_line: 197
           content:
           - roundtrip/known_failures.yml
           line_break: ''
         unconstrained: false
       - model: TextElement
-        source_line: 205
+        source_line: 197
         content:
         - " only (ceradoc/ceradoc-ruby#647)."
         line_break: ''
@@ -2039,21 +1946,21 @@ sections:
   sections: []
   attribute_list:
 - model: Section
-  source_line: 207
+  source_line: 199
   title:
     model: Title
-    source_line: 207
+    source_line: 199
     content: Running one format
     level_int: 1
     line_break: "\n\n"
   attrs: []
   contents:
   - model: Block::SourceCode
-    source_line: 209
+    source_line: 201
     title:
     attributes:
       model: AttributeList
-      source_line: 209
+      source_line: 201
       positional:
       - model: AttributeListAttribute
         value: source
@@ -2062,12 +1969,12 @@ sections:
       rejected_named: []
     lines:
     - model: TextElement
-      source_line: 211
+      source_line: 203
       content:
       - ROUNDTRIP_FORMAT=rst bundle exec rspec roundtrip/spec/vector_spec.rb
       line_break: "\n"
     - model: TextElement
-      source_line: 212
+      source_line: 204
       content:
       - bundle exec rake roundtrip:vectors:verify
       line_break: "\n"
@@ -2076,41 +1983,41 @@ sections:
   sections: []
   attribute_list:
 - model: Section
-  source_line: 215
+  source_line: 207
   title:
     model: Title
-    source_line: 215
+    source_line: 207
     content: Related Documentation
     level_int: 1
     line_break: "\n\n"
   attrs: []
   contents:
   - model: List::Unordered
-    source_line: 217
+    source_line: 209
     prefix: "*"
     items:
     - model: List::Item
-      source_line: 217
+      source_line: 209
       content:
       - model: TextElement
-        source_line: 217
+        source_line: 209
         content:
         - model: Inline::Link
-          source_line: 217
+          source_line: 209
           path: "/ceradoc/references/feature-matrix/"
           name: Feature Matrix
           right_constrain: false
         - model: TextElement
-          source_line: 217
+          source_line: 209
           content:
           - " — the per-format"
           line_break: ''
         line_break: "\n"
       - model: TextElement
-        source_line: 218
+        source_line: 210
         content:
         - model: TextElement
-          source_line: 218
+          source_line: 210
           content:
           - limitations the "documented" entries point at
           line_break: ''
@@ -2120,27 +2027,27 @@ sections:
       attached: []
       nested:
     - model: List::Item
-      source_line: 219
+      source_line: 211
       content:
       - model: TextElement
-        source_line: 219
+        source_line: 211
         content:
         - model: Inline::Link
-          source_line: 219
+          source_line: 211
           path: "/ceradoc/references/limitations/"
           name: Limitations
           right_constrain: false
         - model: TextElement
-          source_line: 219
+          source_line: 211
           content:
           - " — format limitations in"
           line_break: ''
         line_break: "\n"
       - model: TextElement
-        source_line: 220
+        source_line: 212
         content:
         - model: TextElement
-          source_line: 220
+          source_line: 212
           content:
           - prose
           line_break: ''

@@ -12,8 +12,9 @@ category is triaged somewhere:
 The `latex:`, `rst:` and `selagraph:` entries were added when those formats
 joined the round-trip corpus and the sealed vector set (#631). Their defects
 are filed as ceradoc/ceradoc-ruby#646 (LaTeX), #647 (reStructuredText) and
-#648 (Selagraph), and each of those cases is also sealed as an expected
-downgrade in `roundtrip/vectors/expected_downgrades.yml` — see
+#648 (Selagraph); the Selagraph entries were retired when #648 was fixed, and
+the LaTeX and RST cases are also sealed as expected downgrades in
+`roundtrip/vectors/expected_downgrades.yml` — see
 `docs/_references/parity-vectors.adoc`.
 
 Two RST cases have no sealed vector at all: `rst:edge/empty` and

@@ -194,14 +194,6 @@ a block id back (ceradoc/ceradoc-ruby#647)
 
 |`rst:edge/inline-escapes`
 |Backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647)
-
-|`selagraph:…/rice.sel`, `selagraph:edge/table`
-|PSV table rows lose the row-leading `|`, and a cell with a hard line break is
-written as a raw content inspection (ceradoc/ceradoc-ruby#648)
-
-|`selagraph:edge/ordered-list-dot`
-|An ordered list written with `.` comes back with bullet markers
-(ceradoc/ceradoc-ruby#648)
 |===
 
 "Documented" means `docs/_references/feature-matrix.adoc` already records the

@@ -16,7 +16,7 @@ blocks:
     anchors: []
     block_attributes: []
     declarations: []
-    ordered: false
+    ordered: true
     items:
     - model: ListItem
       marker: "."

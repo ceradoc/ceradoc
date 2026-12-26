@@ -1090,78 +1090,13 @@ children:
         content: Backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647)
         header: false
       header: false
-    - type: TableRow
-      cells:
-      - type: TableCell
-        source_line: 192
-        children:
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: selagraph:…/rice.sel
-          constraint: constrained
-        - type: TextContent
-          text: ", "
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: selagraph:edge/table
-          constraint: constrained
-        content: selagraph:…/rice.sel, selagraph:edge/table
-        header: false
-      - type: TableCell
-        source_line: 193
-        children:
-        - type: TextContent
-          text: PSV table rows lose the row-leading `
-        content: PSV table rows lose the row-leading `
-        header: false
-      header: false
-    - type: TableRow
-      cells:
-      - type: TableCell
-        source_line: 193
-        children:
-        - type: TextContent
-          text: |-
-            `, and a cell with a hard line break is
-            written as a raw content inspection (ceradoc/ceradoc-ruby#648)
-        content: |-
-          `, and a cell with a hard line break is
-          written as a raw content inspection (ceradoc/ceradoc-ruby#648)
-        header: false
-      - type: TableCell
-        source_line: 196
-        children:
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: selagraph:edge/ordered-list-dot
-          constraint: constrained
-        content: selagraph:edge/ordered-list-dot
-        header: false
-      header: false
-    - type: TableRow
-      cells:
-      - type: TableCell
-        source_line: 197
-        children:
-        - type: TextContent
-          text: |-
-            An ordered list written with `.` comes back with bullet markers
-            (ceradoc/ceradoc-ruby#648)
-        content: |-
-          An ordered list written with `.` comes back with bullet markers
-          (ceradoc/ceradoc-ruby#648)
-        header: false
-      header: false
   - type: ParagraphBlock
-    source_line: 201
+    source_line: 193
     children:
     - type: TextContent
       text: '"Documented" means '
     - type: MonospaceElement
-      source_line: 201
+      source_line: 193
       children: []
       content: docs/_references/feature-matrix.adoc
       constraint: constrained
@@ -1170,21 +1105,21 @@ children:
         entries reference a filed issue. Two RST cases fail before they can be sealed
         at all — "
     - type: MonospaceElement
-      source_line: 204
+      source_line: 196
       children: []
       content: rst:edge/empty
       constraint: constrained
     - type: TextContent
       text: " and "
     - type: MonospaceElement
-      source_line: 204
+      source_line: 196
       children: []
       content: rst:edge/blank-lines-only
       constraint: constrained
     - type: TextContent
       text: " crash the parser — so they appear in "
     - type: MonospaceElement
-      source_line: 205
+      source_line: 197
       children: []
       content: roundtrip/known_failures.yml
       constraint: constrained
@@ -1204,11 +1139,11 @@ children:
 - type: SectionElement
   id: _running_one_format
   title: Running one format
-  source_line: 207
+  source_line: 199
   level: 1
   children:
   - type: SourceBlock
-    source_line: 209
+    source_line: 201
     children: []
     content: |-
       ROUNDTRIP_FORMAT=rst bundle exec rspec roundtrip/spec/vector_spec.rb
@@ -1220,19 +1155,19 @@ children:
 - type: SectionElement
   id: _related_documentation
   title: Related Documentation
-  source_line: 215
+  source_line: 207
   level: 1
   children:
   - type: ListBlock
-    source_line: 217
+    source_line: 209
     marker_type: unordered
     marker_level: 1
     items:
     - type: ListItem
-      source_line: 217
+      source_line: 209
       children:
       - type: LinkElement
-        source_line: 217
+        source_line: 209
         children: []
         content: Feature Matrix
         target: "/ceradoc/references/feature-matrix/"
@@ -1250,10 +1185,10 @@ children:
       content: Feature Matrix — the per-format limitations the "documented" entries
         point at
     - type: ListItem
-      source_line: 219
+      source_line: 211
       children:
       - type: LinkElement
-        source_line: 219
+        source_line: 211
         children: []
         content: Limitations
         target: "/ceradoc/references/limitations/"

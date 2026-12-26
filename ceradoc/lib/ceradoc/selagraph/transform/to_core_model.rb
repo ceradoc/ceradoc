@@ -155,9 +155,11 @@ module Ceradoc
 
           declarations = declaration_attributes(node)
           fields = node.is_a?(Model::Term) ? [] : field_attributes(node)
-          return converted if declarations.empty? && fields.empty?
+          block_attributes = block_attribute_attributes(node)
+          return converted if declarations.empty? && fields.empty? && block_attributes.empty?
 
-          converted.element_attributes = Array(converted.element_attributes) + declarations + fields
+          converted.element_attributes = Array(converted.element_attributes) +
+                                         declarations + fields + block_attributes
           converted
         end
 
@@ -174,6 +176,19 @@ module Ceradoc
 
           Array(node.fields).map do |field|
             CoreModel::ElementAttribute.new(name: field.name, value: field.value)
+          end
+        end
+
+        # A block attribute line that is not a declaration list — `[cols=…]`,
+        # `[%inline-header]`, `[appendix,obligation=normative]` — is carried
+        # verbatim, because it is spelling the CoreModel has no typed slot
+        # for; the way back restores the `[...]` line from it.
+        def block_attribute_attributes(node)
+          return [] unless node.attribute_exist?(:block_attributes)
+
+          Array(node.block_attributes).reject { |text| DeclarationList.declaration?(text) }
+                                      .map do |text|
+            CoreModel::ElementAttribute.new(name: BLOCK_ATTRIBUTE_KEY, value: text)
           end
         end
 
@@ -238,21 +253,14 @@ module Ceradoc
           # A level-0 section that is not the document title (a second `=`
           # line, or one inside a `~~~~` body) is a body section: it keeps
           # its title and its blocks at the first sectioning level.
-          section = CoreModel::SectionElement.new(
+          CoreModel::SectionElement.new(
             level: node.level.to_i.zero? ? 1 : node.level,
             title: node.title,
             id: anchor_of(node),
-            element_attributes: semantic_attributes(node) + declaration_attributes(node),
+            element_attributes: semantic_attributes(node) + declaration_attributes(node) +
+                                block_attribute_attributes(node),
             children: convert_all(Array(node.blocks))
           )
-          Array(node.block_attributes).each do |text|
-            # A declaration list is carried as typed element attributes
-            # above, not split at `=` like an AsciiDoc styling attribute.
-            next if DeclarationList.declaration?(text)
-
-            apply_block_attribute(section, text)
-          end
-          section
         end
 
         # The declared `type:` of a typed section, as data.
@@ -260,12 +268,6 @@ module Ceradoc
           Array(node.attributes).map do |attribute|
             CoreModel::ElementAttribute.new(name: attribute.key, value: attribute.value)
           end
-        end
-
-        def apply_block_attribute(node, text)
-          name, value = text.split('=', 2)
-          node.element_attributes = Array(node.element_attributes) +
-                                    [CoreModel::ElementAttribute.new(name: name, value: value)]
         end
 
         # A paragraph whose only content is an insertion IS the insertion:
@@ -283,7 +285,8 @@ module Ceradoc
           CoreModel::ParagraphBlock.new(
             content: plain_text(node.inlines),
             children: convert_inlines(node.inlines),
-            id: anchor_of(node)
+            id: anchor_of(node),
+            title: node.title
           )
         end
 
@@ -299,8 +302,8 @@ module Ceradoc
             # travels as typed child nodes, not as a raw string.
             children: convert_all(Array(node.body))
           ).tap do |term|
-            term.element_attributes = Array(node.fields).map do |field|
-              CoreModel::ElementAttribute.new(name: field.name, value: field.value)
+            term.element_attributes = TermFields.of(node).map do |name, value|
+              CoreModel::ElementAttribute.new(name: name, value: value)
             end
           end
         end
@@ -338,15 +341,18 @@ module Ceradoc
                   CoreModel::TableCell.new(
                     content: cell.text,
                     children: convert_inlines(cell.inlines),
-                    alignment: alignment_of(cell.format),
-                    colspan: span_of(cell.format, '+'),
-                    rowspan: span_of(cell.format, '.'),
-                    header: cell.format.to_s.include?('h')
+                    alignment: TableCellFormat.alignment(cell.format),
+                    vertical_alignment: TableCellFormat.vertical_alignment(cell.format),
+                    colspan: TableCellFormat.colspan(cell.format),
+                    rowspan: TableCellFormat.rowspan(cell.format),
+                    header: TableCellFormat.header?(cell.format),
+                    style: TableCellFormat.style(cell.format)
                   )
                 end
               )
             end,
-            id: anchor_of(node)
+            id: anchor_of(node),
+            title: node.title
           )
         end
 
@@ -363,19 +369,6 @@ module Ceradoc
           false
         end
 
-        def alignment_of(format)
-          case format.to_s
-          when /\^/ then 'center'
-          when /</ then 'left'
-          when />/ then 'right'
-          end
-        end
-
-        def span_of(format, marker)
-          digits = format.to_s[/(\d+)#{Regexp.escape(marker)}/, 1]
-          digits&.to_i
-        end
-
         def convert_list(node)
           CoreModel::ListBlock.new(
             marker_type: node.ordered ? 'ordered' : 'unordered',
@@ -386,7 +379,8 @@ module Ceradoc
                 marker: item.marker
               )
             end,
-            id: anchor_of(node)
+            id: anchor_of(node),
+            title: node.title
           )
         end
 
@@ -399,13 +393,16 @@ module Ceradoc
                 ref_text: entry.ref_text
               )
             end,
-            id: anchor_of(node)
+            id: anchor_of(node),
+            title: node.title
           )
         end
 
         def convert_definition(node)
           CoreModel::DefinitionList.new(
-            items: [CoreModel::DefinitionItem.new(term: node.term, definitions: [node.definition])]
+            items: [CoreModel::DefinitionItem.new(term: node.term, definitions: [node.definition])],
+            id: anchor_of(node),
+            title: node.title
           )
         end
 

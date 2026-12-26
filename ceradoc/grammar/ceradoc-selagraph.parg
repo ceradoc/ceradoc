@@ -285,22 +285,33 @@ grammar CeradocSelagraph version "0.1.0" {
 
   list_interrupt = (blank_line / ((peek tilde_fence) spaces line_ending) / heading / tilde_block / typed_block / delimited_block / table_start / block_title / block_attribute / anchor_line / comment_line / admonition_line / attribute_line / block_image / mode_directive / module_declaration / rule_declaration / assert_statement)
   list_text_line = (!(list_interrupt) !(list_marker_1) !("\n" / "\r") (line_text as text) line_ending)
-  list_item_1 = (((list_marker_1 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
-  list_item_2 = (((list_marker_2 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
-  list_item_3 = (((list_marker_3 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
-  unordered_list_1 = ((1*list_item_1) as unordered)
-  ordered_list_1 = ((1*list_item_1) as ordered)
-  unordered_list_2 = ((1*list_item_2) as unordered)
-  ordered_list_2 = ((1*list_item_2) as ordered)
-  unordered_list_3 = ((1*list_item_3) as unordered)
-  ordered_list_3 = ((1*list_item_3) as ordered)
+  # The list family is the marker family: an item rule pairs its own marker
+  # with its own list, so a `.` item parses as ordered and a `*` item as
+  # unordered. Both families shared one item rule before, which made the
+  # `unordered_list_*` alternative win every match and `.` lists read as
+  # bullets (ceradoc/ceradoc-ruby#648).
+  ulist_item_1 = (((ulist_marker_1 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
+  olist_item_1 = (((olist_marker_1 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
+  ulist_item_2 = (((ulist_marker_2 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
+  olist_item_2 = (((olist_marker_2 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
+  ulist_item_3 = (((ulist_marker_3 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
+  olist_item_3 = (((olist_marker_3 as marker) " " (line_text as text) line_ending (*(list_text_line) as continuation)) as item)
+  unordered_list_1 = ((1*ulist_item_1) as unordered)
+  ordered_list_1 = ((1*olist_item_1) as ordered)
+  unordered_list_2 = ((1*ulist_item_2) as unordered)
+  ordered_list_2 = ((1*olist_item_2) as ordered)
+  unordered_list_3 = ((1*ulist_item_3) as unordered)
+  ordered_list_3 = ((1*olist_item_3) as ordered)
   list_1 = ((unordered_list_1 / ordered_list_1) as list)
   list_2 = ((unordered_list_2 / ordered_list_2) as list)
   list_3 = ((unordered_list_3 / ordered_list_3) as list)
   list = ((list_3 / list_2 / list_1) as list)
 
-  # A bibliography entry: `* [[[anchor,document_id]]], reference text`.
-  bibliography_entry = (((ulist_marker_1 as marker) " " "[[[" ((1*(!("," / "[" / "]" / "\n" / "\r") any_char)) as anchor_name) [("," ((1*(!("]" / "\n" / "\r") any_char)) as document_id))] "]]]" spaces ((line_text) as ref_text) line_ending) as bibliography_entry)
+  # A bibliography entry: `* [[[anchor,document_id]]], reference text`. The
+  # comma after `]]]` is the separator the serializer writes, not part of
+  # the reference text (it used to be captured into `ref_text`, making the
+  # canonical output grow a comma on every pass).
+  bibliography_entry = (((ulist_marker_1 as marker) " " "[[[" ((1*(!("," / "[" / "]" / "\n" / "\r") any_char)) as anchor_name) [("," ((1*(!("]" / "\n" / "\r") any_char)) as document_id))] "]]]" spaces [(",")] spaces ((line_text) as ref_text) line_ending) as bibliography_entry)
   bibliography = ((1*bibliography_entry) as entries)
 
   # `stem:[w]:: is the mass fraction …` — a definition list item.

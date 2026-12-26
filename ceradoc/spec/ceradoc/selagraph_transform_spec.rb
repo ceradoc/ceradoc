@@ -83,6 +83,41 @@ RSpec.describe Ceradoc::Selagraph::Transform do
       end
     end
 
+    context 'with a PSV table' do
+      let(:model) do
+        Ceradoc::Selagraph.parse(<<~SEL)
+          [cols="<,^"]
+          .Label
+          |===
+          .2+|Defect 4+^| Maximum +
+          stem:[w_max]
+          5+a| AsciiDoc h| Header .^| Top
+          |===
+        SEL
+      end
+
+      it 'carries the cell format parts and table attributes as typed data' do
+        table = core.children.first
+
+        expect(table).to be_a(Ceradoc::CoreModel::Table)
+        expect(table.title).to eq('Label')
+        expect(table.cols).to eq(['<', '^'])
+        expect(table.rows.first.cells.map do |cell|
+          [cell.content, cell.colspan, cell.rowspan, cell.alignment, cell.style, cell.header]
+        end).to eq([
+                     ['Defect', nil, 2, nil, nil, false],
+                     ["Maximum +\nstem:[w_max]", 4, nil, 'center', nil, false]
+                   ])
+        expect(table.rows.last.cells.map do |cell|
+          [cell.content, cell.colspan, cell.alignment, cell.vertical_alignment, cell.style, cell.header]
+        end).to eq([
+                     ['AsciiDoc', 5, nil, nil, 'asciidoc', false],
+                     ['Header', nil, nil, nil, nil, true],
+                     ['Top', nil, nil, 'middle', nil, false]
+                   ])
+      end
+    end
+
     context 'with a review annotation' do
       let(:model) do
         Ceradoc::Selagraph.parse("review(name: ISO, date: 20170101) {\nA note.\n}\n")
