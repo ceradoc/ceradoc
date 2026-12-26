@@ -14192,6 +14192,16 @@
             "render_nil": false
           }
         ],
+        "DescriptionList": [
+          {
+            "name": "items",
+            "kind": "model",
+            "scalar": null,
+            "model_wire": "ListItem",
+            "collection": true,
+            "render_nil": false
+          }
+        ],
         "Document": [
           {
             "name": "metadata",
@@ -14428,6 +14438,32 @@
             "render_nil": false
           }
         ],
+        "Multicolumn": [
+          {
+            "name": "children",
+            "kind": "poly",
+            "scalar": null,
+            "model_wire": null,
+            "collection": true,
+            "render_nil": false
+          },
+          {
+            "name": "colspan",
+            "kind": "scalar",
+            "scalar": "integer",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          },
+          {
+            "name": "column_spec",
+            "kind": "scalar",
+            "scalar": "string",
+            "model_wire": null,
+            "collection": false,
+            "render_nil": false
+          }
+        ],
         "OrderedList": [
           {
             "name": "items",
@@ -14651,6 +14687,10 @@
         "CrossReference": {
           "type": "CrossReference"
         },
+        "DescriptionList": {
+          "type": "DescriptionList",
+          "items": []
+        },
         "Document": {
           "type": "Document",
           "blocks": []
@@ -14704,6 +14744,10 @@
         },
         "Monospace": {
           "type": "Monospace",
+          "children": []
+        },
+        "Multicolumn": {
+          "type": "Multicolumn",
           "children": []
         },
         "OrderedList": {
