@@ -270,7 +270,17 @@ grammar CeradocSelagraph version "0.1.0" {
   # A row may be preceded by blank lines and comments (rice.sel separates
   # the header group from the body with a blank line and carries a `//`
   # note between rows).
-  table_rows = (1*(!table_close ((*(blank_line / comment_line)) (table_row as row))))
+  #
+  # A `//` note is its own repetition item, never a prefix of the row item:
+  # `comment_line` is a labeled capture, so an item holding both the note
+  # and the row carries two labeled captures, and the two PARG engines read
+  # that shape differently — the Rust engine emits the note as one item and
+  # the row as the next, the Ruby engine emits one item whose `comment`
+  # capture wins and drops the row, so a table silently loses the row that
+  # follows a comment (ceradoc/ceradoc-ruby#669). One labeled capture per
+  # item makes both engines emit the same tree; the table model carries rows
+  # only, so the note items are skipped by the builder.
+  table_rows = (1*(!table_close ((*(blank_line)) (comment_line / (table_row as row)))))
 
   # ---- lists ----
   ulist_marker_1 = ("*" !("*"))

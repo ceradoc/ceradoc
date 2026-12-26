@@ -400,6 +400,12 @@ module Ceradoc
           items.map(&:strip).reject(&:empty?)
         end
 
+        # `rows` holds one item per repetition of the row loop, and a `//`
+        # note between rows is its own `comment` item rather than part of the
+        # row item (grammar comment at `table_rows`). The table model carries
+        # rows only, so those items are skipped here — and because the note
+        # never shares an item with the row that follows it, that row is
+        # still there to keep (ceradoc/ceradoc-ruby#669).
         def build_table(body)
           rows = Array(body[:rows]).filter_map do |node|
             raw = node[:row]
