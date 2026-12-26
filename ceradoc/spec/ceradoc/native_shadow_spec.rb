@@ -348,4 +348,118 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
       )
     end
   end
+
+  # The LaTeX and Selagraph bindings lanes (ceradoc/ceradoc-rs#30): both
+  # artifacts now carry a `model_bindings` table, so `Ceradoc::Native::Engine`
+  # accepts them and produces the same wire JSON the Ruby
+  # `Ceradoc::Latex.parse` / `Ceradoc::Selagraph.parse` lanes seal into the
+  # vectors.
+  {
+    'latex' => [
+      Ceradoc::Latex::Parser::ARTIFACT_PATH,
+      Ceradoc::Latex::Model::Document,
+      27
+    ],
+    'selagraph' => [
+      Ceradoc::Selagraph::Parser::ARTIFACT_PATH,
+      Ceradoc::Selagraph::Model::Document,
+      28
+    ]
+  }.each do |label, (artifact_path, model_class, vector_count)|
+    describe "the #{label} bindings lane" do
+      let(:artifact) { File.read(artifact_path) }
+
+      let(:lane_vectors) do
+        File.expand_path("../../../roundtrip/vectors/#{label}/format-model", __dir__)
+      end
+
+      # Sealed vectors the two PARG engines disagree on before any binding
+      # runs: the Ruby engine that sealed the corpus swallows a PSV table row
+      # that follows a comment line between rows, the Rust engine keeps both
+      # (ceradoc/ceradoc-ruby#669). Everything else in the document is compared
+      # hard by the ratchet below. Never add an entry to make CI green.
+      let(:lane_divergences) do
+        if label == 'selagraph'
+          ['ceradoc/spec/fixtures/selagraph/rice.sel']
+        else
+          []
+        end
+      end
+
+      it 'carries a model_bindings table the engine accepts' do
+        table = JSON.parse(artifact).fetch('model_bindings')
+        expect(table.fetch('version')).to eq('1.2')
+        expect(table.fetch('rules')).not_to be_empty
+
+        # The engine rejected both artifacts before this table existed:
+        # "artifact carries no model_bindings table".
+        with_engine(artifact) { |engine| expect(engine.handle).to be_a(Integer) }
+      end
+
+      it "matches every sealed #{label} format-model vector" do
+        files = vector_files(lane_vectors)
+        expect(files.size).to eq(vector_count)
+
+        with_engine(artifact) do |engine|
+          failures = files.reject do |path|
+            lane_divergences.any? { |rel| path.end_with?("#{rel}.json") }
+          end.filter_map do |json_path|
+            input = File.read(json_path.sub(/\.json\z/, '.input'))
+            expected = JSON.parse(File.read(json_path))
+            actual = JSON.parse(engine.parse_document(input))
+            vector_rel(json_path, lane_vectors) unless actual == expected
+          end
+
+          expect(failures).to be_empty, failures.first(5).join("\n")
+        end
+      end
+
+      it "materializes the #{label} wire through the generated lutaml loader" do
+        files = vector_files(lane_vectors)
+        serializer = label == 'latex' ? Ceradoc::Latex : Ceradoc::Selagraph
+
+        with_engine(artifact) do |engine|
+          failures = files.reject do |path|
+            lane_divergences.any? { |rel| path.end_with?("#{rel}.json") }
+          end.filter_map do |json_path|
+            input = File.read(json_path.sub(/\.json\z/, '.input'))
+            expected = Ceradoc::Native::Materializer.from_json(label, File.read(json_path))
+            actual = engine.parse_document(input, model_class)
+            next "#{json_path}: loaded as #{actual.class}" unless actual.is_a?(model_class)
+
+            rel = vector_rel(json_path, lane_vectors)
+            rel unless serializer.serialize(actual) == serializer.serialize(expected)
+          end
+
+          expect(failures).to be_empty, failures.first(5).join("\n")
+        end
+      end
+
+      next if label != 'selagraph'
+
+      it 'pins the one engine divergence, so the list can only shrink' do
+        json_path = File.join(lane_vectors, "#{lane_divergences.first}.json")
+        input = File.read(json_path.sub(/\.json\z/, '.input'))
+        expected = JSON.parse(File.read(json_path))
+        rows_path = [17, 1, 1, 1].freeze
+
+        with_engine(artifact) do |engine|
+          actual = JSON.parse(engine.parse_document(input))
+          table = rows_path.reduce(actual) { |node, index| node['blocks'][index] }
+          rows = table.fetch('rows')
+          sealed = expected.dig(
+            'blocks', 17, 'blocks', 1, 'blocks', 1, 'blocks', 1, 'rows'
+          )
+          expect(rows.size).to eq(sealed.size + 1)
+
+          recovered = rows.delete_at(3)
+          expect(recovered.dig('cells', 0, 'text')).to eq(
+            'Extraneous matter: inorganic footnote:[Inorganic extraneous matter includes ' \
+            'stones, sand, dust, etc.]'
+          )
+          expect(actual).to eq(expected)
+        end
+      end
+    end
+  end
 end

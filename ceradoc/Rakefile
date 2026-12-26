@@ -18,24 +18,58 @@ Dir.glob('rakelib/*.rake').each { |r| load r }
 task default: :spec if Rake::Task.task_defined?(:spec)
 
 namespace :grammar do
-  desc 'Compile grammar/ceradoc-rst.parg to its artifact'
+  # The grammars compiled here, and the module that owns each one. A grammar
+  # that ships a `ceradoc-<name>.bindings.yml` beside its source gets that
+  # table embedded in its artifact, which is what puts the format on
+  # `Ceradoc::Native::Engine` (the bindings lane) instead of leaving it to
+  # `Parsanol::PARG::Artifact` alone.
+  GRAMMARS = {
+    'rst' => 'Ceradoc::Rst::Parser',
+    'latex' => 'Ceradoc::Latex::Parser',
+    'selagraph' => 'Ceradoc::Selagraph::Parser'
+  }.freeze
+
+  grammar_names = -> { ENV['GRAMMAR'] ? [ENV['GRAMMAR']] : GRAMMARS.keys }
+
+  load_grammar = lambda do |name|
+    parser = Object.const_get(GRAMMARS.fetch(name))
+    bindings = File.join(File.dirname(parser::SOURCE_PATH), "ceradoc-#{name}.bindings.yml")
+    table = File.exist?(bindings) ? YAML.safe_load(File.read(bindings)) : nil
+    [parser, table && JSON.generate(table)]
+  end
+
+  desc 'Compile each grammar to its artifact (GRAMMAR=<name> for one)'
   task :compile do
     require 'ceradoc'
     require 'ceradoc/rst'
-    grammar = Ceradoc::Rst::Parser
-    File.write(grammar::ARTIFACT_PATH,
-               Ceradoc::Native.compile_artifact(File.read(grammar::SOURCE_PATH), nil))
-    puts "wrote #{grammar::ARTIFACT_PATH}"
+    require 'ceradoc/latex'
+    require 'ceradoc/selagraph'
+    require 'json'
+    require 'yaml'
+
+    grammar_names.call.each do |name|
+      parser, table = load_grammar.call(name)
+      File.write(parser::ARTIFACT_PATH,
+                 Ceradoc::Native.compile_artifact(File.read(parser::SOURCE_PATH), table))
+      puts "wrote #{parser::ARTIFACT_PATH}"
+    end
   end
 
-  desc 'Fail when the artifact is stale against the .parg source'
+  desc 'Fail when an artifact is stale against the .parg source'
   task :check do
     require 'ceradoc'
     require 'ceradoc/rst'
-    grammar = Ceradoc::Rst::Parser
-    artifact = Parsanol::PARG::Artifact.load(grammar::ARTIFACT_PATH)
-    abort 'artifact is stale: run `rake grammar:compile`' unless artifact.fresh_against?(File.read(grammar::SOURCE_PATH))
-    puts 'artifact is fresh'
+    require 'ceradoc/latex'
+    require 'ceradoc/selagraph'
+
+    grammar_names.call.each do |name|
+      parser, = load_grammar.call(name)
+      artifact = Parsanol::PARG::Artifact.load(parser::ARTIFACT_PATH)
+      unless artifact.fresh_against?(File.read(parser::SOURCE_PATH))
+        abort "artifact is stale: run `rake grammar:compile` (#{name})"
+      end
+      puts "#{name} artifact is fresh"
+    end
   end
 end
 

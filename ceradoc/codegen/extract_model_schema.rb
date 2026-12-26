@@ -16,6 +16,7 @@ require 'ceradoc'
 Ceradoc.const_get(:AsciiDoc)
 Ceradoc.const_get(:Markdown)
 Ceradoc.const_get(:Latex)
+Ceradoc.const_get(:Selagraph)
 
 module CeradocCodegen
   SCALARS = {
@@ -44,6 +45,11 @@ module CeradocCodegen
       registry: Ceradoc::AsciiDoc::Model::DataSerialization::TYPE_TO_CLASS,
       poly_marker: lambda { |attr, _klass|
         attr.polymorphic? || attr.options[:polymorphic].is_a?(Array)
+      },
+      render_nil_marker: lambda { |attr, _klass|
+        model_typed = attr.type.is_a?(Class) && attr.type < Lutaml::Model::Serializable
+        (model_typed && !attr.collection?) ||
+          (!attr.collection? && attr.options.key?(:default))
       }
     },
     {
@@ -70,6 +76,20 @@ module CeradocCodegen
         Object.const_get(n)
       end,
       poly_marker: ->(attr, _klass) { attr.polymorphic? }
+    },
+    {
+      id: 'selagraph',
+      wire_key: 'model',
+      discriminator_attr: :model_type,
+      prefix: 'Selagraph',
+      root: 'Document',
+      registry: Ceradoc::Selagraph::Model::TYPE_TO_CLASS,
+      poly_marker: ->(attr, _klass) { attr.polymorphic? },
+      render_nil_marker: lambda { |attr, _klass|
+        model_typed = attr.type.is_a?(Class) && attr.type < Lutaml::Model::Serializable
+        (model_typed && !attr.collection?) ||
+          (!attr.collection? && attr.options.key?(:default))
+      }
     }
   ].freeze
 
@@ -121,15 +141,15 @@ module CeradocCodegen
   end
 
   # Whether assigning nil explicitly renders a null on the wire (the
-  # adoc lane's `render_nil` rule options; the other lanes never set
-  # it). Mirrors `AsciiDoc::Model::DataSerialization.rule_options`.
+  # `render_nil` rule option). Each lane states its own rule through
+  # `render_nil_marker`, mirroring its generated `rule_options`: the adoc
+  # and Selagraph lanes render nil for an unset model-typed attribute (and
+  # for a scalar that declares a default), the other lanes never set it.
   def render_nil?(attr, layer)
-    return false unless layer[:id] == 'adoc'
+    marker = layer[:render_nil_marker]
+    return false unless marker
 
-    model_typed = attr.type.is_a?(Class) && attr.type < Lutaml::Model::Serializable
-    return true if model_typed && !attr.collection?
-
-    !attr.collection? && attr.options.key?(:default)
+    marker.call(attr, nil)
   end
 
   def poly_scalar?(poly_list)
@@ -155,6 +175,7 @@ module CeradocCodegen
                       .delete_prefix('Ceradoc::AsciiDoc::Model::')
                       .delete_prefix('Ceradoc::Markdown::')
                       .delete_prefix('Ceradoc::Latex::Model::')
+                      .delete_prefix('Ceradoc::Selagraph::Model::')
       return record(attr, :model, collection, render_nil: render_nil, model_wire: wire) if known_wires.include?(wire)
     end
 

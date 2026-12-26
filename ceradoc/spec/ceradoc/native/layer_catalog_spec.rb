@@ -14,6 +14,8 @@ RSpec.describe Ceradoc::Native::LayerCatalog do
       expect(described_class.fetch(:adoc).root).to be(Ceradoc::AsciiDoc::Model::Document)
       expect(described_class.fetch(:md).root).to be(Ceradoc::Markdown::Document)
       expect(described_class.fetch(:core).root).to be(Ceradoc::CoreModel::DocumentElement)
+      expect(described_class.fetch(:latex).root).to be(Ceradoc::Latex::Model::Document)
+      expect(described_class.fetch(:selagraph).root).to be(Ceradoc::Selagraph::Model::Document)
     end
 
     it 'resolves a layer by String or Symbol and memoizes the Layer' do
@@ -105,7 +107,10 @@ RSpec.describe Ceradoc::Native::LayerCatalog do
     end
 
     it 'names every built-in layer a format declares' do
-      declared = %w[Ceradoc::AsciiDoc Ceradoc::Markdown Ceradoc::CoreModel]
+      declared = %w[
+        Ceradoc::AsciiDoc Ceradoc::Markdown Ceradoc::CoreModel
+        Ceradoc::Latex Ceradoc::Selagraph
+      ]
       loaders = described_class::LAYER_LOADERS.values.map { |chain| "Ceradoc::#{chain.join('::')}" }
 
       expect(loaders).to match_array(declared)
