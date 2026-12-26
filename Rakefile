@@ -213,7 +213,8 @@ namespace :perf do
   task :merge do
     sh 'bundle', 'exec', 'ruby', 'bench/perf/merge.rb', '--fragments', results_dir,
        '--corpus', corpus_dir, '--baseline', ledger_path,
-       '--budgets', 'docs/_data/performance/budgets.json', '--out', ledger_path
+       '--budgets', 'docs/_data/performance/budgets.json', '--out', ledger_path,
+       '--history-dir', 'docs/_data/performance/history'
   end
 
   desc 'Regenerate docs/_references/performance.adoc from the ledger data'
