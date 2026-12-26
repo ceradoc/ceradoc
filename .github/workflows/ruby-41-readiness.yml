@@ -1,0 +1,30 @@
+name: ruby-41-readiness
+
+permissions:
+  contents: read
+  issues: write
+
+on:
+  schedule:
+    # every day at 5:23 UTC
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+jobs:
+  readiness:
+    name: Check the upstream facts the Ruby 4.1 build workarounds wait on
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - name: Check Ruby 4.1 build-workaround readiness
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUBY_41_READINESS_ISSUE: "1"
+        run: ruby .github/scripts/ruby_41_readiness.rb

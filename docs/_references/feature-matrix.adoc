@@ -459,11 +459,18 @@ either lane falls back to the pure-Ruby engine when no native backend loads.
 
 === Ruby 4.1 in CI
 
-`ruby/setup-ruby` published its stable `4.1.0` build on 2026-12-26. Before
-that its `ruby-builder-versions.json` listed only `4.1.0-preview1` and
-`4.1.0-preview2` for MRI, so a `4.1` lane — and a `4.1.0` lane, which resolves
-the same way — installed `ruby 4.1.0preview2`. Any 4.1 result from before that
-date is a preview result, including the lanes that made #637 green.
+`ruby/setup-ruby` v1.350.0 (2026-12-25, ruby/setup-ruby#996) published its
+stable `4.1.0` build. Before that its `ruby-builder-versions.json` listed only
+`4.1.0-preview1` and `4.1.0-preview2` for MRI, so a `4.1` lane — and a `4.1.0`
+lane, which resolves the same way — installed `ruby 4.1.0preview2`. Any 4.1
+result from before that date is a preview result, including the lanes that made
+#637 green. The Windows build is separate: `windows-versions.json` lists no
+4.1 yet, which is what keeps the Windows 4.1 exclusions in place.
+
+`.github/workflows/ruby-41-readiness.yml` re-checks those upstream facts daily
+(rake-compiler/rake-compiler-dock#222 for the cross-build image, rb-sys's
+stable API for the darwin guard, `windows-versions.json` for Windows) and
+opens an issue the day a workaround can be dropped.
 
 `smoke-linux-ruby41` still detects a prerelease interpreter and skips, because
 a preview's ABI cannot load the binary cross-compiled for stable 4.1.0 and
