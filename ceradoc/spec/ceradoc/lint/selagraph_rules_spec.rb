@@ -119,6 +119,12 @@ RSpec.describe 'Selagraph lint rules' do
       expect(lint(text).map(&:code)).to eq(%w[SEL003])
     end
 
+    it 'leaves a bare name alone: it is a context binding, not a path' do
+      text = "#{vocabulary}\n~~ Doc\nmode: interpretive\n\nValue { blank } here.\n"
+
+      expect(lint(text)).to be_empty
+    end
+
     it 'reads a this-qualified path against the same vocabulary' do
       text = "#{vocabulary}\n{ this.iso-standard.meta.identifier.docnumber }\n"
 

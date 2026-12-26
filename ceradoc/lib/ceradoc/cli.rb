@@ -8,6 +8,9 @@ module Ceradoc
   class CLI < Thor
     package_name 'Ceradoc'
 
+    # Diagnostic severities, most severe first — the order --fail_on reads.
+    SEVERITY_ORDER = %w[error warning info hint].freeze
+
     def self.exit_on_failure?
       true
     end
@@ -171,6 +174,44 @@ module Ceradoc
       exit 1
     end
 
+    desc 'fmt [FILES...]', 'Canonical-format files of any format (#671)'
+    long_desc <<~LONGDESC
+      Canonical-format files with the per-format formatter (#110, #671): the
+      format model serialized canonically plus the stable layout policy.
+
+      With no FILES, or with -, the text is read from stdin and the canonical
+      text written to stdout (--format is then required, there being no
+      extension to detect). --check never rewrites: it names every file that
+      is not canonical and exits 1, which is what CI wants. --write rewrites
+      in place; with neither, each file's canonical text goes to stdout.
+    LONGDESC
+    option :format, aliases: '-f', desc: 'Source format (auto-detected from extension; required for stdin)',
+                    type: :string
+    option :check, desc: 'Exit 1 when a file is not canonically formatted (no rewrite)',
+                   type: :boolean, default: false
+    option :write, aliases: '-w', desc: 'Rewrite the files in place', type: :boolean, default: false
+    def fmt(*files)
+      return fmt_stream if files.empty? || files == ['-']
+
+      if options[:check] && options[:write]
+        error 'Error: --check and --write are mutually exclusive'
+        exit 1
+      end
+
+      unformatted = files.reject { |file| fmt_file(file) }
+      return unless options[:check]
+      return if unformatted.empty?
+
+      error "✗ #{unformatted.length} of #{files.length} file(s) not canonically formatted"
+      exit 1
+    rescue Ceradoc::Error => e
+      error "Error: #{e.message}"
+      exit 1
+    rescue ArgumentError => e
+      error "Error: #{e.message}"
+      exit 1
+    end
+
     desc 'lint FILE...', 'Lint documents with model-driven rules (ADOC001...)'
     option :format, desc: 'Output channel: text, json, sarif, lsp',
                     type: :string, default: 'text'
@@ -178,6 +219,8 @@ module Ceradoc
                            type: :string
     option :only, desc: 'Run only these rule ids', type: :array
     option :except, desc: 'Skip these rule ids', type: :array
+    option :fail_on, desc: 'Lowest severity that fails the run: error, warning, any',
+                     type: :string, default: 'any'
     option :policy_layers, desc: 'Policy layer YAML files, later files win', type: :array
     def lint(*files)
       files.each do |file|
@@ -202,10 +245,11 @@ module Ceradoc
       # stderr so the exit code stays the machine signal.
       if options[:format] == 'text'
         puts output unless output.empty?
-        report_summary(findings)
+        report_summary(failing_findings(findings), below_threshold: below_threshold(findings))
       else
         puts output
-        report_summary(findings, stderr: true)
+        report_summary(failing_findings(findings), stderr: true,
+                                                   below_threshold: below_threshold(findings))
       end
     rescue Ceradoc::Error => e
       error "Error: #{e.message}"
@@ -328,6 +372,52 @@ module Ceradoc
       raw ? Ceradoc.normalize_format(raw) : Ceradoc.detect_format(file)
     end
 
+    # ---- fmt (#671) ----
+
+    # stdin -> stdout, the shell-filter spelling of `fmt`.
+    def fmt_stream
+      source_format = options[:format] && Ceradoc.normalize_format(options[:format])
+      unless source_format
+        error 'Error: --format is required when formatting stdin'
+        exit 1
+      end
+
+      print Ceradoc::Formatter.format($stdin.read, format: source_format)
+    end
+
+    # Canonicalize one file under the requested mode. Returns whether the
+    # file already was canonical.
+    def fmt_file(file)
+      unless File.exist?(file)
+        error "Error: #{file} not found"
+        exit 1
+      end
+
+      current = File.read(file)
+      formatted = fmt_text(current, file)
+      return true if formatted == current
+
+      if options[:check]
+        error "✗ #{file} is not canonically formatted"
+      elsif options[:write]
+        File.write(file, formatted)
+        puts "Formatted #{file}"
+      else
+        puts formatted
+      end
+      false
+    end
+
+    def fmt_text(text, file)
+      source_format = resolve_format(file)
+      unless source_format
+        error "Error: Could not determine the format of #{file}. Use --format option."
+        exit 1
+      end
+
+      Ceradoc::Formatter.format(text, format: source_format)
+    end
+
     # Policy layers in precedence order (later files win), each a
     # PolicyLayer loaded with the generated YAML machinery.
     def load_policy_layers
@@ -341,14 +431,57 @@ module Ceradoc
       end
     end
 
-    def report_summary(findings, stderr: false)
+    def report_summary(findings, stderr: false, below_threshold: 0)
       if findings.empty?
-        stderr ? warn('✓ No lint findings') : puts('✓ No lint findings')
+        message = below_threshold.zero? ? '✓ No lint findings' : "✓ No lint findings at this severity (#{below_threshold} below it)"
+        stderr ? warn(message) : puts(message)
       else
         message = "✗ #{findings.size} finding(s)"
         stderr ? warn(message) : error(message)
         exit 1
       end
+    end
+
+    # ---- lint severity gate (#671) ----
+    #
+    # `--fail_on` names the lowest severity that fails the run, so CI can
+    # gate on errors while a corpus still carries warnings. The default is
+    # `any`, which is the behaviour the command always had.
+
+    # The findings at or above the --fail_on threshold: the ones the exit
+    # code answers to.
+    def failing_findings(findings)
+      index = threshold_index
+      return findings if index.nil?
+
+      findings.select { |finding| at_or_above?(finding, index) }
+    end
+
+    # The findings below the threshold — still reported, never fatal.
+    def below_threshold(findings)
+      index = threshold_index
+      return 0 if index.nil?
+
+      findings.count { |finding| !at_or_above?(finding, index) }
+    end
+
+    # The severity index of --fail_on, or nil when everything fails.
+    def threshold_index
+      threshold = options[:fail_on].to_s
+      return nil if threshold.empty? || threshold == 'any'
+
+      index = SEVERITY_ORDER.index(threshold)
+      unless index
+        error "Error: unknown --fail_on #{threshold.inspect} " \
+              "(#{SEVERITY_ORDER.join(', ')}, any)"
+        exit 1
+      end
+      index
+    end
+
+    def at_or_above?(finding, index)
+      rank = SEVERITY_ORDER.index(finding.severity.to_s)
+      rank && rank <= index
     end
 
     def write_output(content, output_file)

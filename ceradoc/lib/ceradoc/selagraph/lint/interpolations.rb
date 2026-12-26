@@ -40,7 +40,9 @@ module Ceradoc
         def unresolved(node, vocabulary, imported, groups)
           segments = node.segments.reject { |segment| segment == THIS }
           source = node.path.to_s
-          return "{ #{source} } names no module" if segments.length < 2
+          # A bare `{ name }` is a lexical binding of an interpretive
+          # document's context, which the linter cannot see — not a path.
+          return nil if segments.length < 2
 
           module_name = segments[0]
           return nil if IMPLICIT_MODULES.include?(module_name)

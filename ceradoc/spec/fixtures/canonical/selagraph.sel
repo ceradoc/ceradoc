@@ -1,0 +1,16 @@
+~~ Canonical Selagraph
+use iso-standard
+
+module iso-standard {
+  type scope extends section { requires: title, allows: [paragraph, list] }
+  meta identifier { docnumber: string }
+}
+
+== A section
+
+[type: iso-standard.scope]
+--
+content
+--
+
+Paragraph with { iso-standard.meta.identifier.docnumber } inside.
