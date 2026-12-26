@@ -168,23 +168,10 @@ any other, and the vectors are re-sealed.
 |===
 |Case |Reason
 
-|`latex:…/article.tex`
-|`\url` is written back as `\href`, so the link carries a text run after the
-round trip (ceradoc/ceradoc-ruby#646)
-
-|`latex:…/nested.tex`
-|A `description` environment is read as an unordered list (documented)
-
 |`latex:…/tables.tex`
-|`\hline`, `\toprule` and `\multicolumn` are not modelled; the `tabular`
+|`\hline`, `\toprule`, `\midrule` and `\bottomrule` rules are not modelled
+(the `\multicolumn` span is carried as the cell's `colspan`); the `tabular`
 preamble survives as `cols` (documented)
-
-|`latex:edge/empty`, `latex:edge/blank-lines-only`
-|A fragment with no `\documentclass` is serialized as a complete document
-(ceradoc/ceradoc-ruby#646)
-
-|`latex:edge/smallcaps`
-|`\textsc` survives only as plain text (documented)
 
 |`rst:…/document.rst`, `rst:edge/simple-table`
 |A simple table is `CoreModel::Table` too, so it comes back as a grid table

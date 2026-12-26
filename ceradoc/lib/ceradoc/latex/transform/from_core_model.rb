@@ -90,6 +90,16 @@ module Ceradoc
           [Model::MathBlock.new(content: node.content.to_s, language: node.language)]
         end
 
+        def convert_definition_list(node, **_context)
+          items = Array(node.items).map do |item|
+            blocks = Array(item.definitions).map do |definition|
+              Model::Paragraph.new(inlines: [Model::Text.new(content: definition.to_s)])
+            end
+            Model::ListItem.new(label: item.term, blocks: blocks)
+          end
+          [Model::DescriptionList.new(items: items)]
+        end
+
         # A generic CoreModel::Block carries no structure beyond its text, so
         # it becomes a paragraph — never a fake table or a typed node whose
         # shape the source did not have.
@@ -112,14 +122,27 @@ module Ceradoc
 
         def convert_table(node, **_context)
           rows = Array(node.rows).map do |row|
-            cells = Array(row.cells).map do |cell|
-              inlines = convert_inlines(cell.children)
-              inlines = [Model::Text.new(content: cell.content.to_s)] if inlines.empty? && !cell.content.to_s.empty?
-              Model::TableCell.new(inlines: inlines)
-            end
+            cells = Array(row.cells).map { |cell| convert_table_cell(cell) }
             Model::TableRow.new(cells: cells)
           end
           Model::Table.new(rows: rows, columns: Array(node.cols).join)
+        end
+
+        # A cell with a `colspan` goes back to a `\multicolumn` cell; the
+        # column spec is rebuilt from the alignment (default centred).
+        def convert_table_cell(cell)
+          inlines = convert_inlines(cell.children)
+          inlines = [Model::Text.new(content: cell.content.to_s)] if inlines.empty? && !cell.content.to_s.empty?
+          if cell.colspan.to_i.positive?
+            inlines = [Model::Multicolumn.new(colspan: cell.colspan.to_i,
+                                              column_spec: column_spec(cell.alignment),
+                                              children: inlines)]
+          end
+          Model::TableCell.new(inlines: inlines)
+        end
+
+        def column_spec(alignment)
+          { 'left' => 'l', 'center' => 'c', 'right' => 'r' }.fetch(alignment.to_s, 'c')
         end
 
         def convert_structural_element(node, **_context)
@@ -212,6 +235,23 @@ module Ceradoc
           [Model::Strikethrough.new(children: inline_children(node))]
         end
 
+        # A span is either the role-tagged small-caps run LaTeX itself
+        # writes (`\textsc`) or an opaque span from another lane, whose
+        # text is all the LaTeX model can carry.
+        def convert_span(node, **_context)
+          if smallcaps_span?(node)
+            [Model::Smallcaps.new(children: inline_children(node))]
+          else
+            [Model::Text.new(content: node.content.to_s)]
+          end
+        end
+
+        def smallcaps_span?(node)
+          Array(node.element_attributes).any? do |attribute|
+            attribute.name == 'role' && attribute.value == 'smallcaps'
+          end
+        end
+
         def convert_cross_reference(node, **_context)
           [Model::CrossReference.new(target: node.target)]
         end
@@ -222,8 +262,17 @@ module Ceradoc
                                locator: node.locator)]
         end
 
+        # A bare `\url{…}` has no label: its CoreModel link content is the
+        # target itself and its children are empty. Keeping that link
+        # label-less lets the serializer write `\url` back instead of the
+        # equivalent `\href{target}{target}`, so the first and second parse
+        # agree. A lane that carries a real label in `content` only (no
+        # structured children) still gets that label written as the
+        # `\href` argument.
         def convert_link(node, **_context)
-          [Model::Link.new(target: node.target, children: inline_children(node))]
+          children = convert_inlines(node.children)
+          children = [Model::Text.new(content: node.content.to_s)] if children.empty? && !node.content.to_s.empty? && node.content.to_s != node.target.to_s
+          [Model::Link.new(target: node.target, children: children)]
         end
 
         def convert_stem(node, **_context)
@@ -266,10 +315,11 @@ module Ceradoc
         # The correspondence-declared hooks are the dispatch surface: the
         # table names them, so they stay public to the dispatcher.
         public :convert_document, :convert_section, :convert_paragraph,
-               :convert_list, :convert_quote_block, :convert_source_block,
+               :convert_list, :convert_definition_list, :convert_quote_block, :convert_source_block,
                :convert_stem_block, :convert_block, :convert_pass_block,
                :convert_image, :convert_table,
                :convert_structural_element, :convert_text_content,
+               :convert_span,
                :convert_bold, :convert_italic, :convert_monospace,
                :convert_underline, :convert_strikethrough, :convert_cross_reference,
                :convert_citation, :convert_link, :convert_stem, :convert_footnote,

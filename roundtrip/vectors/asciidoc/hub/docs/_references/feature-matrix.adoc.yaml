@@ -3672,8 +3672,8 @@ children:
         source_line: 224
         children:
         - type: TextContent
-          text: Partial
-        content: Partial
+          text: "✓"
+        content: "✓"
         header: false
       - type: TableCell
         source_line: 224
@@ -3700,8 +3700,8 @@ children:
           content: description
           constraint: constrained
         - type: TextContent
-          text: " environment is read as an unordered list"
-        content: 'LaTeX: a description environment is read as an unordered list'
+          text: " environment"
+        content: 'LaTeX: a description environment'
         header: false
       header: false
     - type: TableRow
@@ -7640,21 +7640,28 @@ children:
           content: "\\hline"
           constraint: constrained
         - type: TextContent
-          text: " rules, "
-        - type: MonospaceElement
-          source_line: 392
-          children: []
-          content: "\\multicolumn"
-          constraint: constrained
-        - type: TextContent
-          text: " and "
+          text: ", booktabs rules, "
         - type: MonospaceElement
           source_line: 392
           children: []
           content: "\\multirow"
           constraint: constrained
         - type: TextContent
-          text: " spans and header rows are not modelled; the "
+          text: " spans and header rows are not modelled; "
+        - type: MonospaceElement
+          source_line: 392
+          children: []
+          content: "\\multicolumn"
+          constraint: constrained
+        - type: TextContent
+          text: " is carried as a cell's "
+        - type: MonospaceElement
+          source_line: 392
+          children: []
+          content: colspan
+          constraint: constrained
+        - type: TextContent
+          text: ", and the "
         - type: MonospaceElement
           source_line: 392
           children: []
@@ -7668,8 +7675,9 @@ children:
           content: cols
           constraint: constrained
         marker: '3.'
-        content: Tables - \hline rules, \multicolumn and \multirow spans and header
-          rows are not modelled; the tabular preamble survives as the table's cols
+        content: Tables - \hline, booktabs rules, \multirow spans and header rows
+          are not modelled; \multicolumn is carried as a cell's colspan, and the tabular
+          preamble survives as the table's cols
       - type: ListItem
         source_line: 393
         children:
@@ -7698,98 +7706,71 @@ children:
         - type: BoldElement
           source_line: 394
           children: []
-          content: Lists
-          constraint: unconstrained
-        - type: TextContent
-          text: " - A "
-        - type: MonospaceElement
-          source_line: 394
-          children: []
-          content: description
-          constraint: constrained
-        - type: TextContent
-          text: " environment is read as an unordered list"
-        marker: '5.'
-        content: Lists - A description environment is read as an unordered list
-      - type: ListItem
-        source_line: 395
-        children:
-        - type: BoldElement
-          source_line: 395
-          children: []
           content: Skipped commands
           constraint: unconstrained
         - type: TextContent
           text: " - "
         - type: MonospaceElement
-          source_line: 395
+          source_line: 394
           children: []
           content: "\\maketitle"
           constraint: constrained
         - type: TextContent
           text: ", "
         - type: MonospaceElement
-          source_line: 395
+          source_line: 394
           children: []
           content: "\\tableofcontents"
           constraint: constrained
         - type: TextContent
           text: ", "
         - type: MonospaceElement
-          source_line: 395
+          source_line: 394
           children: []
           content: "\\usepackage"
           constraint: constrained
         - type: TextContent
           text: ", "
         - type: MonospaceElement
-          source_line: 395
+          source_line: 394
           children: []
           content: "\\newcommand"
           constraint: constrained
         - type: TextContent
-          text: " and the other layout and preamble commands are skipped, and "
-        - type: MonospaceElement
-          source_line: 395
-          children: []
-          content: "\\textsc"
-          constraint: constrained
-        - type: TextContent
-          text: " survives only as plain text"
-        marker: '6.'
+          text: " and the other layout and preamble commands are skipped"
+        marker: '5.'
         content: Skipped commands - \maketitle, \tableofcontents, \usepackage, \newcommand
-          and the other layout and preamble commands are skipped, and \textsc survives
-          only as plain text
+          and the other layout and preamble commands are skipped
   - type: SectionElement
     id: _known_limitations_restructuredtext_limitations
     title: reStructuredText Limitations
-    source_line: 397
+    source_line: 396
     level: 2
     children:
     - type: ListBlock
-      source_line: 399
+      source_line: 398
       marker_type: ordered
       marker_level: 1
       items:
       - type: ListItem
-        source_line: 399
+        source_line: 398
         children:
         - type: BoldElement
-          source_line: 399
+          source_line: 398
           children: []
           content: Bindings lane
           constraint: unconstrained
         - type: TextContent
           text: " - The reStructuredText artifact carries no "
         - type: MonospaceElement
-          source_line: 399
+          source_line: 398
           children: []
           content: model_bindings
           constraint: constrained
         - type: TextContent
           text: " table, so the format parses through "
         - type: MonospaceElement
-          source_line: 399
+          source_line: 398
           children: []
           content: Parsanol::PARG::Artifact
           constraint: constrained
@@ -7798,7 +7779,7 @@ children:
             gap means no native parity leg: the sealed RST vectors compare the Ruby
             lane with itself ("
         - type: LinkElement
-          source_line: 399
+          source_line: 398
           children: []
           content: Parity Vectors
           target: "/ceradoc/references/parity-vectors/"
@@ -7819,10 +7800,10 @@ children:
           parity leg: the sealed RST vectors compare the Ruby lane with itself (Parity
           Vectors)'
       - type: ListItem
-        source_line: 400
+        source_line: 399
         children:
         - type: BoldElement
-          source_line: 400
+          source_line: 399
           children: []
           content: Table flavours
           constraint: unconstrained
@@ -7833,10 +7814,10 @@ children:
         content: Table flavours - Both grid and simple tables are read, but CoreModel
           has one table node, so a simple table comes back as a grid table
       - type: ListItem
-        source_line: 401
+        source_line: 400
         children:
         - type: BoldElement
-          source_line: 401
+          source_line: 400
           children: []
           content: Field lists
           constraint: unconstrained
@@ -7847,10 +7828,10 @@ children:
         content: Field lists - A leading docinfo field list becomes document metadata;
           any other field list becomes a definition list and comes back as one
       - type: ListItem
-        source_line: 402
+        source_line: 401
         children:
         - type: BoldElement
-          source_line: 402
+          source_line: 401
           children: []
           content: Verbatim passthrough
           constraint: unconstrained
@@ -7861,24 +7842,24 @@ children:
         content: Verbatim passthrough - An external target and a substitution definition
           travel through CoreModel as verbatim source and come back unchanged
       - type: ListItem
-        source_line: 403
+        source_line: 402
         children:
         - type: BoldElement
-          source_line: 403
+          source_line: 402
           children: []
           content: Roles
           constraint: unconstrained
         - type: TextContent
           text: " - An interpreted-text role travels as an element attribute, so "
         - type: MonospaceElement
-          source_line: 403
+          source_line: 402
           children: []
           content: ":sub:"
           constraint: constrained
         - type: TextContent
           text: " and "
         - type: MonospaceElement
-          source_line: 403
+          source_line: 402
           children: []
           content: ":sup:"
           constraint: constrained
@@ -7888,10 +7869,10 @@ children:
         content: 'Roles - An interpreted-text role travels as an element attribute,
           so :sub: and :sup: are not a typed subscript or superscript'
       - type: ListItem
-        source_line: 404
+        source_line: 403
         children:
         - type: BoldElement
-          source_line: 404
+          source_line: 403
           children: []
           content: Citations
           constraint: unconstrained
@@ -7902,31 +7883,31 @@ children:
         content: Citations - A citation reference is a cross-reference with a citation
           argument, not the typed citation node
       - type: ListItem
-        source_line: 405
+        source_line: 404
         children:
         - type: BoldElement
-          source_line: 405
+          source_line: 404
           children: []
           content: Images
           constraint: unconstrained
         - type: TextContent
           text: " - Only the "
         - type: MonospaceElement
-          source_line: 405
+          source_line: 404
           children: []
           content: image
           constraint: constrained
         - type: TextContent
           text: " and "
         - type: MonospaceElement
-          source_line: 405
+          source_line: 404
           children: []
           content: figure
           constraint: constrained
         - type: TextContent
           text: " directives are read; "
         - type: MonospaceElement
-          source_line: 405
+          source_line: 404
           children: []
           content: ":alt:"
           constraint: constrained
@@ -7936,10 +7917,10 @@ children:
         content: 'Images - Only the image and figure directives are read; :alt: is
           read but not written back, and there are no inline images'
       - type: ListItem
-        source_line: 406
+        source_line: 405
         children:
         - type: BoldElement
-          source_line: 406
+          source_line: 405
           children: []
           content: Internal targets
           constraint: unconstrained
@@ -7950,24 +7931,24 @@ children:
         content: Internal targets - An internal target becomes the id of the block
           it anchors and disappears as a block
       - type: ListItem
-        source_line: 407
+        source_line: 406
         children:
         - type: BoldElement
-          source_line: 407
+          source_line: 406
           children: []
           content: Section adornments
           constraint: unconstrained
         - type: TextContent
           text: " - Adornments are regenerated, so a "
         - type: MonospaceElement
-          source_line: 407
+          source_line: 406
           children: []
           content: "---"
           constraint: constrained
         - type: TextContent
           text: " underline can come back as "
         - type: MonospaceElement
-          source_line: 407
+          source_line: 406
           children: []
           content: "-"
           constraint: constrained
@@ -7977,33 +7958,33 @@ children:
   - type: SectionElement
     id: _known_limitations_selagraph_limitations
     title: Selagraph Limitations
-    source_line: 409
+    source_line: 408
     level: 2
     children:
     - type: ListBlock
-      source_line: 411
+      source_line: 410
       marker_type: ordered
       marker_level: 1
       items:
       - type: ListItem
-        source_line: 411
+        source_line: 410
         children:
         - type: BoldElement
-          source_line: 411
+          source_line: 410
           children: []
           content: Bindings lane
           constraint: unconstrained
         - type: TextContent
           text: " - The Selagraph artifact carries no "
         - type: MonospaceElement
-          source_line: 411
+          source_line: 410
           children: []
           content: model_bindings
           constraint: constrained
         - type: TextContent
           text: " table, so the format parses through "
         - type: MonospaceElement
-          source_line: 411
+          source_line: 410
           children: []
           content: Parsanol::PARG::Artifact
           constraint: constrained
@@ -8012,7 +7993,7 @@ children:
             gap means no native parity leg: the sealed Selagraph vectors compare the
             Ruby lane with itself ("
         - type: LinkElement
-          source_line: 411
+          source_line: 410
           children: []
           content: Parity Vectors
           target: "/ceradoc/references/parity-vectors/"
@@ -8033,10 +8014,10 @@ children:
           parity leg: the sealed Selagraph vectors compare the Ruby lane with itself
           (Parity Vectors)'
       - type: ListItem
-        source_line: 412
+        source_line: 411
         children:
         - type: BoldElement
-          source_line: 412
+          source_line: 411
           children: []
           content: Metadata nesting
           constraint: unconstrained
@@ -8049,17 +8030,17 @@ children:
           CoreModel metadata keys and are written back in the nested-key form, whatever
           nesting the source used
       - type: ListItem
-        source_line: 413
+        source_line: 412
         children:
         - type: BoldElement
-          source_line: 413
+          source_line: 412
           children: []
           content: Constructor-form terms
           constraint: unconstrained
         - type: TextContent
           text: " - A "
         - type: MonospaceElement
-          source_line: 413
+          source_line: 412
           children: []
           content: module.term(...)
           constraint: constrained
@@ -8069,17 +8050,17 @@ children:
         content: Constructor-form terms - A module.term(...) constructor is written
           back in the equivalent field form
       - type: ListItem
-        source_line: 414
+        source_line: 413
         children:
         - type: BoldElement
-          source_line: 414
+          source_line: 413
           children: []
           content: Document title attributes
           constraint: unconstrained
         - type: TextContent
           text: " - An attribute line written directly under a "
         - type: MonospaceElement
-          source_line: 414
+          source_line: 413
           children: []
           content: "= Title"
           constraint: constrained
@@ -8091,17 +8072,17 @@ children:
           a = Title line is not carried: the title becomes the document element''s
           own title and the blocks under it become the body'
       - type: ListItem
-        source_line: 415
+        source_line: 414
         children:
         - type: BoldElement
-          source_line: 415
+          source_line: 414
           children: []
           content: Tables
           constraint: unconstrained
         - type: TextContent
           text: " - The "
         - type: MonospaceElement
-          source_line: 415
+          source_line: 414
           children: []
           content: cols=
           constraint: constrained
@@ -8112,38 +8093,38 @@ children:
         content: Tables - The cols= attribute and the per-cell format specifiers are
           read but not written back
       - type: ListItem
-        source_line: 416
+        source_line: 415
         children:
         - type: BoldElement
-          source_line: 416
+          source_line: 415
           children: []
           content: Delimiters
           constraint: unconstrained
         - type: TextContent
           text: " - Fences are normalized: a "
         - type: MonospaceElement
-          source_line: 416
+          source_line: 415
           children: []
           content: "----"
           constraint: constrained
         - type: TextContent
           text: " listing comes back as "
         - type: MonospaceElement
-          source_line: 416
+          source_line: 415
           children: []
           content: "--"
           constraint: constrained
         - type: TextContent
           text: ", and a "
         - type: MonospaceElement
-          source_line: 416
+          source_line: 415
           children: []
           content: ____
           constraint: constrained
         - type: TextContent
           text: " quote as "
         - type: MonospaceElement
-          source_line: 416
+          source_line: 415
           children: []
           content: _____
           constraint: constrained
@@ -8151,10 +8132,10 @@ children:
         content: 'Delimiters - Fences are normalized: a ---- listing comes back as
           --, and a ____ quote as _____'
       - type: ListItem
-        source_line: 417
+        source_line: 416
         children:
         - type: BoldElement
-          source_line: 417
+          source_line: 416
           children: []
           content: Interpretive mode
           constraint: unconstrained
@@ -8167,24 +8148,24 @@ children:
           rules and assertions are implemented; LML import, function bodies and call-argument
           evaluation are not — see the Selagraph Modes section
       - type: ListItem
-        source_line: 418
+        source_line: 417
         children:
         - type: BoldElement
-          source_line: 418
+          source_line: 417
           children: []
           content: Corpus
           constraint: unconstrained
         - type: TextContent
           text: " - The "
         - type: MonospaceElement
-          source_line: 418
+          source_line: 417
           children: []
           content: rice.sel
           constraint: constrained
         - type: TextContent
           text: " corpus document still uses the pre-module form ("
         - type: MonospaceElement
-          source_line: 418
+          source_line: 417
           children: []
           content: ceradoc-ruby#635
           constraint: constrained
@@ -8196,30 +8177,30 @@ children:
 - type: SectionElement
   id: _performance_characteristics
   title: Performance Characteristics
-  source_line: 420
+  source_line: 419
   level: 1
   children:
   - type: Table
-    source_line: 422
+    source_line: 421
     rows:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 424
+        source_line: 423
         children:
         - type: TextContent
           text: Operation
         content: Operation
         header: false
       - type: TableCell
-        source_line: 424
+        source_line: 423
         children:
         - type: TextContent
           text: Complexity
         content: Complexity
         header: false
       - type: TableCell
-        source_line: 424
+        source_line: 423
         children:
         - type: TextContent
           text: Notes
@@ -8229,21 +8210,21 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 426
+        source_line: 425
         children:
         - type: TextContent
           text: Parse AsciiDoc
         content: Parse AsciiDoc
         header: false
       - type: TableCell
-        source_line: 426
+        source_line: 425
         children:
         - type: TextContent
           text: O(n)
         content: O(n)
         header: false
       - type: TableCell
-        source_line: 426
+        source_line: 425
         children:
         - type: TextContent
           text: Linear with document size
@@ -8253,21 +8234,21 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 427
+        source_line: 426
         children:
         - type: TextContent
           text: Parse Markdown
         content: Parse Markdown
         header: false
       - type: TableCell
-        source_line: 427
+        source_line: 426
         children:
         - type: TextContent
           text: O(n)
         content: O(n)
         header: false
       - type: TableCell
-        source_line: 427
+        source_line: 426
         children:
         - type: TextContent
           text: Linear with document size
@@ -8277,21 +8258,21 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 428
+        source_line: 427
         children:
         - type: TextContent
           text: Parse HTML
         content: Parse HTML
         header: false
       - type: TableCell
-        source_line: 428
+        source_line: 427
         children:
         - type: TextContent
           text: O(n)
         content: O(n)
         header: false
       - type: TableCell
-        source_line: 428
+        source_line: 427
         children:
         - type: TextContent
           text: Linear with document size
@@ -8301,21 +8282,21 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 429
+        source_line: 428
         children:
         - type: TextContent
           text: Parse DOCX
         content: Parse DOCX
         header: false
       - type: TableCell
-        source_line: 429
+        source_line: 428
         children:
         - type: TextContent
           text: O(n)
         content: O(n)
         header: false
       - type: TableCell
-        source_line: 429
+        source_line: 428
         children:
         - type: TextContent
           text: Linear with document size
@@ -8325,21 +8306,21 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 430
+        source_line: 429
         children:
         - type: TextContent
           text: Serialize
         content: Serialize
         header: false
       - type: TableCell
-        source_line: 430
+        source_line: 429
         children:
         - type: TextContent
           text: O(n)
         content: O(n)
         header: false
       - type: TableCell
-        source_line: 430
+        source_line: 429
         children:
         - type: TextContent
           text: Linear with model size
@@ -8349,21 +8330,21 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 431
+        source_line: 430
         children:
         - type: TextContent
           text: Round-trip
         content: Round-trip
         header: false
       - type: TableCell
-        source_line: 431
+        source_line: 430
         children:
         - type: TextContent
           text: O(2n)
         content: O(2n)
         header: false
       - type: TableCell
-        source_line: 431
+        source_line: 430
         children:
         - type: TextContent
           text: Parse + serialize
@@ -8373,21 +8354,21 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 432
+        source_line: 431
         children:
         - type: TextContent
           text: Query
         content: Query
         header: false
       - type: TableCell
-        source_line: 432
+        source_line: 431
         children:
         - type: TextContent
           text: O(n)
         content: O(n)
         header: false
       - type: TableCell
-        source_line: 432
+        source_line: 431
         children:
         - type: TextContent
           text: Depends on query complexity
@@ -8397,21 +8378,21 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 433
+        source_line: 432
         children:
         - type: TextContent
           text: Transform
         content: Transform
         header: false
       - type: TableCell
-        source_line: 433
+        source_line: 432
         children:
         - type: TextContent
           text: O(n)
         content: O(n)
         header: false
       - type: TableCell
-        source_line: 433
+        source_line: 432
         children:
         - type: TextContent
           text: Linear with content size
@@ -8421,30 +8402,30 @@ children:
 - type: SectionElement
   id: _ruby_version_support
   title: Ruby Version Support
-  source_line: 436
+  source_line: 435
   level: 1
   children:
   - type: Table
-    source_line: 438
+    source_line: 437
     rows:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 440
+        source_line: 439
         children:
         - type: TextContent
           text: Ruby
         content: Ruby
         header: false
       - type: TableCell
-        source_line: 440
+        source_line: 439
         children:
         - type: TextContent
           text: Support
         content: Support
         header: false
       - type: TableCell
-        source_line: 440
+        source_line: 439
         children:
         - type: TextContent
           text: Notes
@@ -8454,21 +8435,21 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 442
+        source_line: 441
         children:
         - type: TextContent
           text: '3.3'
         content: '3.3'
         header: false
       - type: TableCell
-        source_line: 442
+        source_line: 441
         children:
         - type: TextContent
           text: "✓ Full"
         content: "✓ Full"
         header: false
       - type: TableCell
-        source_line: 442
+        source_line: 441
         children:
         - type: TextContent
           text: Primary target
@@ -8478,14 +8459,14 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 443
+        source_line: 442
         children:
         - type: TextContent
           text: '3.4'
         content: '3.4'
         header: false
       - type: TableCell
-        source_line: 443
+        source_line: 442
         children:
         - type: TextContent
           text: "✓ Full"
@@ -8499,21 +8480,21 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 444
+        source_line: 443
         children:
         - type: TextContent
           text: '4.0'
         content: '4.0'
         header: false
       - type: TableCell
-        source_line: 444
+        source_line: 443
         children:
         - type: TextContent
           text: "✓ Full"
         content: "✓ Full"
         header: false
       - type: TableCell
-        source_line: 444
+        source_line: 443
         children:
         - type: TextContent
           text: Ractor conformance lane
@@ -8523,49 +8504,51 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 445
+        source_line: 444
         children:
         - type: TextContent
           text: '4.1'
         content: '4.1'
         header: false
       - type: TableCell
-        source_line: 445
+        source_line: 444
         children:
         - type: TextContent
           text: "✓ Full"
         content: "✓ Full"
         header: false
       - type: TableCell
-        source_line: 445
+        source_line: 444
         children:
         - type: TextContent
           text: Linux and Windows load the shipped 4.1 native binary, and the release
-            smoke proves the Linux x86_64 one; macOS does not load it (see below).
-            Windows 4.1 is excluded from CI until a Windows 4.1 build exists in ruby/setup-ruby
+            smoke proves the Linux x86_64 one on stable 4.1.0; macOS does not load
+            it (see below). Windows 4.1 is excluded from CI until a Windows 4.1 build
+            exists in ruby/setup-ruby
         content: Linux and Windows load the shipped 4.1 native binary, and the release
-          smoke proves the Linux x86_64 one; macOS does not load it (see below). Windows
-          4.1 is excluded from CI until a Windows 4.1 build exists in ruby/setup-ruby
+          smoke proves the Linux x86_64 one on stable 4.1.0; macOS does not load it
+          (see below). Windows 4.1 is excluded from CI until a Windows 4.1 build exists
+          in ruby/setup-ruby
         header: false
       header: false
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 446
+        source_line: 445
         children:
         - type: TextContent
           text: 3.2 and older
         content: 3.2 and older
         header: false
       - type: TableCell
-        source_line: 446
+        source_line: 445
         children:
         - type: TextContent
           text: "✗"
         content: "✗"
         header: false
       - type: TableCell
-        source_line: 446
+        source_line: 445
         children:
         - type: TextContent
           text: Not supported
@@ -8573,33 +8556,33 @@ children:
         header: false
       header: false
   - type: ParagraphBlock
-    source_line: 449
+    source_line: 448
     children:
     - type: TextContent
       text: 'Platform gems ship one prebuilt native extension per Ruby ABI — '
     - type: MonospaceElement
-      source_line: 450
+      source_line: 449
       children: []
       content: lib/ceradoc/3.3
       constraint: constrained
     - type: TextContent
       text: ", "
     - type: MonospaceElement
-      source_line: 450
+      source_line: 449
       children: []
       content: '3.4'
       constraint: constrained
     - type: TextContent
       text: ", "
     - type: MonospaceElement
-      source_line: 450
+      source_line: 449
       children: []
       content: '4.0'
       constraint: constrained
     - type: TextContent
       text: " and "
     - type: MonospaceElement
-      source_line: 450
+      source_line: 449
       children: []
       content: '4.1'
       constraint: constrained
@@ -8618,32 +8601,210 @@ children:
       the pure-Ruby engine when no native backend loads.
     callouts: []
   - type: SectionElement
-    id: _ruby_version_support_ruby_41_on_macos
-    title: Ruby 4.1 on macOS
-    source_line: 454
+    id: _ruby_version_support_ruby_41_in_ci
+    title: Ruby 4.1 in CI
+    source_line: 453
     level: 2
     children:
     - type: ParagraphBlock
-      source_line: 456
+      source_line: 455
+      children:
+      - type: MonospaceElement
+        source_line: 455
+        children: []
+        content: ruby/setup-ruby
+        constraint: constrained
+      - type: TextContent
+        text: " v1.350.0 (2026-12-25, ruby/setup-ruby#996) published its stable "
+      - type: MonospaceElement
+        source_line: 456
+        children: []
+        content: 4.1.0
+        constraint: constrained
+      - type: TextContent
+        text: " build. Before that its "
+      - type: MonospaceElement
+        source_line: 456
+        children: []
+        content: ruby-builder-versions.json
+        constraint: constrained
+      - type: TextContent
+        text: " listed only "
+      - type: MonospaceElement
+        source_line: 457
+        children: []
+        content: 4.1.0-preview1
+        constraint: constrained
+      - type: TextContent
+        text: " and "
+      - type: MonospaceElement
+        source_line: 457
+        children: []
+        content: 4.1.0-preview2
+        constraint: constrained
+      - type: TextContent
+        text: " for MRI, so a "
+      - type: MonospaceElement
+        source_line: 457
+        children: []
+        content: '4.1'
+        constraint: constrained
+      - type: TextContent
+        text: " lane — and a "
+      - type: MonospaceElement
+        source_line: 457
+        children: []
+        content: 4.1.0
+        constraint: constrained
+      - type: TextContent
+        text: " lane, which resolves the same way — installed "
+      - type: MonospaceElement
+        source_line: 458
+        children: []
+        content: ruby 4.1.0preview2
+        constraint: constrained
+      - type: TextContent
+        text: ". Any 4.1 result from before that date is a preview result, including
+          the lanes that made #637 green. The Windows build is separate: "
+      - type: MonospaceElement
+        source_line: 460
+        children: []
+        content: windows-versions.json
+        constraint: constrained
+      - type: TextContent
+        text: " lists no 4.1 yet, which is what keeps the Windows 4.1 exclusions in
+          place."
+      content: 'ruby/setup-ruby v1.350.0 (2026-12-25, ruby/setup-ruby#996) published
+        its stable 4.1.0 build. Before that its ruby-builder-versions.json listed
+        only 4.1.0-preview1 and 4.1.0-preview2 for MRI, so a 4.1 lane — and a 4.1.0
+        lane, which resolves the same way — installed ruby 4.1.0preview2. Any 4.1
+        result from before that date is a preview result, including the lanes that
+        made #637 green. The Windows build is separate: windows-versions.json lists
+        no 4.1 yet, which is what keeps the Windows 4.1 exclusions in place.'
+      lines:
+      - 'ruby/setup-ruby v1.350.0 (2026-12-25, ruby/setup-ruby#996) published its
+        stable 4.1.0 build. Before that its ruby-builder-versions.json listed only
+        4.1.0-preview1 and 4.1.0-preview2 for MRI, so a 4.1 lane — and a 4.1.0 lane,
+        which resolves the same way — installed ruby 4.1.0preview2. Any 4.1 result
+        from before that date is a preview result, including the lanes that made #637
+        green. The Windows build is separate: windows-versions.json lists no 4.1 yet,
+        which is what keeps the Windows 4.1 exclusions in place.'
+      callouts: []
+    - type: ParagraphBlock
+      source_line: 463
+      children:
+      - type: MonospaceElement
+        source_line: 463
+        children: []
+        content: ".github/workflows/ruby-41-readiness.yml"
+        constraint: constrained
+      - type: TextContent
+        text: " re-checks those upstream facts daily (rake-compiler/rake-compiler-dock#222
+          for the cross-build image, rb-sys's stable API for the darwin guard, "
+      - type: MonospaceElement
+        source_line: 465
+        children: []
+        content: windows-versions.json
+        constraint: constrained
+      - type: TextContent
+        text: " for Windows) and opens an issue the day a workaround can be dropped."
+      content: ".github/workflows/ruby-41-readiness.yml re-checks those upstream facts
+        daily (rake-compiler/rake-compiler-dock#222 for the cross-build image, rb-sys's
+        stable API for the darwin guard, windows-versions.json for Windows) and opens
+        an issue the day a workaround can be dropped."
+      lines:
+      - ".github/workflows/ruby-41-readiness.yml re-checks those upstream facts daily
+        (rake-compiler/rake-compiler-dock#222 for the cross-build image, rb-sys's
+        stable API for the darwin guard, windows-versions.json for Windows) and opens
+        an issue the day a workaround can be dropped."
+      callouts: []
+    - type: ParagraphBlock
+      source_line: 468
+      children:
+      - type: MonospaceElement
+        source_line: 468
+        children: []
+        content: smoke-linux-ruby41
+        constraint: constrained
+      - type: TextContent
+        text: " still detects a prerelease interpreter and skips, because a preview's
+          ABI cannot load the binary cross-compiled for stable 4.1.0 and failing the
+          release for that helps nobody. The guard retires by itself: on stable 4.1.0
+          it does nothing and the assertions run. The 3.0.31 release was the first
+          through it — "
+      - type: MonospaceElement
+        source_line: 472
+        children: []
+        content: ruby 4.1.0 (2026-12-25 revision 149c31e378)
+        constraint: constrained
+      - type: TextContent
+        text: ", `backend: magnus (CeradocNative)`, "
+      - type: MonospaceElement
+        source_line: 473
+        children: []
+        content: lib/ceradoc/4.1/ceradoc_native.so
+        constraint: constrained
+      - type: TextContent
+        text: ", `PASS: per-ABI 4.1 extension loaded`, then parse, serialize and Markdown
+          parity."
+      content: 'smoke-linux-ruby41 still detects a prerelease interpreter and skips,
+        because a preview''s ABI cannot load the binary cross-compiled for stable
+        4.1.0 and failing the release for that helps nobody. The guard retires by
+        itself: on stable 4.1.0 it does nothing and the assertions run. The 3.0.31
+        release was the first through it — ruby 4.1.0 (2026-12-25 revision 149c31e378),
+        `backend: magnus (CeradocNative)`, lib/ceradoc/4.1/ceradoc_native.so, `PASS:
+        per-ABI 4.1 extension loaded`, then parse, serialize and Markdown parity.'
+      lines:
+      - 'smoke-linux-ruby41 still detects a prerelease interpreter and skips, because
+        a preview''s ABI cannot load the binary cross-compiled for stable 4.1.0 and
+        failing the release for that helps nobody. The guard retires by itself: on
+        stable 4.1.0 it does nothing and the assertions run. The 3.0.31 release was
+        the first through it — ruby 4.1.0 (2026-12-25 revision 149c31e378), `backend:
+        magnus (CeradocNative)`, lib/ceradoc/4.1/ceradoc_native.so, `PASS: per-ABI
+        4.1 extension loaded`, then parse, serialize and Markdown parity.'
+      callouts: []
+    - type: ParagraphBlock
+      source_line: 476
+      children:
+      - type: TextContent
+        text: 'Stable 4.1.0 is also verified locally: the full suite runs green (ceradoc
+          2019, ceradoc-adoc 728, ceradoc-markdown 466, ceradoc-html 860, ceradoc-mirror
+          260 examples).'
+      content: 'Stable 4.1.0 is also verified locally: the full suite runs green (ceradoc
+        2019, ceradoc-adoc 728, ceradoc-markdown 466, ceradoc-html 860, ceradoc-mirror
+        260 examples).'
+      lines:
+      - 'Stable 4.1.0 is also verified locally: the full suite runs green (ceradoc
+        2019, ceradoc-adoc 728, ceradoc-markdown 466, ceradoc-html 860, ceradoc-mirror
+        260 examples).'
+      callouts: []
+  - type: SectionElement
+    id: _ruby_version_support_ruby_41_on_macos
+    title: Ruby 4.1 on macOS
+    source_line: 480
+    level: 2
+    children:
+    - type: ParagraphBlock
+      source_line: 482
       children:
       - type: TextContent
         text: 'The darwin platform gems ship a 4.1 binary that is not loaded. Their '
       - type: MonospaceElement
-        source_line: 457
+        source_line: 483
         children: []
         content: lib/ceradoc/4.1/ceradoc_native.bundle
         constraint: constrained
       - type: TextContent
         text: " leaves two symbols undefined — "
       - type: MonospaceElement
-        source_line: 458
+        source_line: 484
         children: []
         content: impl_rstring_len
         constraint: constrained
       - type: TextContent
         text: " and "
       - type: MonospaceElement
-        source_line: 458
+        source_line: 484
         children: []
         content: impl_rstring_ptr
         constraint: constrained
@@ -8652,7 +8813,7 @@ children:
           not export. Every other platform links that shim; macOS does not, because
           rb-sys also passes '
       - type: MonospaceElement
-        source_line: 461
+        source_line: 487
         children: []
         content: "-Wl,-undefined,dynamic_lookup"
         constraint: constrained
@@ -8660,7 +8821,7 @@ children:
         text: " there and the link succeeds with the symbols unresolved. The binary
           therefore loads, and then "
       - type: MonospaceElement
-        source_line: 462
+        source_line: 488
         children: []
         content: dyld
         constraint: constrained
@@ -8683,7 +8844,7 @@ children:
         VM at the first call that reads a Ruby String:'
       callouts: []
     - type: SourceBlock
-      source_line: 465
+      source_line: 491
       children: []
       content: |-
         dyld[...]: missing symbol called
@@ -8693,19 +8854,19 @@ children:
       - "<call site>: [BUG] Aborted at 0x..."
       callouts: []
     - type: ParagraphBlock
-      source_line: 470
+      source_line: 496
       children:
       - type: TextContent
         text: 'An abort is not a '
       - type: MonospaceElement
-        source_line: 470
+        source_line: 496
         children: []
         content: LoadError
         constraint: constrained
       - type: TextContent
         text: ", so it cannot be rescued. "
       - type: MonospaceElement
-        source_line: 471
+        source_line: 497
         children: []
         content: Ceradoc::Native::UNSAFE_VERSIONED_EXTENSIONS
         constraint: constrained
@@ -8713,7 +8874,7 @@ children:
         text: " excludes that binary by name before it is ever required, and Ruby
           4.1 on macOS takes the pure-Ruby engine (or the Fiddle engine where "
       - type: MonospaceElement
-        source_line: 473
+        source_line: 499
         children: []
         content: libceradoc
         constraint: constrained
@@ -8730,19 +8891,19 @@ children:
         instead.
       callouts: []
     - type: ParagraphBlock
-      source_line: 475
+      source_line: 501
       children:
       - type: TextContent
         text: 'MacOS Ruby 4.1 is not usable end to end yet, because '
       - type: MonospaceElement
-        source_line: 475
+        source_line: 501
         children: []
         content: lutaml
         constraint: constrained
       - type: TextContent
         text: "'s own "
       - type: MonospaceElement
-        source_line: 476
+        source_line: 502
         children: []
         content: lib/lutaml_rs/4.1
         constraint: constrained
@@ -8767,7 +8928,7 @@ children:
         any conversion:'
       callouts: []
     - type: SourceBlock
-      source_line: 482
+      source_line: 508
       children: []
       content: |-
         require 'lutaml'

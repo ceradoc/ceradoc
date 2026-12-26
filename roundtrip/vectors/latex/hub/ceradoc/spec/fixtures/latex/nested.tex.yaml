@@ -53,22 +53,22 @@ children:
       text: A description environment is a list whose items carry their own labels.
     content: A description environment is a list whose items carry their own labels.
     callouts: []
-  - type: ListBlock
-    marker_type: unordered
-    marker_level: 1
+  - type: DefinitionList
     items:
-    - type: ListItem
-      children:
-      - type: TextContent
-        text: The first Greek letter
-      marker: Alpha
-      content: The first Greek letter
-    - type: ListItem
-      children:
-      - type: TextContent
-        text: The second Greek letter
-      marker: Beta
-      content: The second Greek letter
+    - type: DefinitionItem
+      term: Alpha
+      terms:
+      - Alpha
+      definitions:
+      - The first Greek letter
+      attached_children: []
+    - type: DefinitionItem
+      term: Beta
+      terms:
+      - Beta
+      definitions:
+      - The second Greek letter
+      attached_children: []
 - type: SectionElement
   title: Citations
   level: 1

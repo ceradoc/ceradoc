@@ -105,10 +105,11 @@ children:
       cells:
       - type: TableCell
         children:
-        - type: RawInlineElement
-          children: []
-          content: "\\multicolumn{2}{|c|}{Head}"
-        content: "\\multicolumn{2}{|c|}{Head}"
+        - type: TextContent
+          text: Head
+        content: Head
+        alignment: center
+        colspan: 2
         header: false
       header: false
     - type: TableRow

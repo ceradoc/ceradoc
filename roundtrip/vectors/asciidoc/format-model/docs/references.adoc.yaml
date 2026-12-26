@@ -305,47 +305,47 @@ sections:
         line_break:
         attached: []
         nested:
-      ol_count: 1
-    - model: LineBreak
-      source_line: 28
-      line_break: "\n"
-    sections: []
-    attribute_list:
-  - model: Section
-    source_line: 29
-    title:
-      model: Title
-      source_line: 29
-      content: Model and Extensions
-      level_int: 2
-      line_break: "\n\n"
-    attrs: []
-    contents:
-    - model: List::Unordered
-      source_line: 31
-      prefix: "*"
-      items:
       - model: List::Item
-        source_line: 31
+        source_line: 28
         content:
         - model: TextElement
-          source_line: 31
+          source_line: 28
           content:
           - model: Inline::Link
-            source_line: 31
-            path: "/ceradoc/references/model-classes/"
-            name: Model Classes
+            source_line: 28
+            path: "/ceradoc/references/ci/"
+            name: Continuous Integration
             right_constrain: false
           - model: TextElement
-            source_line: 31
+            source_line: 28
             content:
-            - " - All model classes catalog"
+            - " - CI lanes, runner-capacity cancellations, re-runs"
             line_break: ''
           line_break: "\n"
         marker: "*"
         line_break:
         attached: []
         nested:
+      ol_count: 1
+    - model: LineBreak
+      source_line: 29
+      line_break: "\n"
+    sections: []
+    attribute_list:
+  - model: Section
+    source_line: 30
+    title:
+      model: Title
+      source_line: 30
+      content: Model and Extensions
+      level_int: 2
+      line_break: "\n\n"
+    attrs: []
+    contents:
+    - model: List::Unordered
+      source_line: 32
+      prefix: "*"
+      items:
       - model: List::Item
         source_line: 32
         content:
@@ -354,13 +354,13 @@ sections:
           content:
           - model: Inline::Link
             source_line: 32
-            path: "/ceradoc/references/model-bindings/"
-            name: Model Bindings Table
+            path: "/ceradoc/references/model-classes/"
+            name: Model Classes
             right_constrain: false
           - model: TextElement
             source_line: 32
             content:
-            - " - Grammar rule -> model table schema"
+            - " - All model classes catalog"
             line_break: ''
           line_break: "\n"
         marker: "*"
@@ -375,13 +375,13 @@ sections:
           content:
           - model: Inline::Link
             source_line: 33
-            path: "/ceradoc/references/output-formats/"
-            name: Output Formats
+            path: "/ceradoc/references/model-bindings/"
+            name: Model Bindings Table
             right_constrain: false
           - model: TextElement
             source_line: 33
             content:
-            - " - Format options and converters"
+            - " - Grammar rule -> model table schema"
             line_break: ''
           line_break: "\n"
         marker: "*"
@@ -396,11 +396,32 @@ sections:
           content:
           - model: Inline::Link
             source_line: 34
+            path: "/ceradoc/references/output-formats/"
+            name: Output Formats
+            right_constrain: false
+          - model: TextElement
+            source_line: 34
+            content:
+            - " - Format options and converters"
+            line_break: ''
+          line_break: "\n"
+        marker: "*"
+        line_break:
+        attached: []
+        nested:
+      - model: List::Item
+        source_line: 35
+        content:
+        - model: TextElement
+          source_line: 35
+          content:
+          - model: Inline::Link
+            source_line: 35
             path: "/ceradoc/references/extension-points/"
             name: Extension Points
             right_constrain: false
           - model: TextElement
-            source_line: 34
+            source_line: 35
             content:
             - " - Extension API specification"
             line_break: ''
@@ -411,26 +432,26 @@ sections:
         nested:
       ol_count: 1
     - model: LineBreak
-      source_line: 35
+      source_line: 36
       line_break: "\n"
     sections: []
     attribute_list:
   attribute_list:
 - model: Section
-  source_line: 36
+  source_line: 37
   title:
     model: Title
-    source_line: 36
+    source_line: 37
     content: Reference Structure
     level_int: 1
     line_break: "\n\n"
   attrs: []
   contents:
   - model: Paragraph
-    source_line: 38
+    source_line: 39
     content:
     - model: TextElement
-      source_line: 38
+      source_line: 39
       content:
       - 'Each reference provides:'
       line_break: "\n"
@@ -438,34 +459,9 @@ sections:
     tdsinglepara: false
     trailing_newlines:
   - model: List::Unordered
-    source_line: 40
+    source_line: 41
     prefix: "*"
     items:
-    - model: List::Item
-      source_line: 40
-      content:
-      - model: TextElement
-        source_line: 40
-        content:
-        - model: Inline::Bold
-          source_line: 40
-          content:
-          - model: TextElement
-            source_line: 40
-            content:
-            - Specification
-            line_break: ''
-          unconstrained: true
-        - model: TextElement
-          source_line: 40
-          content:
-          - " - Formal definition"
-          line_break: ''
-        line_break: "\n"
-      marker: "*"
-      line_break:
-      attached: []
-      nested:
     - model: List::Item
       source_line: 41
       content:
@@ -478,13 +474,13 @@ sections:
           - model: TextElement
             source_line: 41
             content:
-            - Parameters
+            - Specification
             line_break: ''
           unconstrained: true
         - model: TextElement
           source_line: 41
           content:
-          - " - Method/class parameters"
+          - " - Formal definition"
           line_break: ''
         line_break: "\n"
       marker: "*"
@@ -503,13 +499,13 @@ sections:
           - model: TextElement
             source_line: 42
             content:
-            - Returns
+            - Parameters
             line_break: ''
           unconstrained: true
         - model: TextElement
           source_line: 42
           content:
-          - " - Return types and values"
+          - " - Method/class parameters"
           line_break: ''
         line_break: "\n"
       marker: "*"
@@ -528,13 +524,13 @@ sections:
           - model: TextElement
             source_line: 43
             content:
-            - Raises
+            - Returns
             line_break: ''
           unconstrained: true
         - model: TextElement
           source_line: 43
           content:
-          - " - Exceptions that may be raised"
+          - " - Return types and values"
           line_break: ''
         line_break: "\n"
       marker: "*"
@@ -553,13 +549,13 @@ sections:
           - model: TextElement
             source_line: 44
             content:
-            - Examples
+            - Raises
             line_break: ''
           unconstrained: true
         - model: TextElement
           source_line: 44
           content:
-          - " - Usage examples"
+          - " - Exceptions that may be raised"
           line_break: ''
         line_break: "\n"
       marker: "*"
@@ -578,11 +574,36 @@ sections:
           - model: TextElement
             source_line: 45
             content:
-            - Notes
+            - Examples
             line_break: ''
           unconstrained: true
         - model: TextElement
           source_line: 45
+          content:
+          - " - Usage examples"
+          line_break: ''
+        line_break: "\n"
+      marker: "*"
+      line_break:
+      attached: []
+      nested:
+    - model: List::Item
+      source_line: 46
+      content:
+      - model: TextElement
+        source_line: 46
+        content:
+        - model: Inline::Bold
+          source_line: 46
+          content:
+          - model: TextElement
+            source_line: 46
+            content:
+            - Notes
+            line_break: ''
+          unconstrained: true
+        - model: TextElement
+          source_line: 46
           content:
           - " - Important considerations"
           line_break: ''
@@ -593,49 +614,24 @@ sections:
       nested:
     ol_count: 1
   - model: LineBreak
-    source_line: 46
+    source_line: 47
     line_break: "\n"
   sections: []
   attribute_list:
 - model: Section
-  source_line: 47
+  source_line: 48
   title:
     model: Title
-    source_line: 47
+    source_line: 48
     content: When to Use References
     level_int: 1
     line_break: "\n\n"
   attrs: []
   contents:
   - model: List::Unordered
-    source_line: 49
+    source_line: 50
     prefix: "*"
     items:
-    - model: List::Item
-      source_line: 49
-      content:
-      - model: TextElement
-        source_line: 49
-        content:
-        - model: Inline::Bold
-          source_line: 49
-          content:
-          - model: TextElement
-            source_line: 49
-            content:
-            - API Reference
-            line_break: ''
-          unconstrained: true
-        - model: TextElement
-          source_line: 49
-          content:
-          - " - Look up method signatures and parameters"
-          line_break: ''
-        line_break: "\n"
-      marker: "*"
-      line_break:
-      attached: []
-      nested:
     - model: List::Item
       source_line: 50
       content:
@@ -648,13 +644,13 @@ sections:
           - model: TextElement
             source_line: 50
             content:
-            - Model Classes
+            - API Reference
             line_break: ''
           unconstrained: true
         - model: TextElement
           source_line: 50
           content:
-          - " - Find model class inheritance and attributes"
+          - " - Look up method signatures and parameters"
           line_break: ''
         line_break: "\n"
       marker: "*"
@@ -673,13 +669,13 @@ sections:
           - model: TextElement
             source_line: 51
             content:
-            - Output Formats
+            - Model Classes
             line_break: ''
           unconstrained: true
         - model: TextElement
           source_line: 51
           content:
-          - " - Understand format options"
+          - " - Find model class inheritance and attributes"
           line_break: ''
         line_break: "\n"
       marker: "*"
@@ -698,11 +694,36 @@ sections:
           - model: TextElement
             source_line: 52
             content:
-            - Extension Points
+            - Output Formats
             line_break: ''
           unconstrained: true
         - model: TextElement
           source_line: 52
+          content:
+          - " - Understand format options"
+          line_break: ''
+        line_break: "\n"
+      marker: "*"
+      line_break:
+      attached: []
+      nested:
+    - model: List::Item
+      source_line: 53
+      content:
+      - model: TextElement
+        source_line: 53
+        content:
+        - model: Inline::Bold
+          source_line: 53
+          content:
+          - model: TextElement
+            source_line: 53
+            content:
+            - Extension Points
+            line_break: ''
+          unconstrained: true
+        - model: TextElement
+          source_line: 53
           content:
           - " - Learn extension APIs"
           line_break: ''
@@ -713,45 +734,24 @@ sections:
       nested:
     ol_count: 1
   - model: LineBreak
-    source_line: 53
+    source_line: 54
     line_break: "\n"
   sections: []
   attribute_list:
 - model: Section
-  source_line: 54
+  source_line: 55
   title:
     model: Title
-    source_line: 54
+    source_line: 55
     content: Related Documentation
     level_int: 1
     line_break: "\n\n"
   attrs: []
   contents:
   - model: List::Unordered
-    source_line: 56
+    source_line: 57
     prefix: "*"
     items:
-    - model: List::Item
-      source_line: 56
-      content:
-      - model: TextElement
-        source_line: 56
-        content:
-        - model: Inline::Link
-          source_line: 56
-          path: "/ceradoc/pages/"
-          name: Core Pages
-          right_constrain: false
-        - model: TextElement
-          source_line: 56
-          content:
-          - " - Conceptual documentation"
-          line_break: ''
-        line_break: "\n"
-      marker: "*"
-      line_break:
-      attached: []
-      nested:
     - model: List::Item
       source_line: 57
       content:
@@ -760,13 +760,13 @@ sections:
         content:
         - model: Inline::Link
           source_line: 57
-          path: "/ceradoc/tutorials/"
-          name: Tutorials
+          path: "/ceradoc/pages/"
+          name: Core Pages
           right_constrain: false
         - model: TextElement
           source_line: 57
           content:
-          - " - Step-by-step learning"
+          - " - Conceptual documentation"
           line_break: ''
         line_break: "\n"
       marker: "*"
@@ -781,11 +781,32 @@ sections:
         content:
         - model: Inline::Link
           source_line: 58
+          path: "/ceradoc/tutorials/"
+          name: Tutorials
+          right_constrain: false
+        - model: TextElement
+          source_line: 58
+          content:
+          - " - Step-by-step learning"
+          line_break: ''
+        line_break: "\n"
+      marker: "*"
+      line_break:
+      attached: []
+      nested:
+    - model: List::Item
+      source_line: 59
+      content:
+      - model: TextElement
+        source_line: 59
+        content:
+        - model: Inline::Link
+          source_line: 59
           path: "/ceradoc/guides/"
           name: Guides
           right_constrain: false
         - model: TextElement
-          source_line: 58
+          source_line: 59
           content:
           - " - Task-oriented guides"
           line_break: ''

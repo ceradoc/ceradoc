@@ -1848,16 +1848,23 @@ sections:
           - model: TextElement
             source_line: 174
             content:
-            - Table rules, spans and header rows are not modelled
+            - 'Table rules, '
+            line_break: ''
+          - model: Inline::Monospace
+            source_line: 174
+            content:
+            - model: TextElement
+              source_line: 174
+              content:
+              - "\\multirow"
+              line_break: ''
+            unconstrained: false
+          - model: TextElement
+            source_line: 174
+            content:
+            - " spans and header rows are not modelled;"
             line_break: ''
           line_break: "\n"
-        marker: "*"
-        line_break:
-        attached: []
-        nested:
-      - model: List::Item
-        source_line: 175
-        content:
         - model: TextElement
           source_line: 175
           content:
@@ -1867,14 +1874,23 @@ sections:
             - model: TextElement
               source_line: 175
               content:
-              - "\\includegraphics"
+              - "\\multicolumn"
               line_break: ''
             unconstrained: false
           - model: TextElement
             source_line: 175
             content:
-            - " keeps only its path — no sizing, no alt text, no inline images"
+            - " is carried as a cell's "
             line_break: ''
+          - model: Inline::Monospace
+            source_line: 175
+            content:
+            - model: TextElement
+              source_line: 175
+              content:
+              - colspan
+              line_break: ''
+            unconstrained: false
           line_break: "\n"
         marker: "*"
         line_break:
@@ -1886,24 +1902,19 @@ sections:
         - model: TextElement
           source_line: 176
           content:
-          - model: TextElement
-            source_line: 176
-            content:
-            - 'A '
-            line_break: ''
           - model: Inline::Monospace
             source_line: 176
             content:
             - model: TextElement
               source_line: 176
               content:
-              - description
+              - "\\includegraphics"
               line_break: ''
             unconstrained: false
           - model: TextElement
             source_line: 176
             content:
-            - " environment is read as an unordered list"
+            - " keeps only its path — no sizing, no alt text, no inline images"
             line_break: ''
           line_break: "\n"
         marker: "*"

@@ -414,7 +414,7 @@ RSpec.describe Ceradoc::Latex do
     TEX
     model = described_class.parse(tex)
 
-    list = model.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::UnorderedList) }
+    list = model.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::DescriptionList) }
     expect(list.items.first.label).to eq('Term')
 
     centered = model.blocks.find { |block| block.is_a?(Ceradoc::Latex::Model::Environment) }
@@ -441,6 +441,16 @@ RSpec.describe Ceradoc::Latex do
     expect(model.blocks.last).to be_a(Ceradoc::Latex::Model::Paragraph)
   end
 
+  it 'round-trips a bare fragment without synthesizing a preamble' do
+    text = "\\section{Intro}\nText.\n"
+    canonical = described_class.serialize(described_class.parse(text))
+    expect(canonical).not_to include('\\documentclass')
+
+    reparsed = described_class.parse(canonical)
+    expect(reparsed.metadata.document_class).to be_nil
+    expect(described_class.serialize(reparsed)).to eq(canonical)
+  end
+
   it 'reads a tabular grid, its column specification and its rules' do
     tex = <<~'TEX'
       \begin{document}
@@ -456,6 +466,27 @@ RSpec.describe Ceradoc::Latex do
     expect(table.columns).to eq('|l|r|')
     expect(table.rows.map { |row| row.cells.map { |cell| cell.inlines.map(&:content) } })
       .to eq([[%w[Name], %w[Value]], [%w[Alpha], %w[1]]])
+  end
+
+  it 'carries a \multicolumn cell as a colspan with its column alignment' do
+    tex = <<~'TEX'
+      \begin{document}
+      \begin{tabular}{|l|c|}
+      \multicolumn{2}{|c|}{Head} \\
+      a & 1 \\
+      \end{tabular}
+      \end{document}
+    TEX
+    core = described_class.to_core(described_class.parse(tex))
+    table = deep_find(core, Ceradoc::CoreModel::Table)
+    head = table.rows.first.cells.first
+    expect(head.content).to eq('Head')
+    expect(head.colspan).to eq(2)
+    expect(head.alignment).to eq('center')
+
+    canonical = described_class.serialize(core)
+    expect(canonical).to include('\multicolumn{2}{c}{Head}')
+    expect(described_class.serialize(described_class.parse(canonical))).to eq(canonical)
   end
 
   it 'keeps a \caption that sits outside any float as text instead of dropping it' do
@@ -595,6 +626,45 @@ RSpec.describe Ceradoc::Latex do
       links = deep_find_all(core, Ceradoc::CoreModel::LinkElement)
       expect(links.map(&:content)).to eq(['label', 'https://example.net'])
       expect(links.map(&:target)).to eq(%w[https://example.org https://example.net])
+    end
+
+    it 'writes a bare \url back as \url, not as \href' do
+      text = "\\begin{document}\nVisit \\url{https://example.net}.\n\\end{document}\n"
+      canonical = described_class.serialize(described_class.parse(text))
+      expect(canonical).to include('\url{https://example.net}')
+      expect(canonical).not_to include('\href')
+      expect(described_class.serialize(described_class.parse(canonical))).to eq(canonical)
+    end
+
+    it 'round-trips \textsc through CoreModel as a small-caps role span' do
+      text = "\\begin{document}\nText \\textsc{small caps} here.\n\\end{document}\n"
+      core = described_class.to_core(described_class.parse(text))
+      span = deep_find(core, Ceradoc::CoreModel::SpanElement)
+      expect(span.element_attributes.map { |a| [a.name, a.value] }).to eq([%w[role smallcaps]])
+
+      canonical = described_class.serialize(core)
+      expect(canonical).to include('\textsc{small caps}')
+      expect(described_class.serialize(described_class.parse(canonical))).to eq(canonical)
+    end
+
+    it 'round-trips a description environment as a DefinitionList' do
+      text = <<~'TEX'
+        \begin{document}
+        \begin{description}
+        \item[Alpha] The first Greek letter
+        \item[Beta] The second Greek letter
+        \end{description}
+        \end{document}
+      TEX
+      core = described_class.to_core(described_class.parse(text))
+      list = deep_find(core, Ceradoc::CoreModel::DefinitionList)
+      expect(list.items.map { |item| [item.term, item.definitions] })
+        .to eq([['Alpha', ['The first Greek letter']], ['Beta', ['The second Greek letter']]])
+
+      canonical = described_class.serialize(core)
+      expect(canonical).to include('\begin{description}')
+      expect(canonical).to include('\item[Alpha] The first Greek letter')
+      expect(described_class.serialize(described_class.parse(canonical))).to eq(canonical)
     end
 
     it 'keeps the styled run text when it is written to Markdown' do

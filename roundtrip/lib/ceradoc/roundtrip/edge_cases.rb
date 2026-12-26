@@ -42,11 +42,9 @@ module Ceradoc
         'frontmatter' => "---\ntitle: T\n---\n\n# H\n"
       }.freeze
 
-      # A LaTeX edge case is a complete document. The serializer always
-      # writes `\documentclass` + `\begin{document}`, so a bare fragment
-      # gains document metadata on re-parse and its model is not a fixed
-      # point — the two fragment entries below are kept precisely to pin
-      # that (see roundtrip/vectors/expected_downgrades.yml).
+      # A LaTeX edge case is a complete document for ordinary coverage; a
+      # bare fragment (no `\documentclass`) is its own fixed point too, since
+      # the serializer writes no preamble the source did not have.
       def self.latex_document(body)
         "\\documentclass{article}\n\\begin{document}\n\n#{body}\\end{document}\n"
       end
@@ -67,8 +65,6 @@ module Ceradoc
         'figure-with-caption' => latex_document("\\begin{figure}\n\\includegraphics{a.png}\n\\caption{Cap}\n\\end{figure}\n"),
         'footnote' => latex_document("Text.\\footnote{Note.}\n"),
         'quote-block' => latex_document("\\begin{quote}\nQuoted.\n\\end{quote}\n"),
-        # `\textsc` is documented to survive only as plain text
-        # (docs/_references/feature-matrix.adoc, LaTeX limitations 6).
         'smallcaps' => latex_document("Text \\textsc{small caps} here.\n")
       }.freeze
 

@@ -21,8 +21,11 @@ module Ceradoc
 
       private
 
+      # Only an explicit `\documentclass` is written: a fragment with none
+      # must not gain one on re-parse (a synthesized preamble changes the
+      # document metadata and stops the model being a fixed point).
       def append_metadata(lines, metadata)
-        lines << "\\documentclass{#{escape(metadata.document_class || 'article')}}"
+        lines << "\\documentclass{#{escape(metadata.document_class)}}" if metadata.document_class
         lines << "\\title{#{escape(metadata.title)}}" if metadata.title
         lines << "\\author{#{escape(metadata.author)}}" if metadata.author
         lines << "\\date{#{escape(metadata.date)}}" if metadata.date
@@ -36,6 +39,7 @@ module Ceradoc
         when Model::Paragraph then append_paragraph(lines, block)
         when Model::OrderedList then append_list(lines, block, 'enumerate')
         when Model::UnorderedList then append_list(lines, block, 'itemize')
+        when Model::DescriptionList then append_list(lines, block, 'description')
         when Model::QuoteBlock then append_environment(lines, block, 'quote')
         when Model::Verbatim then append_verbatim(lines, block)
         when Model::MathBlock then append_math(lines, block)
@@ -56,10 +60,14 @@ module Ceradoc
         Array(blocks).each { |block| append_block(lines, block) }
       end
 
+      # The grammar reads a section's `\label` only when it follows the
+      # heading command immediately (`\section{Title}\label{id}`), so the
+      # label is written on the same line.
       def append_section(lines, section)
         command = SECTION_COMMANDS[section.level.to_i] || 'paragraph'
-        lines << "\\#{command}{#{inline_text(section.inlines)}}"
-        lines << "\\label{#{escape(section.label)}}" if section.label
+        heading = "\\#{command}{#{inline_text(section.inlines)}}"
+        heading += "\\label{#{escape(section.label)}}" if section.label
+        lines << heading
         lines << ''
       end
 
@@ -87,6 +95,9 @@ module Ceradoc
         end
         blocks.each do |child|
           if child.is_a?(Model::Paragraph)
+            # A blank line keeps an attached paragraph from being read as a
+            # continuation of the item's first line.
+            lines << ''
             lines << inline_text(child.inlines)
           else
             append_block(lines, child)
@@ -176,6 +187,8 @@ module Ceradoc
         when Model::Link
           label = inline_text(inline.children)
           label.empty? ? "\\url{#{escape(inline.target)}}" : "\\href{#{escape(inline.target)}}{#{label}}"
+        when Model::Multicolumn
+          "\\multicolumn{#{inline.colspan}}{#{escape(inline.column_spec)}}{#{inline_text(inline.children)}}"
         when Model::InlineMath then "$#{inline.content}$"
         when Model::Footnote then "\\footnote{#{inline_text(inline.children)}}"
         when Model::LineBreak then '\\\\'

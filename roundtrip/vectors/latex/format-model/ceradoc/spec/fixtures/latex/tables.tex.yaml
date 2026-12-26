@@ -81,8 +81,12 @@ blocks:
     cells:
     - type: TableCell
       inlines:
-      - type: RawInline
-        content: "\\multicolumn{2}{|c|}{Head}"
+      - type: Multicolumn
+        children:
+        - type: Text
+          content: Head
+        colspan: 2
+        column_spec: "|c|"
   - type: TableRow
     cells:
     - type: TableCell

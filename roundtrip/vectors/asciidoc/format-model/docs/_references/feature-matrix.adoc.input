@@ -227,7 +227,7 @@ it is repeatable and runs in any Ractor.
 
 |Unordered lists |✓ |✓ |✓ |✓ |✓ |✓ |✓ |DOCX: bullet numbering
 |Ordered lists |✓ |✓ |✓ |✓ |✓ |✓ |✓ |DOCX: decimal numbering
-|Definition lists |✓ |✓ |✓ |- |Partial |✓ |✓ |LaTeX: a `description` environment is read as an unordered list
+|Definition lists |✓ |✓ |✓ |- |✓ |✓ |✓ |LaTeX: a `description` environment
 |Nested lists |✓ |✓ |✓ |✓ |✓ |✓ |✓ |LaTeX: a list nested inside an item is read into the canonical nested-list slot and written back as its own environment
 |List continuation |✓ |- |- |- |- |- |- |Attach blocks to items
 |Checklists |- |✓ |✓ |- |- |- |- |Task lists (GFM)
@@ -395,10 +395,9 @@ itself: a regression net, not a cross-runtime claim.
 
 1. **Bindings lane** - The LaTeX artifact carries no `model_bindings` table, so LaTeX parses through `Parsanol::PARG::Artifact` and cannot use the engine's declarative bindings lane. The same gap means no native parity leg: the sealed LaTeX vectors compare the Ruby lane with itself (link:/ceradoc/references/parity-vectors/[Parity Vectors])
 2. **Unmodelled environments** - An environment the grammar has no rule for is carried verbatim, so a `tabular` inside a `table` float round-trips as raw source
-3. **Tables** - `\hline` rules, `\multicolumn` and `\multirow` spans and header rows are not modelled; the `tabular` preamble survives as the table's `cols`
+3. **Tables** - `\hline`, booktabs rules, `\multirow` spans and header rows are not modelled; `\multicolumn` is carried as a cell's `colspan`, and the `tabular` preamble survives as the table's `cols`
 4. **Images** - Only the path of `\includegraphics` is read: the optional argument (width, height) and alt text are not modelled, and there are no inline images
-5. **Lists** - A `description` environment is read as an unordered list
-6. **Skipped commands** - `\maketitle`, `\tableofcontents`, `\usepackage`, `\newcommand` and the other layout and preamble commands are skipped, and `\textsc` survives only as plain text
+5. **Skipped commands** - `\maketitle`, `\tableofcontents`, `\usepackage`, `\newcommand` and the other layout and preamble commands are skipped
 
 === reStructuredText Limitations
 
@@ -448,7 +447,7 @@ itself: a regression net, not a cross-runtime claim.
 |3.3 |✓ Full |Primary target
 |3.4 |✓ Full |
 |4.0 |✓ Full |Ractor conformance lane
-|4.1 |✓ Full |Linux and Windows load the shipped 4.1 native binary, and the release smoke proves the Linux x86_64 one; macOS does not load it (see below). Windows 4.1 is excluded from CI until a Windows 4.1 build exists in ruby/setup-ruby
+|4.1 |✓ Full |Linux and Windows load the shipped 4.1 native binary, and the release smoke proves the Linux x86_64 one on stable 4.1.0; macOS does not load it (see below). Windows 4.1 is excluded from CI until a Windows 4.1 build exists in ruby/setup-ruby
 |3.2 and older |✗ |Not supported
 |===
 
@@ -456,6 +455,33 @@ Platform gems ship one prebuilt native extension per Ruby ABI —
 `lib/ceradoc/3.3`, `3.4`, `4.0` and `4.1` — so each supported Ruby loads the
 binary built for it. The source gem compiles the extension on install, and
 either lane falls back to the pure-Ruby engine when no native backend loads.
+
+=== Ruby 4.1 in CI
+
+`ruby/setup-ruby` v1.350.0 (2026-12-25, ruby/setup-ruby#996) published its
+stable `4.1.0` build. Before that its `ruby-builder-versions.json` listed only
+`4.1.0-preview1` and `4.1.0-preview2` for MRI, so a `4.1` lane — and a `4.1.0`
+lane, which resolves the same way — installed `ruby 4.1.0preview2`. Any 4.1
+result from before that date is a preview result, including the lanes that made
+#637 green. The Windows build is separate: `windows-versions.json` lists no
+4.1 yet, which is what keeps the Windows 4.1 exclusions in place.
+
+`.github/workflows/ruby-41-readiness.yml` re-checks those upstream facts daily
+(rake-compiler/rake-compiler-dock#222 for the cross-build image, rb-sys's
+stable API for the darwin guard, `windows-versions.json` for Windows) and
+opens an issue the day a workaround can be dropped.
+
+`smoke-linux-ruby41` still detects a prerelease interpreter and skips, because
+a preview's ABI cannot load the binary cross-compiled for stable 4.1.0 and
+failing the release for that helps nobody. The guard retires by itself: on
+stable 4.1.0 it does nothing and the assertions run. The 3.0.31 release was the
+first through it — `ruby 4.1.0 (2026-12-25 revision 149c31e378)`, `backend:
+magnus (CeradocNative)`, `lib/ceradoc/4.1/ceradoc_native.so`, `PASS: per-ABI
+4.1 extension loaded`, then parse, serialize and Markdown parity.
+
+Stable 4.1.0 is also verified locally: the full suite runs green (ceradoc 2019,
+ceradoc-adoc 728, ceradoc-markdown 466, ceradoc-html 860, ceradoc-mirror 260
+examples).
 
 === Ruby 4.1 on macOS
 

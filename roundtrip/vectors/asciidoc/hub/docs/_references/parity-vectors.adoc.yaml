@@ -908,133 +908,28 @@ children:
         - type: MonospaceElement
           source_line: 1
           children: []
-          content: latex:…/article.tex
+          content: latex:…/tables.tex
           constraint: constrained
-        content: latex:…/article.tex
+        content: latex:…/tables.tex
         header: false
       - type: TableCell
         source_line: 166
         children:
         - type: TextContent
           text: |-
-            `\url` is written back as `\href`, so the link carries a text run after the
-            round trip (ceradoc/ceradoc-ruby#646)
-        content: |-
-          `\url` is written back as `\href`, so the link carries a text run after the
-          round trip (ceradoc/ceradoc-ruby#646)
-        header: false
-      header: false
-    - type: TableRow
-      cells:
-      - type: TableCell
-        source_line: 169
-        children:
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: latex:…/nested.tex
-          constraint: constrained
-        content: latex:…/nested.tex
-        header: false
-      - type: TableCell
-        source_line: 170
-        children:
-        - type: TextContent
-          text: 'A '
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: description
-          constraint: constrained
-        - type: TextContent
-          text: " environment is read as an unordered list (documented)"
-        content: A description environment is read as an unordered list (documented)
-        header: false
-      header: false
-    - type: TableRow
-      cells:
-      - type: TableCell
-        source_line: 172
-        children:
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: latex:…/tables.tex
-          constraint: constrained
-        content: latex:…/tables.tex
-        header: false
-      - type: TableCell
-        source_line: 173
-        children:
-        - type: TextContent
-          text: |-
-            `\hline`, `\toprule` and `\multicolumn` are not modelled; the `tabular`
+            `\hline`, `\toprule`, `\midrule` and `\bottomrule` rules are not modelled
+            (the `\multicolumn` span is carried as the cell's `colspan`); the `tabular`
             preamble survives as `cols` (documented)
         content: |-
-          `\hline`, `\toprule` and `\multicolumn` are not modelled; the `tabular`
+          `\hline`, `\toprule`, `\midrule` and `\bottomrule` rules are not modelled
+          (the `\multicolumn` span is carried as the cell's `colspan`); the `tabular`
           preamble survives as `cols` (documented)
         header: false
       header: false
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 176
-        children:
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: latex:edge/empty
-          constraint: constrained
-        - type: TextContent
-          text: ", "
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: latex:edge/blank-lines-only
-          constraint: constrained
-        content: latex:edge/empty, latex:edge/blank-lines-only
-        header: false
-      - type: TableCell
-        source_line: 177
-        children:
-        - type: TextContent
-          text: |-
-            A fragment with no `\documentclass` is serialized as a complete document
-            (ceradoc/ceradoc-ruby#646)
-        content: |-
-          A fragment with no `\documentclass` is serialized as a complete document
-          (ceradoc/ceradoc-ruby#646)
-        header: false
-      header: false
-    - type: TableRow
-      cells:
-      - type: TableCell
-        source_line: 180
-        children:
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: latex:edge/smallcaps
-          constraint: constrained
-        content: latex:edge/smallcaps
-        header: false
-      - type: TableCell
-        source_line: 181
-        children:
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: "\\textsc"
-          constraint: constrained
-        - type: TextContent
-          text: " survives only as plain text (documented)"
-        content: "\\textsc survives only as plain text (documented)"
-        header: false
-      header: false
-    - type: TableRow
-      cells:
-      - type: TableCell
-        source_line: 183
+        source_line: 170
         children:
         - type: MonospaceElement
           source_line: 1
@@ -1051,7 +946,7 @@ children:
         content: rst:…/document.rst, rst:edge/simple-table
         header: false
       - type: TableCell
-        source_line: 184
+        source_line: 171
         children:
         - type: TextContent
           text: |-
@@ -1065,7 +960,7 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 187
+        source_line: 174
         children:
         - type: MonospaceElement
           source_line: 1
@@ -1082,7 +977,7 @@ children:
         content: rst:edge/field-list, rst:…/document.rst
         header: false
       - type: TableCell
-        source_line: 188
+        source_line: 175
         children:
         - type: TextContent
           text: |-
@@ -1096,7 +991,7 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 191
+        source_line: 178
         children:
         - type: MonospaceElement
           source_line: 1
@@ -1106,7 +1001,7 @@ children:
         content: rst:…/directives.rst
         header: false
       - type: TableCell
-        source_line: 192
+        source_line: 179
         children:
         - type: TextContent
           text: |-
@@ -1120,7 +1015,7 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 195
+        source_line: 182
         children:
         - type: MonospaceElement
           source_line: 1
@@ -1144,7 +1039,7 @@ children:
         content: rst:…/references.rst, rst:…/roles.rst, rst:edge/internal-target
         header: false
       - type: TableCell
-        source_line: 196
+        source_line: 183
         children:
         - type: TextContent
           text: |-
@@ -1158,7 +1053,7 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 199
+        source_line: 186
         children:
         - type: MonospaceElement
           source_line: 1
@@ -1168,7 +1063,7 @@ children:
         content: rst:edge/grid-table-span
         header: false
       - type: TableCell
-        source_line: 200
+        source_line: 187
         children:
         - type: TextContent
           text: A grid-table column span is not carried (ceradoc/ceradoc-ruby#647)
@@ -1178,7 +1073,7 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 202
+        source_line: 189
         children:
         - type: MonospaceElement
           source_line: 1
@@ -1188,7 +1083,7 @@ children:
         content: rst:edge/inline-escapes
         header: false
       - type: TableCell
-        source_line: 203
+        source_line: 190
         children:
         - type: TextContent
           text: Backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647)
@@ -1198,7 +1093,7 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 205
+        source_line: 192
         children:
         - type: MonospaceElement
           source_line: 1
@@ -1215,7 +1110,7 @@ children:
         content: selagraph:…/rice.sel, selagraph:edge/table
         header: false
       - type: TableCell
-        source_line: 206
+        source_line: 193
         children:
         - type: TextContent
           text: PSV table rows lose the row-leading `
@@ -1225,7 +1120,7 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 206
+        source_line: 193
         children:
         - type: TextContent
           text: |-
@@ -1236,7 +1131,7 @@ children:
           written as a raw content inspection (ceradoc/ceradoc-ruby#648)
         header: false
       - type: TableCell
-        source_line: 209
+        source_line: 196
         children:
         - type: MonospaceElement
           source_line: 1
@@ -1249,7 +1144,7 @@ children:
     - type: TableRow
       cells:
       - type: TableCell
-        source_line: 210
+        source_line: 197
         children:
         - type: TextContent
           text: |-
@@ -1261,12 +1156,12 @@ children:
         header: false
       header: false
   - type: ParagraphBlock
-    source_line: 214
+    source_line: 201
     children:
     - type: TextContent
       text: '"Documented" means '
     - type: MonospaceElement
-      source_line: 214
+      source_line: 201
       children: []
       content: docs/_references/feature-matrix.adoc
       constraint: constrained
@@ -1275,21 +1170,21 @@ children:
         entries reference a filed issue. Two RST cases fail before they can be sealed
         at all — "
     - type: MonospaceElement
-      source_line: 217
+      source_line: 204
       children: []
       content: rst:edge/empty
       constraint: constrained
     - type: TextContent
       text: " and "
     - type: MonospaceElement
-      source_line: 217
+      source_line: 204
       children: []
       content: rst:edge/blank-lines-only
       constraint: constrained
     - type: TextContent
       text: " crash the parser — so they appear in "
     - type: MonospaceElement
-      source_line: 218
+      source_line: 205
       children: []
       content: roundtrip/known_failures.yml
       constraint: constrained
@@ -1309,11 +1204,11 @@ children:
 - type: SectionElement
   id: _running_one_format
   title: Running one format
-  source_line: 220
+  source_line: 207
   level: 1
   children:
   - type: SourceBlock
-    source_line: 222
+    source_line: 209
     children: []
     content: |-
       ROUNDTRIP_FORMAT=rst bundle exec rspec roundtrip/spec/vector_spec.rb
@@ -1325,19 +1220,19 @@ children:
 - type: SectionElement
   id: _related_documentation
   title: Related Documentation
-  source_line: 228
+  source_line: 215
   level: 1
   children:
   - type: ListBlock
-    source_line: 230
+    source_line: 217
     marker_type: unordered
     marker_level: 1
     items:
     - type: ListItem
-      source_line: 230
+      source_line: 217
       children:
       - type: LinkElement
-        source_line: 230
+        source_line: 217
         children: []
         content: Feature Matrix
         target: "/ceradoc/references/feature-matrix/"
@@ -1355,10 +1250,10 @@ children:
       content: Feature Matrix — the per-format limitations the "documented" entries
         point at
     - type: ListItem
-      source_line: 232
+      source_line: 219
       children:
       - type: LinkElement
-        source_line: 232
+        source_line: 219
         children: []
         content: Limitations
         target: "/ceradoc/references/limitations/"

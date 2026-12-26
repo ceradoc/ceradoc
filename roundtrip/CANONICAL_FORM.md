@@ -71,8 +71,9 @@ line number instead), and the excerpt shows the offending text.
 - `Ceradoc::Roundtrip::EdgeCases`: generated edge cases (empty input, unicode,
   nesting, markers, tables, frontmatter, ...). Add a construct there when a
   bug is found that no fixture isolates. A LaTeX edge case is a complete
-  document (`\documentclass` + `\begin{document}`): the serializer always
-  writes one, so a bare fragment is not a fixed point of its own model.
+  document (`\documentclass` + `\begin{document}`) for ordinary coverage;
+  a bare fragment (no `\documentclass`) is also a fixed point, because the
+  serializer writes no preamble the source did not have.
 
 ## Known failures
 

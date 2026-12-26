@@ -52,7 +52,7 @@ blocks:
   inlines:
   - type: Text
     content: A description environment is a list whose items carry their own labels.
-- type: UnorderedList
+- type: DescriptionList
   items:
   - type: ListItem
     blocks:
