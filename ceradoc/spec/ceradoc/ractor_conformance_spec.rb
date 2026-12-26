@@ -339,7 +339,7 @@ RSpec.describe 'Ractor conformance',
       core_wire = Ceradoc.parse(asciidoc, format: :asciidoc).to_json
       adoc_wire = Ceradoc::AsciiDoc.parse(asciidoc).to_json
 
-      expect(in_ractor(:native_layers)).to eq(%w[adoc md core latex selagraph])
+      expect(in_ractor(:native_layers)).to eq(%w[adoc md core latex selagraph rst])
       expect(in_ractor(:native_materialize, 'core', core_wire))
         .to eq(Ceradoc::Native::Materializer.from_json('core', core_wire).to_json)
       expect(in_ractor(:native_materialize, 'adoc', adoc_wire))

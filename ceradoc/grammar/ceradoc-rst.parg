@@ -141,7 +141,17 @@ grammar CeradocRst version "0.1.0" {
 
   block = (blank_line / section / transition / directive / footnote / citation / substitution / target / comment / field_list / line_block / doctest_block / grid_table / simple_table / literal_block / bullet_list / enumerated_list / definition_list / block_quote / paragraph)
 
-  document = (*block)
+  # A bare block sequence: the entry a nested, de-indented body re-enters
+  # (Ceradoc::Rst::Parser#parse_body), where no document node is built and
+  # no document-wide transform runs.
+  block_list = (*block)
+
+  # The root: the same block sequence under one named capture, so the
+  # artifact's model_bindings table has a node to hang the Document on.
+  document = ((block_list) as document)
+
+  entry document: document
+  entry blocks: block_list
 
   # ---- inline grammar ----
   # Operates on one paragraph's text (the parser folds line endings to

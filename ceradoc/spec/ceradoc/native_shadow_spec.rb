@@ -349,10 +349,11 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
     end
   end
 
-  # The LaTeX and Selagraph bindings lanes (ceradoc/ceradoc-rs#30): both
-  # artifacts now carry a `model_bindings` table, so `Ceradoc::Native::Engine`
-  # accepts them and produces the same wire JSON the Ruby
-  # `Ceradoc::Latex.parse` / `Ceradoc::Selagraph.parse` lanes seal into the
+  # The LaTeX, Selagraph and reStructuredText bindings lanes
+  # (ceradoc/ceradoc-rs#30, ceradoc/ceradoc-rs#31): each artifact carries a
+  # `model_bindings` table, so `Ceradoc::Native::Engine` accepts it and
+  # produces the same wire JSON the Ruby `Ceradoc::Latex.parse` /
+  # `Ceradoc::Selagraph.parse` / `Ceradoc::Rst.parse` lanes seal into the
   # vectors.
   {
     'latex' => [
@@ -364,6 +365,11 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
       Ceradoc::Selagraph::Parser::ARTIFACT_PATH,
       Ceradoc::Selagraph::Model::Document,
       28
+    ],
+    'rst' => [
+      Ceradoc::Rst::Parser::ARTIFACT_PATH,
+      Ceradoc::Rst::Model::Document,
+      38
     ]
   }.each do |label, (artifact_path, model_class, vector_count)|
     describe "the #{label} bindings lane" do
@@ -418,7 +424,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
 
       it "materializes the #{label} wire through the generated lutaml loader" do
         files = vector_files(lane_vectors)
-        serializer = label == 'latex' ? Ceradoc::Latex : Ceradoc::Selagraph
+        serializer = Ceradoc.const_get(label.capitalize)
 
         compared = files.reject do |path|
           lane_divergences.any? { |rel| path.end_with?("#{rel}.json") }
