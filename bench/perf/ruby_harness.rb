@@ -39,8 +39,10 @@ module Perf
         Perf::CORPORA.each do |corpus|
           docs = Perf.documents(corpus_dir, format, corpus)
           items = Perf.items(docs)
-          measure_parse(format, corpus, items, results, errors, pure:)
-          measure_parse_to_core(format, corpus, items, results, errors, pure:)
+          # The parse stages are lane-independent: no pure-Ruby parser exists
+          # (#543), so neither of them takes the lane flag.
+          measure_parse(format, corpus, items, results, errors)
+          measure_parse_to_core(format, corpus, items, results, errors)
           measure_serialize(format, corpus, items, results, errors, pure:)
           measure_convert(format, corpus, items, results, errors, pure:)
           measure_convert_html(format, corpus, items, results, errors, pure:)
@@ -91,13 +93,13 @@ module Perf
       ]
     end
 
-    def measure_parse(format, corpus, items, results, errors, pure:)
+    def measure_parse(format, corpus, items, results, errors)
       measured, errs = Perf.measure(items:) { |text| parse(format, text) }
       results << Perf.result(format, corpus, 'parse', measured)
       errors.concat(errs)
     end
 
-    def measure_parse_to_core(format, corpus, items, results, errors, pure:)
+    def measure_parse_to_core(format, corpus, items, results, errors)
       measured, errs = Perf.measure(items:) { |text| parse_to_core(format, text) }
       results << Perf.result(format, corpus, 'parse_to_core', measured)
       errors.concat(errs)

@@ -48,7 +48,7 @@ module RenderPerformance
                '--runtime ruby-native --out tmp/perf-results/ruby-native.json; ' \
                'CERADOC_NATIVE=0 bundle exec ruby bench/perf/ruby_harness.rb ' \
                '--corpus tmp/perf-corpus --runtime ruby-pure --out tmp/perf-results/ruby-pure.json'
-  REPRO_RUST = 'cargo run --release --manifest-path bench/perf/rust/Cargo.toml -- ' \
+  REPRO_RUST = 'cargo run --release --locked --manifest-path bench/perf/rust/Cargo.toml -- ' \
                '--corpus tmp/perf-corpus --out tmp/perf-results/rust.json'
   REPRO_PYTHON = 'python bench/perf/python/harness.py --corpus tmp/perf-corpus ' \
                  '--out tmp/perf-results/python.json'
@@ -65,10 +65,27 @@ module RenderPerformance
     data_path = opts[:data] or raise ArgumentError, '--data is required'
     out_path = opts[:out] or raise ArgumentError, '--out is required'
 
-    ledger = JSON.parse(File.read(data_path))
-    rendered = render(ledger)
+    ledger = read_ledger(data_path)
+    write_or_check(render(ledger), data_path:, out_path:, check: opts[:check])
+  end
 
-    if opts[:check]
+  # The ledger data is committed, never produced as a side effect of building
+  # the site: a missing file means the merge step has not been run, so name it
+  # instead of raising a raw Errno backtrace.
+  def read_ledger(data_path)
+    return JSON.parse(File.read(data_path)) if File.exist?(data_path)
+
+    warn "no performance ledger data at #{data_path}."
+    warn 'Generate it from a real benchmark run before rendering the page:'
+    warn '  bundle exec rake perf:corpus'
+    warn '  bundle exec rake perf:ruby        # Ruby native + pure-Ruby lanes'
+    warn '  bundle exec rake perf:comparators # Asciidoctor, commonmarker, Pandoc'
+    warn '  bundle exec rake perf:merge       # writes docs/_data/performance/current.json'
+    exit 1
+  end
+
+  def write_or_check(rendered, data_path:, out_path:, check:)
+    if check
       existing = File.exist?(out_path) ? File.read(out_path) : nil
       if existing == rendered
         puts "performance page matches #{data_path}"
@@ -316,7 +333,7 @@ module RenderPerformance
           rust = find_result('rust', format, corpus, stage)
           next unless ruby && rust
 
-          ratio = ruby['throughput_bps'].to_f / rust['throughput_bps'].to_f
+          ratio = ruby['throughput_bps'].to_f / rust['throughput_bps']
           out << "|#{format} |#{corpus} |#{cell(stage_label(format, stage))} " \
                  "|#{format_mbps(ruby['throughput_bps'])} " \
                  "|#{format_mbps(rust['throughput_bps'])} |#{format('%.2f', ratio)}x\n"
@@ -486,7 +503,7 @@ module RenderPerformance
   def budget_cell(budget)
     return '—' unless budget
 
-    '-' + budget['allowed_pct'].to_s + '%'
+    "-#{budget['allowed_pct']}%"
   end
 
   def verdict_cell(budget)

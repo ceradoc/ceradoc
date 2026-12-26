@@ -98,7 +98,9 @@ module Perf
         measured, errs = Perf.measure(items: Perf.items(docs), digest: true) do |text|
           Asciidoctor.convert(text, header_footer: false, safe: :secure)
         end
-        errs.each { |e| errors << e.merge('tool' => 'asciidoctor', 'format' => format, 'corpus' => corpus) }
+        errs.each do |err|
+          errors << err.merge('tool' => 'asciidoctor', 'format' => format, 'corpus' => corpus)
+        end
         add_entry(entries, 'asciidoctor', Asciidoctor::VERSION, format, corpus, measured)
       end
     end
@@ -114,7 +116,9 @@ module Perf
         measured, errs = Perf.measure(items: Perf.items(docs), digest: true) do |text|
           Commonmarker.to_html(text)
         end
-        errs.each { |e| errors << e.merge('tool' => 'commonmarker', 'format' => format, 'corpus' => corpus) }
+        errs.each do |err|
+          errors << err.merge('tool' => 'commonmarker', 'format' => format, 'corpus' => corpus)
+        end
         add_entry(entries, 'commonmarker', Commonmarker::VERSION, format, corpus, measured)
       end
     end

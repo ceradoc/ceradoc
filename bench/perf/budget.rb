@@ -38,12 +38,13 @@ module Perf
 
       puts "Budget gate: #{evaluated.size} gated entries, tolerance #{budgets['tolerance_pct']}%"
       evaluated.each do |budget|
-        puts Kernel.format('  %-10s %s %s/%s %s: %s vs %s baseline (%s%%)',
-                           budget.status, budget.runtime, budget.format, budget.corpus,
-                           budget.stage,
-                           ledger_class::Format.throughput(budget.current_bps),
-                           ledger_class::Format.throughput(budget.calibrated_baseline_bps),
-                           budget.delta_pct.nil? ? '—' : budget.delta_pct)
+        puts Kernel.format('  %-<status>10s %<runtime>s %<format>s/%<corpus>s %<stage>s: ' \
+                           '%<current>s vs %<baseline>s baseline (%<delta>s%%)',
+                           status: budget.status, runtime: budget.runtime, format: budget.format,
+                           corpus: budget.corpus, stage: budget.stage,
+                           current: ledger_class::Format.throughput(budget.current_bps),
+                           baseline: ledger_class::Format.throughput(budget.calibrated_baseline_bps),
+                           delta: budget.delta_pct.nil? ? '—' : budget.delta_pct)
       end
 
       regressions = evaluated.select(&:regressed?)

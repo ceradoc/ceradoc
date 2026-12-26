@@ -37,7 +37,7 @@ module PerfCorpus
 
   def main(argv)
     out = parse_args(argv)
-    FileUtils.rm_rf(out) if File.exist?(out)
+    FileUtils.rm_rf(out)
     FileUtils.mkdir_p(out)
 
     formats = {}
@@ -70,8 +70,10 @@ module PerfCorpus
     files.each do |fmt, corpora|
       corpora.each_key do |corpus|
         entry = formats[fmt][corpus]
-        puts Kernel.format('%-10s %-14s %4d docs %9d bytes  sha256 %s',
-                           fmt, corpus, entry['documents'], entry['bytes'], entry['sha256'][0, 12])
+        puts Kernel.format('%-<format>10s %-<corpus>14s %<documents>4d docs %<bytes>9d bytes  ' \
+                           'sha256 %<sha>s',
+                           format: fmt, corpus: corpus, documents: entry['documents'],
+                           bytes: entry['bytes'], sha: entry['sha256'][0, 12])
       end
     end
   end
@@ -201,7 +203,7 @@ module PerfCorpus
     module_function
 
     def sentence(rng, count = 8)
-      Array.new(count) { rng.pick(WORDS) }.join(' ').capitalize + '.'
+      "#{Array.new(count) { rng.pick(WORDS) }.join(' ').capitalize}."
     end
 
     def asciidoc
@@ -213,7 +215,7 @@ module PerfCorpus
       section = 0
       while out.bytesize < TARGET
         section += 1
-        level = section % 7 == 0 ? '==' : '==='
+        level = (section % 7).zero? ? '==' : '==='
         out << "#{level} Section #{section}\n\n"
         3.times { out << "#{sentence(rng, 20)} #{sentence(rng, 14)}\n\n" }
         out << "* #{sentence(rng, 4)}"

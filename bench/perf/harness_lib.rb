@@ -149,7 +149,7 @@ module Perf
   end
 
   def calibrate
-    times = 3.times.map do
+    times = Array.new(3) do
       started = clock
       CALIBRATION_ROUNDS.times { Digest::SHA256.digest(CALIBRATION_DATA) }
       clock - started

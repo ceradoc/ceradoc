@@ -53,16 +53,17 @@ module Perf
     end
 
     def load_fragments(dir)
-      Dir[File.join(dir, '*.json')].sort.filter_map do |path|
+      Dir[File.join(dir, '*.json')].filter_map do |path|
         data = JSON.parse(File.read(path))
         data if %w[runtime comparators].include?(data['kind'])
       end
     end
 
     def build(manifest:, runtime_fragments:, fragments:, generated_at:)
-      runtimes = runtime_fragments.sort_by do |f|
+      ordered = runtime_fragments.sort_by do |f|
         RUNTIME_ORDER.index(f['runtime']) || RUNTIME_ORDER.size
-      end.to_h do |fragment|
+      end
+      runtimes = ordered.to_h do |fragment|
         name = fragment['runtime']
         [name, {
           'version' => fragment['runtime_version'],
@@ -108,7 +109,7 @@ module Perf
 
     def strip_names(formats)
       formats.transform_values do |corpora|
-        corpora.transform_values { |entry| entry.reject { |key, _| key == 'names' } }
+        corpora.transform_values { |entry| entry.except('names') }
       end
     end
 
