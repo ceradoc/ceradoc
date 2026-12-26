@@ -521,17 +521,18 @@ stays undefined.
 
 #679 fixes this in `ceradoc/ext/ceradoc_native/build.rs`: on macOS for Ruby
 4.1 and later it compiles rb-sys's own `compiled.c` with the target Ruby's C
-compiler (through a `#!/bin/sh` wrapper, so the dock's shebang-less driver
-script still runs) into `libceradoc_stable_api_shim.a` and links it beside
-the rb-sys rlib. Static-archive semantics keep the local build unchanged
-(the rlib member already defines the symbols, so the archive is never read)
-while the cross build pulls the member in. The `-u`/`-exported_symbol` flags
-are gone, `nm -u` lists no `impl_*` symbol, and a Ruby 4.1.0 parse runs
-without abort. Every platform now loads its own 4.1 binary, and
-`smoke-macos-ruby41` — the leg that catches a broken cross-built bundle —
-gates `release.yml`'s publish job. `Ceradoc::Native::UNSAFE_VERSIONED_EXTENSIONS`
-stays as an empty map so a future (host, ABI) binary that loads and then
-aborts the VM can still be blocked by name.
+compiler (through a `/bin/sh` wrapper script, so the dock's shebang-less
+driver script still runs) into `libceradoc_stable_api_shim.a` and links it
+beside the rb-sys rlib. Static-archive semantics keep the local build
+unchanged (the rlib member already defines the symbols, so the archive is
+never read) while the cross build pulls the member in. The
+`-u`/`-exported_symbol` flags are gone, `nm -u` lists no `impl_*` symbol, and
+a Ruby 4.1.0 parse runs without abort. Every platform now loads its own 4.1
+binary, and `smoke-macos-ruby41` — the leg that catches a broken cross-built
+bundle — gates `release.yml`'s publish job.
+`Ceradoc::Native::UNSAFE_VERSIONED_EXTENSIONS` stays as an empty map so a
+future (host, ABI) binary that loads and then aborts the VM can still be
+blocked by name.
 
 `lutaml` 0.12.49 ships the matching fixed darwin 4.1 binary; the gem floor
 (`~> 0.12.48`) resolves it. On an older lutaml, route its KV lane to the
