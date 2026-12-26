@@ -65,3 +65,7 @@ jobs:
       - name: Formatter and lint specs
         run: bundle exec rspec spec/ceradoc/formatter spec/ceradoc/lint
         working-directory: ceradoc
+        env:
+          # The subdirectory holds a spec suite, not a bundle of its own
+          # (rake spec:ceradoc does the same chdir under the root bundle).
+          BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
