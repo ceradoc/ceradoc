@@ -136,12 +136,14 @@ are all framework-supplied.
 
 ## Source line numbers
 
-Ceradoc's CoreModel does not currently record source line numbers. The plugin
-reconstructs a line by scanning the original AsciiDoc source for the first
-non-trivial (length ≥ 4) token of each span's text. This is a best-effort
-heuristic and may be off when the same token appears on multiple lines. When
-the source is unavailable (e.g., the plugin is given a pre-parsed tree
-without source), `line` is `nil`.
+Ceradoc's AsciiDoc lane records a 1-based `source_line` on CoreModel nodes.
+The plugin uses that directly when present. When a node carries no
+`source_line` (for example, a tree produced by a format lane that does not
+record them), the plugin reconstructs a line by scanning the original
+AsciiDoc source for the first non-trivial (length ≥ 4) token of each span's
+text. That scan is a best-effort heuristic and may be off when the same token
+appears on multiple lines. When neither is available (no node `source_line`
+and no source passed), `line` is `nil`.
 
 ## Development
 
