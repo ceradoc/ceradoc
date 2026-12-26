@@ -139,6 +139,58 @@ RSpec.describe Ceradoc::Rst::Transform::FromCoreModel do
     end
   end
 
+  context 'with an anchored CoreModel block' do
+    let(:core) do
+      Ceradoc::CoreModel::DocumentElement.new(
+        children: [
+          Ceradoc::CoreModel::ParagraphBlock.new(
+            id: 'anchor', content: 'Text.',
+            children: [Ceradoc::CoreModel::TextContent.new(text: 'Text.')]
+          )
+        ]
+      )
+    end
+
+    it 'writes the internal target before the anchored block' do
+      expect(model.blocks.map(&:class))
+        .to eq([Ceradoc::Rst::Model::Target, Ceradoc::Rst::Model::Paragraph])
+      expect(model.blocks.first.name).to eq('anchor')
+    end
+  end
+
+  context 'with a CoreModel definition list carrying inline children' do
+    let(:core) do
+      Ceradoc::CoreModel::DocumentElement.new(
+        children: [
+          Ceradoc::CoreModel::DefinitionList.new(
+            items: [
+              Ceradoc::CoreModel::DefinitionItem.new(
+                term: 'term', terms: ['term'],
+                term_children: [Ceradoc::CoreModel::TextContent.new(text: 'term')],
+                definitions: ['with *inline* markup'],
+                definition_children: [
+                  Ceradoc::CoreModel::ParagraphBlock.new(
+                    content: 'with *inline* markup',
+                    children: [Ceradoc::CoreModel::TextContent.new(text: 'with '),
+                               Ceradoc::CoreModel::ItalicElement.new(content: 'inline'),
+                               Ceradoc::CoreModel::TextContent.new(text: ' markup')]
+                  )
+                ]
+              )
+            ]
+          )
+        ]
+      )
+    end
+
+    it 'rebuilds the definition body from its typed children' do
+      list = model.blocks.first
+      expect(list).to be_a(Ceradoc::Rst::Model::DefinitionList)
+      paragraph = list.items.first.definitions.first.blocks.first
+      expect(paragraph.children.map(&:class)).to include(Ceradoc::Rst::Model::Emphasis)
+    end
+  end
+
   context 'with a node RST cannot represent' do
     let(:core) do
       Ceradoc::CoreModel::DocumentElement.new(

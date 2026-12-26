@@ -22,11 +22,6 @@
 ---
 latex:ceradoc/spec/fixtures/latex/tables.tex: '\hline, \toprule, \midrule and \bottomrule rules are not modelled (the \multicolumn span is carried as the cell''s colspan); the tabular preamble survives as the table''s cols (docs/_references/feature-matrix.adoc, LaTeX limitations 3)'
 rst:ceradoc/spec/fixtures/rst/directives.rst: 'the figure directive''s :alt: option is read but not written back (docs/_references/feature-matrix.adoc, RST limitations 7)'
-rst:ceradoc/spec/fixtures/rst/document.rst: 'a simple table comes back as a grid table and a docinfo field list as metadata (docs/_references/feature-matrix.adoc, RST limitations 2 and 3); adjacent enumerated lists with different enumerator families merge into one (ceradoc/ceradoc-ruby#647 finding 2)'
-rst:ceradoc/spec/fixtures/rst/references.rst: 'an internal target becomes the id of the block it anchors and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647 finding 5)'
-rst:ceradoc/spec/fixtures/rst/roles.rst: 'an internal target becomes the id of the block it anchors and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647 finding 5)'
+rst:ceradoc/spec/fixtures/rst/document.rst: 'a simple table comes back as a grid table, a non-docinfo field list as a definition list, and the figure directive''s :alt: option is not written back (docs/_references/feature-matrix.adoc, RST limitations 2, 3 and 7)'
 rst:edge/field-list: 'a non-docinfo field list is a CoreModel::DefinitionList and comes back as one (docs/_references/feature-matrix.adoc, RST limitations 3)'
-rst:edge/grid-table-span: 'a grid-table column span is not carried (ceradoc/ceradoc-ruby#647 finding 3)'
-rst:edge/inline-escapes: 'backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647 finding 4)'
-rst:edge/internal-target: 'an internal target becomes the id of the block it anchors and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647 finding 5)'
 rst:edge/simple-table: 'both table flavours are CoreModel::Table, so a simple table comes back as a grid table (docs/_references/feature-matrix.adoc, RST limitations 2)'

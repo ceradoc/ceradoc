@@ -115,6 +115,9 @@ blocks:
     children:
     - type: Text
       text: auto two
+- type: EnumeratedList
+  enumerator: '1.'
+  items:
   - type: ListItem
     marker: '1.'
     text: first

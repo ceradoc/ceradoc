@@ -177,12 +177,21 @@ module Ceradoc
               CoreModel::DefinitionItem.new(
                 term: field.name,
                 terms: [field.name],
-                term_children: convert_inlines(field.children),
+                term_children: [CoreModel::TextContent.new(text: field.name.to_s)],
                 definitions: [field.value.to_s],
-                definition_children: convert_blocks(field.blocks)
+                definition_children: field_value_blocks(field) + convert_blocks(field.blocks)
               )
             end
           )
+        end
+
+        # The field's value is the first definition block; its inline
+        # children carry any markup the value had.
+        def field_value_blocks(field)
+          children = convert_inlines(field.children)
+          return [] if field.value.to_s.empty? && children.empty?
+
+          [CoreModel::ParagraphBlock.new(content: field.value.to_s, children: children)]
         end
 
         # A line block preserves explicit line breaks; VerseBlock is the
