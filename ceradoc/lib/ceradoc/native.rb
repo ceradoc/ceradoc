@@ -24,35 +24,16 @@ module Ceradoc
     # that this gem must never `require`. Each entry is a binary that loads
     # cleanly and then aborts the VM, so no `rescue LoadError` can contain it.
     #
-    # darwin / 4.1: the rake-compiler-dock cross build leaves
-    # `impl_rstring_len` and `impl_rstring_ptr` *undefined* in
-    # `lib/ceradoc/4.1/ceradoc_native.bundle`. They are rb-sys's Ruby 4.1
-    # "stable API" shim — rb-sys 0.9.130 ships no Rust implementation for
-    # 4.1 (`src/stable_api/ruby_4_1.rs` does not exist), so magnus falls
-    # back to a C shim (`rb-sys/src/stable_api/compiled.c`) that the
-    # extension is supposed to compile and link in. Released Ruby 4.1.0
-    # exports neither symbol. The shim *is* linked on x86_64-linux-gnu,
-    # aarch64-linux-gnu and x64-mingw-ucrt, but rb-sys also passes
-    # `-Wl,-undefined,dynamic_lookup` on macOS only, so there the link
-    # succeeds with the two symbols unresolved and `dyld` kills the process
-    # at the first call that reads a Ruby String:
-    #
-    #   dyld[...]: missing symbol called
-    #   <call site>: [BUG] Aborted at 0x...
-    #   ruby 4.1.0 ... [arm64-darwin23]
-    #
-    # Ruby 4.1 on macOS therefore keeps the pure-Ruby lane (or the Fiddle
-    # lane where libceradoc is installed) instead of a process abort; every
-    # other platform still loads its own 4.1 binary.
-    #
-    # Re-check: `nm -u lib/ceradoc/4.1/ceradoc_native.bundle | grep impl_`
-    # against a released darwin platform gem. Drop this entry, and the
-    # darwin rows it guards, once that prints nothing. Root fix belongs in
-    # rb-sys (link the compiled stable-API shim on darwin cross builds, or
-    # ship `ruby_4_1.rs`); it is not reachable from this gem.
-    UNSAFE_VERSIONED_EXTENSIONS = {
-      /darwin/ => %w[4.1]
-    }.freeze
+    # Empty today. The darwin 4.1 binary is fixed on our side: the
+    # extension's build.rs makes the macOS linker resolve rb-sys's Ruby 4.1
+    # stable-API shim (every `impl_*` from `stable_api/compiled.c`, including
+    # `impl_rstring_len` and `impl_rstring_ptr`) with `-Wl,-u` and
+    # `-Wl,-exported_symbol` instead of leaving them undefined under
+    # `-Wl,-undefined,dynamic_lookup`; `nm -gU` shows them defined in the
+    # built bundle. The map stays so a future (host, ABI) binary that loads
+    # and then aborts the VM can be blocked by name without touching the
+    # loader.
+    UNSAFE_VERSIONED_EXTENSIONS = {}.freeze
 
     # Fiddle-backed C ABI backend (the FFI fallback tier).
     class Ffi

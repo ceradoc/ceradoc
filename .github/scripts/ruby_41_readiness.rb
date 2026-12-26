@@ -9,15 +9,14 @@
 #
 #   gem-build.yml / release.yml cross-build override
 #     RUBY_CC_VERSION and the docker-rake-compiler-dock-1.13 image tag go once
-#     a stable rake-compiler-dock >= 1.13 exists and the newest rb_sys depends
-#     on it (rb_sys 0.9.130 pins "= 1.12.0"). Upstream tracker:
-#     rake-compiler/rake-compiler-dock#222 (image PR #226, release v1.13.0).
-#
-#   Ceradoc::Native::UNSAFE_VERSIONED_EXTENSIONS (the darwin 4.1 binary)
-#     The guard goes once rb-sys ships a Rust Ruby 4.1 stable-API
-#     implementation (crates/rb-sys/src/stable_api/ruby_4_1.rs), and the
-#     rebuilt darwin binary has been shown to load on Ruby 4.1. Until then the
-#     extension leaves impl_rstring_len/ptr undefined and aborts on macOS.
+#     the newest rb_sys depends on rake-compiler-dock >= 1.13 (rake-compiler-dock
+#     1.13.0 shipped 2026-12-26 and bakes Ruby 4.1.0 final, but rb_sys 0.9.130
+#     still pins "= 1.12.0"). The rbsys platform images also publish only the
+#     moving docker-rake-compiler-dock-1.13 tag (the 1.13.0.rc1 image) and no
+#     stable docker-rake-compiler-dock-1.13.0 tag yet, so the override stays
+#     until both constraints move.
+#     Upstream tracker: rake-compiler/rake-compiler-dock#222 (image PR #226,
+#     release v1.13.0).
 #
 #   rake.yml / ceradoc-native.yml Windows 4.1 exclusions
 #     They go once ruby/setup-ruby's windows-versions.json lists a 4.1 build.
@@ -31,8 +30,6 @@ require 'uri'
 DOCK_VERSIONS = URI('https://rubygems.org/api/v1/versions/rake-compiler-dock.json')
 RB_SYS_VERSIONS = URI('https://rubygems.org/api/v1/versions/rb_sys.json')
 RB_SYS_DEPS = 'https://rubygems.org/api/v2/rubygems/rb_sys/versions/%<version>s.json'
-RB_SYS_STABLE_API_41 =
-  'https://raw.githubusercontent.com/oxidize-rb/rb-sys/v%<version>s/crates/rb-sys/src/stable_api/ruby_4_1.rs'
 SETUP_RUBY_WINDOWS =
   URI('https://raw.githubusercontent.com/ruby/setup-ruby/master/windows-versions.json')
 DOCK_WITH_RUBY_41 = Gem::Version.new('1.13.0')
@@ -59,14 +56,6 @@ def newest_stable(versions)
           .max
 end
 
-def url_exists?(url)
-  uri = URI(url)
-  request = Net::HTTP::Head.new(uri)
-  request['User-Agent'] = USER_AGENT
-  Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |http| http.request(request) }
-           .is_a?(Net::HTTPSuccess)
-end
-
 def gh(*args)
   out, err, status = Open3.capture3({ 'GH_TOKEN' => ENV.fetch('GH_TOKEN') }, 'gh', *args)
   abort "gh #{args.first} failed: #{err}" unless status.success?
@@ -87,20 +76,10 @@ def dock_fact
     ready: ready,
     state: "rake-compiler-dock #{dock} stable; rb_sys #{rb_sys} requires rake-compiler-dock " \
            "#{requirement}; 4.1 needs >= #{DOCK_WITH_RUBY_41}",
-    action: 'Drop RUBY_CC_VERSION and the tag override from gem-build.yml and release.yml; ' \
-            'let rb_sys pick the image and the ruby set, then rebuild (rake-compiler-dock#222).'
-  )
-end
-
-def darwin_fact
-  rb_sys = newest_stable(get_json(RB_SYS_VERSIONS))
-  shipped = url_exists?(format(RB_SYS_STABLE_API_41, version: rb_sys))
-  Fact.new(
-    name: 'Darwin 4.1 native guard (Ceradoc::Native::UNSAFE_VERSIONED_EXTENSIONS)',
-    ready: shipped,
-    state: "rb-sys #{rb_sys} #{shipped ? 'ships' : 'has no'} crates/rb-sys/src/stable_api/ruby_4_1.rs",
-    action: 'Rebuild the darwin 4.1 binaries, prove they load on Ruby 4.1 (impl_rstring_len/ptr ' \
-            'defined), drop the guard and add the macOS 4.1 smoke leg.'
+    action: 'Once rb_sys allows rake-compiler-dock >= 1.13 and the rbsys platform images ' \
+            'publish a stable docker-rake-compiler-dock-1.13.0 tag, drop RUBY_CC_VERSION ' \
+            'and the tag override from gem-build.yml and release.yml; let rb_sys pick the ' \
+            'image and the ruby set, then rebuild (rake-compiler-dock#222).'
   )
 end
 
@@ -119,7 +98,7 @@ def windows_fact
   )
 end
 
-facts = [dock_fact, darwin_fact, windows_fact]
+facts = [dock_fact, windows_fact]
 ready = facts.select(&:ready)
 
 report = +<<~HEADER
