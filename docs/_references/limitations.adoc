@@ -148,6 +148,30 @@ DOCX limitations:
 * **Tracked changes** -- Deleted text is currently skipped
 * **VML shapes** -- Only inline drawings are extracted
 
+== Ractor Limitations
+
+Conversion runs in any Ractor except these three operations, which need
+state only the main Ractor can read and raise a clear contract error in a
+worker instead of an isolation error:
+
+* **HTML serialization (classic renderer)** -- rendering goes through
+  Liquid, which cannot run in a non-main Ractor; `Ceradoc::Html.serialize`
+  reports "serialize to HTML from the main Ractor"
+* **DOCX save-to-file** -- building the document model works in any Ractor,
+  but writing the package (`output_path:`, `to_io:`) needs Lutaml import
+  state only the main Ractor can read (lutaml/lutaml#1927)
+* **Markdown schema generation** -- `Ceradoc::Markdown::Schema` compiles
+  Lutaml classes from schema templates the main Ractor owns
+  (lutaml/lutaml#1927); ordinary Markdown parsing and serialization do not
+  come here
+
+`Ceradoc::Batch` runs inputs that need the main Ractor on the caller Ractor:
+those matching its `main_ractor_only:` rules (by format, or a Proc rule), and
+any input whose options a Ractor cannot receive. HTML and HTM targets are
+excluded by default; pass `main_ractor_only: [:docx]` for DOCX
+save-to-file. A batch whose Context carries hooks or a non-builtin format
+also runs on the caller Ractor, because a worker cannot replicate it.
+
 == Working Patterns
 
 These patterns are verified to work:

@@ -47,13 +47,16 @@ ceradoc convert INPUT [OPTIONS]
 
 .Arguments
 [horizontal]
-`INPUT`:: Input file path (required)
+`INPUT`:: Input file path (required unless `--batch` is given, see the `convert --batch` section below)
 
 .Options
 [horizontal]
 `--output`, `-o FILE`:: Output file path (default: stdout)
 `--from`, `-f FORMAT`:: Source format (auto-detected from extension)
 `--to`, `-t FORMAT`:: Target format (required unless output extension specified)
+`--batch GLOB|MANIFEST`:: Convert many documents in parallel (see `convert --batch`)
+`--workers N`:: Worker Ractors for `--batch` (default: the processor count)
+`--output-dir DIR`:: Where `--batch` writes its outputs
 `--theme THEME`:: HTML theme (classic, modern, minimal)
 `--validate`:: Validate document before conversion
 `--strip-comments`:: Remove comments from output
@@ -111,9 +114,65 @@ ceradoc convert document.md -o output.html --verbose
 .Exit Codes
 [horizontal]
 `0`:: Success
-`1`:: General error (file not found, parse error, etc.)
+`1`:: General error (file not found, parse error, etc.), or a `--batch` input failed
 `2`:: Validation error
 `3`:: Unsupported format
+
+---
+
+=== convert --batch
+
+Convert many documents in parallel across Ractors (#674).
+
+.Syntax
+----
+ceradoc convert --batch GLOB|MANIFEST --to FORMAT [--from FORMAT] [--workers N] [--output-dir DIR]
+----
+
+.Options
+[horizontal]
+`--batch GLOB|MANIFEST`:: Documents to convert: a file glob, or a YAML manifest (`from`, `to`, `inputs`)
+`--from`, `-f FORMAT`:: Source format (auto-detected from each path when omitted; a manifest entry's `format` overrides it)
+`--to`, `-t FORMAT`:: Target format (required; a manifest's `to` is the fallback)
+`--workers N`:: Worker Ractors (default: the processor count)
+`--output-dir DIR`:: Write each output here under its source name with the target extension
+`--verbose`:: Log the worker pool and written paths
+
+The batch converts through `Ceradoc::Batch`: one result per input in input
+order, worker Ractors where the runtime allows them (a Context with hooks, or
+a non-builtin format, falls back to the caller Ractor), and a summary —
+converted, failed, diagnostics by severity — on stdout. A failing input is a
+data row in the summary, never a lost batch; the exit code is `1` when any
+input failed. Inputs that need the main Ractor (HTML rendering via Liquid;
+DOCX save-to-file — see the limitations reference) are converted on the
+caller Ractor.
+
+.Manifest
+[source,yaml]
+----
+from: markdown        # fallback for --from
+to: asciidoc          # fallback for --to
+inputs:
+  - path: docs/readme.md
+  - path: docs/notes.adoc
+    format: asciidoc  # per-entry source format
+    options:          # per-entry conversion options
+      toc: true
+  - text: "# Title\n\nInline.\n"
+    output: inline.adoc
+----
+
+.Examples
+----
+# Markdown to HTML across Ractors, outputs written to build/
+ceradoc convert --batch 'docs/*.md' --from markdown --to html --output-dir build
+
+# AsciiDoc to Markdown on 4 worker Ractors
+ceradoc convert --batch 'spec/fixtures/**/*.adoc' --from asciidoc --to markdown --workers 4 --output-dir out
+
+# A manifest with per-entry formats, options and output names
+ceradoc convert --batch manifest.yml --output-dir build
+----
 
 ---
 
