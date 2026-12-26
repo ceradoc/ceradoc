@@ -93,11 +93,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
   # each with the issue that tracks it. Every other vector is compared hard;
   # the ratchet example below fails when a listed vector starts agreeing, so
   # this list can only shrink. Never add an entry to make CI green.
-  native_divergences = {
-    'docs/_references/feature-matrix.adoc' =>
-      'engine writes a table cell\'s escaped delimiter unescaped (`\|===` comes back ' \
-      'as `|===`); the Ruby serializer escapes it (#628) — ceradoc/ceradoc-ruby#652'
-  }.freeze
+  native_divergences = {}.freeze
 
   def vector_rel(json_path, root)
     json_path.delete_prefix("#{root}/").delete_suffix('.json')
