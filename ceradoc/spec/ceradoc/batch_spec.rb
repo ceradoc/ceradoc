@@ -173,8 +173,15 @@ RSpec.describe Ceradoc::Batch do
       it 'fails HTML in a worker with the Liquid contract error, as data' do
         results = batch.convert_all(inputs.first(3), from: :asciidoc, to: :html, main_ractor_only: [])
 
-        expect(results.map(&:ok?)).to all(be(false)) if PARALLEL_RACTORS
-        expect(results.first.error).to include('Liquid')
+        if PARALLEL_RACTORS
+          expect(results.map(&:ok?)).to all(be(false))
+          expect(results.first.error).to include('Liquid')
+          expect(results.first.diagnostics.map(&:severity)).to all(eq('error'))
+        else
+          # No worker Ractors: the exclusion list alone decides where an input runs.
+          expect(batch.execution).to eq(:sequential)
+          expect(results.map(&:ok?)).to all(be(true))
+        end
       end
 
       it 'accepts a Proc rule over the input and target format' do
