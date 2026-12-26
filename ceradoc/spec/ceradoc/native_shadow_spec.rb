@@ -421,6 +421,13 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
       # is compared hard below — never reintroduce an exclusion to make CI
       # green.
 
+      # Sealed hub vectors whose end-to-end bytes the Rust lane does not
+      # reproduce, each with the issue that tracks it. Compared hard by the
+      # ratchet below; the ratchet fails when a listed vector starts
+      # agreeing, so this list can only shrink. Never add an entry to make
+      # CI green.
+      let(:hub_divergences) { [] }
+
       it 'carries a model_bindings table the engine accepts' do
         table = JSON.parse(artifact).fetch('model_bindings')
         expect(table.fetch('version')).to eq('1.2')
@@ -486,13 +493,6 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
         label == 'latex' ? engine.to_latex(input) : engine.to_selagraph(input)
       end
 
-      # Sealed hub vectors whose end-to-end bytes the Rust lane does not
-      # reproduce, each with the issue that tracks it. Compared hard by the
-      # ratchet below; the ratchet fails when a listed vector starts
-      # agreeing, so this list can only shrink. Never add an entry to make
-      # CI green.
-      let(:hub_divergences) { [] }
-
       it "matches the Ruby #{label} -> CoreModel transform for every sealed hub vector" do
         files = vector_files(hub_root)
         expect(files.size).to eq(hub_count)
@@ -500,7 +500,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
         with_engine(artifact) do |engine|
           failures = files.filter_map do |json_path|
             rel = vector_rel(json_path, hub_root)
-  
+
             expected = JSON.parse(File.read(json_path))
             actual = JSON.parse(
               lane_parse_to_core.call(engine, File.read(json_path.sub(/\.json\z/, '.input')))
