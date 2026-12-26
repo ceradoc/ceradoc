@@ -1,0 +1,166 @@
+# Correspondence table (SSOT stage 3, ceradoc#387): the reStructuredText
+# dispatch skeleton. Keys are class short names under Ceradoc::Rst::Model
+# (the to_core_model direction) or under Ceradoc::CoreModel (the
+# from_core_model direction); `hook` names the transformer method that owns
+# the semantics for the pair. Lookup walks the class ancestors, so a
+# subclass entry wins over its parent's — which is how GridTable and
+# SimpleTable resolve to Table's hook, and how a specific inline element
+# resolves to its own hook before the generic InlineElement one.
+version: '1.0'
+
+to_core_model:
+  Section:
+    hook: convert_section
+  Paragraph:
+    hook: convert_paragraph
+  Transition:
+    hook: convert_transition
+  BulletList:
+    hook: convert_bullet_list
+  EnumeratedList:
+    hook: convert_enumerated_list
+  DefinitionList:
+    hook: convert_definition_list
+  # A field list is the docinfo block in the leading position and a
+  # definition list everywhere else; the hook reads the position.
+  FieldList:
+    hook: convert_field_list
+  BlockQuote:
+    hook: convert_block_quote
+  # A line block keeps its explicit line breaks, which CoreModel models as
+  # a VerseBlock.
+  LineBlock:
+    hook: convert_line_block
+  LiteralBlock:
+    hook: convert_literal_block
+  # A doctest block IS a Python console transcript, so it lifts to a
+  # SourceBlock in the `pycon` language.
+  DoctestBlock:
+    hook: convert_doctest_block
+  Directive:
+    hook: convert_directive
+  Footnote:
+    hook: convert_footnote
+  Citation:
+    hook: convert_citation
+  SubstitutionDefinition:
+    hook: convert_substitution_definition
+  # A target with a URI is a reference definition CoreModel has no node for;
+  # the hook keeps the source spelling. An internal target (`.. _name:`)
+  # never reaches dispatch — {ToCoreModel#convert_blocks} folds it into the
+  # id of the block it anchors.
+  Target:
+    hook: convert_target
+  Comment:
+    hook: convert_comment
+  # GridTable and SimpleTable carry no entry of their own: they resolve
+  # here through the ancestor walk.
+  Table:
+    hook: convert_table
+  Text:
+    hook: convert_text
+  Emphasis:
+    hook: convert_emphasis
+  Strong:
+    hook: convert_strong
+  Literal:
+    hook: convert_literal
+  InterpretedText:
+    hook: convert_interpreted_text
+  Reference:
+    hook: convert_reference
+  FootnoteReference:
+    hook: convert_footnote_reference
+  CitationReference:
+    hook: convert_citation_reference
+  SubstitutionReference:
+    hook: convert_substitution_reference
+  InlineTarget:
+    hook: convert_inline_target
+
+from_core_model:
+  SectionElement:
+    hook: convert_section
+  # Document/Preamble/Header: a structural container contributes its
+  # children. SectionElement's own entry above wins over this one.
+  StructuralElement:
+    hook: convert_structural_element
+  ParagraphBlock:
+    hook: convert_paragraph
+  ListBlock:
+    hook: convert_list
+  DefinitionList:
+    hook: convert_definition_list
+  QuoteBlock:
+    hook: convert_quote_block
+  VerseBlock:
+    hook: convert_verse_block
+  LiteralBlock:
+    hook: convert_literal_block
+  SourceBlock:
+    hook: convert_source_block
+  ListingBlock:
+    hook: convert_listing_block
+  StemBlock:
+    hook: convert_stem_block
+  HorizontalRuleBlock:
+    hook: convert_horizontal_rule
+  Image:
+    hook: convert_image
+  Table:
+    hook: convert_table
+  Footnote:
+    hook: convert_footnote
+  Bibliography:
+    hook: convert_bibliography
+  Toc:
+    hook: convert_toc
+  CommentBlock:
+    hook: convert_comment
+  CommentLine:
+    hook: convert_comment
+  AnnotationBlock:
+    hook: convert_annotation_block
+  OpenBlock:
+    hook: convert_open_block
+  # An example, sidebar and abstract are all quoted matter reStructuredText
+  # has no dedicated construct for.
+  ExampleBlock:
+    hook: convert_quote_block
+  SidebarBlock:
+    hook: convert_quote_block
+  AbstractBlock:
+    hook: convert_quote_block
+  # Passthrough content stays raw: a PassBlock is carried verbatim as an RST
+  # RawBlock, never reread as ordinary block content.
+  PassBlock:
+    hook: convert_pass_block
+  # The two inline carriers below are dispatched from BOTH positions: at
+  # block level they become a paragraph, inline they flatten (see the
+  # `inline:` context the dispatch passes).
+  TextContent:
+    hook: convert_text_content
+  BoldElement:
+    hook: convert_bold
+  ItalicElement:
+    hook: convert_emphasis
+  MonospaceElement:
+    hook: convert_monospace
+  LinkElement:
+    hook: convert_link
+  CrossReferenceElement:
+    hook: convert_cross_reference
+  FootnoteElement:
+    hook: convert_footnote_reference
+  SpanElement:
+    hook: convert_span
+  StemElement:
+    hook: convert_stem
+  RawInlineElement:
+    hook: convert_raw_inline
+  HardLineBreakElement:
+    hook: convert_line_break
+  LineBreakElement:
+    hook: convert_line_break
+  InlineElement:
+    hook: convert_inline_element

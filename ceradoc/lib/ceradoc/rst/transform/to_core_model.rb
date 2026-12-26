@@ -9,7 +9,8 @@ module Ceradoc
       # is no string-sniffed `block_semantic_type` and no `format_type`
       # escape hatch — the only strings written are ones CoreModel declares
       # as data (a list's marker_type, a source block's language, a link's
-      # target).
+      # target). Dispatch is on the model class through the declared
+      # correspondence table (see {Correspondence}).
       class ToCoreModel
         # Inline roles that mean "a cross-reference to a document anchor".
         XREF_ROLES = %w[ref doc eq term refnum].freeze
@@ -83,58 +84,73 @@ module Ceradoc
           node.is_a?(Model::Target) && node.uri.nil? && !node.name.to_s.empty?
         end
 
+        # Blocks are dispatched through the declared correspondence table:
+        # there is no element `type` string to compare, so an unmodelled
+        # block cannot slip through as an untyped node.
         def convert_block(node)
-          case node
-          when Model::Section
-            CoreModel::SectionElement.new(
-              level: node.level, title: node.title, children: convert_blocks(node.blocks)
-            )
-          when Model::Paragraph
-            CoreModel::ParagraphBlock.new(
-              content: node.text, children: convert_inlines(node.children)
-            )
-          when Model::Transition
-            CoreModel::HorizontalRuleBlock.new
-          when Model::BulletList
-            list_block('unordered', node.items)
-          when Model::EnumeratedList
-            list_block('ordered', node.items)
-          when Model::DefinitionList
-            definition_list(node)
-          when Model::FieldList
-            field_list(node)
-          when Model::BlockQuote
-            CoreModel::QuoteBlock.new(children: convert_blocks(node.blocks))
-          when Model::LineBlock
-            verse_block(node)
-          when Model::LiteralBlock
-            literal_block(node)
-          when Model::DoctestBlock
-            CoreModel::SourceBlock.new(content: node.content, language: DOCTEST_LANGUAGE)
-          when Model::Directive
-            directive(node)
-          when Model::Footnote
-            CoreModel::Footnote.new(
-              id: node.label, content: node.content, inline_content: [plain_text(node.children)]
-            )
-          when Model::Citation
-            CoreModel::Bibliography.new(
-              entries: [CoreModel::BibliographyEntry.new(anchor_name: node.label,
-                                                         ref_text: node.content)]
-            )
-          when Model::SubstitutionDefinition
-            CoreModel::PassBlock.new(content: ".. |#{node.name}| #{node.directive}:: #{node.argument}")
-          when Model::Target
-            # An external target is a reference definition CoreModel has no
-            # node for; keep the source spelling instead of dropping it.
-            CoreModel::PassBlock.new(content: ".. _#{node.name}: #{node.uri}")
-          when Model::Comment
-            CoreModel::CommentBlock.new(content: node.text)
-          when Model::Table
-            table(node)
-          else
-            raise ArgumentError, "no CoreModel mapping for #{node.class}"
-          end
+          hook = Correspondence.to_core(node.class)
+          raise ArgumentError, "no CoreModel mapping for #{node.class}" unless hook
+
+          public_send(hook, node)
+        end
+
+        # ---- block correspondence hooks ----
+
+        def convert_section(node)
+          CoreModel::SectionElement.new(
+            level: node.level, title: node.title, children: convert_blocks(node.blocks)
+          )
+        end
+
+        def convert_paragraph(node)
+          CoreModel::ParagraphBlock.new(
+            content: node.text, children: convert_inlines(node.children)
+          )
+        end
+
+        def convert_transition(_node)
+          CoreModel::HorizontalRuleBlock.new
+        end
+
+        def convert_bullet_list(node)
+          list_block('unordered', node.items)
+        end
+
+        def convert_enumerated_list(node)
+          list_block('ordered', node.items)
+        end
+
+        # A doctest block IS a Python console transcript, so that is the
+        # language its SourceBlock declares.
+        def convert_doctest_block(node)
+          CoreModel::SourceBlock.new(content: node.content, language: DOCTEST_LANGUAGE)
+        end
+
+        def convert_footnote(node)
+          CoreModel::Footnote.new(
+            id: node.label, content: node.content, inline_content: [plain_text(node.children)]
+          )
+        end
+
+        def convert_citation(node)
+          CoreModel::Bibliography.new(
+            entries: [CoreModel::BibliographyEntry.new(anchor_name: node.label,
+                                                       ref_text: node.content)]
+          )
+        end
+
+        def convert_substitution_definition(node)
+          CoreModel::PassBlock.new(content: ".. |#{node.name}| #{node.directive}:: #{node.argument}")
+        end
+
+        # An external target is a reference definition CoreModel has no node
+        # for; keep the source spelling instead of dropping it.
+        def convert_target(node)
+          CoreModel::PassBlock.new(content: ".. _#{node.name}: #{node.uri}")
+        end
+
+        def convert_comment(node)
+          CoreModel::CommentBlock.new(content: node.text)
         end
 
         def list_block(marker_type, items)
@@ -150,7 +166,11 @@ module Ceradoc
           )
         end
 
-        def definition_list(node)
+        def convert_block_quote(node)
+          CoreModel::QuoteBlock.new(children: convert_blocks(node.blocks))
+        end
+
+        def convert_definition_list(node)
           CoreModel::DefinitionList.new(
             items: Array(node.items).map do |term|
               CoreModel::DefinitionItem.new(
@@ -171,7 +191,7 @@ module Ceradoc
 
         # A field list outside the docinfo position is a definition list
         # whose terms are field names.
-        def field_list(node)
+        def convert_field_list(node)
           CoreModel::DefinitionList.new(
             items: Array(node.fields).map do |field|
               CoreModel::DefinitionItem.new(
@@ -198,18 +218,18 @@ module Ceradoc
         # CoreModel node carrying that semantics. Only the text is carried:
         # a verse block is line-structured, not inline-structured, so other
         # lanes read `content`/`lines` and never have to walk children.
-        def verse_block(node)
+        def convert_line_block(node)
           lines = Array(node.lines).map(&:text)
           CoreModel::VerseBlock.new(content: lines.join("\n"), lines: lines)
         end
 
-        def literal_block(node)
+        def convert_literal_block(node)
           return CoreModel::SourceBlock.new(content: node.content, language: node.language) if node.language
 
           CoreModel::LiteralBlock.new(content: node.content)
         end
 
-        def directive(node)
+        def convert_directive(node)
           case node.name
           when 'image', 'figure'
             image_directive(node)
@@ -265,7 +285,9 @@ module Ceradoc
           Array(options).find { |option| option.name == name }&.value
         end
 
-        def table(node)
+        # GridTable and SimpleTable reach this hook through the ancestor
+        # walk: a table's rows are read the same way either way.
+        def convert_table(node)
           CoreModel::Table.new(
             rows: Array(node.rows).each_with_index.map do |row, index|
               header = index < node.header_rows.to_i
@@ -284,44 +306,66 @@ module Ceradoc
           )
         end
 
+        # Inlines are dispatched through the same declared table.
         def convert_inlines(nodes)
           Array(nodes).filter_map do |node|
-            case node
-            when Model::Text
-              CoreModel::TextContent.new(text: node.text)
-            when Model::Emphasis
-              emphasis_like(CoreModel::ItalicElement, node)
-            when Model::Strong
-              emphasis_like(CoreModel::BoldElement, node)
-            when Model::Literal
-              CoreModel::MonospaceElement.new(content: node.text)
-            when Model::InterpretedText
-              interpreted(node)
-            when Model::Reference
-              reference(node)
-            when Model::FootnoteReference
-              CoreModel::FootnoteElement.new(id: node.label, target: node.label, content: node.label)
-            when Model::CitationReference
-              # A citation is a cross-reference with a named argument — the
-              # shape CoreModel documents for citation edges. That typed
-              # argument is what tells it apart from a hyperlink on the way
-              # back.
-              CoreModel::CrossReferenceElement.new(
-                target: node.label, content: node.label,
-                reference_args: [CoreModel::ReferenceArg.new(name: 'citation', value: node.label)]
-              )
-            when Model::SubstitutionReference
-              CoreModel::SpanElement.new(
-                content: node.name,
-                element_attributes: [CoreModel::ElementAttribute.new(name: 'substitution',
-                                                                     value: node.name)]
-              )
-            when Model::InlineTarget
-              CoreModel::SpanElement.new(content: '', id: node.name)
-            else
-              raise ArgumentError, "no CoreModel mapping for #{node.class}"
-            end
+            hook = Correspondence.to_core(node.class)
+            raise ArgumentError, "no CoreModel mapping for #{node.class}" unless hook
+
+            public_send(hook, node)
           end
+        end
+
+        # ---- inline correspondence hooks ----
+
+        def convert_text(node)
+          CoreModel::TextContent.new(text: node.text)
+        end
+
+        def convert_emphasis(node)
+          emphasis_like(CoreModel::ItalicElement, node)
+        end
+
+        def convert_strong(node)
+          emphasis_like(CoreModel::BoldElement, node)
+        end
+
+        def convert_literal(node)
+          CoreModel::MonospaceElement.new(content: node.text)
+        end
+
+        def convert_interpreted_text(node)
+          interpreted(node)
+        end
+
+        def convert_reference(node)
+          reference(node)
+        end
+
+        def convert_footnote_reference(node)
+          CoreModel::FootnoteElement.new(id: node.label, target: node.label, content: node.label)
+        end
+
+        # A citation is a cross-reference with a named argument — the shape
+        # CoreModel documents for citation edges. That typed argument is what
+        # tells it apart from a hyperlink on the way back.
+        def convert_citation_reference(node)
+          CoreModel::CrossReferenceElement.new(
+            target: node.label, content: node.label,
+            reference_args: [CoreModel::ReferenceArg.new(name: 'citation', value: node.label)]
+          )
+        end
+
+        def convert_substitution_reference(node)
+          CoreModel::SpanElement.new(
+            content: node.name,
+            element_attributes: [CoreModel::ElementAttribute.new(name: 'substitution',
+                                                                 value: node.name)]
+          )
+        end
+
+        def convert_inline_target(node)
+          CoreModel::SpanElement.new(content: '', id: node.name)
         end
 
         def interpreted(node)
@@ -376,6 +420,20 @@ module Ceradoc
             end
           end.join
         end
+
+        # The correspondence-declared hooks are the dispatch surface: the
+        # table names them, so they stay public to the dispatcher.
+        public :convert_section, :convert_paragraph, :convert_transition,
+               :convert_bullet_list, :convert_enumerated_list,
+               :convert_definition_list, :convert_field_list, :convert_block_quote,
+               :convert_line_block, :convert_literal_block, :convert_doctest_block,
+               :convert_directive, :convert_footnote, :convert_citation,
+               :convert_substitution_definition, :convert_target, :convert_comment,
+               :convert_table,
+               :convert_text, :convert_emphasis, :convert_strong, :convert_literal,
+               :convert_interpreted_text, :convert_reference,
+               :convert_footnote_reference, :convert_citation_reference,
+               :convert_substitution_reference, :convert_inline_target
       end
     end
   end

@@ -5,9 +5,10 @@ module Ceradoc
     module Transform
       # CoreModel -> RST model.
       #
-      # Typed both ways: dispatch is by CoreModel CLASS (`case/when` on the
-      # node), never by sniffing a semantic-type string. The only strings
-      # read back are the ones {ToCoreModel} writes as data.
+      # Typed both ways: dispatch is by CoreModel CLASS through the declared
+      # correspondence table (see {Correspondence}), never by sniffing a
+      # semantic-type string. The only strings read back are the ones
+      # {ToCoreModel} writes as data.
       class FromCoreModel
         # Pygments' lexer name for a Python console session; a SourceBlock
         # in that language round-trips as a doctest block.
@@ -95,72 +96,31 @@ module Ceradoc
           id.empty? ? nil : Model::Target.new(name: id)
         end
 
+        # Blocks are dispatched through the declared correspondence table
+        # (see {Correspondence}): there is no semantic-type string to
+        # compare, so an unmodelled node cannot slip through untyped.
         def convert_node(node)
-          case node
-          when CoreModel::SectionElement
-            [section(node)]
-          when CoreModel::DocumentElement, CoreModel::PreambleElement, CoreModel::HeaderElement
-            convert_blocks(node.children)
-          when CoreModel::ParagraphBlock
-            [paragraph(node)]
-          when CoreModel::ListBlock
-            [list(node)]
-          when CoreModel::DefinitionList
-            [definition_list(node)]
-          when CoreModel::QuoteBlock
-            [Model::BlockQuote.new(blocks: block_content(node))]
-          when CoreModel::VerseBlock
-            [line_block(node)]
-          when CoreModel::LiteralBlock
-            [Model::LiteralBlock.new(content: node.content.to_s)]
-          when CoreModel::SourceBlock
-            [source_block(node)]
-          when CoreModel::ListingBlock
-            [Model::LiteralBlock.new(content: node.content.to_s, language: node.language,
-                                     directive: 'code')]
-          when CoreModel::StemBlock
-            [Model::Directive.new(name: 'math', blocks: [], content: node.content.to_s)]
-          when CoreModel::HorizontalRuleBlock
-            [Model::Transition.new(adornment: '-')]
-          when CoreModel::Image
-            [image(node)]
-          when CoreModel::Table
-            [table(node)]
-          when CoreModel::Footnote
-            [Model::Footnote.new(label: node.id, content: node.content,
-                                 children: convert_inlines(node.inline_content))]
-          when CoreModel::Bibliography
-            bibliography(node)
-          when CoreModel::Toc
-            [Model::Directive.new(name: 'contents')]
-          when CoreModel::CommentBlock, CoreModel::CommentLine
-            [Model::Comment.new(text: node.content.to_s)]
-          when CoreModel::AnnotationBlock
-            [Model::Directive.new(
-              name: node.annotation_type.to_s.empty? ? 'note' : node.annotation_type,
-              argument: node.annotation_label,
-              options: directive_options(node),
-              blocks: block_content(node)
-            )]
-          when CoreModel::OpenBlock
-            [Model::Directive.new(
-              name: directive_name(node) || 'container',
-              argument: directive_argument(node),
-              options: directive_options(node),
-              blocks: block_content(node)
-            )]
-          when CoreModel::ExampleBlock, CoreModel::SidebarBlock, CoreModel::AbstractBlock
-            [Model::BlockQuote.new(blocks: block_content(node))]
-          when CoreModel::PassBlock
-            [Model::RawBlock.new(content: node.content.to_s)]
-          when CoreModel::TextContent, CoreModel::InlineElement
-            [paragraph(node)]
-          else
-            raise ArgumentError, "no RST mapping for #{node.class}"
-          end
+          hook = block_hook(node)
+          raise ArgumentError, "no RST mapping for #{node.class}" unless hook
+
+          public_send(hook, node)
         end
 
-        def section(node)
+        # The table's per-class inline hooks describe the INLINE position
+        # only. A CoreModel inline carrier that reaches block position is a
+        # paragraph of its own whatever its specific class, so block dispatch
+        # resolves it to the generic entry — which is dual-position and knows
+        # it. TextContent has its own dual-position entry and needs no
+        # redirection.
+        def block_hook(node)
+          return Correspondence.from_core(node.class) unless node.is_a?(CoreModel::InlineElement)
+
+          Correspondence.from_core(CoreModel::InlineElement)
+        end
+
+        # ---- block correspondence hooks ----
+
+        def convert_section(node)
           level = node.level || 1
           Model::Section.new(
             level: level,
@@ -171,7 +131,100 @@ module Ceradoc
           )
         end
 
-        def paragraph(node)
+        # A document/preamble/header container contributes its children.
+        def convert_structural_element(node)
+          convert_blocks(node.children)
+        end
+
+        # A CoreModel text or inline node reaching block position is a
+        # paragraph of its own.
+        def convert_text_content(node, inline: false, **_context)
+          inline ? text_nodes(node.text) : [convert_paragraph(node)]
+        end
+
+        def convert_inline_element(node, inline: false, **_context)
+          inline ? text_nodes(inline_text(node)) : [convert_paragraph(node)]
+        end
+
+        def convert_quote_block(node)
+          [Model::BlockQuote.new(blocks: block_content(node))]
+        end
+
+        def convert_verse_block(node)
+          [line_block(node)]
+        end
+
+        def convert_literal_block(node)
+          [Model::LiteralBlock.new(content: node.content.to_s)]
+        end
+
+        def convert_source_block(node)
+          [source_block(node)]
+        end
+
+        def convert_listing_block(node)
+          [Model::LiteralBlock.new(content: node.content.to_s, language: node.language,
+                                   directive: 'code')]
+        end
+
+        def convert_stem_block(node)
+          [Model::Directive.new(name: 'math', blocks: [], content: node.content.to_s)]
+        end
+
+        def convert_horizontal_rule(_node)
+          [Model::Transition.new(adornment: '-')]
+        end
+
+        def convert_image(node)
+          [image(node)]
+        end
+
+        def convert_table(node)
+          [table(node)]
+        end
+
+        def convert_footnote(node)
+          [Model::Footnote.new(label: node.id, content: node.content,
+                               children: convert_inlines(node.inline_content))]
+        end
+
+        def convert_bibliography(node)
+          bibliography(node)
+        end
+
+        def convert_toc(_node)
+          [Model::Directive.new(name: 'contents')]
+        end
+
+        def convert_comment(node)
+          [Model::Comment.new(text: node.content.to_s)]
+        end
+
+        def convert_annotation_block(node)
+          [Model::Directive.new(
+            name: node.annotation_type.to_s.empty? ? 'note' : node.annotation_type,
+            argument: node.annotation_label,
+            options: directive_options(node),
+            blocks: block_content(node)
+          )]
+        end
+
+        def convert_open_block(node)
+          [Model::Directive.new(
+            name: directive_name(node) || 'container',
+            argument: directive_argument(node),
+            options: directive_options(node),
+            blocks: block_content(node)
+          )]
+        end
+
+        # Passthrough content stays raw: a PassBlock is carried verbatim as
+        # an RST RawBlock, never reread as ordinary block content.
+        def convert_pass_block(node)
+          [Model::RawBlock.new(content: node.content.to_s)]
+        end
+
+        def convert_paragraph(node)
           children = Array(node.children).empty? ? [] : convert_inlines(node.children)
           text = node.content.to_s
           text = plain_text(children) if text.empty?
@@ -182,7 +235,7 @@ module Ceradoc
           text.to_s.empty? ? [] : [Model::Text.new(text: text.to_s)]
         end
 
-        def list(node)
+        def convert_list(node)
           items = Array(node.items).map { |item| list_item(node, item) }
           if node.marker_type == 'ordered'
             Model::EnumeratedList.new(enumerator: items.first&.marker, items: items)
@@ -206,14 +259,14 @@ module Ceradoc
         end
 
         def nested_list_blocks(item)
-          item.nested_list.nil? ? [] : [list(item.nested_list)]
+          item.nested_list.nil? ? [] : [convert_list(item.nested_list)]
         end
 
         def inline_node?(node)
           node.is_a?(CoreModel::TextContent) || node.is_a?(CoreModel::InlineElement)
         end
 
-        def definition_list(node)
+        def convert_definition_list(node)
           Model::DefinitionList.new(
             items: Array(node.items).map do |item|
               Model::DefinitionTerm.new(
@@ -347,44 +400,70 @@ module Ceradoc
 
         # ---- inline ----
 
+        # Inlines are dispatched through the same declared table, with the
+        # `inline:` context telling a dual-position hook where it sits. A
+        # class the table does not cover keeps its historical plain-text
+        # fallback rather than raising: inline content carries nodes from
+        # every other lane (an Image, a Callout), and the text is all RST
+        # can say about them.
         def convert_inlines(nodes)
           Array(nodes).flat_map do |node|
-            case node
-            when String
-              text_nodes(node)
-            when CoreModel::TextContent
-              text_nodes(node.text)
-            when CoreModel::BoldElement
-              [Model::Strong.new(children: inline_children(node))]
-            when CoreModel::ItalicElement
-              [Model::Emphasis.new(children: inline_children(node))]
-            when CoreModel::MonospaceElement
-              [Model::Literal.new(text: inline_text(node))]
-            when CoreModel::LinkElement
-              [Model::Reference.new(text: inline_text(node), target: node.target,
-                                    children: text_nodes(inline_text(node)))]
-            when CoreModel::CrossReferenceElement
-              cross_reference(node)
-            when CoreModel::FootnoteElement
-              [Model::FootnoteReference.new(label: node.target || node.id)]
-            when CoreModel::SpanElement
-              span(node)
-            when CoreModel::StemElement
-              [Model::InterpretedText.new(role: 'math', text: node.content.to_s,
-                                          children: text_nodes(node.content))]
-            when CoreModel::RawInlineElement
-              text_nodes(node.content.to_s)
-            when CoreModel::HardLineBreakElement, CoreModel::LineBreakElement
-              text_nodes(' ')
-            when CoreModel::InlineElement
-              text_nodes(inline_text(node))
-            else
-              text_nodes(plain_text([node]))
-            end
+            next text_nodes(node) if node.is_a?(String)
+
+            hook = Correspondence.from_core(node.class)
+            next text_nodes(plain_text([node])) unless hook
+
+            public_send(hook, node, inline: true)
           end
         end
+
+        # ---- inline correspondence hooks ----
+
+        def convert_bold(node, **_context)
+          [Model::Strong.new(children: inline_children(node))]
+        end
+
+        def convert_emphasis(node, **_context)
+          [Model::Emphasis.new(children: inline_children(node))]
+        end
+
+        def convert_monospace(node, **_context)
+          [Model::Literal.new(text: inline_text(node))]
+        end
+
+        def convert_link(node, **_context)
+          [Model::Reference.new(text: inline_text(node), target: node.target,
+                                children: text_nodes(inline_text(node)))]
+        end
+
+        def convert_cross_reference(node, **_context)
+          cross_reference(node)
+        end
+
+        def convert_footnote_reference(node, **_context)
+          [Model::FootnoteReference.new(label: node.target || node.id)]
+        end
+
+        def convert_span(node, **_context)
+          span(node)
+        end
+
+        def convert_stem(node, **_context)
+          [Model::InterpretedText.new(role: 'math', text: node.content.to_s,
+                                      children: text_nodes(node.content))]
+        end
+
+        def convert_raw_inline(node, **_context)
+          text_nodes(node.content.to_s)
+        end
+
+        def convert_line_break(_node, **_context)
+          text_nodes(' ')
+        end
+
         # An interpreted-text role survives the hub as a `role` element
-        # `substitution` one — both are typed ElementAttribute entries.
+        # attribute, a substitution as a `substitution` one — both are typed
+        # ElementAttribute entries.
 
         def span(node)
           text = inline_text(node)
@@ -448,6 +527,20 @@ module Ceradoc
             end
           end.join
         end
+
+        # The correspondence-declared hooks are the dispatch surface: the
+        # table names them, so they stay public to the dispatcher.
+        public :convert_section, :convert_structural_element, :convert_paragraph,
+               :convert_list, :convert_definition_list, :convert_quote_block,
+               :convert_verse_block, :convert_literal_block, :convert_source_block,
+               :convert_listing_block, :convert_stem_block, :convert_horizontal_rule,
+               :convert_image, :convert_table, :convert_footnote, :convert_bibliography,
+               :convert_toc, :convert_comment, :convert_annotation_block,
+               :convert_open_block, :convert_pass_block,
+               :convert_text_content, :convert_inline_element,
+               :convert_bold, :convert_emphasis, :convert_monospace, :convert_link,
+               :convert_cross_reference, :convert_footnote_reference, :convert_span,
+               :convert_stem, :convert_raw_inline, :convert_line_break
       end
     end
   end

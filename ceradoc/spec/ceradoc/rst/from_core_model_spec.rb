@@ -191,6 +191,48 @@ RSpec.describe Ceradoc::Rst::Transform::FromCoreModel do
     end
   end
 
+  context 'with an inline element at block position' do
+    # The correspondence table's per-class inline hooks describe the INLINE
+    # position only. A CoreModel inline carrier that reaches block position is
+    # a paragraph of its own whatever its specific class, so block dispatch
+    # resolves it to the generic entry rather than to its inline hook.
+    let(:core) do
+      Ceradoc::CoreModel::DocumentElement.new(
+        title: 'Doc',
+        children: [
+          Ceradoc::CoreModel::BoldElement.new(
+            content: 'bold', children: [Ceradoc::CoreModel::TextContent.new(text: 'bold')]
+          ),
+          Ceradoc::CoreModel::LinkElement.new(target: 'https://example.com', content: 'link'),
+          Ceradoc::CoreModel::FootnoteElement.new(id: '1', target: '1', content: '1')
+        ]
+      )
+    end
+
+    it 'emits a paragraph for each, not the inline construct' do
+      # The FootnoteElement carries an id, so an anchor Target is written
+      # before its block as usual; it is not a conversion of the node.
+      converted = model.blocks.reject { |block| block.is_a?(Ceradoc::Rst::Model::Target) }
+      expect(converted).not_to be_empty
+      expect(converted.map(&:class)).to all(eq(Ceradoc::Rst::Model::Paragraph))
+    end
+
+    it 'still emits the inline construct in inline position' do
+      inline = Ceradoc::CoreModel::ParagraphBlock.new(
+        content: 'bold',
+        children: [
+          Ceradoc::CoreModel::BoldElement.new(
+            content: 'bold', children: [Ceradoc::CoreModel::TextContent.new(text: 'bold')]
+          )
+        ]
+      )
+      paragraph = described_class.transform(
+        Ceradoc::CoreModel::DocumentElement.new(children: [inline])
+      ).blocks.first
+      expect(paragraph.children.first).to be_a(Ceradoc::Rst::Model::Strong)
+    end
+  end
+
   context 'with a node RST cannot represent' do
     let(:core) do
       Ceradoc::CoreModel::DocumentElement.new(
