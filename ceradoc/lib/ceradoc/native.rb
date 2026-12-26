@@ -115,6 +115,37 @@ module Ceradoc
            Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
           Fiddle::TYPE_VOIDP
         )
+        # The Selagraph and LaTeX lanes' engine surfaces
+        # (ceradoc/ceradoc-rs#31 milestone 2), same handle-in/string-out
+        # contract as the AsciiDoc ones above.
+        @engine_parse_selagraph_to_core = ffi(
+          library, 'ceradoc_engine_parse_selagraph_to_core',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP
+        )
+        @engine_to_selagraph = ffi(library, 'ceradoc_engine_to_selagraph',
+                                   [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+                                    Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+                                   Fiddle::TYPE_VOIDP)
+        @engine_serialize_core_to_selagraph = ffi(
+          library, 'ceradoc_engine_serialize_core_to_selagraph',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP
+        )
+        @engine_parse_latex_to_core = ffi(
+          library, 'ceradoc_engine_parse_latex_to_core',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP
+        )
+        @engine_to_latex = ffi(library, 'ceradoc_engine_to_latex',
+                               [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+                                Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+                               Fiddle::TYPE_VOIDP)
+        @engine_serialize_core_to_latex = ffi(
+          library, 'ceradoc_engine_serialize_core_to_latex',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP
+        )
         @parse_markdown = ffi(library, 'ceradoc_parse_markdown',
                               [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
@@ -133,6 +164,25 @@ module Ceradoc
         @adoc_from_core = ffi(library, 'ceradoc_adoc_from_core',
                               [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @selagraph_to_core = ffi(library, 'ceradoc_selagraph_to_core',
+                                 [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                                  Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @selagraph_from_core = ffi(library, 'ceradoc_selagraph_from_core',
+                                   [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                                    Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @serialize_selagraph_model = ffi(
+          library, 'ceradoc_serialize_selagraph_model',
+          [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP
+        )
+        @latex_to_core = ffi(library, 'ceradoc_latex_to_core',
+                             [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                              Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @latex_from_core = ffi(library, 'ceradoc_latex_from_core',
+                               [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                                Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+        @serialize_latex_model = ffi(library, 'ceradoc_serialize_latex_model',
+                                     [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
+                                      Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
         @needs_provides = ffi(library, 'ceradoc_needs_provides',
                               [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
@@ -203,6 +253,33 @@ module Ceradoc
                [handle, input, bytesize(input), out_len])
       end
 
+      def engine_parse_selagraph_to_core(handle, input)
+        output(@engine_parse_selagraph_to_core,
+               [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_to_selagraph(handle, input)
+        output(@engine_to_selagraph, [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_serialize_core_to_selagraph(handle, core_json)
+        output(@engine_serialize_core_to_selagraph,
+               [handle, core_json, bytesize(core_json), out_len])
+      end
+
+      def engine_parse_latex_to_core(handle, input)
+        output(@engine_parse_latex_to_core, [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_to_latex(handle, input)
+        output(@engine_to_latex, [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_serialize_core_to_latex(handle, core_json)
+        output(@engine_serialize_core_to_latex,
+               [handle, core_json, bytesize(core_json), out_len])
+      end
+
       def parse_document(artifact_json, input)
         with_engine(artifact_json) { |handle| engine_parse_document(handle, input) }
       end
@@ -254,6 +331,33 @@ module Ceradoc
 
       def adoc_from_core(core_json)
         output(@adoc_from_core, [core_json, bytesize(core_json), out_len])
+      end
+
+      def selagraph_to_core(format_model_json)
+        output(@selagraph_to_core,
+               [format_model_json, bytesize(format_model_json), out_len])
+      end
+
+      def selagraph_from_core(core_json)
+        output(@selagraph_from_core, [core_json, bytesize(core_json), out_len])
+      end
+
+      def serialize_selagraph_model(format_model_json)
+        output(@serialize_selagraph_model,
+               [format_model_json, bytesize(format_model_json), out_len])
+      end
+
+      def latex_to_core(format_model_json)
+        output(@latex_to_core, [format_model_json, bytesize(format_model_json), out_len])
+      end
+
+      def latex_from_core(core_json)
+        output(@latex_from_core, [core_json, bytesize(core_json), out_len])
+      end
+
+      def serialize_latex_model(format_model_json)
+        output(@serialize_latex_model,
+               [format_model_json, bytesize(format_model_json), out_len])
       end
 
       def needs_provides(core_json)
@@ -494,6 +598,33 @@ module Ceradoc
         extension!.adoc_from_core(core_json)
       end
 
+      # The Selagraph and LaTeX hub surfaces (ceradoc/ceradoc-rs#31
+      # milestone 2). Both directions take and return wire JSON, the same
+      # contract the AsciiDoc and Markdown entry points keep.
+      def selagraph_to_core(format_model_json)
+        extension!.selagraph_to_core(format_model_json)
+      end
+
+      def selagraph_from_core(core_json)
+        extension!.selagraph_from_core(core_json)
+      end
+
+      def serialize_selagraph_model(format_model_json)
+        extension!.serialize_selagraph_model(format_model_json)
+      end
+
+      def latex_to_core(format_model_json)
+        extension!.latex_to_core(format_model_json)
+      end
+
+      def latex_from_core(core_json)
+        extension!.latex_from_core(core_json)
+      end
+
+      def serialize_latex_model(format_model_json)
+        extension!.serialize_latex_model(format_model_json)
+      end
+
       def adoc_to_core_model(format_model)
         json = format_model.is_a?(String) ? format_model : format_model.to_json
         Materializer.from_json('core', adoc_to_core(json))
@@ -625,6 +756,33 @@ module Ceradoc
       def convert_markdown_to_asciidoc(input)
         core_json = Native.md_to_core(Native.parse_markdown(input))
         serialize_core_to_adoc(core_json)
+      end
+
+      # The Selagraph and LaTeX lanes' hub surfaces (ceradoc/ceradoc-rs#31
+      # milestone 2). Both take the engine's own artifact, so a Selagraph
+      # document goes through the Selagraph grammar.
+      def parse_selagraph_to_core(input)
+        @extension.engine_parse_selagraph_to_core(open_handle!, input)
+      end
+
+      def to_selagraph(input)
+        @extension.engine_to_selagraph(open_handle!, input)
+      end
+
+      def serialize_core_to_selagraph(core_json)
+        @extension.engine_serialize_core_to_selagraph(open_handle!, core_json)
+      end
+
+      def parse_latex_to_core(input)
+        @extension.engine_parse_latex_to_core(open_handle!, input)
+      end
+
+      def to_latex(input)
+        @extension.engine_to_latex(open_handle!, input)
+      end
+
+      def serialize_core_to_latex(core_json)
+        @extension.engine_serialize_core_to_latex(open_handle!, core_json)
       end
 
       def parse_shape(entry, input)

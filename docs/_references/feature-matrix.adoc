@@ -94,15 +94,19 @@ What differs between formats is the lane that runs the artifact.
 |AsciiDoc, Markdown
 |`Ceradoc::Native::Engine` loads the artifact, and the `model_bindings` table embedded in it inflates raw-tree nodes straight into model classes. Each format declares a `NATIVE_LAYER_REGISTRATION` beside its `FORMAT_REGISTRATION`, so the native materializer is format-agnostic: adding a layer is adding a declaration, not editing the materializer.
 
-|`Parsanol::PARG::Artifact`
-|CHAM, LaTeX, reStructuredText, Selagraph
-|These artifacts carry no `model_bindings` table, and `Ceradoc::Native::Engine` rejects an artifact without one, so they parse through the Parsanol artifact and a Ruby tree builder. The `via:` hooks the declarative lane needs live in the `ceradoc-rs` crate.
+|Native engine, hub transform and serializer
+|LaTeX, Selagraph
+|Both artifacts carry a `model_bindings` table the engine accepts, and the engine carries the lane's `ToCoreModel`, `FromCoreModel` and `Serializer`: `Ceradoc::Native::Engine#parse_to_core` / `#serialize_core_to_…` / `#to_…` for each of `latex` and `selagraph`. Both directions are pinned against the sealed vector corpus in `native_shadow_spec.rb`, which compares the native output to the Ruby lane vector by vector.
+
+|Native engine, parse and bindings only
+|CHAM, reStructuredText
+|These parse through the Parsanol artifact and a Ruby tree builder. The `via:` hooks the declarative lane needs live in the `ceradoc-rs` crate; the CoreModel transform and serializer are engine work still to land (ceradoc/ceradoc-rs#31).
 |===
 
-LaTeX, reStructuredText and Selagraph therefore have the same shape — a
-structural grammar, a typed model, one `ToCoreModel` and one
-`FromCoreModel` — and conversion to any other format is generic through
-CoreModel, but they do not yet run on the declarative bindings lane.
+reStructuredText therefore keeps the shape LaTeX and Selagraph had before
+their hub lanes landed — a structural grammar, a typed model, one
+`ToCoreModel` and one `FromCoreModel` — and conversion to any other format is
+generic through CoreModel.
 
 == Native-language Markup
 
