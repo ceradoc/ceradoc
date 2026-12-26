@@ -10,13 +10,35 @@ on:
     paths:
       - 'ceradoc/lib/**'
       - 'ceradoc/lib/ceradoc/html/**'
+      - 'ceradoc/ext/**'
       - 'ceradoc/spec/**'
       - 'ceradoc/Cargo.toml'
       - 'ceradoc/Cargo.lock'
+      - 'bench/perf/**'
+      - 'scripts/render_performance.rb'
+      - 'docs/_data/performance/**'
       - '.github/workflows/performance.yml'
+  # Weekly full ledger: benchmark matrix, comparators and the budget gate
+  # run on a fixed runner even when no pull request touches the code.
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+env:
+  # Comparator versions are pinned here and recorded in the ledger's
+  # environment block (docs/_data/performance/current.json).
+  ASCIIDOCTOR_VERSION: '2.0.26'
+  COMMONMARKER_VERSION: '3.1.0'
+  PANDOC_VERSION: '3.11'
+  # Sibling runtime checkouts, pinned so a run is reproducible. The engine
+  # revision each binding resolves is recorded in the ledger.
+  CERADOC_PY_REV: '3dd03aaca8858025bc1ed600112bd9db47e784ba'
+  CERADOC_PY_ENGINE_REV: '59eef38f25ee75fa0af2153efa5d591234379ea5'
+  CERADOC_TS_REV: '1ead64b21a4fe6432c12314fec5b58b3d0090fc1'
+  CERADOC_TS_ENGINE_REV: '59eef38f25ee75fa0af2153efa5d591234379ea5'
 
 jobs:
   benchmark:
@@ -163,3 +185,225 @@ jobs:
           else
             echo "No baseline found, skipping comparison"
           fi
+
+  # ---------------------------------------------------------------- #
+  # Public performance ledger (#673): benchmark matrix, comparators,  #
+  # regression budgets. Data: docs/_data/performance/current.json;    #
+  # page: docs/_references/performance.adoc.                          #
+  # ---------------------------------------------------------------- #
+
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Materialize the benchmark corpus
+        run: ruby bench/perf/corpus.rb --out tmp/perf-corpus
+      - name: Upload the corpus
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-corpus
+          path: tmp/perf-corpus/
+          retention-days: 30
+
+  ledger-ruby:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: corpus
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - name: Build native extension
+        run: bundle exec rake native:build
+      - name: Install comparator tools (pinned)
+        run: |
+          gem install --no-document asciidoctor -v "$ASCIIDOCTOR_VERSION"
+          gem install --no-document commonmarker -v "$COMMONMARKER_VERSION"
+          curl -sSfL "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-linux-amd64.tar.gz" -o /tmp/pandoc.tar.gz
+          tar -xzf /tmp/pandoc.tar.gz -C /tmp
+          sudo cp "/tmp/pandoc-${PANDOC_VERSION}/bin/pandoc" /usr/local/bin/pandoc
+          asciidoctor --version | head -1
+          pandoc --version | head -1
+      - name: Download the corpus
+        uses: actions/download-artifact@v4
+        with:
+          name: perf-corpus
+          path: tmp/perf-corpus
+      - name: Ruby native lane
+        run: bundle exec ruby bench/perf/ruby_harness.rb --corpus tmp/perf-corpus --runtime ruby-native --out tmp/perf-results/ruby-native.json
+      - name: Ruby pure-Ruby lane
+        env:
+          CERADOC_NATIVE: '0'
+        run: bundle exec ruby bench/perf/ruby_harness.rb --corpus tmp/perf-corpus --runtime ruby-pure --out tmp/perf-results/ruby-pure.json
+      - name: Comparators (Asciidoctor, commonmarker, Pandoc)
+        run: ruby bench/perf/comparators.rb --corpus tmp/perf-corpus --out tmp/perf-results/comparators.json
+      - name: Upload the Ruby and comparator fragments
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-ledger-ruby
+          path: tmp/perf-results/
+          retention-days: 30
+
+  ledger-rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: corpus
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: bench/perf/rust
+      - name: Download the corpus
+        uses: actions/download-artifact@v4
+        with:
+          name: perf-corpus
+          path: tmp/perf-corpus
+      - name: Rust core lane
+        # --locked: bench/perf/rust/Cargo.lock is committed and pins the engine
+        # crates to the versions the Ruby native extension builds with
+        # (ceradoc/Cargo.lock — moxml 0.1.14, leptris 1.10.8, yeptris 0.6.113,
+        # parsanol 1.8.18), so the two lanes measure identical engine code.
+        # An unpinned resolve picks a newer moxml that links a native
+        # libteptris, which the ubuntu-latest runner does not provide
+        # ("rust-lld: error: unable to find library -lteptris"); no
+        # teptris-linked crate is in this graph, so no library has to be
+        # installed and no ceradoc-rs container image is needed.
+        run: cargo run --release --locked --manifest-path bench/perf/rust/Cargo.toml -- --corpus tmp/perf-corpus --out tmp/perf-results/rust.json
+      - name: Upload the Rust fragment
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-ledger-rust
+          path: tmp/perf-results/
+          retention-days: 30
+
+  ledger-python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: corpus
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Clone ceradoc-py at the pinned revision
+        run: |
+          git clone https://github.com/ceradoc/ceradoc-py.git tmp/ceradoc-py
+          git -C tmp/ceradoc-py checkout "$CERADOC_PY_REV"
+      - name: Build and install the wheel
+        working-directory: tmp/ceradoc-py
+        run: |
+          python -m pip install --upgrade pip maturin
+          maturin build --release --out dist
+          python -m pip install dist/*.whl
+      - name: Download the corpus
+        uses: actions/download-artifact@v4
+        with:
+          name: perf-corpus
+          path: tmp/perf-corpus
+      - name: Python lane
+        env:
+          PERF_ENGINE_REV: ${{ env.CERADOC_PY_ENGINE_REV }}
+        run: python bench/perf/python/harness.py --corpus tmp/perf-corpus --out tmp/perf-results/python.json
+      - name: Upload the Python fragment
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-ledger-python
+          path: tmp/perf-results/
+          retention-days: 30
+
+  ledger-wasm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: corpus
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: 'v0.13.1'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Clone ceradoc-ts and build the WASM package
+        run: |
+          git clone https://github.com/ceradoc/ceradoc-ts.git tmp/ceradoc-ts
+          git -C tmp/ceradoc-ts checkout "$CERADOC_TS_REV"
+          cd tmp/ceradoc-ts
+          npm install
+          npm run build
+      - name: Download the corpus
+        uses: actions/download-artifact@v4
+        with:
+          name: perf-corpus
+          path: tmp/perf-corpus
+      - name: TypeScript/WASM lane
+        env:
+          PERF_ENGINE_REV: ${{ env.CERADOC_TS_ENGINE_REV }}
+        run: node bench/perf/node/harness.mjs --corpus tmp/perf-corpus --wasm tmp/ceradoc-ts/pkg --out tmp/perf-results/typescript-wasm.json
+      - name: Upload the WASM fragment
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-ledger-wasm
+          path: tmp/perf-results/
+          retention-days: 30
+
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [ledger-ruby, ledger-rust, ledger-python, ledger-wasm]
+    if: always()
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - name: Download the ledger fragments
+        uses: actions/download-artifact@v4
+        with:
+          pattern: perf-ledger-*
+          path: tmp/perf-results
+          merge-multiple: true
+      - name: Download the corpus manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: perf-corpus
+          path: tmp/perf-corpus
+      - name: Merge the ledger
+        run: |
+          bundle exec ruby bench/perf/merge.rb \
+            --fragments tmp/perf-results --corpus tmp/perf-corpus \
+            --baseline docs/_data/performance/current.json \
+            --budgets docs/_data/performance/budgets.json \
+            --out tmp/performance/current.json \
+            --history-dir tmp/performance/history
+      - name: Render the performance page from this run's ledger
+        run: bundle exec ruby scripts/render_performance.rb --data tmp/performance/current.json --out tmp/performance/performance.adoc
+      - name: Regression budget gate
+        run: bundle exec ruby bench/perf/budget.rb --baseline docs/_data/performance/current.json --current tmp/performance/current.json --budgets docs/_data/performance/budgets.json
+      - name: Check the performance page matches the committed ledger
+        run: bundle exec ruby scripts/render_performance.rb --data docs/_data/performance/current.json --out docs/_references/performance.adoc --check
+      - name: Upload the performance ledger
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-ledger
+          path: tmp/performance/
+          retention-days: 90

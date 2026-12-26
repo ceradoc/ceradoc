@@ -1,0 +1,2560 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-26T12:18:45Z",
+  "corpus_commit": "6c86df6708b5afa22ca79781301371e49a67dbbe",
+  "corpus": {
+    "manifest_sha256": "c2a66a050df2f098f32bf032d7f91e671e951ad4b47ddceebac421e41e409bf8",
+    "formats": {
+      "asciidoc": {
+        "fixtures": {
+          "documents": 98,
+          "bytes": 513036,
+          "sha256": "1242481a5aa308429fc1348fc8e2d35fa6bbd4de2aa6155983688b2ae9933504"
+        },
+        "vectors": {
+          "documents": 116,
+          "bytes": 478029,
+          "sha256": "30826ce50e42c7b6a7d27292082ab0193caf961347746d1d0e902d4d98eb4951"
+        },
+        "synthetic-1mb": {
+          "documents": 1,
+          "bytes": 1049800,
+          "sha256": "fce1d7a2d5bf14acac51151693914b5f8cdee9ddf8eb92eb48fa78b452e2cc3d"
+        }
+      },
+      "markdown": {
+        "fixtures": {
+          "documents": 231,
+          "bytes": 88202,
+          "sha256": "9f111bfcfd40f89aa749571844c4e93140e9c608f789d6df04f232f46d7d022f"
+        },
+        "vectors": {
+          "documents": 250,
+          "bytes": 87357,
+          "sha256": "f48adfcd54bb848a7d397c8448dd2e190f24a933d74ff6e1620d1cfcdb892eb9"
+        },
+        "synthetic-1mb": {
+          "documents": 1,
+          "bytes": 1049526,
+          "sha256": "c12f2e41bd26fa8405e495ce68051dba47eb4fc37555be063b227b66659b3efd"
+        }
+      },
+      "rst": {
+        "fixtures": {
+          "documents": 4,
+          "bytes": 3859,
+          "sha256": "f0df3fcf66151800d427465e4cf5ca8ea6c349c918628e4f8d64f8d0752b5a5a"
+        },
+        "vectors": {
+          "documents": 38,
+          "bytes": 5063,
+          "sha256": "e8800e701756d10243d8a2ab63070ec9d0039d4293ce0e0237abcdb969857598"
+        }
+      },
+      "latex": {
+        "fixtures": {
+          "documents": 5,
+          "bytes": 3386,
+          "sha256": "9293bc9d8a2a55fe053a670295c6bba72ad312ee5ab114c31f1418cc7b55bf0d"
+        },
+        "vectors": {
+          "documents": 27,
+          "bytes": 5507,
+          "sha256": "9120cba944786ce26a0b7651bc5104ff4eb1d67fc6eabeca6958bc0014e3cd76"
+        }
+      }
+    }
+  },
+  "environment": {
+    "runner": "local",
+    "os": "Darwin arm64",
+    "cpu": "Apple M1 Max",
+    "ruby": "4.0.7",
+    "gem_version": "3.0.35",
+    "engine_rev": "1be60b279d472259018c9758d95b023dfa85280c",
+    "rust": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+    "comparators": {
+      "asciidoctor": "2.0.26",
+      "commonmarker": "3.1.0",
+      "pandoc": "3.11"
+    }
+  },
+  "calibration": {
+    "workload": "sha256_1mb_x20",
+    "seconds": 0.00899
+  },
+  "runtimes": {
+    "ruby-native": {
+      "version": "4.0.7",
+      "platform": "arm64-darwin23",
+      "engine": {
+        "rev": "1be60b279d472259018c9758d95b023dfa85280c",
+        "binding": "ceradoc_native (magnus)"
+      },
+      "binding": "ceradoc_native (magnus)",
+      "notes": [],
+      "unavailable_stages": [],
+      "results": [
+        {
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "parse",
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 9.242389,
+          "throughput_bps": 55509.0
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "parse_to_core",
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 8.969408,
+          "throughput_bps": 57198.4
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "serialize",
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 1.321108,
+          "throughput_bps": 388337.7,
+          "output_sha256": "d566c642adf135fd989d537474cd3ed7cb0703603f001aa7346b269c636ca0db"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "convert",
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 9.033077,
+          "throughput_bps": 56795.3,
+          "output_sha256": "3cf9197ecdf6493c0bef93670625d94d792c41d4db04901d30698921771fdc0c"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "convert_html",
+          "documents": 87,
+          "bytes": 494854,
+          "iterations": 1,
+          "seconds_per_iteration": 13.000298,
+          "throughput_bps": 38064.8,
+          "output_sha256": "4c508c9e547e4d6c5c7bb1e6136d892c1b22a90aca1f4acc7f53ad1336c2cdf5"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "parse",
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 7.730201,
+          "throughput_bps": 61839.1
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "parse_to_core",
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 7.52843,
+          "throughput_bps": 63496.5
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "serialize",
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 1.032156,
+          "throughput_bps": 463136.4,
+          "output_sha256": "29f81e40e966fab630b67950d581308963aea13b15bf089fd8b0da0ebce82a48"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "convert",
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 3.162534,
+          "throughput_bps": 151153.8,
+          "output_sha256": "166f33eccb3b34c51e4e25d8efd7280b66eab18d4b362855d487c999c1acc024"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "convert_html",
+          "documents": 105,
+          "bytes": 459847,
+          "iterations": 1,
+          "seconds_per_iteration": 6.643389,
+          "throughput_bps": 69218.7,
+          "output_sha256": "d8a9614faaf8c1b8b344312c5608f1d8fdb8691307e4131ac1d0109d0409b1c9"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "parse",
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 38.403864,
+          "throughput_bps": 27335.8
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "parse_to_core",
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 23.796223,
+          "throughput_bps": 44116.2
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "serialize",
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 2.861766,
+          "throughput_bps": 366836.4,
+          "output_sha256": "e340e4a412926f75fa5d00cd62a54fe2fc492e4e5f304452df4c12f31f21d288"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "convert",
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 20.898715,
+          "throughput_bps": 50232.8,
+          "output_sha256": "da1c38d9eaa71c30437b8b56e59d610dd0a3349ad8d31c8237d614c0bf69a8e4"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "convert_html",
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 39.921931,
+          "throughput_bps": 26296.3,
+          "output_sha256": "4757a3327b93c78edd45d38a25b16ff4e24b5f12c684bdabf02f86bcec46301e"
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "parse",
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 1,
+          "seconds_per_iteration": 1.645093,
+          "throughput_bps": 53615.2
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "parse_to_core",
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 1,
+          "seconds_per_iteration": 9.860355,
+          "throughput_bps": 8945.1
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "serialize",
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 1,
+          "seconds_per_iteration": 1.874339,
+          "throughput_bps": 47057.7,
+          "output_sha256": "c518f50856b2709940abde754314ea3e9ad3e7a59c8ed4a7b1a97038d257532d"
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert",
+          "documents": 226,
+          "bytes": 88158,
+          "iterations": 1,
+          "seconds_per_iteration": 0.807141,
+          "throughput_bps": 109222.6,
+          "output_sha256": "45e8b1229eb0fd39f65ed2e387725d04ecd1842c413af6e0d2bb46a6510623d7"
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert_html",
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 1,
+          "seconds_per_iteration": 4.16675,
+          "throughput_bps": 21168.1,
+          "output_sha256": "ea0f2d771dc67b7f36f00d3fc59a6941a042013109e702e10e48883c54e5c834"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "parse",
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 1,
+          "seconds_per_iteration": 1.379872,
+          "throughput_bps": 63308.0
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "parse_to_core",
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 1,
+          "seconds_per_iteration": 5.111808,
+          "throughput_bps": 17089.3
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "serialize",
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 1,
+          "seconds_per_iteration": 1.310032,
+          "throughput_bps": 66683.1,
+          "output_sha256": "7b09ebd1dd880c8653544d30ee4678a444fa02f166f075c5f905fd3482d78798"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert",
+          "documents": 243,
+          "bytes": 87310,
+          "iterations": 1,
+          "seconds_per_iteration": 0.675153,
+          "throughput_bps": 129318.8,
+          "output_sha256": "e9edfa76966ec5ebf4de71866c8c77d012ccd55e9f62552d8834954ed90580a0"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert_html",
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 1,
+          "seconds_per_iteration": 4.023236,
+          "throughput_bps": 21713.1,
+          "output_sha256": "5dd04dac694a7aaa3bdd6f6960ae2539857f484e5055ad8e3de1b16c3e459d70"
+        },
+        {
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "parse",
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 10.429143,
+          "throughput_bps": 100634.0
+        },
+        {
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "parse_to_core",
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 39.765123,
+          "throughput_bps": 26393.1
+        },
+        {
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "serialize",
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 7.099704,
+          "throughput_bps": 147826.7,
+          "output_sha256": "30ad44534ccc02f4edd0d1608be7763363df0060849e8def6b868fa5779be1b1"
+        },
+        {
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "convert",
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 10.898865,
+          "throughput_bps": 96296.8,
+          "output_sha256": "9ac30a0ad3d86fee55cbf24c84347f2e4e5e55579600a1b3ce43c265486591af"
+        },
+        {
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "convert_html",
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 30.990916,
+          "throughput_bps": 33865.6,
+          "output_sha256": "a9b4b1c24951290706da0b724117aac886d32e8946bfea81fce7ec1527f0a15b"
+        }
+      ],
+      "errors": [
+        {
+          "document": "roundtrip__corpus__iso__rice2023.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__body__body-en.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): ../sections-en/00-foreword.adoc, ../sections-en/00-introduction.adoc, ../sections-en/01-scope.adoc, ../sections-en/02-normref.adoc, ../sections-en/03-t"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.awi.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.cd.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.dis.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.fdis.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.np.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.prf.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.wd.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-fr.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-fr/00-foreword.adoc, sections-fr/00-introduction.adoc, sections-fr/01-scope.adoc, sections-fr/02-normref.adoc, sections-fr/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__body__body-en.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): ../sections-en/00-foreword.adoc, ../sections-en/00-introduction.adoc, ../sections-en/01-scope.adoc, ../sections-en/02-normref.adoc, ../sections-en/03-t"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.awi.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.cd.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.dis.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.fdis.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.np.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.prf.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.wd.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-fr.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-fr/00-foreword.adoc, sections-fr/00-introduction.adoc, sections-fr/01-scope.adoc, sections-fr/02-normref.adoc, sections-fr/03-termdef.adoc, se"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text.input",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text.input",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text.input",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text.input",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text.input",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "document": "edge__blank-lines-only.input",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        },
+        {
+          "document": "edge__empty.input",
+          "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        }
+      ]
+    },
+    "ruby-pure": {
+      "version": "4.0.7",
+      "platform": "arm64-darwin23",
+      "engine": {
+        "rev": "1be60b279d472259018c9758d95b023dfa85280c",
+        "binding": "pure-Ruby lane (CERADOC_NATIVE=0)"
+      },
+      "binding": "pure-Ruby lane (CERADOC_NATIVE=0)",
+      "notes": [
+        "pure-Ruby lane: CERADOC_NATIVE=0. Parse stages still run through the native engine: the Ruby parsers were removed in #543, so no pure-Ruby parse path exists.",
+        "serialize/convert use the pure-Ruby serializers. Ceradoc::Markdown.serialize routes through the native serializer and has no CERADOC_NATIVE=0 gate, so this lane calls Ceradoc::Markdown::Serializer.call(FromCoreModel.transform(core)) directly.",
+        "convert->HTML runs the Ruby HTML renderer in both lanes: the native converters cover AsciiDoc/Markdown cross-format only."
+      ],
+      "unavailable_stages": [],
+      "results": [
+        {
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "parse",
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 7.355764,
+          "throughput_bps": 69746.1
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "parse_to_core",
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 7.584419,
+          "throughput_bps": 67643.4
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "serialize",
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 5.483508,
+          "throughput_bps": 93559.8,
+          "output_sha256": "d566c642adf135fd989d537474cd3ed7cb0703603f001aa7346b269c636ca0db"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "convert",
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 12.536191,
+          "throughput_bps": 40924.4,
+          "output_sha256": "7151e673d1b2fe9894802cf8885c70a5608cbe30ec55a411cd692ebbde2b95a8"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "convert_html",
+          "documents": 87,
+          "bytes": 494854,
+          "iterations": 1,
+          "seconds_per_iteration": 10.032623,
+          "throughput_bps": 49324.5,
+          "output_sha256": "ea27ba563089c5393ab94af6bc8ae4e26fa13e66e9af8aaa283fe214c440979a",
+          "note": "Ruby HTML renderer (same in both lanes)"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "parse",
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 11.410532,
+          "throughput_bps": 41893.7
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "parse_to_core",
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 10.457357,
+          "throughput_bps": 45712.2
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "serialize",
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 8.252848,
+          "throughput_bps": 57922.9,
+          "output_sha256": "29f81e40e966fab630b67950d581308963aea13b15bf089fd8b0da0ebce82a48"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "convert",
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 12.45462,
+          "throughput_bps": 38381.7,
+          "output_sha256": "9fc60e73b3efac891072b03ffac3abba5605a0b01abfdbbf68b72ba8650c2610"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "convert_html",
+          "documents": 105,
+          "bytes": 459847,
+          "iterations": 1,
+          "seconds_per_iteration": 8.491884,
+          "throughput_bps": 54151.4,
+          "output_sha256": "56b482e8757a0d4e5bf68bb85ff78db8e0fa45cfa3ae5e91f20e013f7276c092",
+          "note": "Ruby HTML renderer (same in both lanes)"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "parse",
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 25.166012,
+          "throughput_bps": 41715.0
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "parse_to_core",
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 35.126081,
+          "throughput_bps": 29886.6
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "serialize",
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 18.042502,
+          "throughput_bps": 58184.8,
+          "output_sha256": "e340e4a412926f75fa5d00cd62a54fe2fc492e4e5f304452df4c12f31f21d288"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "convert",
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 36.481305,
+          "throughput_bps": 28776.4,
+          "output_sha256": "da1c38d9eaa71c30437b8b56e59d610dd0a3349ad8d31c8237d614c0bf69a8e4"
+        },
+        {
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "convert_html",
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 21.029977,
+          "throughput_bps": 49919.2,
+          "output_sha256": "4757a3327b93c78edd45d38a25b16ff4e24b5f12c684bdabf02f86bcec46301e",
+          "note": "Ruby HTML renderer (same in both lanes)"
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "parse",
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 1,
+          "seconds_per_iteration": 2.606748,
+          "throughput_bps": 33836.0
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "parse_to_core",
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 1,
+          "seconds_per_iteration": 4.343185,
+          "throughput_bps": 20308.1
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "serialize",
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 1,
+          "seconds_per_iteration": 1.203617,
+          "throughput_bps": 73280.8,
+          "output_sha256": "c518f50856b2709940abde754314ea3e9ad3e7a59c8ed4a7b1a97038d257532d"
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert",
+          "documents": 226,
+          "bytes": 88158,
+          "iterations": 1,
+          "seconds_per_iteration": 5.62173,
+          "throughput_bps": 15681.6,
+          "output_sha256": "e32f9b4ea9d9909ba119cb315621e6c39c16442fe23d013fd4f6182503a027d8"
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert_html",
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 1,
+          "seconds_per_iteration": 4.21518,
+          "throughput_bps": 20924.8,
+          "output_sha256": "4301cac732eb9fd28d2721bbedeb13fc77da8c3152d38337945f29111862c9bb",
+          "note": "Ruby HTML renderer (same in both lanes)"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "parse",
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 1,
+          "seconds_per_iteration": 2.202247,
+          "throughput_bps": 39667.2
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "parse_to_core",
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 1,
+          "seconds_per_iteration": 3.593011,
+          "throughput_bps": 24313.0
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "serialize",
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 1,
+          "seconds_per_iteration": 0.88942,
+          "throughput_bps": 98217.9,
+          "output_sha256": "7b09ebd1dd880c8653544d30ee4678a444fa02f166f075c5f905fd3482d78798"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert",
+          "documents": 243,
+          "bytes": 87310,
+          "iterations": 1,
+          "seconds_per_iteration": 5.358789,
+          "throughput_bps": 16292.9,
+          "output_sha256": "c47e61075fea961ec1737f6a170c329bc0c9321ba8ad8d1d87ae303980b5daf2"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert_html",
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 1,
+          "seconds_per_iteration": 3.357153,
+          "throughput_bps": 26021.2,
+          "output_sha256": "82540decb529f7bb3a1e76434c56b895a3e19e68419c4ec51a2de3bf9061ebd3",
+          "note": "Ruby HTML renderer (same in both lanes)"
+        },
+        {
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "parse",
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 9.387525,
+          "throughput_bps": 111800.1
+        },
+        {
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "parse_to_core",
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 18.252516,
+          "throughput_bps": 57500.3
+        },
+        {
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "serialize",
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 6.289958,
+          "throughput_bps": 166857.4,
+          "output_sha256": "30ad44534ccc02f4edd0d1608be7763363df0060849e8def6b868fa5779be1b1"
+        },
+        {
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "convert",
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 61.880834,
+          "throughput_bps": 16960.4,
+          "output_sha256": "9ac30a0ad3d86fee55cbf24c84347f2e4e5e55579600a1b3ce43c265486591af"
+        },
+        {
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "convert_html",
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 23.093579,
+          "throughput_bps": 45446.7,
+          "output_sha256": "a9b4b1c24951290706da0b724117aac886d32e8946bfea81fce7ec1527f0a15b",
+          "note": "Ruby HTML renderer (same in both lanes)"
+        }
+      ],
+      "errors": [
+        {
+          "document": "roundtrip__corpus__iso__rice2023.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__body__body-en.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): ../sections-en/00-foreword.adoc, ../sections-en/00-introduction.adoc, ../sections-en/01-scope.adoc, ../sections-en/02-normref.adoc, ../sections-en/03-t"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.awi.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.cd.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.dis.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.fdis.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.np.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.prf.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.wd.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-fr.adoc",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-fr/00-foreword.adoc, sections-fr/00-introduction.adoc, sections-fr/01-scope.adoc, sections-fr/02-normref.adoc, sections-fr/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__body__body-en.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): ../sections-en/00-foreword.adoc, ../sections-en/00-introduction.adoc, ../sections-en/01-scope.adoc, ../sections-en/02-normref.adoc, ../sections-en/03-t"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.awi.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.cd.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.dis.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.fdis.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.np.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.prf.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-en.wd.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se"
+        },
+        {
+          "document": "roundtrip__corpus__iso__rice2023__document-fr.adoc.input",
+          "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-fr/00-foreword.adoc, sections-fr/00-introduction.adoc, sections-fr/01-scope.adoc, sections-fr/02-normref.adoc, sections-fr/03-termdef.adoc, se"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text.input",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text.input",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text.input",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text.input",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text.input",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "edge__blank-lines-only.input",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        },
+        {
+          "document": "edge__empty.input",
+          "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)"
+        }
+      ]
+    },
+    "rust": {
+      "version": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+      "platform": "macos-aarch64",
+      "engine": {
+        "rev": "1be60b279d472259018c9758d95b023dfa85280c",
+        "binding": "ceradoc crate (direct)"
+      },
+      "binding": "ceradoc crate (direct)",
+      "notes": [
+        "Rust core lane: the ceradoc crate pinned at the same ceradoc-rs revision as the Ruby native extension.",
+        "convert->HTML uses the crate's moxml/leptris HTML serializer (not built for wasm32/windows)."
+      ],
+      "unavailable_stages": [],
+      "results": [
+        {
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 1.991965,
+          "throughput_bps": 257552.7,
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "parse"
+        },
+        {
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 3.743954,
+          "throughput_bps": 137030.5,
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "parse_to_core"
+        },
+        {
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 2,
+          "seconds_per_iteration": 0.389399,
+          "throughput_bps": 1317506.0,
+          "output_sha256": "d566c642adf135fd989d537474cd3ed7cb0703603f001aa7346b269c636ca0db",
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "serialize"
+        },
+        {
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 2.627716,
+          "throughput_bps": 195240.3,
+          "output_sha256": "4f0c20aa0bd98e72829f7a81ef515cb1fecc6a0f6ba38ed7c52a0923a56351a8",
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "convert"
+        },
+        {
+          "documents": 98,
+          "bytes": 513036,
+          "iterations": 1,
+          "seconds_per_iteration": 2.607411,
+          "throughput_bps": 196760.7,
+          "output_sha256": "1092d285d5e4e6bf7f2bbcaf3e3357f922d8f552bde5c89f8b471136119b4951",
+          "format": "asciidoc",
+          "corpus": "fixtures",
+          "stage": "convert_html"
+        },
+        {
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 2.231047,
+          "throughput_bps": 214262.2,
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "parse"
+        },
+        {
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 2.161264,
+          "throughput_bps": 221180.3,
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "parse_to_core"
+        },
+        {
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 3,
+          "seconds_per_iteration": 0.17229,
+          "throughput_bps": 2774558.3,
+          "output_sha256": "29f81e40e966fab630b67950d581308963aea13b15bf089fd8b0da0ebce82a48",
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "serialize"
+        },
+        {
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 2.505773,
+          "throughput_bps": 190771.1,
+          "output_sha256": "cff30a0fa17a513f25865954b27a636590b2d015c715a5686897fb8ef5bd785a",
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "convert"
+        },
+        {
+          "documents": 116,
+          "bytes": 478029,
+          "iterations": 1,
+          "seconds_per_iteration": 3.544252,
+          "throughput_bps": 134874.4,
+          "output_sha256": "0eb50484161e138c927d4dacce79eb384f5e6e1bc84b2124c0102eba48c55e4f",
+          "format": "asciidoc",
+          "corpus": "vectors",
+          "stage": "convert_html"
+        },
+        {
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 15.59188,
+          "throughput_bps": 67329.9,
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "parse"
+        },
+        {
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 16.515454,
+          "throughput_bps": 63564.7,
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "parse_to_core"
+        },
+        {
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 2,
+          "seconds_per_iteration": 0.290462,
+          "throughput_bps": 3614238.5,
+          "output_sha256": "e340e4a412926f75fa5d00cd62a54fe2fc492e4e5f304452df4c12f31f21d288",
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "serialize"
+        },
+        {
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 16.710466,
+          "throughput_bps": 62822.9,
+          "output_sha256": "da1c38d9eaa71c30437b8b56e59d610dd0a3349ad8d31c8237d614c0bf69a8e4",
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "convert"
+        },
+        {
+          "documents": 1,
+          "bytes": 1049800,
+          "iterations": 1,
+          "seconds_per_iteration": 17.436133,
+          "throughput_bps": 60208.3,
+          "output_sha256": "227c6341e05d7a4633b80868479932afe749cad7b12db072bf7f609dd1281316",
+          "format": "asciidoc",
+          "corpus": "synthetic-1mb",
+          "stage": "convert_html"
+        },
+        {
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 2,
+          "seconds_per_iteration": 0.34949,
+          "throughput_bps": 252373.5,
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "parse"
+        },
+        {
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 2,
+          "seconds_per_iteration": 0.328518,
+          "throughput_bps": 268484.3,
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "parse_to_core"
+        },
+        {
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 5,
+          "seconds_per_iteration": 0.011765,
+          "throughput_bps": 7496929.0,
+          "output_sha256": "d8f7bdd37a7d5a5b09da46d15151ec215e8ffa87cf70dc308ba9b4d044978c48",
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "serialize"
+        },
+        {
+          "documents": 226,
+          "bytes": 88158,
+          "iterations": 2,
+          "seconds_per_iteration": 0.406519,
+          "throughput_bps": 216861.0,
+          "output_sha256": "45e8b1229eb0fd39f65ed2e387725d04ecd1842c413af6e0d2bb46a6510623d7",
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert"
+        },
+        {
+          "documents": 231,
+          "bytes": 88202,
+          "iterations": 2,
+          "seconds_per_iteration": 0.317469,
+          "throughput_bps": 277829.1,
+          "output_sha256": "0b7a4d61e690073a125738d544aa5f139c58d9f789c8e9773cce017c01fa85f3",
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert_html"
+        },
+        {
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 2,
+          "seconds_per_iteration": 0.293961,
+          "throughput_bps": 297171.8,
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "parse"
+        },
+        {
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 2,
+          "seconds_per_iteration": 0.32919,
+          "throughput_bps": 265369.5,
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "parse_to_core"
+        },
+        {
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 5,
+          "seconds_per_iteration": 0.011544,
+          "throughput_bps": 7567225.8,
+          "output_sha256": "ce37a46534915f14f207491210d3da15c4f7354169098d36b4f7c3ba24b4d587",
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "serialize"
+        },
+        {
+          "documents": 243,
+          "bytes": 87310,
+          "iterations": 2,
+          "seconds_per_iteration": 0.409219,
+          "throughput_bps": 213357.8,
+          "output_sha256": "e9edfa76966ec5ebf4de71866c8c77d012ccd55e9f62552d8834954ed90580a0",
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert"
+        },
+        {
+          "documents": 250,
+          "bytes": 87357,
+          "iterations": 2,
+          "seconds_per_iteration": 0.334779,
+          "throughput_bps": 260939.6,
+          "output_sha256": "7e8ef17185a1827d0d9e0f30867a488db3aa79b27ccbdf8508d98f608fc1601a",
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert_html"
+        },
+        {
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 4.293623,
+          "throughput_bps": 244438.3,
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "parse"
+        },
+        {
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 4.06836,
+          "throughput_bps": 257972.7,
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "parse_to_core"
+        },
+        {
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 5,
+          "seconds_per_iteration": 0.093329,
+          "throughput_bps": 11245413.4,
+          "output_sha256": "30ad44534ccc02f4edd0d1608be7763363df0060849e8def6b868fa5779be1b1",
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "serialize"
+        },
+        {
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 5.163599,
+          "throughput_bps": 203254.8,
+          "output_sha256": "9ac30a0ad3d86fee55cbf24c84347f2e4e5e55579600a1b3ce43c265486591af",
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "convert"
+        },
+        {
+          "documents": 1,
+          "bytes": 1049526,
+          "iterations": 1,
+          "seconds_per_iteration": 4.1502,
+          "throughput_bps": 252885.6,
+          "output_sha256": "e042c03d5cd2846f5f7484c30dce91349885e6c8c41b88127c253c3d2649da5a",
+          "format": "markdown",
+          "corpus": "synthetic-1mb",
+          "stage": "convert_html"
+        }
+      ],
+      "errors": [
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert",
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert",
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert",
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert",
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "fixtures",
+          "stage": "convert",
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert",
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text.input",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert",
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text.input",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert",
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text.input",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert",
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text.input",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert",
+          "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text.input",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert",
+          "document": "edge__blank-lines-only.input",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        },
+        {
+          "format": "markdown",
+          "corpus": "vectors",
+          "stage": "convert",
+          "document": "edge__empty.input",
+          "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}"
+        }
+      ]
+    }
+  },
+  "comparators": [
+    {
+      "tool": "asciidoctor",
+      "version": "2.0.26",
+      "input_format": "asciidoc",
+      "output_format": "html",
+      "corpus": "fixtures",
+      "documents": 98,
+      "bytes": 513036,
+      "iterations": 2,
+      "seconds_per_iteration": 0.320094,
+      "throughput_bps": 1602766.7,
+      "output_sha256": "e75fcbb31932579e1a32919c03d70506a7b85cf18761f289cf27668bc6a00824"
+    },
+    {
+      "tool": "asciidoctor",
+      "version": "2.0.26",
+      "input_format": "asciidoc",
+      "output_format": "html",
+      "corpus": "vectors",
+      "documents": 116,
+      "bytes": 478029,
+      "iterations": 3,
+      "seconds_per_iteration": 0.208429,
+      "throughput_bps": 2293486.0,
+      "output_sha256": "b5197b0fc8060c2d8b7cd8a3a5a8b1eaa5724592a21fbe2d79b84150d3d0b33c"
+    },
+    {
+      "tool": "asciidoctor",
+      "version": "2.0.26",
+      "input_format": "asciidoc",
+      "output_format": "html",
+      "corpus": "synthetic-1mb",
+      "documents": 1,
+      "bytes": 1049800,
+      "iterations": 2,
+      "seconds_per_iteration": 0.480246,
+      "throughput_bps": 2185963.0,
+      "output_sha256": "0e0e57f392f3d87efe2e3cb86124cd84c2cebaea5cd7fbea2178d24c9d965c88"
+    },
+    {
+      "tool": "commonmarker",
+      "version": "3.1.0",
+      "input_format": "markdown",
+      "output_format": "html",
+      "corpus": "fixtures",
+      "documents": 231,
+      "bytes": 88202,
+      "iterations": 5,
+      "seconds_per_iteration": 0.002571,
+      "throughput_bps": 34306495.3,
+      "output_sha256": "4831b162a4ad94761cebee59ec301afe500fce20203970a820fd462430b20a81"
+    },
+    {
+      "tool": "commonmarker",
+      "version": "3.1.0",
+      "input_format": "markdown",
+      "output_format": "html",
+      "corpus": "vectors",
+      "documents": 250,
+      "bytes": 87357,
+      "iterations": 5,
+      "seconds_per_iteration": 0.001908,
+      "throughput_bps": 45784591.8,
+      "output_sha256": "257818e0a9e2d76437140b6920eb07f8d2f27ef4da2bfb9ab5d07b1a44ced167"
+    },
+    {
+      "tool": "commonmarker",
+      "version": "3.1.0",
+      "input_format": "markdown",
+      "output_format": "html",
+      "corpus": "synthetic-1mb",
+      "documents": 1,
+      "bytes": 1049526,
+      "iterations": 5,
+      "seconds_per_iteration": 0.013411,
+      "throughput_bps": 78258593.9,
+      "output_sha256": "024e9d8c4710f293235c34626b837d7ea9551a6e973d7ad402bc68227fd54a41"
+    },
+    {
+      "tool": "pandoc",
+      "version": "3.11",
+      "input_format": "asciidoc",
+      "output_format": "html",
+      "corpus": "fixtures",
+      "documents": 98,
+      "bytes": 0,
+      "iterations": 5,
+      "seconds_per_iteration": 0.0,
+      "throughput_bps": 0.0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reader": "asciidoc"
+    },
+    {
+      "tool": "pandoc",
+      "version": "3.11",
+      "input_format": "asciidoc",
+      "output_format": "html",
+      "corpus": "vectors",
+      "documents": 116,
+      "bytes": 0,
+      "iterations": 5,
+      "seconds_per_iteration": 0.0,
+      "throughput_bps": 0.0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reader": "asciidoc"
+    },
+    {
+      "tool": "pandoc",
+      "version": "3.11",
+      "input_format": "asciidoc",
+      "output_format": "html",
+      "corpus": "synthetic-1mb",
+      "documents": 1,
+      "bytes": 1049800,
+      "iterations": 1,
+      "seconds_per_iteration": 5.146644,
+      "throughput_bps": 203977.6,
+      "output_sha256": "121004b6cbd27e4d56759c92c4bba17dfe5f1f3819d986b478aa8044da3d66a1",
+      "reader": "asciidoc"
+    },
+    {
+      "tool": "pandoc",
+      "version": "3.11",
+      "input_format": "markdown",
+      "output_format": "html",
+      "corpus": "fixtures",
+      "documents": 231,
+      "bytes": 88202,
+      "iterations": 1,
+      "seconds_per_iteration": 0.65682,
+      "throughput_bps": 134286.4,
+      "output_sha256": "aad255aec61965c8952a8831c363e13ddf790d8947bb0234fe8ef993037d30b2",
+      "reader": "markdown"
+    },
+    {
+      "tool": "pandoc",
+      "version": "3.11",
+      "input_format": "markdown",
+      "output_format": "html",
+      "corpus": "vectors",
+      "documents": 250,
+      "bytes": 0,
+      "iterations": 5,
+      "seconds_per_iteration": 0.0,
+      "throughput_bps": 0.0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reader": "markdown"
+    },
+    {
+      "tool": "pandoc",
+      "version": "3.11",
+      "input_format": "markdown",
+      "output_format": "html",
+      "corpus": "synthetic-1mb",
+      "documents": 1,
+      "bytes": 1049526,
+      "iterations": 1,
+      "seconds_per_iteration": 1.966384,
+      "throughput_bps": 533734.0,
+      "output_sha256": "86d0473a9e07548a280ae2d6449f537fce06bb12a61eb4cb4858f9e354f7cfce",
+      "reader": "markdown"
+    },
+    {
+      "tool": "pandoc",
+      "version": "3.11",
+      "input_format": "rst",
+      "output_format": "html",
+      "corpus": "fixtures",
+      "documents": 4,
+      "bytes": 3859,
+      "iterations": 2,
+      "seconds_per_iteration": 0.29986,
+      "throughput_bps": 12869.3,
+      "output_sha256": "146e3b03e273f90c37048273c18b815166feee6e2499fb51284dc379ddf85244",
+      "reader": "rst"
+    },
+    {
+      "tool": "pandoc",
+      "version": "3.11",
+      "input_format": "rst",
+      "output_format": "html",
+      "corpus": "vectors",
+      "documents": 38,
+      "bytes": 5063,
+      "iterations": 2,
+      "seconds_per_iteration": 0.301702,
+      "throughput_bps": 16781.5,
+      "output_sha256": "402bcc2d46ba31931c0274b073f82c5a5fe7a50c657c6654daf049bb125610f3",
+      "reader": "rst"
+    },
+    {
+      "tool": "pandoc",
+      "version": "3.11",
+      "input_format": "latex",
+      "output_format": "html",
+      "corpus": "fixtures",
+      "documents": 5,
+      "bytes": 3386,
+      "iterations": 5,
+      "seconds_per_iteration": 0.034971,
+      "throughput_bps": 96823.1,
+      "output_sha256": "ef1d53ac5f00a72ba8b5d46388086850f131b98a6576125478b6f1e48d653e3a",
+      "reader": "latex"
+    },
+    {
+      "tool": "pandoc",
+      "version": "3.11",
+      "input_format": "latex",
+      "output_format": "html",
+      "corpus": "vectors",
+      "documents": 27,
+      "bytes": 5507,
+      "iterations": 5,
+      "seconds_per_iteration": 0.038423,
+      "throughput_bps": 143325.6,
+      "output_sha256": "b3e496e172edd766a7a265b64b2ac6e8723075d05ef0710522d1f547d351fae3",
+      "reader": "latex"
+    }
+  ],
+  "comparator_unavailable": [],
+  "errors": [
+    {
+      "document": "roundtrip__corpus__iso__rice2023.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__body__body-en.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): ../sections-en/00-foreword.adoc, ../sections-en/00-introduction.adoc, ../sections-en/01-scope.adoc, ../sections-en/02-normref.adoc, ../sections-en/03-t",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.awi.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.cd.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.dis.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.fdis.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.np.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.prf.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.wd.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-fr.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-fr/00-foreword.adoc, sections-fr/00-introduction.adoc, sections-fr/01-scope.adoc, sections-fr/02-normref.adoc, sections-fr/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__body__body-en.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): ../sections-en/00-foreword.adoc, ../sections-en/00-introduction.adoc, ../sections-en/01-scope.adoc, ../sections-en/02-normref.adoc, ../sections-en/03-t",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.awi.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.cd.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.dis.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.fdis.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.np.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.prf.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.wd.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-fr.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-fr/00-foreword.adoc, sections-fr/00-introduction.adoc, sections-fr/01-scope.adoc, sections-fr/02-normref.adoc, sections-fr/03-termdef.adoc, se",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text.input",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text.input",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text.input",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text.input",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text.input",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "edge__blank-lines-only.input",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "edge__empty.input",
+      "error": "RuntimeError: unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "ruby-native"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__body__body-en.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): ../sections-en/00-foreword.adoc, ../sections-en/00-introduction.adoc, ../sections-en/01-scope.adoc, ../sections-en/02-normref.adoc, ../sections-en/03-t",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.awi.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.cd.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.dis.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.fdis.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.np.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.prf.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.wd.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-fr.adoc",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-fr/00-foreword.adoc, sections-fr/00-introduction.adoc, sections-fr/01-scope.adoc, sections-fr/02-normref.adoc, sections-fr/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__body__body-en.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): ../sections-en/00-foreword.adoc, ../sections-en/00-introduction.adoc, ../sections-en/01-scope.adoc, ../sections-en/02-normref.adoc, ../sections-en/03-t",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.awi.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.cd.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.dis.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.fdis.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.np.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.prf.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-en.wd.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "roundtrip__corpus__iso__rice2023__document-fr.adoc.input",
+      "error": "Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-fr/00-foreword.adoc, sections-fr/00-introduction.adoc, sections-fr/01-scope.adoc, sections-fr/02-normref.adoc, sections-fr/03-termdef.adoc, se",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text.input",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text.input",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text.input",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text.input",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text.input",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "edge__blank-lines-only.input",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "document": "edge__empty.input",
+      "error": "ArgumentError: No serializer registered for Ceradoc::AsciiDoc::Model::Base. Please register a serializer in ElementRegistry, or the serializer may not have been loaded yet (check Registrations.load_all!)",
+      "runtime": "ruby-pure"
+    },
+    {
+      "format": "markdown",
+      "corpus": "fixtures",
+      "stage": "convert",
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "fixtures",
+      "stage": "convert",
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "fixtures",
+      "stage": "convert",
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "fixtures",
+      "stage": "convert",
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "fixtures",
+      "stage": "convert",
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "convert",
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text.input",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "convert",
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__tabs.text.input",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "convert",
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__beginning.text.input",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "convert",
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__end.text.input",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "convert",
+      "document": "ceradoc-markdown__spec__fixtures__kramdown__block__02_eob__middle.text.input",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"^\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "convert",
+      "document": "edge__blank-lines-only.input",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "rust"
+    },
+    {
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "convert",
+      "document": "edge__empty.input",
+      "error": "unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"}",
+      "runtime": "rust"
+    },
+    {
+      "document": "asciidoc/fixtures",
+      "error": "RuntimeError: pandoc failed (64)",
+      "tool": "pandoc",
+      "format": "asciidoc",
+      "corpus": "fixtures",
+      "runtime": "comparator"
+    },
+    {
+      "document": "asciidoc/vectors",
+      "error": "RuntimeError: pandoc failed (64)",
+      "tool": "pandoc",
+      "format": "asciidoc",
+      "corpus": "vectors",
+      "runtime": "comparator"
+    },
+    {
+      "document": "markdown/vectors",
+      "error": "RuntimeError: pandoc failed (64)",
+      "tool": "pandoc",
+      "format": "markdown",
+      "corpus": "vectors",
+      "runtime": "comparator"
+    }
+  ],
+  "budgets": {
+    "tolerance_pct": 30,
+    "workload": "sha256_1mb_x20",
+    "baseline_file": "docs/_data/performance/current.json",
+    "baseline_generated_at": null,
+    "entries": [
+      {
+        "runtime": "ruby-native",
+        "format": "asciidoc",
+        "corpus": "fixtures",
+        "stage": "convert",
+        "baseline_bps": null,
+        "current_bps": 56795.3,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "asciidoc",
+        "corpus": "fixtures",
+        "stage": "convert_html",
+        "baseline_bps": null,
+        "current_bps": 38064.8,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "asciidoc",
+        "corpus": "vectors",
+        "stage": "convert",
+        "baseline_bps": null,
+        "current_bps": 151153.8,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "asciidoc",
+        "corpus": "vectors",
+        "stage": "convert_html",
+        "baseline_bps": null,
+        "current_bps": 69218.7,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "asciidoc",
+        "corpus": "synthetic-1mb",
+        "stage": "convert",
+        "baseline_bps": null,
+        "current_bps": 50232.8,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "asciidoc",
+        "corpus": "synthetic-1mb",
+        "stage": "convert_html",
+        "baseline_bps": null,
+        "current_bps": 26296.3,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "markdown",
+        "corpus": "fixtures",
+        "stage": "convert",
+        "baseline_bps": null,
+        "current_bps": 109222.6,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "markdown",
+        "corpus": "fixtures",
+        "stage": "convert_html",
+        "baseline_bps": null,
+        "current_bps": 21168.1,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "markdown",
+        "corpus": "vectors",
+        "stage": "convert",
+        "baseline_bps": null,
+        "current_bps": 129318.8,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "markdown",
+        "corpus": "vectors",
+        "stage": "convert_html",
+        "baseline_bps": null,
+        "current_bps": 21713.1,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "markdown",
+        "corpus": "synthetic-1mb",
+        "stage": "convert",
+        "baseline_bps": null,
+        "current_bps": 96296.8,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      },
+      {
+        "runtime": "ruby-native",
+        "format": "markdown",
+        "corpus": "synthetic-1mb",
+        "stage": "convert_html",
+        "baseline_bps": null,
+        "current_bps": 33865.6,
+        "calibrated_baseline_bps": null,
+        "delta_pct": null,
+        "allowed_pct": 30,
+        "status": "seed"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "kind": "output-mismatch",
+      "format": "asciidoc",
+      "corpus": "fixtures",
+      "stage": "convert",
+      "runtimes": {
+        "3cf9197ecdf6493c0bef93670625d94d792c41d4db04901d30698921771fdc0c": [
+          "ruby-native"
+        ],
+        "7151e673d1b2fe9894802cf8885c70a5608cbe30ec55a411cd692ebbde2b95a8": [
+          "ruby-pure"
+        ],
+        "4f0c20aa0bd98e72829f7a81ef515cb1fecc6a0f6ba38ed7c52a0923a56351a8": [
+          "rust"
+        ]
+      },
+      "message": "asciidoc/fixtures convert: runtimes produced different output (3cf9197e, 4f0c20aa, 7151e673)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "asciidoc",
+      "corpus": "fixtures",
+      "stage": "convert_html",
+      "runtimes": {
+        "4c508c9e547e4d6c5c7bb1e6136d892c1b22a90aca1f4acc7f53ad1336c2cdf5": [
+          "ruby-native"
+        ],
+        "ea27ba563089c5393ab94af6bc8ae4e26fa13e66e9af8aaa283fe214c440979a": [
+          "ruby-pure"
+        ],
+        "1092d285d5e4e6bf7f2bbcaf3e3357f922d8f552bde5c89f8b471136119b4951": [
+          "rust"
+        ]
+      },
+      "message": "asciidoc/fixtures convert_html: runtimes produced different output (1092d285, 4c508c9e, ea27ba56)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "asciidoc",
+      "corpus": "vectors",
+      "stage": "convert",
+      "runtimes": {
+        "166f33eccb3b34c51e4e25d8efd7280b66eab18d4b362855d487c999c1acc024": [
+          "ruby-native"
+        ],
+        "9fc60e73b3efac891072b03ffac3abba5605a0b01abfdbbf68b72ba8650c2610": [
+          "ruby-pure"
+        ],
+        "cff30a0fa17a513f25865954b27a636590b2d015c715a5686897fb8ef5bd785a": [
+          "rust"
+        ]
+      },
+      "message": "asciidoc/vectors convert: runtimes produced different output (166f33ec, 9fc60e73, cff30a0f)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "asciidoc",
+      "corpus": "vectors",
+      "stage": "convert_html",
+      "runtimes": {
+        "d8a9614faaf8c1b8b344312c5608f1d8fdb8691307e4131ac1d0109d0409b1c9": [
+          "ruby-native"
+        ],
+        "56b482e8757a0d4e5bf68bb85ff78db8e0fa45cfa3ae5e91f20e013f7276c092": [
+          "ruby-pure"
+        ],
+        "0eb50484161e138c927d4dacce79eb384f5e6e1bc84b2124c0102eba48c55e4f": [
+          "rust"
+        ]
+      },
+      "message": "asciidoc/vectors convert_html: runtimes produced different output (0eb50484, 56b482e8, d8a9614f)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "asciidoc",
+      "corpus": "synthetic-1mb",
+      "stage": "convert_html",
+      "runtimes": {
+        "4757a3327b93c78edd45d38a25b16ff4e24b5f12c684bdabf02f86bcec46301e": [
+          "ruby-native",
+          "ruby-pure"
+        ],
+        "227c6341e05d7a4633b80868479932afe749cad7b12db072bf7f609dd1281316": [
+          "rust"
+        ]
+      },
+      "message": "asciidoc/synthetic-1mb convert_html: runtimes produced different output (227c6341, 4757a332)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "markdown",
+      "corpus": "fixtures",
+      "stage": "serialize",
+      "runtimes": {
+        "c518f50856b2709940abde754314ea3e9ad3e7a59c8ed4a7b1a97038d257532d": [
+          "ruby-native",
+          "ruby-pure"
+        ],
+        "d8f7bdd37a7d5a5b09da46d15151ec215e8ffa87cf70dc308ba9b4d044978c48": [
+          "rust"
+        ]
+      },
+      "message": "markdown/fixtures serialize: runtimes produced different output (c518f508, d8f7bdd3)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "markdown",
+      "corpus": "fixtures",
+      "stage": "convert",
+      "runtimes": {
+        "45e8b1229eb0fd39f65ed2e387725d04ecd1842c413af6e0d2bb46a6510623d7": [
+          "ruby-native",
+          "rust"
+        ],
+        "e32f9b4ea9d9909ba119cb315621e6c39c16442fe23d013fd4f6182503a027d8": [
+          "ruby-pure"
+        ]
+      },
+      "message": "markdown/fixtures convert: runtimes produced different output (45e8b122, e32f9b4e)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "markdown",
+      "corpus": "fixtures",
+      "stage": "convert_html",
+      "runtimes": {
+        "ea0f2d771dc67b7f36f00d3fc59a6941a042013109e702e10e48883c54e5c834": [
+          "ruby-native"
+        ],
+        "4301cac732eb9fd28d2721bbedeb13fc77da8c3152d38337945f29111862c9bb": [
+          "ruby-pure"
+        ],
+        "0b7a4d61e690073a125738d544aa5f139c58d9f789c8e9773cce017c01fa85f3": [
+          "rust"
+        ]
+      },
+      "message": "markdown/fixtures convert_html: runtimes produced different output (0b7a4d61, 4301cac7, ea0f2d77)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "serialize",
+      "runtimes": {
+        "7b09ebd1dd880c8653544d30ee4678a444fa02f166f075c5f905fd3482d78798": [
+          "ruby-native",
+          "ruby-pure"
+        ],
+        "ce37a46534915f14f207491210d3da15c4f7354169098d36b4f7c3ba24b4d587": [
+          "rust"
+        ]
+      },
+      "message": "markdown/vectors serialize: runtimes produced different output (7b09ebd1, ce37a465)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "convert",
+      "runtimes": {
+        "e9edfa76966ec5ebf4de71866c8c77d012ccd55e9f62552d8834954ed90580a0": [
+          "ruby-native",
+          "rust"
+        ],
+        "c47e61075fea961ec1737f6a170c329bc0c9321ba8ad8d1d87ae303980b5daf2": [
+          "ruby-pure"
+        ]
+      },
+      "message": "markdown/vectors convert: runtimes produced different output (c47e6107, e9edfa76)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "convert_html",
+      "runtimes": {
+        "5dd04dac694a7aaa3bdd6f6960ae2539857f484e5055ad8e3de1b16c3e459d70": [
+          "ruby-native"
+        ],
+        "82540decb529f7bb3a1e76434c56b895a3e19e68419c4ec51a2de3bf9061ebd3": [
+          "ruby-pure"
+        ],
+        "7e8ef17185a1827d0d9e0f30867a488db3aa79b27ccbdf8508d98f608fc1601a": [
+          "rust"
+        ]
+      },
+      "message": "markdown/vectors convert_html: runtimes produced different output (5dd04dac, 7e8ef171, 82540dec)"
+    },
+    {
+      "kind": "output-mismatch",
+      "format": "markdown",
+      "corpus": "synthetic-1mb",
+      "stage": "convert_html",
+      "runtimes": {
+        "a9b4b1c24951290706da0b724117aac886d32e8946bfea81fce7ec1527f0a15b": [
+          "ruby-native",
+          "ruby-pure"
+        ],
+        "e042c03d5cd2846f5f7484c30dce91349885e6c8c41b88127c253c3d2649da5a": [
+          "rust"
+        ]
+      },
+      "message": "markdown/synthetic-1mb convert_html: runtimes produced different output (a9b4b1c2, e042c03d)"
+    },
+    {
+      "kind": "document-errors",
+      "runtime": "ruby-native",
+      "format": null,
+      "corpus": null,
+      "stage": null,
+      "count": 34,
+      "message": "ruby-native / : 34 document error(s) (first: roundtrip__corpus__iso__rice2023.adoc — Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se)"
+    },
+    {
+      "kind": "document-errors",
+      "runtime": "ruby-pure",
+      "format": null,
+      "corpus": null,
+      "stage": null,
+      "count": 34,
+      "message": "ruby-pure / : 34 document error(s) (first: roundtrip__corpus__iso__rice2023.adoc — Ceradoc::UnresolvedIncludesError: Document has 17 unresolved include directive(s): sections-en/00-foreword.adoc, sections-en/00-introduction.adoc, sections-en/01-scope.adoc, sections-en/02-normref.adoc, sections-en/03-termdef.adoc, se)"
+    },
+    {
+      "kind": "document-errors",
+      "runtime": "rust",
+      "format": "markdown",
+      "corpus": "fixtures",
+      "stage": "convert",
+      "count": 5,
+      "message": "rust markdown/fixtures convert: 5 document error(s) (first: ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text — unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"})"
+    },
+    {
+      "kind": "document-errors",
+      "runtime": "rust",
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": "convert",
+      "count": 7,
+      "message": "rust markdown/vectors convert: 7 document error(s) (first: ceradoc-markdown__spec__fixtures__kramdown__block__01_blank_line__spaces.text.input — unknown AsciiDoc model value: {\"type\":\"TextContent\",\"text\":\"\"})"
+    },
+    {
+      "kind": "document-errors",
+      "runtime": "comparator",
+      "format": "asciidoc",
+      "corpus": "fixtures",
+      "stage": null,
+      "count": 1,
+      "message": "comparator asciidoc/fixtures : 1 document error(s) (first: asciidoc/fixtures — RuntimeError: pandoc failed (64))"
+    },
+    {
+      "kind": "document-errors",
+      "runtime": "comparator",
+      "format": "asciidoc",
+      "corpus": "vectors",
+      "stage": null,
+      "count": 1,
+      "message": "comparator asciidoc/vectors : 1 document error(s) (first: asciidoc/vectors — RuntimeError: pandoc failed (64))"
+    },
+    {
+      "kind": "document-errors",
+      "runtime": "comparator",
+      "format": "markdown",
+      "corpus": "vectors",
+      "stage": null,
+      "count": 1,
+      "message": "comparator markdown/vectors : 1 document error(s) (first: markdown/vectors — RuntimeError: pandoc failed (64))"
+    }
+  ]
+}

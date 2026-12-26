@@ -181,6 +181,60 @@ namespace :native do
   end
 end
 
+# --- Public performance ledger (#673): docs/_references/performance.adoc ---
+
+namespace :perf do
+  corpus_dir = 'tmp/perf-corpus'
+  results_dir = 'tmp/perf-results'
+  ledger_path = 'docs/_data/performance/current.json'
+  page_path = 'docs/_references/performance.adoc'
+
+  desc 'Materialize the performance-ledger corpus (fixtures, vectors, synthetic 1 MB)'
+  task :corpus do
+    sh 'ruby', 'bench/perf/corpus.rb', '--out', corpus_dir
+  end
+
+  desc 'Run the Ruby performance lanes (native and pure-Ruby)'
+  task ruby: :corpus do
+    sh 'bundle', 'exec', 'ruby', 'bench/perf/ruby_harness.rb', '--corpus', corpus_dir,
+       '--runtime', 'ruby-native', '--out', "#{results_dir}/ruby-native.json"
+    sh({ 'CERADOC_NATIVE' => '0' }, 'bundle', 'exec', 'ruby', 'bench/perf/ruby_harness.rb',
+       '--corpus', corpus_dir, '--runtime', 'ruby-pure',
+       '--out', "#{results_dir}/ruby-pure.json")
+  end
+
+  desc 'Run the comparator benchmarks (Asciidoctor, commonmarker, Pandoc)'
+  task comparators: :corpus do
+    sh 'ruby', 'bench/perf/comparators.rb', '--corpus', corpus_dir,
+       '--out', "#{results_dir}/comparators.json"
+  end
+
+  desc 'Merge the performance fragments into the ledger data'
+  task :merge do
+    sh 'bundle', 'exec', 'ruby', 'bench/perf/merge.rb', '--fragments', results_dir,
+       '--corpus', corpus_dir, '--baseline', ledger_path,
+       '--budgets', 'docs/_data/performance/budgets.json', '--out', ledger_path,
+       '--history-dir', 'docs/_data/performance/history'
+  end
+
+  desc 'Regenerate docs/_references/performance.adoc from the ledger data'
+  task :page do
+    sh 'ruby', 'scripts/render_performance.rb', '--data', ledger_path, '--out', page_path
+  end
+
+  desc 'Fail when docs/_references/performance.adoc drifts from the ledger data'
+  task :check do
+    sh 'ruby', 'scripts/render_performance.rb', '--data', ledger_path, '--out', page_path,
+       '--check'
+  end
+
+  desc 'Evaluate the regression budgets against the committed ledger'
+  task :budget do
+    sh 'bundle', 'exec', 'ruby', 'bench/perf/budget.rb', '--baseline', ledger_path,
+       '--current', ledger_path, '--budgets', 'docs/_data/performance/budgets.json'
+  end
+end
+
 # --- Defaults ---
 
 task default: 'spec:all'
