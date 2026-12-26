@@ -74,7 +74,7 @@ module Ceradoc
         # @param port [Ractor::Port, nil] shared results port, nil before Ruby 3.5
         # @param worker_index [Integer] this worker's position in the pool
         def run(recipe, port, worker_index)
-          context = Ceradoc::Context.new(config: recipe.config)
+          context = Ceradoc::Context.new(config: Configurable::Configuration.new(recipe.config_options))
           loop do
             message = ::Ractor.receive
             break if message.equal?(STOP)

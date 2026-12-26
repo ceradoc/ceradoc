@@ -20,8 +20,9 @@ module Ceradoc
     # the caller's Context — the results stay identical, only the
     # parallelism is given up.
     class Recipe
-      # @return [Configurable::Configuration] frozen configuration copy
-      attr_reader :config
+      # @return [Hash] the configuration options a worker Context is built with,
+      #   deep-frozen (see Configurable::Configuration.new)
+      attr_reader :config_options
       # @return [Symbol] the batch source format
       attr_reader :from
       # @return [Symbol] the batch target format
@@ -29,12 +30,12 @@ module Ceradoc
       # @return [Hash] batch-wide conversion options, deep-frozen
       attr_reader :options
 
-      # @param config [Configurable::Configuration] the configuration a worker Context is built with
       # @param from [Symbol, nil] batch source format; nil detects per path
       # @param to [Symbol] batch target format
+      # @param config_options [Hash] configuration options for the worker's Context
       # @param options [Hash] batch-wide conversion options
-      def initialize(config:, from:, to:, options: {})
-        @config = config
+      def initialize(from:, to:, config_options: {}, options: {})
+        @config_options = config_options.freeze
         @from = from
         @to = to
         @options = options.freeze
@@ -52,11 +53,11 @@ module Ceradoc
       def self.build(context, from:, to:, options: {})
         return nil unless replicable?(context)
 
-        config = RactorSupport.shareable_copy(context.config.dup)
+        config_options = RactorSupport.shareable_copy(context.config.to_h)
         options = RactorSupport.shareable_copy(options.dup)
-        return nil unless config && options
+        return nil unless config_options && options
 
-        new(config: config, from: from, to: to, options: options)
+        new(config_options: config_options, from: from, to: to, options: options)
       end
 
       # Whether every piece of +context+ operating state can reach a

@@ -82,23 +82,30 @@ module Ceradoc
       local, parallel = partition(inputs, from: from, to: to, rules: Array(main_ractor_only))
       @execution = :sequential
       if recipe && parallelizable?(parallel)
-        run_parallel(parallel, recipe, inputs, results)
-        @execution = :parallel
+        @execution = :parallel if run_parallel_or_locally(parallel, recipe, inputs, results,
+                                                          from: from, to: to, options: options)
       else
         local.concat(parallel.map(&:first))
       end
 
-      caller_recipe = Recipe.new(config: context.config, from: from, to: to, options: options)
+      caller_recipe = Recipe.new(from: from, to: to, options: options)
       local.each { |index| results[index] = Worker.convert(context, caller_recipe, inputs[index]) }
       results
-    rescue Ractor::Error
-      # No Ractor could start on this runtime (or a worker died on a
-      # non-StandardError): whatever has no result yet, the caller converts.
-      @execution = :sequential
-      convert_all_locally(inputs, results, from: from, to: to, options: options)
     end
 
     private
+
+    # True when worker Ractors converted the inputs. Only reached with
+    # Ractor defined, so Ractor::Error is the one rescue that matters:
+    # no worker could start on this runtime, or a worker died on a
+    # non-StandardError — whatever has no result yet, the caller converts.
+    def run_parallel_or_locally(items, recipe, inputs, results, from:, to:, options:)
+      run_parallel(items, recipe, inputs, results)
+      true
+    rescue Ractor::Error
+      convert_all_locally(inputs, results, from: from, to: to, options: options)
+      false
+    end
 
     # Ruby 3.3 refuses autoload from a non-main Ractor: resolve the
     # constants a worker reaches before any worker starts.
@@ -194,7 +201,7 @@ module Ceradoc
     def failure(input, message) = Result.record(input) { raise Error, message }
 
     def convert_all_locally(inputs, results, from:, to:, options:)
-      recipe = Recipe.new(config: context.config, from: from, to: to, options: options)
+      recipe = Recipe.new(from: from, to: to, options: options)
       inputs.each_with_index do |input, index|
         results[index] ||= Worker.convert(context, recipe, input)
       end
