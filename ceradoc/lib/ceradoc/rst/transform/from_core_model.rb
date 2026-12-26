@@ -100,10 +100,22 @@ module Ceradoc
         # (see {Correspondence}): there is no semantic-type string to
         # compare, so an unmodelled node cannot slip through untyped.
         def convert_node(node)
-          hook = Correspondence.from_core(node.class)
+          hook = block_hook(node)
           raise ArgumentError, "no RST mapping for #{node.class}" unless hook
 
           public_send(hook, node)
+        end
+
+        # The table's per-class inline hooks describe the INLINE position
+        # only. A CoreModel inline carrier that reaches block position is a
+        # paragraph of its own whatever its specific class, so block dispatch
+        # resolves it to the generic entry — which is dual-position and knows
+        # it. TextContent has its own dual-position entry and needs no
+        # redirection.
+        def block_hook(node)
+          return Correspondence.from_core(node.class) unless node.is_a?(CoreModel::InlineElement)
+
+          Correspondence.from_core(CoreModel::InlineElement)
         end
 
         # ---- block correspondence hooks ----
