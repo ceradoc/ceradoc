@@ -31,7 +31,7 @@ env:
   # is a known revision.
   CERADOC_RS_REV: c0eed7cce85474bb842acd0aca13d1c68f4e7ac9
   CERADOC_PY_REV: 26bb0832e9846c13e8c51050bc11692011092c69
-  CERADOC_TS_REV: 305088b959cfea98b1e39d367c8ee1ecc9b6dab3
+  CERADOC_TS_REV: decc2ec5d9691df4338c63c83eddeab123febd40
   VECTORS: roundtrip/vectors
   CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
 
