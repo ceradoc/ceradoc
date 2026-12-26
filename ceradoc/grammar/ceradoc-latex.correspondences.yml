@@ -17,6 +17,8 @@ to_core_model:
     hook: convert_list
   UnorderedList:
     hook: convert_list
+  DescriptionList:
+    hook: convert_description_list
   QuoteBlock:
     hook: convert_quote_block
   Verbatim:
@@ -55,6 +57,8 @@ to_core_model:
     hook: convert_citation
   Link:
     hook: convert_link
+  Multicolumn:
+    hook: convert_multicolumn
   InlineMath:
     hook: convert_inline_math
   Footnote:
@@ -73,6 +77,8 @@ from_core_model:
     hook: convert_paragraph
   ListBlock:
     hook: convert_list
+  DefinitionList:
+    hook: convert_definition_list
   QuoteBlock:
     hook: convert_quote_block
   SourceBlock:
@@ -93,6 +99,8 @@ from_core_model:
     hook: convert_structural_element
   TextContent:
     hook: convert_text_content
+  SpanElement:
+    hook: convert_span
   BoldElement:
     hook: convert_bold
   ItalicElement:

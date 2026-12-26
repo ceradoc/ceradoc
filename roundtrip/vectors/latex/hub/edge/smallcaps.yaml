@@ -6,7 +6,13 @@ children:
   - type: TextContent
     text: 'Text '
   - type: SpanElement
-    children: []
+    element_attributes:
+    - type: ElementAttribute
+      name: role
+      value: smallcaps
+    children:
+    - type: TextContent
+      text: small caps
     content: small caps
   - type: TextContent
     text: " here."

@@ -1050,14 +1050,34 @@ children:
         source_line: 174
         children:
         - type: TextContent
-          text: Table rules, spans and header rows are not modelled
-        marker: "*"
-        content: Table rules, spans and header rows are not modelled
-      - type: ListItem
-        source_line: 175
-        children:
+          text: 'Table rules, '
+        - type: MonospaceElement
+          source_line: 174
+          children: []
+          content: "\\multirow"
+          constraint: constrained
+        - type: TextContent
+          text: " spans and header rows are not modelled; "
         - type: MonospaceElement
           source_line: 175
+          children: []
+          content: "\\multicolumn"
+          constraint: constrained
+        - type: TextContent
+          text: " is carried as a cell's "
+        - type: MonospaceElement
+          source_line: 175
+          children: []
+          content: colspan
+          constraint: constrained
+        marker: "*"
+        content: Table rules, \multirow spans and header rows are not modelled; \multicolumn
+          is carried as a cell's colspan
+      - type: ListItem
+        source_line: 176
+        children:
+        - type: MonospaceElement
+          source_line: 176
           children: []
           content: "\\includegraphics"
           constraint: constrained
@@ -1066,20 +1086,6 @@ children:
         marker: "*"
         content: "\\includegraphics keeps only its path — no sizing, no alt text,
           no inline images"
-      - type: ListItem
-        source_line: 176
-        children:
-        - type: TextContent
-          text: 'A '
-        - type: MonospaceElement
-          source_line: 176
-          children: []
-          content: description
-          constraint: constrained
-        - type: TextContent
-          text: " environment is read as an unordered list"
-        marker: "*"
-        content: A description environment is read as an unordered list
   - type: SectionElement
     id: _supported_formats_restructuredtext_rst
     title: reStructuredText (:rst)

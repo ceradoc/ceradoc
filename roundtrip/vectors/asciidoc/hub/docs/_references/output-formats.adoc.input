@@ -177,9 +177,9 @@ adoc = Ceradoc.convert(tex_text, from: :latex, to: :asciidoc)
 **Limitations:**
 
 * An environment the grammar has no rule for is carried verbatim
-* Table rules, spans and header rows are not modelled
+* Table rules, `\multirow` spans and header rows are not modelled;
+  `\multicolumn` is carried as a cell's `colspan`
 * `\includegraphics` keeps only its path — no sizing, no alt text, no inline images
-* A `description` environment is read as an unordered list
 
 === reStructuredText (:rst)
 

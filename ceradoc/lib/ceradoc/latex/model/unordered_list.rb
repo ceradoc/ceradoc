@@ -3,7 +3,7 @@
 module Ceradoc
   module Latex
     module Model
-      # `itemize` (and `description`) environment.
+      # `itemize` environment.
       class UnorderedList < Block
         attribute :items, ListItem, collection: true, default: -> { [] }
       end

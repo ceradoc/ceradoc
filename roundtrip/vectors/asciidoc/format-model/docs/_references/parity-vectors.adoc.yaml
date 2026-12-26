@@ -1564,7 +1564,7 @@ sections:
             - model: TextElement
               source_line: 1
               content:
-              - latex:…/article.tex
+              - latex:…/tables.tex
               line_break: ''
             unconstrained: false
           line_break: ''
@@ -1577,89 +1577,8 @@ sections:
         - model: TextElement
           content:
           - |-
-            `\url` is written back as `\href`, so the link carries a text run after the
-            round trip (ceradoc/ceradoc-ruby#646)
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      header: false
-    - model: TableRow
-      columns:
-      - model: TableCell
-        source_line: 169
-        content:
-        - model: TextElement
-          content:
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - latex:…/nested.tex
-              line_break: ''
-            unconstrained: false
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      - model: TableCell
-        source_line: 170
-        content:
-        - model: TextElement
-          content:
-          - model: TextElement
-            source_line: 1
-            content:
-            - 'A '
-            line_break: ''
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - description
-              line_break: ''
-            unconstrained: false
-          - model: TextElement
-            source_line: 1
-            content:
-            - " environment is read as an unordered list (documented)"
-            line_break: ''
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      header: false
-    - model: TableRow
-      columns:
-      - model: TableCell
-        source_line: 172
-        content:
-        - model: TextElement
-          content:
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - latex:…/tables.tex
-              line_break: ''
-            unconstrained: false
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      - model: TableCell
-        source_line: 173
-        content:
-        - model: TextElement
-          content:
-          - |-
-            `\hline`, `\toprule` and `\multicolumn` are not modelled; the `tabular`
+            `\hline`, `\toprule`, `\midrule` and `\bottomrule` rules are not modelled
+            (the `\multicolumn` span is carried as the cell's `colspan`); the `tabular`
             preamble survives as `cols` (documented)
           line_break: ''
         repeat: false
@@ -1669,98 +1588,7 @@ sections:
     - model: TableRow
       columns:
       - model: TableCell
-        source_line: 176
-        content:
-        - model: TextElement
-          content:
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - latex:edge/empty
-              line_break: ''
-            unconstrained: false
-          - model: TextElement
-            source_line: 1
-            content:
-            - ", "
-            line_break: ''
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - latex:edge/blank-lines-only
-              line_break: ''
-            unconstrained: false
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      - model: TableCell
-        source_line: 177
-        content:
-        - model: TextElement
-          content:
-          - |-
-            A fragment with no `\documentclass` is serialized as a complete document
-            (ceradoc/ceradoc-ruby#646)
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      header: false
-    - model: TableRow
-      columns:
-      - model: TableCell
-        source_line: 180
-        content:
-        - model: TextElement
-          content:
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - latex:edge/smallcaps
-              line_break: ''
-            unconstrained: false
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      - model: TableCell
-        source_line: 181
-        content:
-        - model: TextElement
-          content:
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - "\\textsc"
-              line_break: ''
-            unconstrained: false
-          - model: TextElement
-            source_line: 1
-            content:
-            - " survives only as plain text (documented)"
-            line_break: ''
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      header: false
-    - model: TableRow
-      columns:
-      - model: TableCell
-        source_line: 183
+        source_line: 170
         content:
         - model: TextElement
           content:
@@ -1792,7 +1620,7 @@ sections:
         colrowattr: ''
         alignattr: ''
       - model: TableCell
-        source_line: 184
+        source_line: 171
         content:
         - model: TextElement
           content:
@@ -1807,7 +1635,7 @@ sections:
     - model: TableRow
       columns:
       - model: TableCell
-        source_line: 187
+        source_line: 174
         content:
         - model: TextElement
           content:
@@ -1839,7 +1667,7 @@ sections:
         colrowattr: ''
         alignattr: ''
       - model: TableCell
-        source_line: 188
+        source_line: 175
         content:
         - model: TextElement
           content:
@@ -1854,7 +1682,7 @@ sections:
     - model: TableRow
       columns:
       - model: TableCell
-        source_line: 191
+        source_line: 178
         content:
         - model: TextElement
           content:
@@ -1872,7 +1700,7 @@ sections:
         colrowattr: ''
         alignattr: ''
       - model: TableCell
-        source_line: 192
+        source_line: 179
         content:
         - model: TextElement
           content:
@@ -1887,7 +1715,7 @@ sections:
     - model: TableRow
       columns:
       - model: TableCell
-        source_line: 195
+        source_line: 182
         content:
         - model: TextElement
           content:
@@ -1933,7 +1761,7 @@ sections:
         colrowattr: ''
         alignattr: ''
       - model: TableCell
-        source_line: 196
+        source_line: 183
         content:
         - model: TextElement
           content:
@@ -1948,7 +1776,7 @@ sections:
     - model: TableRow
       columns:
       - model: TableCell
-        source_line: 199
+        source_line: 186
         content:
         - model: TextElement
           content:
@@ -1966,7 +1794,7 @@ sections:
         colrowattr: ''
         alignattr: ''
       - model: TableCell
-        source_line: 200
+        source_line: 187
         content:
         - model: TextElement
           content:
@@ -1979,7 +1807,7 @@ sections:
     - model: TableRow
       columns:
       - model: TableCell
-        source_line: 202
+        source_line: 189
         content:
         - model: TextElement
           content:
@@ -1997,7 +1825,7 @@ sections:
         colrowattr: ''
         alignattr: ''
       - model: TableCell
-        source_line: 203
+        source_line: 190
         content:
         - model: TextElement
           content:
@@ -2010,7 +1838,7 @@ sections:
     - model: TableRow
       columns:
       - model: TableCell
-        source_line: 205
+        source_line: 192
         content:
         - model: TextElement
           content:
@@ -2042,7 +1870,7 @@ sections:
         colrowattr: ''
         alignattr: ''
       - model: TableCell
-        source_line: 206
+        source_line: 193
         content:
         - model: TextElement
           content:
@@ -2055,7 +1883,7 @@ sections:
     - model: TableRow
       columns:
       - model: TableCell
-        source_line: 206
+        source_line: 193
         content:
         - model: TextElement
           content:
@@ -2067,7 +1895,7 @@ sections:
         colrowattr: ''
         alignattr: ''
       - model: TableCell
-        source_line: 209
+        source_line: 196
         content:
         - model: TextElement
           content:
@@ -2088,7 +1916,7 @@ sections:
     - model: TableRow
       columns:
       - model: TableCell
-        source_line: 210
+        source_line: 197
         content:
         - model: TextElement
           content:
@@ -2112,95 +1940,95 @@ sections:
       rejected_positional: []
       rejected_named: []
   - model: LineBreak
-    source_line: 213
+    source_line: 200
     line_break: "\n"
   - model: Paragraph
-    source_line: 214
+    source_line: 201
     content:
     - model: TextElement
-      source_line: 214
+      source_line: 201
       content:
       - model: TextElement
-        source_line: 214
+        source_line: 201
         content:
         - '"Documented" means '
         line_break: ''
       - model: Inline::Monospace
-        source_line: 214
+        source_line: 201
         content:
         - model: TextElement
-          source_line: 214
+          source_line: 201
           content:
           - docs/_references/feature-matrix.adoc
           line_break: ''
         unconstrained: false
       - model: TextElement
-        source_line: 214
+        source_line: 201
         content:
         - " already records the"
         line_break: ''
       line_break: "\n"
     - model: TextElement
-      source_line: 215
+      source_line: 202
       content:
       - loss under that format's limitations; the other entries reference a filed
       line_break: "\n"
     - model: TextElement
-      source_line: 216
+      source_line: 203
       content:
       - issue. Two RST cases fail before they can be sealed at all —
       line_break: "\n"
     - model: TextElement
-      source_line: 217
+      source_line: 204
       content:
       - model: Inline::Monospace
-        source_line: 217
+        source_line: 204
         content:
         - model: TextElement
-          source_line: 217
+          source_line: 204
           content:
           - rst:edge/empty
           line_break: ''
         unconstrained: false
       - model: TextElement
-        source_line: 217
+        source_line: 204
         content:
         - " and "
         line_break: ''
       - model: Inline::Monospace
-        source_line: 217
+        source_line: 204
         content:
         - model: TextElement
-          source_line: 217
+          source_line: 204
           content:
           - rst:edge/blank-lines-only
           line_break: ''
         unconstrained: false
       - model: TextElement
-        source_line: 217
+        source_line: 204
         content:
         - " crash the parser — so they"
         line_break: ''
       line_break: "\n"
     - model: TextElement
-      source_line: 218
+      source_line: 205
       content:
       - model: TextElement
-        source_line: 218
+        source_line: 205
         content:
         - 'appear in '
         line_break: ''
       - model: Inline::Monospace
-        source_line: 218
+        source_line: 205
         content:
         - model: TextElement
-          source_line: 218
+          source_line: 205
           content:
           - roundtrip/known_failures.yml
           line_break: ''
         unconstrained: false
       - model: TextElement
-        source_line: 218
+        source_line: 205
         content:
         - " only (ceradoc/ceradoc-ruby#647)."
         line_break: ''
@@ -2211,21 +2039,21 @@ sections:
   sections: []
   attribute_list:
 - model: Section
-  source_line: 220
+  source_line: 207
   title:
     model: Title
-    source_line: 220
+    source_line: 207
     content: Running one format
     level_int: 1
     line_break: "\n\n"
   attrs: []
   contents:
   - model: Block::SourceCode
-    source_line: 222
+    source_line: 209
     title:
     attributes:
       model: AttributeList
-      source_line: 222
+      source_line: 209
       positional:
       - model: AttributeListAttribute
         value: source
@@ -2234,12 +2062,12 @@ sections:
       rejected_named: []
     lines:
     - model: TextElement
-      source_line: 224
+      source_line: 211
       content:
       - ROUNDTRIP_FORMAT=rst bundle exec rspec roundtrip/spec/vector_spec.rb
       line_break: "\n"
     - model: TextElement
-      source_line: 225
+      source_line: 212
       content:
       - bundle exec rake roundtrip:vectors:verify
       line_break: "\n"
@@ -2248,41 +2076,41 @@ sections:
   sections: []
   attribute_list:
 - model: Section
-  source_line: 228
+  source_line: 215
   title:
     model: Title
-    source_line: 228
+    source_line: 215
     content: Related Documentation
     level_int: 1
     line_break: "\n\n"
   attrs: []
   contents:
   - model: List::Unordered
-    source_line: 230
+    source_line: 217
     prefix: "*"
     items:
     - model: List::Item
-      source_line: 230
+      source_line: 217
       content:
       - model: TextElement
-        source_line: 230
+        source_line: 217
         content:
         - model: Inline::Link
-          source_line: 230
+          source_line: 217
           path: "/ceradoc/references/feature-matrix/"
           name: Feature Matrix
           right_constrain: false
         - model: TextElement
-          source_line: 230
+          source_line: 217
           content:
           - " — the per-format"
           line_break: ''
         line_break: "\n"
       - model: TextElement
-        source_line: 231
+        source_line: 218
         content:
         - model: TextElement
-          source_line: 231
+          source_line: 218
           content:
           - limitations the "documented" entries point at
           line_break: ''
@@ -2292,27 +2120,27 @@ sections:
       attached: []
       nested:
     - model: List::Item
-      source_line: 232
+      source_line: 219
       content:
       - model: TextElement
-        source_line: 232
+        source_line: 219
         content:
         - model: Inline::Link
-          source_line: 232
+          source_line: 219
           path: "/ceradoc/references/limitations/"
           name: Limitations
           right_constrain: false
         - model: TextElement
-          source_line: 232
+          source_line: 219
           content:
           - " — format limitations in"
           line_break: ''
         line_break: "\n"
       - model: TextElement
-        source_line: 233
+        source_line: 220
         content:
         - model: TextElement
-          source_line: 233
+          source_line: 220
           content:
           - prose
           line_break: ''

@@ -38,6 +38,7 @@ module Ceradoc
       autoload :RawBlock, "#{__dir__}/model/raw_block"
       autoload :OrderedList, "#{__dir__}/model/ordered_list"
       autoload :UnorderedList, "#{__dir__}/model/unordered_list"
+      autoload :DescriptionList, "#{__dir__}/model/description_list"
       autoload :ListItem, "#{__dir__}/model/list_item"
 
       autoload :Table, "#{__dir__}/model/table"
@@ -55,6 +56,7 @@ module Ceradoc
       autoload :CrossReference, "#{__dir__}/model/cross_reference"
       autoload :Citation, "#{__dir__}/model/citation"
       autoload :Link, "#{__dir__}/model/link"
+      autoload :Multicolumn, "#{__dir__}/model/multicolumn"
       autoload :Footnote, "#{__dir__}/model/footnote"
       autoload :LineBreak, "#{__dir__}/model/line_break"
       autoload :RawInline, "#{__dir__}/model/raw_inline"

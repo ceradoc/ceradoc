@@ -5,17 +5,17 @@ native_lane_formats:
 - asciidoc
 - markdown
 counts:
-  format-model/asciidoc: 114
+  format-model/asciidoc: 115
   format-model/latex: 27
   format-model/markdown: 249
   format-model/rst: 36
   format-model/selagraph: 28
-  hub/asciidoc: 114
+  hub/asciidoc: 115
   hub/latex: 27
   hub/markdown: 249
   hub/rst: 36
   hub/selagraph: 28
-  total: 908
+  total: 910
 entries:
   asciidoc:README.Docker.adoc@format-model:
     layer: format-model
@@ -589,6 +589,28 @@ entries:
       input: f52043dc21b13ba2acdea6bf5c0da991b46d9cfa4a6ed9986ac295c44244c32b
       json: e7d8b5abbe575e264bd3f46d762e66ce419de8416c07daa89126d04433a2f9f9
       yaml: dafbcfb3b9f1d61bdfbaf63525699cd342a2caf4eea70672f4440498641075e4
+  asciidoc:docs/_references/ci.adoc@format-model:
+    layer: format-model
+    format: asciidoc
+    input: asciidoc/format-model/docs/_references/ci.adoc.input
+    sealed:
+      json: asciidoc/format-model/docs/_references/ci.adoc.json
+      yaml: asciidoc/format-model/docs/_references/ci.adoc.yaml
+    sha256:
+      input: d23652e9f8133cdfb4f9747656e46085397f976817664f6b3ab7f1e1799bdb0e
+      json: d1cde379c3d43779847810866d6d556af16032c7a119518023302cf166e1ad3e
+      yaml: ef792b45285d3120cdae696cadc72b0d92af22db3d19c3eaa89ce41527dc63b8
+  asciidoc:docs/_references/ci.adoc@hub:
+    layer: hub
+    format: asciidoc
+    input: asciidoc/hub/docs/_references/ci.adoc.input
+    sealed:
+      json: asciidoc/hub/docs/_references/ci.adoc.json
+      yaml: asciidoc/hub/docs/_references/ci.adoc.yaml
+    sha256:
+      input: d23652e9f8133cdfb4f9747656e46085397f976817664f6b3ab7f1e1799bdb0e
+      json: 1e7d4a26db5f50a683b367616d22e1e98ff323571dcc13eed3b41734083ce17a
+      yaml: 2dd3f337c4c9baf6999da2127f7e61e6ca69becda2752ed9b4fcfbc092fa556c
   asciidoc:docs/_references/cli-commands.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -685,9 +707,9 @@ entries:
       json: asciidoc/format-model/docs/_references/feature-matrix.adoc.json
       yaml: asciidoc/format-model/docs/_references/feature-matrix.adoc.yaml
     sha256:
-      input: 0c879cb8c3b031f3f8fc0ec0018e40845564e9abc080a8b76a3093cea25149b4
-      json: f1423fd07b8e8ba6f46978a4dea157d0ab3e925635bb7af22ead5434edd053be
-      yaml: 5e5f2b7615f541e2b415ceb92940601086d393f053d6c5aca13f7634d0820b3a
+      input: c9e93d1198ffb4321ce7a3f12d743fa460ed9a2e79436996847924ba86c272e5
+      json: 21d0e45f24efd0a004fa86cdd73cb3125e91cffb7b81c5443dc9a322a11a180c
+      yaml: 1533db461f483256f1392874b222175ce3352649a23288dab21bfb37dfbe5f40
   asciidoc:docs/_references/feature-matrix.adoc@hub:
     layer: hub
     format: asciidoc
@@ -696,9 +718,9 @@ entries:
       json: asciidoc/hub/docs/_references/feature-matrix.adoc.json
       yaml: asciidoc/hub/docs/_references/feature-matrix.adoc.yaml
     sha256:
-      input: 0c879cb8c3b031f3f8fc0ec0018e40845564e9abc080a8b76a3093cea25149b4
-      json: 680dd3eb35079f93288b042c28a8b7b97e9ce8e9fa9d14485b3d9821041920fc
-      yaml: 17473c3b28cc9d18e670036569886145a1bb27f49c281b731afc2b42f0ba6dc8
+      input: c9e93d1198ffb4321ce7a3f12d743fa460ed9a2e79436996847924ba86c272e5
+      json: 22dfec8603ffd042cddb76c407103bbd75934098a2fbf9bb00d5c88c7f41bd02
+      yaml: 05cdbb1028cd77a7250349e1fd845fe037ba548dc298bf5697ed34453aee3352
   asciidoc:docs/_references/limitations.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -817,9 +839,9 @@ entries:
       json: asciidoc/format-model/docs/_references/output-formats.adoc.json
       yaml: asciidoc/format-model/docs/_references/output-formats.adoc.yaml
     sha256:
-      input: d96a8c80e8dcd06d5725da0e761f377e8ed9aebda1f6597032158e6d58a59d70
-      json: ed4846547a87c54dd39fc0eb75ae119e371029ff2f3578f942ca2d21033bfe6a
-      yaml: 2ec5e573f27a3a4415516e2e68bbcfbc839841e5a0d4abe9ebdcf1501dc312fe
+      input: e63b7c119d2ae4b4bb090e577374b128d4b8098c344e2c0df243c759a4b7f7b1
+      json: 313d3319d5c2d8185263b8a78e8f2d7de31fa1465ab0082e2d3d22ff72ffe5c8
+      yaml: 1f3c6d88d101f18dedf4d7145b2099ef920f03e6ffdb2bb96790d1859d517b70
   asciidoc:docs/_references/output-formats.adoc@hub:
     layer: hub
     format: asciidoc
@@ -828,9 +850,9 @@ entries:
       json: asciidoc/hub/docs/_references/output-formats.adoc.json
       yaml: asciidoc/hub/docs/_references/output-formats.adoc.yaml
     sha256:
-      input: d96a8c80e8dcd06d5725da0e761f377e8ed9aebda1f6597032158e6d58a59d70
-      json: 6824b12891dea787ca4ec96a6420e5af7616c403cdebb0702df4307d1387edbf
-      yaml: 17c419b946f9c25251192fdfcaa59fe96518601a617c0997f8fa62a7f225b9d5
+      input: e63b7c119d2ae4b4bb090e577374b128d4b8098c344e2c0df243c759a4b7f7b1
+      json: b88c3619dc6d409749c4df1000a7718a54f007934c889ea3289a3fd486eea626
+      yaml: ae9c394928a1167136d86572e215a1c8cf7bafdafab73de4126490e76d31ae68
   asciidoc:docs/_references/parity-vectors.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -839,9 +861,9 @@ entries:
       json: asciidoc/format-model/docs/_references/parity-vectors.adoc.json
       yaml: asciidoc/format-model/docs/_references/parity-vectors.adoc.yaml
     sha256:
-      input: cdf383a6a70d4d5e0410f7955f81517c5d3b8c8cbdaed957e494b7154f37167c
-      json: 98f7394eb2683c16ce4f2cbbdef77ace00059927e35b6a48560b092e83ac2bce
-      yaml: 7c6725bf883f7f68fc02333981beb88c9973e8c97222263922a3330d1c5b956e
+      input: 81292a44fca387ce3577b12975ec637627b0a657d67cae6fb3e3bd3174d8e2f9
+      json: e54667e296b1144674fc74e2d722309e6d471bd2f582219c3df03bf2b6533a18
+      yaml: 58d4990783d3d507b1ded5ca855b8f0701e080da978f7700432c79f5cff98d57
   asciidoc:docs/_references/parity-vectors.adoc@hub:
     layer: hub
     format: asciidoc
@@ -850,9 +872,9 @@ entries:
       json: asciidoc/hub/docs/_references/parity-vectors.adoc.json
       yaml: asciidoc/hub/docs/_references/parity-vectors.adoc.yaml
     sha256:
-      input: cdf383a6a70d4d5e0410f7955f81517c5d3b8c8cbdaed957e494b7154f37167c
-      json: fd8ffb93bfddb087ef27b656217f4d54984a3240930cd5323fea9dcaee3ede90
-      yaml: 6bb10f7ae699e4f4860e01a97a44200030f2691547a2c23697a1573eb24c8ea5
+      input: 81292a44fca387ce3577b12975ec637627b0a657d67cae6fb3e3bd3174d8e2f9
+      json: 330cbb5d243669b47a51d565eba799eb69d88fa37ed9b7f5e35579227cef715d
+      yaml: c107f2cb88d54ba5ec97776d2a8c432849b6e5c9045332f61633dbc50e0c98d4
   asciidoc:docs/_references/ruby-methods.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -1037,9 +1059,9 @@ entries:
       json: asciidoc/format-model/docs/references.adoc.json
       yaml: asciidoc/format-model/docs/references.adoc.yaml
     sha256:
-      input: 999d47245b79ea293dcffea69587dee2e9e18023ea91cfed25767f5c7f55d480
-      json: 8aa40bd8ad656845bacb01d5ba218248238e621b8fbbb74a6139bd1b99c819ce
-      yaml: 0b8593caa4143d73058b95b055b5f8280dde493ae0398ffebae234f95c6971e5
+      input: 424903bc78f4c1fab38b9ee7c86f9212e6a074d4b804d771083ee540e13aae3c
+      json: e0d4fe5f91de34854d9fa4d60a2fd73ae9da80fdb8e39bb1de5e571c1359b097
+      yaml: bef71cecfc0347c5561cab99df5b9b066ded85d9d856fce6373f2830320d6106
   asciidoc:docs/references.adoc@hub:
     layer: hub
     format: asciidoc
@@ -1048,9 +1070,9 @@ entries:
       json: asciidoc/hub/docs/references.adoc.json
       yaml: asciidoc/hub/docs/references.adoc.yaml
     sha256:
-      input: 999d47245b79ea293dcffea69587dee2e9e18023ea91cfed25767f5c7f55d480
-      json: 33cd003f58b9d9367a46e5712e44c2a8a337cfb84ce04d1312b68429bbd09f0d
-      yaml: 91c3e8aee5615d6a7f408dbca1fc65c369009177b71b4e8a2a146441be791f27
+      input: 424903bc78f4c1fab38b9ee7c86f9212e6a074d4b804d771083ee540e13aae3c
+      json: 6d9f0026dc893c45558e0f7b5196e7effda15d9ad3055a00cb2e5b22ce849721
+      yaml: d8854a7fd2e776ac4f4874d4b2e2830db7a2dc38b25ccfc267d83f6d6a466747
   asciidoc:docs/tutorials.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -2668,8 +2690,6 @@ entries:
       input: 2f4c22fb8d8c998c1a6331a1498804fd110cff6a9f21a431175e1d4324ff8e79
       json: 379ebba8189522f38c68c6c56bde5edfc3077d8a8baec1ebe96884f22ab6ada1
       yaml: 7f121863361c56572761b7ba9694fbb5fb4c4cbdcc12fa3f016854bbe38d2583
-    expected_downgrade: "\\url is written back as \\href, so the link carries a text
-      run after the round trip (ceradoc/ceradoc-ruby#646 finding 1)"
   latex:ceradoc/spec/fixtures/latex/article.tex@hub:
     layer: hub
     format: latex
@@ -2681,8 +2701,6 @@ entries:
       input: 2f4c22fb8d8c998c1a6331a1498804fd110cff6a9f21a431175e1d4324ff8e79
       json: 5c96052e9c81ecf919d9af92e8b4ea157a52be61f822a7d96bbdc11a3da1c9e7
       yaml: e817ff0da7cb46d1a40b61d9f7d4e4f5c8cb11b2bb4a2b4db902fbb182d03196
-    expected_downgrade: "\\url is written back as \\href, so the link carries a text
-      run after the round trip (ceradoc/ceradoc-ruby#646 finding 1)"
   latex:ceradoc/spec/fixtures/latex/math.tex@format-model:
     layer: format-model
     format: latex
@@ -2714,11 +2732,8 @@ entries:
       yaml: latex/format-model/ceradoc/spec/fixtures/latex/nested.tex.yaml
     sha256:
       input: 826a301f6a26fd19f1704f1e7fd97ee467f747533170dbfc6c49983bbdb0e86e
-      json: 1a4463b2ee5aac7651cba2b5fe43af343b2bec2dd1b4c973493035f3708ab911
-      yaml: 55d2ffadd817dae5774a239fc15439bc6f3c783037df69982edab9b37b9ecbd3
-    expected_downgrade: a description environment is read as an unordered list, so
-      the item labels come back as list markers (docs/_references/feature-matrix.adoc,
-      LaTeX limitations 5)
+      json: e1cfa3da67cb36d4198ee3e12532c5ea8807d378948f3d10df67c3a043189149
+      yaml: 0f7331c6f91a11a711cc52a63d150a50c3f921f98ad6bbeaad6e8b00d19ccf2b
   latex:ceradoc/spec/fixtures/latex/nested.tex@hub:
     layer: hub
     format: latex
@@ -2728,11 +2743,8 @@ entries:
       yaml: latex/hub/ceradoc/spec/fixtures/latex/nested.tex.yaml
     sha256:
       input: 826a301f6a26fd19f1704f1e7fd97ee467f747533170dbfc6c49983bbdb0e86e
-      json: c2e880ae825f350ffc19552b5e3d40098bc88691baee0e9ab222473ae052077e
-      yaml: 42deac2723026578cbcbac05f297bd4ce4a6b85cd57c7ae3fa3131fde9da5b0a
-    expected_downgrade: a description environment is read as an unordered list, so
-      the item labels come back as list markers (docs/_references/feature-matrix.adoc,
-      LaTeX limitations 5)
+      json: 86cf47002e4b6b9d0506ba01583086e1692b8ce5db285d5731b5faeb838bd676
+      yaml: 85900e53a4b89abf49e3caf02ace6bd82c85cc9095ead2c02e3b50577ace9607
   latex:ceradoc/spec/fixtures/latex/report.tex@format-model:
     layer: format-model
     format: latex
@@ -2764,9 +2776,10 @@ entries:
       yaml: latex/format-model/ceradoc/spec/fixtures/latex/tables.tex.yaml
     sha256:
       input: e209d03d382a84b296df70349eaf3f822d8abddd17e37ce15c1f38edfabf386f
-      json: 64df32bce38e221fdbb00b79d4180ab31d2a22e44ccb2ebcfff35d1594cb2418
-      yaml: 1c01880e0662b059d7d2273aba66aed66a6fb3bff878674a4846fe768742ad86
-    expected_downgrade: "\\hline, \\toprule and \\multicolumn are not modelled; the
+      json: f92bc79b504635d57cba09f1efeb52894c82d2b167f1067556463649e46e1c43
+      yaml: 52a35e6db29f3e0989d3aa3b86aaefc24ad18b52ae81f3967e2082b673a98903
+    expected_downgrade: "\\hline, \\toprule, \\midrule and \\bottomrule rules are
+      not modelled (the \\multicolumn span is carried as the cell's colspan); the
       tabular preamble survives as the table's cols (docs/_references/feature-matrix.adoc,
       LaTeX limitations 3)"
   latex:ceradoc/spec/fixtures/latex/tables.tex@hub:
@@ -2778,9 +2791,10 @@ entries:
       yaml: latex/hub/ceradoc/spec/fixtures/latex/tables.tex.yaml
     sha256:
       input: e209d03d382a84b296df70349eaf3f822d8abddd17e37ce15c1f38edfabf386f
-      json: 87cb017b7a5717a24dd4c3907020829fd35c348e9450bb8198241c3c62bef6b5
-      yaml: 6f0f4fa2ef7d134ec990c9c4b4aa5e875abd6d66019696f89bd8fc25640f1057
-    expected_downgrade: "\\hline, \\toprule and \\multicolumn are not modelled; the
+      json: 0ba9d56f9253b76c95414ff35275d43eda62e33b3a293d348792425b50ba3b5e
+      yaml: 0c6ea191ff806c965fc23d8e5d2ff47538b2e8102b045798e25dadebb0e74aed
+    expected_downgrade: "\\hline, \\toprule, \\midrule and \\bottomrule rules are
+      not modelled (the \\multicolumn span is carried as the cell's colspan); the
       tabular preamble survives as the table's cols (docs/_references/feature-matrix.adoc,
       LaTeX limitations 3)"
   latex:edge/blank-lines-only@format-model:
@@ -2794,9 +2808,6 @@ entries:
       input: 6a3cf5192354f71615ac51034b3e97c20eda99643fcaf5bbe6d41ad59bd12167
       json: 0e0440fe9c90f05b85f425803a6d5eea8b01498b992c3f040b2cd3110c711e66
       yaml: a855c1e9ac6f830fea6b731ac4a9d469d56b82bdc9bb70a16b29446b7d35ee03
-    expected_downgrade: a fragment with no \documentclass is serialized as a complete
-      document, so it gains document metadata on re-parse (ceradoc/ceradoc-ruby#646
-      finding 2)
   latex:edge/blank-lines-only@hub:
     layer: hub
     format: latex
@@ -2808,9 +2819,6 @@ entries:
       input: 6a3cf5192354f71615ac51034b3e97c20eda99643fcaf5bbe6d41ad59bd12167
       json: 3a263f78094362b75642b73992e7525412d24082be1f4960a8e79dab8a8b3852
       yaml: 1360f54c8b527386ed8bbbc96b8fc6577e2d3d157936725e169b978d3b2da2fd
-    expected_downgrade: a fragment with no \documentclass is serialized as a complete
-      document, so it gains document metadata on re-parse (ceradoc/ceradoc-ruby#646
-      finding 2)
   latex:edge/display-math@format-model:
     layer: format-model
     format: latex
@@ -2844,9 +2852,6 @@ entries:
       input: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       json: 0e0440fe9c90f05b85f425803a6d5eea8b01498b992c3f040b2cd3110c711e66
       yaml: a855c1e9ac6f830fea6b731ac4a9d469d56b82bdc9bb70a16b29446b7d35ee03
-    expected_downgrade: a fragment with no \documentclass is serialized as a complete
-      document, so it gains document metadata on re-parse (ceradoc/ceradoc-ruby#646
-      finding 2)
   latex:edge/empty@hub:
     layer: hub
     format: latex
@@ -2858,9 +2863,6 @@ entries:
       input: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       json: 3a263f78094362b75642b73992e7525412d24082be1f4960a8e79dab8a8b3852
       yaml: 1360f54c8b527386ed8bbbc96b8fc6577e2d3d157936725e169b978d3b2da2fd
-    expected_downgrade: a fragment with no \documentclass is serialized as a complete
-      document, so it gains document metadata on re-parse (ceradoc/ceradoc-ruby#646
-      finding 2)
   latex:edge/figure-with-caption@format-model:
     layer: format-model
     format: latex
@@ -3092,8 +3094,6 @@ entries:
       input: ab067d5c6ac1f5020ed194a2bb70a991ff519200b8f56ea4e20f414a857dcd3c
       json: e1ddcc9435283dea1b1541bebf570d3613c7949d5cebb77e26cd41ad1f161c9b
       yaml: c4c8dd92c5f40bc20b536dfda93d062ea5d14638d1b70155128328a83e288c59
-    expected_downgrade: "\\textsc survives only as plain text (docs/_references/feature-matrix.adoc,
-      LaTeX limitations 6)"
   latex:edge/smallcaps@hub:
     layer: hub
     format: latex
@@ -3103,10 +3103,8 @@ entries:
       yaml: latex/hub/edge/smallcaps.yaml
     sha256:
       input: ab067d5c6ac1f5020ed194a2bb70a991ff519200b8f56ea4e20f414a857dcd3c
-      json: 2306d6ee1fb6ce8cc97a5245c106d0d5be694d867292d5c3322c94b2cb3fc6bf
-      yaml: '08520c85de918ea42f805cc4450646f57f7dfb424b0ef8fa21c651c46c94b87c'
-    expected_downgrade: "\\textsc survives only as plain text (docs/_references/feature-matrix.adoc,
-      LaTeX limitations 6)"
+      json: 5a42e282b081ccf0d588ea0d76305faa87bf4c292bad1abfb9ed4b60d98f14b2
+      yaml: 02d3bb57027146ad7ec236bfb597b7f9310cabd425fb2b7fd8ad7d3f4b8c4837
   latex:edge/table@format-model:
     layer: format-model
     format: latex

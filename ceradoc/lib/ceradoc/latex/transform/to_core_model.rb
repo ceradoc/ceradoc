@@ -18,6 +18,14 @@ module Ceradoc
           document_class: 'latex-documentclass'
         }.freeze
 
+        # Single-column alignment letters a `tabular` preamble uses, and the
+        # CoreModel alignment name each one means.
+        COLUMN_ALIGNMENTS = {
+          'l' => 'left',
+          'c' => 'center',
+          'r' => 'right'
+        }.freeze
+
         def self.transform(document)
           new.transform(document)
         end
@@ -167,6 +175,28 @@ module Ceradoc
           block.is_a?(Model::OrderedList) || block.is_a?(Model::UnorderedList)
         end
 
+        # A description environment is a definition list: the `\item[Term]`
+        # label is the term and the item body is the definition.
+        def convert_description_list(block, **_context)
+          items = Array(block.items).map do |item|
+            Ceradoc::CoreModel::DefinitionItem.new(
+              term: item.label,
+              terms: item.label.to_s.empty? ? [] : [item.label],
+              definitions: definition_texts(item.blocks)
+            )
+          end
+          Ceradoc::CoreModel::DefinitionList.new(items: items)
+        end
+
+        # One definition per paragraph block; a non-paragraph body (a quote,
+        # a nested list) contributes its flat text as one definition.
+        def definition_texts(blocks)
+          blocks = Array(blocks)
+          return [item_text(blocks).strip] unless blocks.all?(Model::Paragraph)
+
+          blocks.map { |block| plain_text(block.inlines).strip }
+        end
+
         def convert_image(block, **_context)
           Ceradoc::CoreModel::Image.new(
             src: block.src,
@@ -193,16 +223,36 @@ module Ceradoc
 
         def convert_table(block, **_context)
           rows = Array(block.rows).map do |row|
-            cells = Array(row.cells).map do |cell|
-              Ceradoc::CoreModel::TableCell.new(
-                content: plain_text(cell.inlines).strip,
-                children: convert_inlines(cell.inlines)
-              )
-            end
+            cells = Array(row.cells).map { |cell| convert_table_cell(cell) }
             Ceradoc::CoreModel::TableRow.new(cells: cells)
           end
           columns = block.columns.to_s.chars
           Ceradoc::CoreModel::Table.new(rows: rows, cols: columns)
+        end
+
+        # A `\multicolumn{span}{spec}{content}` cell becomes a CoreModel
+        # cell carrying its typed `colspan` and the alignment the column
+        # spec names, so the span is a table property rather than raw text.
+        def convert_table_cell(cell)
+          multi = Array(cell.inlines).find { |inline| inline.is_a?(Model::Multicolumn) }
+          if multi
+            Ceradoc::CoreModel::TableCell.new(
+              content: plain_text(multi.children).strip,
+              children: convert_inlines(multi.children),
+              colspan: multi.colspan,
+              alignment: column_alignment(multi.column_spec)
+            )
+          else
+            Ceradoc::CoreModel::TableCell.new(
+              content: plain_text(cell.inlines).strip,
+              children: convert_inlines(cell.inlines)
+            )
+          end
+        end
+
+        def column_alignment(spec)
+          column = spec.to_s.chars.find { |char| COLUMN_ALIGNMENTS.key?(char) }
+          COLUMN_ALIGNMENTS[column]
         end
 
         # ---- inline correspondence hooks ----
@@ -249,8 +299,17 @@ module Ceradoc
           styled_inline(Ceradoc::CoreModel::StrikethroughElement, inline.children)
         end
 
+        # Small caps travels as a role-tagged span (the same shape the RST
+        # lane uses for interpreted-text roles): the span name is the
+        # format-neutral slot, the role attribute is what lets the LaTeX
+        # lane write `\textsc` back instead of flat text.
         def convert_smallcaps(inline)
-          Ceradoc::CoreModel::SpanElement.new(content: plain_text(inline.children))
+          Ceradoc::CoreModel::SpanElement.new(
+            content: plain_text(inline.children),
+            children: convert_inlines(inline.children),
+            element_attributes: [Ceradoc::CoreModel::ElementAttribute.new(name: 'role',
+                                                                          value: 'smallcaps')]
+          )
         end
 
         def convert_cross_reference(inline)
@@ -280,6 +339,12 @@ module Ceradoc
 
         def convert_inline_math(inline)
           Ceradoc::CoreModel::StemElement.new(content: inline.content.to_s, stem_type: 'LaTeX')
+        end
+
+        # A `\multicolumn` outside a table grid has no span to apply; its
+        # content still reaches the hub as a plain span.
+        def convert_multicolumn(inline)
+          Ceradoc::CoreModel::SpanElement.new(content: plain_text(inline.children))
         end
 
         def convert_footnote(inline)
@@ -344,10 +409,11 @@ module Ceradoc
         public :convert_section, :convert_paragraph, :convert_quote_block,
                :convert_verbatim, :convert_math_block, :convert_figure,
                :convert_environment, :convert_raw_environment, :convert_raw_block,
-               :convert_list, :convert_image, :convert_table,
+               :convert_list, :convert_description_list, :convert_image, :convert_table,
                :convert_text, :convert_bold, :convert_italic, :convert_monospace,
                :convert_underline, :convert_strikethrough, :convert_smallcaps,
                :convert_cross_reference, :convert_citation, :convert_link,
+               :convert_multicolumn,
                :convert_inline_math, :convert_footnote, :convert_line_break,
                :convert_raw_inline
       end

@@ -44,9 +44,9 @@ grammar CeradocLatex version "0.2.0" {
   # absent: inside a braced group it would steal the closing brace, so the
   # stray-brace fallback lives in `inline` only, and a balanced `{…}` is one
   # unit (`brace_group`) so nested braces close correctly.
-  group_content = (brace_group / emphasis / reference / citation / link / footnote / inline_math_paren / inline_math_dollar / spacing_command / linebreak_command / known_word / unknown_command / group_newline / text_run)
+  group_content = (brace_group / emphasis / reference / citation / link / multicolumn_command / footnote / inline_math_paren / inline_math_dollar / spacing_command / linebreak_command / known_word / unknown_command / group_newline / text_run)
 
-  inline = (brace_group / emphasis / reference / citation / link / footnote / inline_math_paren / inline_math_dollar / ("$" as dollar) / spacing_command / linebreak_command / known_word / unknown_command / ("{" as lbrace) / ("}" as rbrace) / paragraph_newline / text_run)
+  inline = (brace_group / emphasis / reference / citation / link / multicolumn_command / footnote / inline_math_paren / inline_math_dollar / ("$" as dollar) / spacing_command / linebreak_command / known_word / unknown_command / ("{" as lbrace) / ("}" as rbrace) / paragraph_newline / text_run)
 
   text_run = ((1*(!("\\" / "{" / "}" / "$" / "%" / "&" / "\r" / "\n") any_char)) as text)
 
@@ -76,6 +76,12 @@ grammar CeradocLatex version "0.2.0" {
   href_target = ("{" (*(!"}" any_char)) as target "}")
   href_command = (("\\" "href" href_target group) as href)
   link = (url_command / href_command)
+  # `\multicolumn{span}{column spec}{content}`: a tabular cell spanning
+  # several columns. Span and column spec are raw arguments, the cell text
+  # is inline content.
+  multicolumn_span = ("{" (*(!"}" any_char)) as span "}")
+  multicolumn_spec = ("{" (*(!"}" any_char)) as spec "}")
+  multicolumn_command = (("\\" "multicolumn" multicolumn_span multicolumn_spec group) as multicolumn)
   footnote = (("\\" "footnote" group) as footnote)
 
   inline_math_paren = (("\\" "(" (*(!"\\)" any_char)) as content "\\)") as math)

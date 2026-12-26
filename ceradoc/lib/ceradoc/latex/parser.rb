@@ -132,8 +132,11 @@ module Ceradoc
             blocks: strip_item_padding(build_blocks(item[:blocks]))
           )
         end
-        list = payload[:kind].to_s == 'enumerate' ? Model::OrderedList : Model::UnorderedList
-        list.new(items: items)
+        case payload[:kind].to_s
+        when 'enumerate' then Model::OrderedList.new(items: items)
+        when 'description' then Model::DescriptionList.new(items: items)
+        else Model::UnorderedList.new(items: items)
+        end
       end
 
       # A float body interleaves caption/label with ordinary blocks.
@@ -181,6 +184,10 @@ module Ceradoc
         when :href
           Model::Link.new(target: payload[:target].to_s.strip,
                           children: build_inlines(payload[:content]))
+        when :multicolumn
+          Model::Multicolumn.new(colspan: payload[:span].to_s.strip.to_i,
+                                 column_spec: payload[:spec].to_s.strip,
+                                 children: build_inlines(payload[:content]))
         when :footnote then Model::Footnote.new(children: build_inlines(payload[:content]))
         when :linebreak then Model::LineBreak.new
         when :latex then Model::Text.new(content: 'LaTeX')
