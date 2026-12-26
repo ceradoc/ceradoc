@@ -400,10 +400,12 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
         files = vector_files(lane_vectors)
         expect(files.size).to eq(vector_count)
 
+        compared = files.reject do |path|
+          lane_divergences.any? { |rel| path.end_with?("#{rel}.json") }
+        end
+
         with_engine(artifact) do |engine|
-          failures = files.reject do |path|
-            lane_divergences.any? { |rel| path.end_with?("#{rel}.json") }
-          end.filter_map do |json_path|
+          failures = compared.filter_map do |json_path|
             input = File.read(json_path.sub(/\.json\z/, '.input'))
             expected = JSON.parse(File.read(json_path))
             actual = JSON.parse(engine.parse_document(input))
@@ -418,10 +420,12 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
         files = vector_files(lane_vectors)
         serializer = label == 'latex' ? Ceradoc::Latex : Ceradoc::Selagraph
 
+        compared = files.reject do |path|
+          lane_divergences.any? { |rel| path.end_with?("#{rel}.json") }
+        end
+
         with_engine(artifact) do |engine|
-          failures = files.reject do |path|
-            lane_divergences.any? { |rel| path.end_with?("#{rel}.json") }
-          end.filter_map do |json_path|
+          failures = compared.filter_map do |json_path|
             input = File.read(json_path.sub(/\.json\z/, '.input'))
             expected = Ceradoc::Native::Materializer.from_json(label, File.read(json_path))
             actual = engine.parse_document(input, model_class)

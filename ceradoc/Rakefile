@@ -23,18 +23,18 @@ namespace :grammar do
   # table embedded in its artifact, which is what puts the format on
   # `Ceradoc::Native::Engine` (the bindings lane) instead of leaving it to
   # `Parsanol::PARG::Artifact` alone.
-  GRAMMARS = {
+  grammars = {
     'rst' => 'Ceradoc::Rst::Parser',
     'latex' => 'Ceradoc::Latex::Parser',
     'selagraph' => 'Ceradoc::Selagraph::Parser'
   }.freeze
 
-  grammar_names = -> { ENV['GRAMMAR'] ? [ENV['GRAMMAR']] : GRAMMARS.keys }
+  grammar_names = -> { ENV['GRAMMAR'] ? [ENV['GRAMMAR']] : grammars.keys }
 
   load_grammar = lambda do |name|
-    parser = Object.const_get(GRAMMARS.fetch(name))
+    parser = Object.const_get(grammars.fetch(name))
     bindings = File.join(File.dirname(parser::SOURCE_PATH), "ceradoc-#{name}.bindings.yml")
-    table = File.exist?(bindings) ? YAML.safe_load(File.read(bindings)) : nil
+    table = File.exist?(bindings) ? YAML.safe_load_file(bindings) : nil
     [parser, table && JSON.generate(table)]
   end
 
@@ -65,9 +65,8 @@ namespace :grammar do
     grammar_names.call.each do |name|
       parser, = load_grammar.call(name)
       artifact = Parsanol::PARG::Artifact.load(parser::ARTIFACT_PATH)
-      unless artifact.fresh_against?(File.read(parser::SOURCE_PATH))
-        abort "artifact is stale: run `rake grammar:compile` (#{name})"
-      end
+      fresh = artifact.fresh_against?(File.read(parser::SOURCE_PATH))
+      abort "artifact is stale: run `rake grammar:compile` (#{name})" unless fresh
       puts "#{name} artifact is fresh"
     end
   end
