@@ -270,6 +270,109 @@ output-only — parsing them raises `Ceradoc::UnsupportedFormatError`.
 
 ---
 
+=== fmt
+
+Canonical-format files with the format's own formatter — AsciiDoc, Markdown,
+LaTeX, reStructuredText and Selagraph. The format model is serialized
+canonically and a stable layout policy is applied on top: blank-line runs
+collapse to one blank line and the file ends with exactly one newline. Blank
+lines inside a verbatim region (a code fence, a `verbatim` environment, an
+indented block, a delimited block) are content and are never touched.
+
+Formatting is a fixed point — `fmt(fmt(x)) == fmt(x)` — and it is
+deliberately not `fmt(x) == x`: source text has many spellings of one
+construct, and canonicalization is allowed to normalize them. See
+link:/ceradoc/references/formatting-linting/[Formatting and Linting].
+
+.Syntax
+----
+ceradoc fmt [FILES...] [OPTIONS]
+----
+
+.Arguments
+[horizontal]
+`FILES...`:: Files to format; the format is detected from each extension.
+
+.Options
+[horizontal]
+`--format`, `-f FORMAT`:: Force the format instead of detecting it (required for stdin)
+`--check`:: Exit 1 when a file is not canonically formatted; never rewrites
+`--write`, `-w`:: Rewrite the files in place
+
+With no files, or with `-`, the text is read from stdin and the canonical text
+written to stdout.
+
+.Examples
+----
+# Canonical text of a file, to stdout
+ceradoc fmt document.md
+
+# Several files of several formats in one run
+ceradoc fmt README.adoc notes.md paper.tex index.rst module.sel
+
+# Rewrite in place
+ceradoc fmt --write docs/notes.md
+
+# CI: never rewrite, exit 1 on anything that is not canonical
+ceradoc fmt --check $(git ls-files '*.md' '*.tex' '*.rst' '*.sel')
+
+# A shell filter
+cat notes.md | ceradoc fmt --format markdown
+----
+
+`--check` and `--write` are mutually exclusive.
+
+---
+
+=== lint
+
+Report model-driven findings without changing the document. Each rule reads
+the format model tree, never the source text, and emits a `Diagnostic` whose
+identity is a stable namespaced code (`ADOC001`, `MD024`, `LATEX003`,
+`RST002`, `SEL001`). The rule catalogue is in
+link:/ceradoc/references/formatting-linting/[Formatting and Linting].
+
+.Syntax
+----
+ceradoc lint FILE... [OPTIONS]
+----
+
+.Arguments
+[horizontal]
+`FILE...`:: Files to lint; the source format is detected from the first file.
+
+.Options
+[horizontal]
+`--format`:: Output channel: `text` (default), `json`, `sarif`, `lsp`
+`--source_format`, `-f FORMAT`:: Force the source format instead of detecting it
+`--fail_on SEVERITY`:: Lowest severity that fails the run: `error`, `warning`,
+`info`, `hint` or `any` (default `any`)
+`--only CODE...`:: Run only these rule codes
+`--except CODE...`:: Skip these rule codes
+`--policy_layers FILE...`:: Policy layer YAML files, later files win
+
+NOTE: `--format` names the OUTPUT channel; the source format is
+`--source_format`. A run takes a single source format, detected from the first
+file.
+
+.Examples
+----
+# Findings of every rule set, by extension
+ceradoc lint document.adoc document.md paper.tex index.rst module.sel
+
+# Gate on errors only, while a corpus still carries warnings
+ceradoc lint --fail_on error docs/
+
+# Restrict or skip rules
+ceradoc lint --only ADOC001 MD001 document.adoc document.md
+
+# Machine-readable output (the document alone is stdout; the summary rides
+# on stderr so the exit code stays the machine signal)
+ceradoc lint --format json document.md
+----
+
+---
+
 === validate
 
 Validate a document against its format specification.

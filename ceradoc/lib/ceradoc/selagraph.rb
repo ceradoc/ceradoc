@@ -46,6 +46,8 @@ module Ceradoc
     autoload :Assertion, "#{__dir__}/selagraph/assertion"
     autoload :Vocabulary, "#{__dir__}/selagraph/vocabulary"
     autoload :Tree, "#{__dir__}/selagraph/tree"
+    # Lint rule set (#671): read by Context#lint through Lint::RULES.
+    autoload :Lint, "#{__dir__}/selagraph/lint"
 
     class << self
       # Parse Selagraph text into the typed format model.
@@ -93,6 +95,12 @@ module Ceradoc
 
       def preserves_unresolved_includes?
         false
+      end
+
+      # Canonical formatting (#671): the Selagraph model serialized
+      # canonically, then the shared layout policy.
+      def format(text)
+        Formatter::Selagraph.call(text)
       end
 
       private

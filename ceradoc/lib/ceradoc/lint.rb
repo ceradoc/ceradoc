@@ -29,6 +29,8 @@ module Ceradoc
     autoload :Template, "#{__dir__}/lint/template"
     autoload :Registry, "#{__dir__}/lint/registry"
     autoload :Runner, "#{__dir__}/lint/runner"
+    # Shared pre-order walk over a lutaml model tree (#671 rule sets).
+    autoload :Walker, "#{__dir__}/lint/walker"
     # The include-graph rule family (#380), emitted by ResolveIncludes.
     autoload :IncludeRules, "#{__dir__}/lint/include_rules"
 

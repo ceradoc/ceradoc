@@ -32,6 +32,7 @@ References are organized by topic:
 * link:/ceradoc/references/feature-matrix/[Feature Matrix] - Feature support across formats
 * link:/ceradoc/references/performance/[Performance Ledger] - Measured throughput and regression budgets
 * link:/ceradoc/references/parity-vectors/[Parity Vectors] - The sealed round-trip vector corpus
+* link:/ceradoc/references/formatting-linting/[Formatting and Linting] - Canonical formatting (`ceradoc fmt`) and model-driven lint rules (`ceradoc lint`)
 * link:/ceradoc/references/ci/[Continuous Integration] - CI lanes, runner-capacity cancellations, re-runs
 
 === Model and Extensions

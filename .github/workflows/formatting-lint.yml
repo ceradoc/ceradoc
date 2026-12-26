@@ -1,0 +1,71 @@
+name: Formatting and lint
+
+# Canonical-formatting and model-driven lint gates (#671).
+#
+# `fmt --check` fails on any file of the canonical corpus whose spelling
+# differs from what the formatters produce, so the corpus cannot drift away
+# from them. `lint --fail_on error` fails on error-severity findings over the
+# wider corpus; warnings are reported and never gated. A rule set whose
+# corpus is not yet clean is recorded in docs/_references/limitations.adoc,
+# never silenced here.
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  fmt-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          # Explicit pin: never resolve the checked-out .ruby-version —
+          # PR branches predating version bumps would fail provisioning
+          # on refreshed runner images (#312).
+          ruby-version: '3.4'
+          bundler-cache: true
+
+      - name: Build native extension
+        run: bundle exec rake native:build
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+
+      # The canonical corpus is the set of files the formatters themselves
+      # wrote — one per format, all four covered.
+      - name: Check canonical formatting
+        run: bundle exec ceradoc fmt --check $(git ls-files 'ceradoc/spec/fixtures/canonical/*')
+
+      # One invocation per format: `lint` takes a single source format per
+      # run, detected from the first file.
+      - name: Lint the corpus
+        run: |
+          bundle exec ceradoc lint --fail_on error $(git ls-files 'ceradoc/spec/fixtures/*.md' 'ceradoc/spec/fixtures/canonical/*.md' 'docs/*.md')
+          bundle exec ceradoc lint --fail_on error $(git ls-files 'ceradoc/spec/fixtures/*.tex' 'ceradoc/spec/fixtures/canonical/*.tex')
+          bundle exec ceradoc lint --fail_on error $(git ls-files 'ceradoc/spec/fixtures/*.rst' 'ceradoc/spec/fixtures/canonical/*.rst')
+          bundle exec ceradoc lint --fail_on error $(git ls-files 'ceradoc/spec/fixtures/*.sel' 'ceradoc/spec/fixtures/canonical/*.sel')
+
+      # The formatter and lint specs pin the fixed-point property and every
+      # rule with real model instances.
+      - name: Formatter and lint specs
+        run: bundle exec rspec spec/ceradoc/formatter spec/ceradoc/lint
+        working-directory: ceradoc
+        env:
+          # The subdirectory holds a spec suite, not a bundle of its own
+          # (rake spec:ceradoc does the same chdir under the root bundle).
+          BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile

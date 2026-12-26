@@ -223,6 +223,12 @@ module Ceradoc
         true
       end
 
+      # Canonical formatting (#671): the Markdown model serialized
+      # canonically, then the shared layout policy.
+      def format(text)
+        Formatter::Markdown.call(text)
+      end
+
       # Check if this format can transform the given model to CoreModel
       #
       # @param model [Object] The model to check

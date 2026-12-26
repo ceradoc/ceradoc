@@ -148,6 +148,102 @@ DOCX limitations:
 * **Tracked changes** -- Deleted text is currently skipped
 * **VML shapes** -- Only inline drawings are extracted
 
+=== Canonical Formatting of the Committed Corpus
+
+`ceradoc fmt --check` gates on the canonical corpus only
+(`ceradoc/spec/fixtures/canonical/`, one file per format, written by the
+formatters themselves). The rest of the committed corpus is deliberately NOT
+canonical, and no check over it is silenced — the gap is recorded here so it
+can be closed file by file.
+
+[cols="2,3"]
+|===
+| Corpus | Status
+
+| `ceradoc/spec/fixtures/{markdown,latex,rst,selagraph}/`
+| Not canonical, by design: these are parser inputs that exercise
+  non-canonical spellings. For reStructuredText and Selagraph the formatter
+  already agrees with the serializer's canonical output exactly
+  (`fmt(x) == serialize(parse(x))`); for Markdown and LaTeX it adds the
+  documented layout policy on top.
+
+| `docs/**/*.md`
+| Not canonical: hand-written prose, and the Markdown serializer re-spells
+  table delimiter rows (`|---|---|` becomes `| --- | --- |`). Converting it
+  is a content decision, not a formatter one.
+
+| `roundtrip/vectors/`
+| Sealed round-trip vectors, not a formatting corpus. Their contract is the
+  canonical form of `roundtrip/CANONICAL_FORM.md`, which is model identity
+  rather than byte identity with the committed text.
+|===
+
+=== Lint Rules the Format Models Cannot Observe
+
+A rule that would have to scan text is not written. Each of these is a
+model gap, closed by fixing the model, not by adding a rule:
+
+[cols="2,3"]
+|===
+| Gap | Why no rule exists
+
+| Markdown list indentation (markdownlint MD007)
+| The parser canonicalizes indentation into nested `List` nodes, so the
+  source indentation is gone by the time a rule reads the tree.
+
+| Markdown link reference definitions (markdownlint MD051)
+| The Markdown model does not carry reference definitions at all: a
+  `[text][ref]` arrives as literal text, and a `[ref]: url` line as a
+  paragraph. There is nothing for a rule to read.
+
+| LaTeX float placement arguments (`[htbp]`)
+| `ceradoc-latex.parg` does not capture a float's optional placement
+  argument, so a rule about `[h]` versus `[t]` would have nothing to read.
+  `LATEX003` checks the nesting, which the model does carry.
+
+| LaTeX citations from an external `.bib`
+| `LATEX002` checks only a document that carries its own `thebibliography`
+  environment, because that is the one whose keys the model knows. An
+  external `.bib` keeps its keys outside the file.
+
+| RST section levels that skip
+| The parser assigns every section its level from the order its adornment
+  style first appears, so a level can never skip. `RST003` checks the
+  observable half instead: an adornment reused for the document title, or
+  two adornments on one level.
+
+| RST title underline length
+| Not a finding: the canonical serializer re-derives every underline from
+  the title it sits under, so `ceradoc fmt` fixes it.
+
+| Selagraph modules a document only `use`s
+| Opaque to the linter — a module may be authored in another file. No rule
+  guesses at its types, meta groups or fields.
+|===
+
+=== Serializer Fidelity Gaps Found While Building the Formatters
+
+Recorded, not papered over — the formatter's own contract is stated so these
+stay outside it:
+
+[cols="2,3"]
+|===
+| Gap | Effect
+
+| RST table header rows
+| `ceradoc/spec/fixtures/rst/document.rst` loses its `header_rows` on
+  serialize-parse, so a formatted table comes back with no header row. A
+  serializer fidelity gap, independent of formatting.
+
+| Selagraph term field order
+| `ceradoc/spec/fixtures/selagraph/rice.sel` re-orders its term fields on
+  serialize-parse. A serializer fidelity gap, independent of formatting.
+
+| Selagraph blank lines inside a delimited block
+| The serializer drops them, so a `--` block's body loses its internal blank
+  lines. The formatter cannot preserve what the serializer does not emit.
+|===
+
 == Ractor Limitations
 
 Conversion runs in any Ractor except these three operations, which need

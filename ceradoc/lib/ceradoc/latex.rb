@@ -12,6 +12,8 @@ module Ceradoc
     autoload :TableParser, "#{__dir__}/latex/table_parser"
     autoload :Serializer, "#{__dir__}/latex/serializer"
     autoload :Transform, "#{__dir__}/latex/transform"
+    # Lint rule set (#671): read by Context#lint through Lint::RULES.
+    autoload :Lint, "#{__dir__}/latex/lint"
 
     class << self
       def parse(text, **)
@@ -45,6 +47,13 @@ module Ceradoc
 
       def preserves_unresolved_includes?
         false
+      end
+
+      # Canonical formatting (#671). LaTeX needs it more than the other
+      # formats: raw serialization is not a fixed point, so the layout
+      # layer is what makes `fmt` stable.
+      def format(text)
+        Formatter::Latex.call(text)
       end
 
       private
