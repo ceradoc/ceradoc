@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "description": "Regression budgets for the public performance ledger (docs/_references/performance.adoc). A gated convert throughput is compared against the committed baseline in docs/_data/performance/current.json, scaled by the calibration ratio (a slower runner takes longer on the fixed calibration workload, so its baseline expectation is scaled down), and fails the pull-request performance job when it falls more than tolerance_pct below that calibrated baseline. The first ledger seeds the baseline without failing.",
+  "baseline": "current.json",
+  "tolerance_pct": 30,
+  "gated_runtimes": ["ruby-native"],
+  "gated_formats": ["asciidoc", "markdown"],
+  "gated_corpora": ["fixtures", "vectors", "synthetic-1mb"],
+  "gated_stages": ["convert", "convert_html"],
+  "calibration_workload": "sha256_1mb_x20"
+}

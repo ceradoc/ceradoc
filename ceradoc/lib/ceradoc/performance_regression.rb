@@ -5,6 +5,8 @@ require 'json'
 
 module Ceradoc
   module PerformanceRegression
+    autoload :Ledger, "#{__dir__}/performance_regression/ledger"
+
     THRESHOLDS = {
       markdown_parse_small: 2.0,
       markdown_parse_medium: 3.0,

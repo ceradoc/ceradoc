@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'scripts/render_performance.rb'
       - '.github/workflows/docs.yml'
   pull_request:
     paths:
       - 'docs/**'
+      - 'scripts/render_performance.rb'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 
@@ -39,6 +41,12 @@ jobs:
         working-directory: docs
         run: |
           bundle install
+
+      - name: Verify the performance ledger page matches its data
+        run: |
+          ruby scripts/render_performance.rb \
+            --data docs/_data/performance/current.json \
+            --out docs/_references/performance.adoc --check
 
       - name: Build with Jekyll
         working-directory: docs

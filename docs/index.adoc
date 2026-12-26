@@ -94,6 +94,7 @@ Detailed technical specifications:
 * link:references/cli-commands[CLI Commands] - Command-line interface reference
 * link:references/error-codes[Error Codes] - Error codes and recovery strategies
 * link:references/feature-matrix[Feature Matrix] - Feature support across formats
+* link:references/performance[Performance Ledger] - Measured throughput and regression budgets
 * link:references/model-classes[Model Classes] - All model classes catalog
 * link:references/output-formats[Output Formats] - Format options and converters
 * link:references/extension-points[Extension Points] - Extension API specification
@@ -135,5 +136,6 @@ gem install ceradoc
 * link:pages/getting-started[Getting Started Guide]
 * link:tutorials/[All Tutorials]
 * link:references/api-reference[API Reference]
+* link:references/performance[Performance Ledger]
 * https://github.com/ceradoc/ceradoc-ruby[GitHub Repository]
 * https://rubygems.org/gems/ceradoc[RubyGems Page]
