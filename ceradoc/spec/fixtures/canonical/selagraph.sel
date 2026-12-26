@@ -3,12 +3,14 @@ use iso-standard
 
 module iso-standard {
   type scope extends section { requires: title, allows: [paragraph, list] }
+  type bare extends section { allows: [paragraph] }
   meta identifier { docnumber: string }
 }
 
-== A section
+~~ A section
+type: iso-standard.scope
 
-[type: iso-standard.scope]
+[type: iso-standard.bare]
 --
 content
 --
