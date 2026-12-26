@@ -50,7 +50,7 @@ Gem::Specification.new do |spec|
 
   # Dependencies
   spec.add_dependency 'leptris', '~> 1.10.3'
-  spec.add_dependency 'lutaml', '~> 0.12.20'
+  spec.add_dependency 'lutaml', '~> 0.12.48'
   spec.add_dependency 'marcel', '~> 2.1.0'
   spec.add_dependency 'parsanol', '~> 1.8'
   spec.add_dependency 'plurimath', '~> 0.12.18'
