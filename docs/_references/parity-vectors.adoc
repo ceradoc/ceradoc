@@ -199,6 +199,26 @@ ROUNDTRIP_FORMAT=rst bundle exec rspec roundtrip/spec/vector_spec.rb
 bundle exec rake roundtrip:vectors:verify
 ----
 
+== Running the conformance runners
+
+The same corpus is replayed outside Ruby by the `conformance` runners of
+ceradoc-rs (`cargo run -p conformance -- --vectors roundtrip/vectors`),
+ceradoc-py (`python tests/conformance.py --vectors roundtrip/vectors`) and
+ceradoc-ts (`node examples/conformance-node.mjs --vectors
+roundtrip/vectors`). Each runner parses every vector at both layers,
+compares the materialized model with the sealed `.json` (a failure names
+the vector id and the diverging node path), checks the canonical
+serialization, and verifies the manifest checksums.
+
+Coverage is not declared by the runners: it comes from the manifest's
+`native_lane_formats`, so the reach table above and every runner's
+"covered / not covered" statement are generated from the same sealed data.
+A format without a native lane is reported as *not covered*, never as a
+pass. The `conformance-runtimes` workflow replays this repository's
+corpus through the three runtimes on every pull request that touches
+`roundtrip/vectors/`; each binding's nightly workflow pulls the corpus at
+a pinned ref and uploads its JSON report as a drift artifact.
+
 == Related Documentation
 
 * link:/ceradoc/references/feature-matrix/[Feature Matrix] — the per-format
