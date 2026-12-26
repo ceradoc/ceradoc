@@ -51,12 +51,15 @@ gh run rerun <run-id> --failed
 
 == Ruby 4.1
 
-Ruby 4.1 lanes exercise the per-ABI native binary (`lib/ceradoc/4.1/`). See the
+Ruby 4.1 lanes exercise the per-ABI native binary (`lib/ceradoc/4.1/`),
+including the macOS `smoke-macos-ruby41` legs in `gem-build.yml` and
+`release.yml`. The Ruby 4.1 smoke legs run unconditionally on stable 4.1.0 (the
+prerelease skip guard was removed once `ruby/setup-ruby` shipped it). See the
 Ruby Version Support table and the "Ruby 4.1 in CI" and "Ruby 4.1 on macOS"
 sections in the Feature Matrix (`feature-matrix.adoc`) for what each platform
-loads, and the queue of build workarounds the daily `ruby-41-readiness` check
-watches (`rake-compiler-dock#222` for the cross-build image, `rb-sys`'s stable
-API for macOS, `ruby/setup-ruby`'s Windows manifest).
+loads, and the workarounds the daily `ruby-41-readiness` check still watches
+(`rake-compiler-dock#222` for the cross-build image and `ruby/setup-ruby`'s
+Windows manifest).
 
 == Dependency resolution
 

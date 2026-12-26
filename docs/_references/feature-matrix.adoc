@@ -447,7 +447,7 @@ itself: a regression net, not a cross-runtime claim.
 |3.3 |✓ Full |Primary target
 |3.4 |✓ Full |
 |4.0 |✓ Full |Ractor conformance lane
-|4.1 |✓ Full |Linux and Windows load the shipped 4.1 native binary, and the release smoke proves the Linux x86_64 one on stable 4.1.0; macOS does not load it (see below). Windows 4.1 is excluded from CI until a Windows 4.1 build exists in ruby/setup-ruby
+|4.1 |✓ Full |Linux, macOS and Windows load the shipped 4.1 native binary; the release smokes prove the Linux x86_64 and macOS ARM64 ones on stable 4.1.0. Windows 4.1 is excluded from CI until a Windows 4.1 build exists in ruby/setup-ruby
 |3.2 and older |✗ |Not supported
 |===
 
@@ -466,18 +466,19 @@ result from before that date is a preview result, including the lanes that made
 #637 green. The Windows build is separate: `windows-versions.json` lists no
 4.1 yet, which is what keeps the Windows 4.1 exclusions in place.
 
-`.github/workflows/ruby-41-readiness.yml` re-checks those upstream facts daily
-(rake-compiler/rake-compiler-dock#222 for the cross-build image, rb-sys's
-stable API for the darwin guard, `windows-versions.json` for Windows) and
-opens an issue the day a workaround can be dropped.
+`.github/workflows/ruby-41-readiness.yml` re-checks the remaining upstream
+facts daily (rake-compiler/rake-compiler-dock#222 for the cross-build image and
+`windows-versions.json` for Windows) and opens an issue the day a workaround
+can be dropped.
 
-`smoke-linux-ruby41` still detects a prerelease interpreter and skips, because
-a preview's ABI cannot load the binary cross-compiled for stable 4.1.0 and
-failing the release for that helps nobody. The guard retires by itself: on
-stable 4.1.0 it does nothing and the assertions run. The 3.0.31 release was the
-first through it — `ruby 4.1.0 (2026-12-25 revision 149c31e378)`, `backend:
-magnus (CeradocNative)`, `lib/ceradoc/4.1/ceradoc_native.so`, `PASS: per-ABI
-4.1 extension loaded`, then parse, serialize and Markdown parity.
+`smoke-linux-ruby41` and `smoke-macos-ruby41` (in `gem-build.yml` and
+`release.yml`) run unconditionally on `ruby-version: "4.1"` and assert the
+per-ABI `lib/ceradoc/4.1/` binary loads. The prerelease guard is gone: it
+retired once `ruby/setup-ruby` shipped stable 4.1.0, so the assertions now run
+on every leg. The 3.0.31 release was the first through it — `ruby 4.1.0
+(2026-12-25 revision 149c31e378)`, `backend: magnus (CeradocNative)`,
+`lib/ceradoc/4.1/ceradoc_native.so`, `PASS: per-ABI 4.1 extension loaded`, then
+parse, serialize and Markdown parity.
 
 Stable 4.1.0 is also verified locally: the full suite runs green (ceradoc 2019,
 ceradoc-adoc 728, ceradoc-markdown 466, ceradoc-html 860, ceradoc-mirror 260
@@ -485,31 +486,35 @@ examples).
 
 === Ruby 4.1 on macOS
 
-The darwin platform gems ship a 4.1 binary that is not loaded. Their
-`lib/ceradoc/4.1/ceradoc_native.bundle` leaves two symbols undefined —
-`impl_rstring_len` and `impl_rstring_ptr`, rb-sys's Ruby 4.1 "stable API"
-shim, which released Ruby 4.1.0 does not export. Every other platform links
-that shim; macOS does not, because rb-sys also passes
-`-Wl,-undefined,dynamic_lookup` there and the link succeeds with the symbols
-unresolved. The binary therefore loads, and then `dyld` aborts the whole Ruby
-VM at the first call that reads a Ruby String:
+The darwin platform gems ship a working 4.1 binary. Earlier releases shipped
+one that loaded and then aborted the Ruby VM. rb-sys 0.9.130 has no Rust
+implementation of the Ruby 4.1 "stable API" (`src/stable_api/ruby_4_1.rs`), so
+its build compiles the C shim `src/stable_api/compiled.c` into a static archive
+defining `impl_rstring_len`, `impl_rstring_ptr` and the other `impl_*` helpers.
+rb-sys also passes `-Wl,-undefined,dynamic_lookup` on macOS, so the darwin
+cross linker left those two symbols undefined instead of pulling the archive
+member in; released Ruby 4.1.0 exports neither, and `dyld` aborted the whole VM
+at the first call that reads a Ruby String:
 
 ----
 dyld[...]: missing symbol called
 <call site>: [BUG] Aborted at 0x...
 ----
 
-An abort is not a `LoadError`, so it cannot be rescued.
-`Ceradoc::Native::UNSAFE_VERSIONED_EXTENSIONS` excludes that binary by name
-before it is ever required, and Ruby 4.1 on macOS takes the pure-Ruby engine
-(or the Fiddle engine where `libceradoc` is installed) instead.
+An abort is not a `LoadError`, so it cannot be rescued. The darwin 4.1 build now
+names every compiled-shim symbol with `-Wl,-u,_impl_*` (and
+`-Wl,-exported_symbol`) in `ceradoc/ext/ceradoc_native/build.rs`, so the macOS
+linker resolves the shim from the rb-sys archive. `nm -gU` shows all 53
+`impl_*` symbols defined in the built bundle, and a Ruby 4.1.0 parse runs
+without abort. Every platform now loads its own 4.1 binary, and
+`smoke-macos-ruby41` proves the arm64-darwin one on stable 4.1.0.
+`Ceradoc::Native::UNSAFE_VERSIONED_EXTENSIONS` stays as an empty map so a
+future (host, ABI) binary that loads and then aborts the VM can still be blocked
+by name.
 
-MacOS Ruby 4.1 is not usable end to end yet, because `lutaml`'s own
-`lib/lutaml_rs/4.1` binary is built from the same toolchain and aborts the
-same way on the model-serialization path. That is fixed in lutaml and rb-sys,
-not here; until it is, use Linux or Windows for Ruby 4.1, or Ruby 4.0 on
-macOS. To evaluate Ruby 4.1 on macOS in the meantime, route lutaml's KV lane
-to its pure-Ruby implementation before any conversion:
+`lutaml` 0.12.49 ships the matching fixed darwin 4.1 binary; the gem floor
+(`~> 0.12.48`) resolves it. On an older lutaml, route its KV lane to the
+pure-Ruby implementation before any conversion:
 
 [source,ruby]
 ----

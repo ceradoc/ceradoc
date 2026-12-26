@@ -271,19 +271,27 @@ jobs:
         with:
           ruby-version: "3.4"
 
-      # Ruby 4.1 platform gems. rb_sys 0.9.130 pins rake-compiler-dock = 1.12.0,
-      # whose cross-rubies map and image have no Ruby 4.1, so the build selects
-      # the docker-rake-compiler-dock-1.13 image by tag and passes the ruby set
-      # through RUBY_CC_VERSION (rb-sys-dock reads it directly when
-      # --ruby-versions is omitted; the resolver would read the pinned 1.12.0
-      # map and reject 4.1). That image is 1.13.0.rc2 and bakes
-      # 4.1.0-preview2, so RUBY_CC_VERSION is what supplies the final 4.1.0.
+      # Ruby 4.1 platform gems. rake-compiler-dock 1.13.0 (stable, released
+      # 2026-12-26) bakes Ruby 4.1.0 final, but the rbsys platform images do
+      # not publish a stable docker-rake-compiler-dock-1.13.0 tag yet:
+      # checked the Docker Hub tag list for every platform image we use on
+      # 2026-12-26 and only the moving docker-rake-compiler-dock-1.13 tag
+      # exists (last pushed 2026-12-07, the 1.13.0.rc1 image from
+      # oxidize-rb/rb-sys#816, which bakes 4.1.0-preview1). Every platform
+      # therefore keeps the moving tag and RUBY_CC_VERSION still supplies the
+      # final 4.1.0.
+      #
+      # The tag override also stays because rb_sys 0.9.130 still pins
+      # rake-compiler-dock = 1.12.0: the --ruby-versions resolver would read
+      # the pinned 1.12.0 map and reject 4.1, so the build selects the image
+      # by tag and passes the ruby set through RUBY_CC_VERSION (rb-sys-dock
+      # reads it directly when --ruby-versions is omitted).
       #
       # Upstream: rake-compiler/rake-compiler-dock#222 "Ship Ruby 4.1.0 final
-      # support" (image update PR #226, release v1.13.0). Re-checked
-      # 2026-12-26: no stable 1.13 yet, rb_sys still pins = 1.12.0.
-      # .github/workflows/ruby-41-readiness.yml re-checks daily and opens an
-      # issue when the override can go.
+      # support" (image update PR #226, release v1.13.0) and the rbsys image
+      # rebuild that publishes a stable tag; rb_sys still pins = 1.12.0.
+      # Re-checked 2026-12-26. .github/workflows/ruby-41-readiness.yml
+      # re-checks daily and opens an issue when the override can go.
       - uses: oxidize-rb/actions/cross-gem@v1.5.0
         id: cross-gem
         env:
@@ -373,34 +381,11 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          # "4.1" resolved to a 4.1.0 preview until ruby/setup-ruby v1.350.0
-          # (2026-12-25) added ruby-4.1.0; it resolves to stable 4.1.0 now.
-          # The guard below still covers a runner pinned to an older build.
+          # ruby/setup-ruby v1.350.0 (2026-12-25) added ruby-4.1.0, so "4.1"
+          # resolves to the stable release; the leg runs unconditionally.
           ruby-version: "4.1"
 
-      # A preview's ABI cannot load the binary cross-compiled for stable
-      # 4.1.0, so asserting the native lane on one fails the release for a
-      # reason no gem change can fix: the runner simply has no stable 4.1.x
-      # to install. Detect that and let the release through; the assertions
-      # below are what run once a stable 4.1.x is installable. RUBY_PATCHLEVEL
-      # is -1 on preview and development builds, 0 on a release.
-      # ruby/setup-ruby v1.350.0 (2026-12-25) added ruby-4.1.0, so this
-      # guard skips nothing on a current runner; it is kept for a runner
-      # pinned to an older setup-ruby or builder manifest.
-      - name: Skip unless a stable Ruby 4.1.x is installable
-        id: stable41
-        run: |
-          desc="$(ruby -e 'print RUBY_DESCRIPTION')"
-          echo "runner ruby: $desc"
-          if ruby -e 'exit(RUBY_PATCHLEVEL == -1 || defined?(RUBY_PREVIEW) ? 0 : 1)'; then
-            echo "::notice title=Ruby 4.1 native smoke skipped::this runner provides '$desc', not a stable 4.1.x"
-            echo "stable=no" >> "$GITHUB_OUTPUT"
-          else
-            echo "stable=yes" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/download-artifact@v4
-        if: steps.stable41.outputs.stable == 'yes'
         with:
           name: cross-gem-x86_64-linux-gnu
           path: pkg/
@@ -410,7 +395,6 @@ jobs:
       # fallback to the FFI lane or to a neighbouring ABI's binary cannot
       # pass.
       - name: Install and test gem
-        if: steps.stable41.outputs.stable == 'yes'
         env:
           REQUIRE_NATIVE: "1"
           REQUIRE_VERSIONED_NATIVE: "1"
@@ -470,6 +454,39 @@ jobs:
       - name: Install and test gem
         env:
           REQUIRE_NATIVE: "1"
+        run: |
+          gem install pkg/ceradoc-*.gem --verbose
+          ruby .github/scripts/test_installed_gem.rb
+
+  # Smoke test the Ruby 4.1 darwin binary the platform gem ships
+  # (lib/ceradoc/4.1/ceradoc_native.bundle). The 4.1 shim is linked by
+  # ceradoc/ext/ceradoc_native/build.rs; REQUIRE_VERSIONED_NATIVE makes the
+  # leg prove the per-ABI bundle loaded on stable 4.1.0.
+  smoke-macos-ruby41:
+    name: Smoke test macOS ARM64 (Ruby 4.1)
+    needs: [prepare-version, build]
+    if: needs.prepare-version.outputs.release == 'true'
+    # Same arm64 capacity note as smoke-macos-arm: macos-26 is the current
+    # arm64 standard image; this leg runs in parallel with the release.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-version.outputs.sha }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.1"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cross-gem-arm64-darwin
+          path: pkg/
+
+      - name: Install and test gem
+        env:
+          REQUIRE_NATIVE: "1"
+          REQUIRE_VERSIONED_NATIVE: "1"
         run: |
           gem install pkg/ceradoc-*.gem --verbose
           ruby .github/scripts/test_installed_gem.rb
@@ -559,9 +576,10 @@ jobs:
 
   release:
     name: Release ceradoc
-    # macOS ARM64 hosted-runner capacity can leave smoke-macos-arm queued past
-    # GitHub's runner-acquisition limit, so it runs in parallel without
-    # gating the publish step; the other platform smokes remain required.
+    # macOS ARM64 hosted-runner capacity can leave the macOS ARM smoke legs
+    # (smoke-macos-arm, smoke-macos-ruby41) queued past GitHub's
+    # runner-acquisition limit, so they run in parallel without gating the
+    # publish step; the other platform smokes remain required.
     needs: [prepare-version, build, stub-x64-mingw32, smoke-linux, smoke-linux-ruby41, smoke-linux-arm, smoke-macos-intel, smoke-windows, smoke-windows-arm]
     if: needs.prepare-version.outputs.release == 'true'
     runs-on: ubuntu-22.04
