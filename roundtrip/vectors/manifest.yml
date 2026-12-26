@@ -8,14 +8,14 @@ counts:
   format-model/asciidoc: 115
   format-model/latex: 27
   format-model/markdown: 249
-  format-model/rst: 36
+  format-model/rst: 38
   format-model/selagraph: 28
   hub/asciidoc: 115
   hub/latex: 27
   hub/markdown: 249
-  hub/rst: 36
+  hub/rst: 38
   hub/selagraph: 28
-  total: 910
+  total: 914
 entries:
   asciidoc:README.Docker.adoc@format-model:
     layer: format-model
@@ -707,9 +707,9 @@ entries:
       json: asciidoc/format-model/docs/_references/feature-matrix.adoc.json
       yaml: asciidoc/format-model/docs/_references/feature-matrix.adoc.yaml
     sha256:
-      input: c9e93d1198ffb4321ce7a3f12d743fa460ed9a2e79436996847924ba86c272e5
-      json: 21d0e45f24efd0a004fa86cdd73cb3125e91cffb7b81c5443dc9a322a11a180c
-      yaml: 1533db461f483256f1392874b222175ce3352649a23288dab21bfb37dfbe5f40
+      input: e38fcb8cfd9241733823af36518a214bfd7ea98d5a7e9c9cbe459a0c6a5c6413
+      json: 00eafc4a94d7b87a4c838a5ab86f00d1b232e0cbf263b0b4bac926ed1b0b9714
+      yaml: a8e8652a74a81f19c68288121f0034067495247d1640a04cd6b4c53199710c60
   asciidoc:docs/_references/feature-matrix.adoc@hub:
     layer: hub
     format: asciidoc
@@ -718,9 +718,9 @@ entries:
       json: asciidoc/hub/docs/_references/feature-matrix.adoc.json
       yaml: asciidoc/hub/docs/_references/feature-matrix.adoc.yaml
     sha256:
-      input: c9e93d1198ffb4321ce7a3f12d743fa460ed9a2e79436996847924ba86c272e5
-      json: 22dfec8603ffd042cddb76c407103bbd75934098a2fbf9bb00d5c88c7f41bd02
-      yaml: 05cdbb1028cd77a7250349e1fd845fe037ba548dc298bf5697ed34453aee3352
+      input: e38fcb8cfd9241733823af36518a214bfd7ea98d5a7e9c9cbe459a0c6a5c6413
+      json: 51b01a4c5e9ed42121c8a41f5bc63982fe857f2ab07cbe4ad3d29f480601f113
+      yaml: 22d94cd661009ca810d7337d77fd16798900706012bea0b6c3488173107458f3
   asciidoc:docs/_references/limitations.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -861,9 +861,9 @@ entries:
       json: asciidoc/format-model/docs/_references/parity-vectors.adoc.json
       yaml: asciidoc/format-model/docs/_references/parity-vectors.adoc.yaml
     sha256:
-      input: ccb274ee58802e8608e3a1aa2f6fd3d91c4d8e20a06d064f6fb2e1de9327294f
-      json: 7d08a125e40f20d70f00a573803057d50855eada373e3709e5c2fb5f1ed12aa9
-      yaml: 02a16f82a291846bb25226602a0a5eb58f2f94524a29b44eda406f7a4184f7d9
+      input: 1b8f5746a9836bc27d80ae9208ad8a56c7f13b4fd42408c481bb61543045e46b
+      json: eb0812dc01f6426fd11913a05754f0a0866a48aeccb4751ccff99f828b5197d9
+      yaml: 104f692675bea49d358c110d2258172e96cefa0efd78d69e364747325f97c04c
   asciidoc:docs/_references/parity-vectors.adoc@hub:
     layer: hub
     format: asciidoc
@@ -872,9 +872,9 @@ entries:
       json: asciidoc/hub/docs/_references/parity-vectors.adoc.json
       yaml: asciidoc/hub/docs/_references/parity-vectors.adoc.yaml
     sha256:
-      input: ccb274ee58802e8608e3a1aa2f6fd3d91c4d8e20a06d064f6fb2e1de9327294f
-      json: f9adc1cb7ec5191a60c2a895470ef9676520ef70e9a1b4564289b1721b03dddf
-      yaml: 57f10270ac38e67307c60c4b3ba841abafb6d0b98faea151d9491cbfa30c84e6
+      input: 1b8f5746a9836bc27d80ae9208ad8a56c7f13b4fd42408c481bb61543045e46b
+      json: c9096db5d630fb4df7cc55992e44ed33ad28e218115b57974d0bb1da92fbbca7
+      yaml: 9fb76cbcc98ac6a9636b00ec90dcb79da9d57d0cfd8731f7f016c2f04793e266
   asciidoc:docs/_references/ruby-methods.adoc@format-model:
     layer: format-model
     format: asciidoc
@@ -8794,12 +8794,12 @@ entries:
       yaml: rst/format-model/ceradoc/spec/fixtures/rst/document.rst.yaml
     sha256:
       input: a3ea74889dae479b90b2d50587702d71a0238be6004f1f25513c1f22ca2d6055
-      json: 48eca54ef700676563b53fd59754f9e781a16164ee9744d7f1c405fc126a0748
-      yaml: c6b91a2e0d4a278b46256f44e447358862f3cca5a803bf6eca33a3049e11673d
-    expected_downgrade: a simple table comes back as a grid table and a docinfo field
-      list as metadata (docs/_references/feature-matrix.adoc, RST limitations 2 and
-      3); adjacent enumerated lists with different enumerator families merge into
-      one (ceradoc/ceradoc-ruby#647 finding 2)
+      json: dfe65ae3fd3d29f49f5d66d90c224f19f07b088874edf70fb7253df65a75ad7d
+      yaml: d6399f6f82a8f59c3e1adea218dbd7f79b41cbfcbc72b035fa19b821fd105421
+    expected_downgrade: 'a simple table comes back as a grid table, a non-docinfo
+      field list as a definition list, and the figure directive''s :alt: option is
+      not written back (docs/_references/feature-matrix.adoc, RST limitations 2, 3
+      and 7)'
   rst:ceradoc/spec/fixtures/rst/document.rst@hub:
     layer: hub
     format: rst
@@ -8809,12 +8809,12 @@ entries:
       yaml: rst/hub/ceradoc/spec/fixtures/rst/document.rst.yaml
     sha256:
       input: a3ea74889dae479b90b2d50587702d71a0238be6004f1f25513c1f22ca2d6055
-      json: c7ee22cab907352f6995b9f3c2a7b2b1699defe5c4b44dcdbf6377354567537c
-      yaml: a7c042f86847dfcb6c5dc5b58fc35387ca912b891d07c83c89216549419c9fa1
-    expected_downgrade: a simple table comes back as a grid table and a docinfo field
-      list as metadata (docs/_references/feature-matrix.adoc, RST limitations 2 and
-      3); adjacent enumerated lists with different enumerator families merge into
-      one (ceradoc/ceradoc-ruby#647 finding 2)
+      json: e45086007377f9dc2331621cd14f953f9aa0503b87a1c0509b186ae9c986b7a2
+      yaml: 94339d0f792e1410adbe9750fe9e3c903c657a4fb76f41a0d7ccbf5c1449f585
+    expected_downgrade: 'a simple table comes back as a grid table, a non-docinfo
+      field list as a definition list, and the figure directive''s :alt: option is
+      not written back (docs/_references/feature-matrix.adoc, RST limitations 2, 3
+      and 7)'
   rst:ceradoc/spec/fixtures/rst/references.rst@format-model:
     layer: format-model
     format: rst
@@ -8826,9 +8826,6 @@ entries:
       input: d72b9d34dff4d7344d55e931a461ae6857cbb635cf0f1fe152c9caa02efb0c2e
       json: 76ed4158cf38c1e3c9930181ff8001a789f05a383dc026fbedd6b30ea49daa97
       yaml: 141c18c29766469bca28668702799e39f45818f353d1a95296a38c50ecaf8eb5
-    expected_downgrade: an internal target becomes the id of the block it anchors
-      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
-      finding 5)
   rst:ceradoc/spec/fixtures/rst/references.rst@hub:
     layer: hub
     format: rst
@@ -8840,9 +8837,6 @@ entries:
       input: d72b9d34dff4d7344d55e931a461ae6857cbb635cf0f1fe152c9caa02efb0c2e
       json: 9ca78a3ef1b7a1f7339033cbf9658f42457f02490970cfc56484ac4021cf7c45
       yaml: 2ccc6dd108ece5df4077a4ffb4f590aba2d78104e66321b443cbda522b40a040
-    expected_downgrade: an internal target becomes the id of the block it anchors
-      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
-      finding 5)
   rst:ceradoc/spec/fixtures/rst/roles.rst@format-model:
     layer: format-model
     format: rst
@@ -8854,9 +8848,6 @@ entries:
       input: d9e30977ce0135ab6b5fde7aeedf16df5578eca1ae6987b53fc0a10f868eb655
       json: 7a1427509e97b11fa8e8863c33fcbf3b9a7cd6f9f1dd1f9c5080e1cdffa8b4d8
       yaml: 0b49f512b69e799974a10b62109de03e5aae7df02f8a51d85294f6ecc2fc1336
-    expected_downgrade: an internal target becomes the id of the block it anchors
-      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
-      finding 5)
   rst:ceradoc/spec/fixtures/rst/roles.rst@hub:
     layer: hub
     format: rst
@@ -8868,9 +8859,6 @@ entries:
       input: d9e30977ce0135ab6b5fde7aeedf16df5578eca1ae6987b53fc0a10f868eb655
       json: e52cccf2177ea2fe0957cda1462f8a05bd32208fe154209bea8e0713c025356a
       yaml: b89eab376107b4fea632db4dd40134467b5e24d594f469e5409fa613c3c81608
-    expected_downgrade: an internal target becomes the id of the block it anchors
-      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
-      finding 5)
   rst:edge/anonymous-reference@format-model:
     layer: format-model
     format: rst
@@ -8893,6 +8881,28 @@ entries:
       input: 1f695cca5ffa9908cdb8d256bf53b52a782f052a3aaa14a1d8a6660853a3e4bb
       json: 6a7d1ddb1f04317b8c6a1d14e7c3b147357967d0090dd45172876eb0ac2c8e0d
       yaml: 07fbe98d0f990ecd32046fce9e2e4cf9270f98447167ab911f761f5a394bcbbc
+  rst:edge/blank-lines-only@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/blank-lines-only.input
+    sealed:
+      json: rst/format-model/edge/blank-lines-only.json
+      yaml: rst/format-model/edge/blank-lines-only.yaml
+    sha256:
+      input: 6a3cf5192354f71615ac51034b3e97c20eda99643fcaf5bbe6d41ad59bd12167
+      json: bfd113ce135d6953653dfbc237596ee5117b00d43665969ef87a1d992323847e
+      yaml: 6b7eea4f05ad3de23036a442393cad7bbde92574b57d030c6b9f50dbf2ea2e72
+  rst:edge/blank-lines-only@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/blank-lines-only.input
+    sealed:
+      json: rst/hub/edge/blank-lines-only.json
+      yaml: rst/hub/edge/blank-lines-only.yaml
+    sha256:
+      input: 6a3cf5192354f71615ac51034b3e97c20eda99643fcaf5bbe6d41ad59bd12167
+      json: 3a263f78094362b75642b73992e7525412d24082be1f4960a8e79dab8a8b3852
+      yaml: 1360f54c8b527386ed8bbbc96b8fc6577e2d3d157936725e169b978d3b2da2fd
   rst:edge/blockquote@format-model:
     layer: format-model
     format: rst
@@ -8981,6 +8991,28 @@ entries:
       input: f84b77513bf767654e8ed80c66dfbbc83b574bb5ff4154613ffd0b83118989a6
       json: 9d7f28fc9f95517607e92ce3331536819ad86d84372446b1e8935735d09613fb
       yaml: 0ed4e1a5789bf54decbfa0ef7aa0956544c8b746bd4d960cbddc5fb328ee60ec
+  rst:edge/empty@format-model:
+    layer: format-model
+    format: rst
+    input: rst/format-model/edge/empty.input
+    sealed:
+      json: rst/format-model/edge/empty.json
+      yaml: rst/format-model/edge/empty.yaml
+    sha256:
+      input: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      json: bfd113ce135d6953653dfbc237596ee5117b00d43665969ef87a1d992323847e
+      yaml: 6b7eea4f05ad3de23036a442393cad7bbde92574b57d030c6b9f50dbf2ea2e72
+  rst:edge/empty@hub:
+    layer: hub
+    format: rst
+    input: rst/hub/edge/empty.input
+    sealed:
+      json: rst/hub/edge/empty.json
+      yaml: rst/hub/edge/empty.yaml
+    sha256:
+      input: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      json: 3a263f78094362b75642b73992e7525412d24082be1f4960a8e79dab8a8b3852
+      yaml: 1360f54c8b527386ed8bbbc96b8fc6577e2d3d157936725e169b978d3b2da2fd
   rst:edge/field-list@format-model:
     layer: format-model
     format: rst
@@ -9062,8 +9094,6 @@ entries:
       input: b6ff749c9e8a91fb2a24301a0284b1b5ff0578dc228470111d90665fc9e9692f
       json: 58083c4db340698047709a96afa81107ccd757c5c203250a3840b7bae351dd41
       yaml: b80fe3bf120d60087c9156d8e3f8e3fcf01e37575dffbe5113e8066ecb62a70e
-    expected_downgrade: a grid-table column span is not carried (ceradoc/ceradoc-ruby#647
-      finding 3)
   rst:edge/grid-table-span@hub:
     layer: hub
     format: rst
@@ -9075,8 +9105,6 @@ entries:
       input: b6ff749c9e8a91fb2a24301a0284b1b5ff0578dc228470111d90665fc9e9692f
       json: 76a978fa66e713cae59a40d8e7ff7f2ed2d2452e001b0c70ab5d52945bfb4a54
       yaml: 005f97b39f3868358414d6e063781fb6683ad3325b98d9e480382cecf58bd232
-    expected_downgrade: a grid-table column span is not carried (ceradoc/ceradoc-ruby#647
-      finding 3)
   rst:edge/grid-table@format-model:
     layer: format-model
     format: rst
@@ -9132,8 +9160,6 @@ entries:
       input: b354d01634174f6a6e24e8f7171af7bed329dd7e04b31eb6a7befd15d6cf5d6b
       json: 22b06fa9a104af7073cc3af9d4c44602c0a0de1605347eedb3a33b11e2e4ee3f
       yaml: '078292a0ba3c5b373ee2b38e17817abc96c4d94c2d2f835f7a8c3d7d5a7c36f8'
-    expected_downgrade: backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647
-      finding 4)
   rst:edge/inline-escapes@hub:
     layer: hub
     format: rst
@@ -9145,8 +9171,6 @@ entries:
       input: b354d01634174f6a6e24e8f7171af7bed329dd7e04b31eb6a7befd15d6cf5d6b
       json: a5aff76f50acdc515a2741b56fab899df5c24f40b3660a4e223ea5137e8b9096
       yaml: 0c983878c32a9c4caf96762f40cb08e9c3325a21e82564b545739804cc5df847
-    expected_downgrade: backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647
-      finding 4)
   rst:edge/inline-markup@format-model:
     layer: format-model
     format: rst
@@ -9180,9 +9204,6 @@ entries:
       input: c4112ffc5f37f381d9689424f15e06a34e69b933e2cb074c5cf83e215609aef7
       json: d051a4cfd63bce7620208314868dd1d5e9bece640d6284cddb0b0fae0ce620f8
       yaml: 99cbe40e24e6afc146df68401c3a1ad3d85c481e66ded80f52f8e30de92a6043
-    expected_downgrade: an internal target becomes the id of the block it anchors
-      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
-      finding 5)
   rst:edge/internal-target@hub:
     layer: hub
     format: rst
@@ -9194,9 +9215,6 @@ entries:
       input: c4112ffc5f37f381d9689424f15e06a34e69b933e2cb074c5cf83e215609aef7
       json: af91c95cf234657897e5169df1e2d28afb2373cd8f401da46c67130bc899ff95
       yaml: 76c9489661f102f892be82e66caf48ccbbee8307deae3c2324a56290553383fc
-    expected_downgrade: an internal target becomes the id of the block it anchors
-      and no serializer writes a block id back, so the anchor is lost (ceradoc/ceradoc-ruby#647
-      finding 5)
   rst:edge/line-block@format-model:
     layer: format-model
     format: rst

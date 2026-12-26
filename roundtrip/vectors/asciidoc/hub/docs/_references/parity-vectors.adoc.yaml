@@ -998,7 +998,14 @@ children:
           children: []
           content: rst:…/directives.rst
           constraint: constrained
-        content: rst:…/directives.rst
+        - type: TextContent
+          text: ", "
+        - type: MonospaceElement
+          source_line: 1
+          children: []
+          content: rst:…/document.rst
+          constraint: constrained
+        content: rst:…/directives.rst, rst:…/document.rst
         header: false
       - type: TableCell
         source_line: 179
@@ -1012,138 +1019,34 @@ children:
           (documented)
         header: false
       header: false
-    - type: TableRow
-      cells:
-      - type: TableCell
-        source_line: 182
-        children:
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: rst:…/references.rst
-          constraint: constrained
-        - type: TextContent
-          text: ", "
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: rst:…/roles.rst
-          constraint: constrained
-        - type: TextContent
-          text: ", "
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: rst:edge/internal-target
-          constraint: constrained
-        content: rst:…/references.rst, rst:…/roles.rst, rst:edge/internal-target
-        header: false
-      - type: TableCell
-        source_line: 183
-        children:
-        - type: TextContent
-          text: |-
-            An internal target becomes the anchored block's `id`, and no serializer writes
-            a block id back (ceradoc/ceradoc-ruby#647)
-        content: |-
-          An internal target becomes the anchored block's `id`, and no serializer writes
-          a block id back (ceradoc/ceradoc-ruby#647)
-        header: false
-      header: false
-    - type: TableRow
-      cells:
-      - type: TableCell
-        source_line: 186
-        children:
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: rst:edge/grid-table-span
-          constraint: constrained
-        content: rst:edge/grid-table-span
-        header: false
-      - type: TableCell
-        source_line: 187
-        children:
-        - type: TextContent
-          text: A grid-table column span is not carried (ceradoc/ceradoc-ruby#647)
-        content: A grid-table column span is not carried (ceradoc/ceradoc-ruby#647)
-        header: false
-      header: false
-    - type: TableRow
-      cells:
-      - type: TableCell
-        source_line: 189
-        children:
-        - type: MonospaceElement
-          source_line: 1
-          children: []
-          content: rst:edge/inline-escapes
-          constraint: constrained
-        content: rst:edge/inline-escapes
-        header: false
-      - type: TableCell
-        source_line: 190
-        children:
-        - type: TextContent
-          text: Backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647)
-        content: Backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647)
-        header: false
-      header: false
   - type: ParagraphBlock
-    source_line: 193
+    source_line: 184
     children:
     - type: TextContent
       text: '"Documented" means '
     - type: MonospaceElement
-      source_line: 193
+      source_line: 184
       children: []
       content: docs/_references/feature-matrix.adoc
       constraint: constrained
     - type: TextContent
       text: " already records the loss under that format's limitations; the other
-        entries reference a filed issue. Two RST cases fail before they can be sealed
-        at all — "
-    - type: MonospaceElement
-      source_line: 196
-      children: []
-      content: rst:edge/empty
-      constraint: constrained
-    - type: TextContent
-      text: " and "
-    - type: MonospaceElement
-      source_line: 196
-      children: []
-      content: rst:edge/blank-lines-only
-      constraint: constrained
-    - type: TextContent
-      text: " crash the parser — so they appear in "
-    - type: MonospaceElement
-      source_line: 197
-      children: []
-      content: roundtrip/known_failures.yml
-      constraint: constrained
-    - type: TextContent
-      text: " only (ceradoc/ceradoc-ruby#647)."
+        entries reference a filed issue."
     content: '"Documented" means docs/_references/feature-matrix.adoc already records
       the loss under that format''s limitations; the other entries reference a filed
-      issue. Two RST cases fail before they can be sealed at all — rst:edge/empty
-      and rst:edge/blank-lines-only crash the parser — so they appear in roundtrip/known_failures.yml
-      only (ceradoc/ceradoc-ruby#647).'
+      issue.'
     lines:
     - '"Documented" means docs/_references/feature-matrix.adoc already records the
-      loss under that format''s limitations; the other entries reference a filed issue.
-      Two RST cases fail before they can be sealed at all — rst:edge/empty and rst:edge/blank-lines-only
-      crash the parser — so they appear in roundtrip/known_failures.yml only (ceradoc/ceradoc-ruby#647).'
+      loss under that format''s limitations; the other entries reference a filed issue.'
     callouts: []
 - type: SectionElement
   id: _running_one_format
   title: Running one format
-  source_line: 199
+  source_line: 188
   level: 1
   children:
   - type: SourceBlock
-    source_line: 201
+    source_line: 190
     children: []
     content: |-
       ROUNDTRIP_FORMAT=rst bundle exec rspec roundtrip/spec/vector_spec.rb
@@ -1155,19 +1058,19 @@ children:
 - type: SectionElement
   id: _related_documentation
   title: Related Documentation
-  source_line: 207
+  source_line: 196
   level: 1
   children:
   - type: ListBlock
-    source_line: 209
+    source_line: 198
     marker_type: unordered
     marker_level: 1
     items:
     - type: ListItem
-      source_line: 209
+      source_line: 198
       children:
       - type: LinkElement
-        source_line: 209
+        source_line: 198
         children: []
         content: Feature Matrix
         target: "/ceradoc/references/feature-matrix/"
@@ -1185,10 +1088,10 @@ children:
       content: Feature Matrix — the per-format limitations the "documented" entries
         point at
     - type: ListItem
-      source_line: 211
+      source_line: 200
       children:
       - type: LinkElement
-        source_line: 211
+        source_line: 200
         children: []
         content: Limitations
         target: "/ceradoc/references/limitations/"

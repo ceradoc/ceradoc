@@ -181,26 +181,15 @@ preamble survives as `cols` (documented)
 |A non-docinfo field list is a `CoreModel::DefinitionList` and comes back as
 one (documented)
 
-|`rst:…/directives.rst`
+|`rst:…/directives.rst`, `rst:…/document.rst`
 |The `figure` directive's `:alt:` option is read but not written back
 (documented)
 
-|`rst:…/references.rst`, `rst:…/roles.rst`, `rst:edge/internal-target`
-|An internal target becomes the anchored block's `id`, and no serializer writes
-a block id back (ceradoc/ceradoc-ruby#647)
-
-|`rst:edge/grid-table-span`
-|A grid-table column span is not carried (ceradoc/ceradoc-ruby#647)
-
-|`rst:edge/inline-escapes`
-|Backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647)
 |===
 
 "Documented" means `docs/_references/feature-matrix.adoc` already records the
 loss under that format's limitations; the other entries reference a filed
-issue. Two RST cases fail before they can be sealed at all —
-`rst:edge/empty` and `rst:edge/blank-lines-only` crash the parser — so they
-appear in `roundtrip/known_failures.yml` only (ceradoc/ceradoc-ruby#647).
+issue.
 
 == Running one format
 

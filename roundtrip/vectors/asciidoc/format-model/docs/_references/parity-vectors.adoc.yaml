@@ -1695,6 +1695,20 @@ sections:
               - rst:…/directives.rst
               line_break: ''
             unconstrained: false
+          - model: TextElement
+            source_line: 1
+            content:
+            - ", "
+            line_break: ''
+          - model: Inline::Monospace
+            source_line: 1
+            content:
+            - model: TextElement
+              source_line: 1
+              content:
+              - rst:…/document.rst
+              line_break: ''
+            unconstrained: false
           line_break: ''
         repeat: false
         colrowattr: ''
@@ -1712,129 +1726,6 @@ sections:
         colrowattr: ''
         alignattr: ''
       header: false
-    - model: TableRow
-      columns:
-      - model: TableCell
-        source_line: 182
-        content:
-        - model: TextElement
-          content:
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - rst:…/references.rst
-              line_break: ''
-            unconstrained: false
-          - model: TextElement
-            source_line: 1
-            content:
-            - ", "
-            line_break: ''
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - rst:…/roles.rst
-              line_break: ''
-            unconstrained: false
-          - model: TextElement
-            source_line: 1
-            content:
-            - ", "
-            line_break: ''
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - rst:edge/internal-target
-              line_break: ''
-            unconstrained: false
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      - model: TableCell
-        source_line: 183
-        content:
-        - model: TextElement
-          content:
-          - |-
-            An internal target becomes the anchored block's `id`, and no serializer writes
-            a block id back (ceradoc/ceradoc-ruby#647)
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      header: false
-    - model: TableRow
-      columns:
-      - model: TableCell
-        source_line: 186
-        content:
-        - model: TextElement
-          content:
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - rst:edge/grid-table-span
-              line_break: ''
-            unconstrained: false
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      - model: TableCell
-        source_line: 187
-        content:
-        - model: TextElement
-          content:
-          - A grid-table column span is not carried (ceradoc/ceradoc-ruby#647)
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      header: false
-    - model: TableRow
-      columns:
-      - model: TableCell
-        source_line: 189
-        content:
-        - model: TextElement
-          content:
-          - model: Inline::Monospace
-            source_line: 1
-            content:
-            - model: TextElement
-              source_line: 1
-              content:
-              - rst:edge/inline-escapes
-              line_break: ''
-            unconstrained: false
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      - model: TableCell
-        source_line: 190
-        content:
-        - model: TextElement
-          content:
-          - Backslash-escaped inline markup is not preserved (ceradoc/ceradoc-ruby#647)
-          line_break: ''
-        repeat: false
-        colrowattr: ''
-        alignattr: ''
-      header: false
     attrs:
       model: AttributeList
       source_line: 161
@@ -1847,98 +1738,43 @@ sections:
       rejected_positional: []
       rejected_named: []
   - model: LineBreak
-    source_line: 192
+    source_line: 183
     line_break: "\n"
   - model: Paragraph
-    source_line: 193
+    source_line: 184
     content:
     - model: TextElement
-      source_line: 193
+      source_line: 184
       content:
       - model: TextElement
-        source_line: 193
+        source_line: 184
         content:
         - '"Documented" means '
         line_break: ''
       - model: Inline::Monospace
-        source_line: 193
+        source_line: 184
         content:
         - model: TextElement
-          source_line: 193
+          source_line: 184
           content:
           - docs/_references/feature-matrix.adoc
           line_break: ''
         unconstrained: false
       - model: TextElement
-        source_line: 193
+        source_line: 184
         content:
         - " already records the"
         line_break: ''
       line_break: "\n"
     - model: TextElement
-      source_line: 194
+      source_line: 185
       content:
       - loss under that format's limitations; the other entries reference a filed
       line_break: "\n"
     - model: TextElement
-      source_line: 195
+      source_line: 186
       content:
-      - issue. Two RST cases fail before they can be sealed at all —
-      line_break: "\n"
-    - model: TextElement
-      source_line: 196
-      content:
-      - model: Inline::Monospace
-        source_line: 196
-        content:
-        - model: TextElement
-          source_line: 196
-          content:
-          - rst:edge/empty
-          line_break: ''
-        unconstrained: false
-      - model: TextElement
-        source_line: 196
-        content:
-        - " and "
-        line_break: ''
-      - model: Inline::Monospace
-        source_line: 196
-        content:
-        - model: TextElement
-          source_line: 196
-          content:
-          - rst:edge/blank-lines-only
-          line_break: ''
-        unconstrained: false
-      - model: TextElement
-        source_line: 196
-        content:
-        - " crash the parser — so they"
-        line_break: ''
-      line_break: "\n"
-    - model: TextElement
-      source_line: 197
-      content:
-      - model: TextElement
-        source_line: 197
-        content:
-        - 'appear in '
-        line_break: ''
-      - model: Inline::Monospace
-        source_line: 197
-        content:
-        - model: TextElement
-          source_line: 197
-          content:
-          - roundtrip/known_failures.yml
-          line_break: ''
-        unconstrained: false
-      - model: TextElement
-        source_line: 197
-        content:
-        - " only (ceradoc/ceradoc-ruby#647)."
-        line_break: ''
+      - issue.
       line_break: "\n"
     attributes:
     tdsinglepara: false
@@ -1946,21 +1782,21 @@ sections:
   sections: []
   attribute_list:
 - model: Section
-  source_line: 199
+  source_line: 188
   title:
     model: Title
-    source_line: 199
+    source_line: 188
     content: Running one format
     level_int: 1
     line_break: "\n\n"
   attrs: []
   contents:
   - model: Block::SourceCode
-    source_line: 201
+    source_line: 190
     title:
     attributes:
       model: AttributeList
-      source_line: 201
+      source_line: 190
       positional:
       - model: AttributeListAttribute
         value: source
@@ -1969,12 +1805,12 @@ sections:
       rejected_named: []
     lines:
     - model: TextElement
-      source_line: 203
+      source_line: 192
       content:
       - ROUNDTRIP_FORMAT=rst bundle exec rspec roundtrip/spec/vector_spec.rb
       line_break: "\n"
     - model: TextElement
-      source_line: 204
+      source_line: 193
       content:
       - bundle exec rake roundtrip:vectors:verify
       line_break: "\n"
@@ -1983,41 +1819,41 @@ sections:
   sections: []
   attribute_list:
 - model: Section
-  source_line: 207
+  source_line: 196
   title:
     model: Title
-    source_line: 207
+    source_line: 196
     content: Related Documentation
     level_int: 1
     line_break: "\n\n"
   attrs: []
   contents:
   - model: List::Unordered
-    source_line: 209
+    source_line: 198
     prefix: "*"
     items:
     - model: List::Item
-      source_line: 209
+      source_line: 198
       content:
       - model: TextElement
-        source_line: 209
+        source_line: 198
         content:
         - model: Inline::Link
-          source_line: 209
+          source_line: 198
           path: "/ceradoc/references/feature-matrix/"
           name: Feature Matrix
           right_constrain: false
         - model: TextElement
-          source_line: 209
+          source_line: 198
           content:
           - " — the per-format"
           line_break: ''
         line_break: "\n"
       - model: TextElement
-        source_line: 210
+        source_line: 199
         content:
         - model: TextElement
-          source_line: 210
+          source_line: 199
           content:
           - limitations the "documented" entries point at
           line_break: ''
@@ -2027,27 +1863,27 @@ sections:
       attached: []
       nested:
     - model: List::Item
-      source_line: 211
+      source_line: 200
       content:
       - model: TextElement
-        source_line: 211
+        source_line: 200
         content:
         - model: Inline::Link
-          source_line: 211
+          source_line: 200
           path: "/ceradoc/references/limitations/"
           name: Limitations
           right_constrain: false
         - model: TextElement
-          source_line: 211
+          source_line: 200
           content:
           - " — format limitations in"
           line_break: ''
         line_break: "\n"
       - model: TextElement
-        source_line: 212
+        source_line: 201
         content:
         - model: TextElement
-          source_line: 212
+          source_line: 201
           content:
           - prose
           line_break: ''
