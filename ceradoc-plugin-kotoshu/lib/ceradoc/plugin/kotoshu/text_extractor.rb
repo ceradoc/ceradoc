@@ -15,9 +15,11 @@ module Ceradoc
       #   element    — a stable label (e.g. "section[title]", "paragraph",
       #                "list_item", "table_cell", "footnote")
       #   section    — the enclosing section title (for grouping in the report)
-      #   line_hint  — best-effort 1-based source line, found by scanning the
-      #                original source for the span's first non-trivial token.
-      #                nil when no match can be found.
+      #   line_hint  — best-effort 1-based source line. Taken from the node's
+      #                parser-populated source_line when present (the AsciiDoc
+      #                lane sets it); otherwise found by scanning the original
+      #                source for the span's first non-trivial token when the
+      #                source is supplied. nil when neither yields a line.
       class TextExtractor
         TextSpan = Struct.new(:text, :element, :section, :line_hint, keyword_init: true)
 

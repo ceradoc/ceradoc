@@ -48,3 +48,46 @@ jobs:
 
       - name: Run tests
         run: bundle exec rake
+
+  # ceradoc-plugin-kotoshu is an in-tree plugin with its own Gemfile and
+  # gemspec. It needs its own bundle (kotoshu is not a root dependency) and
+  # the native engine, which its AsciiDoc parse requires. Linux only: the
+  # darwin Ruby 4.1 lutaml binary aborts (lutaml/lutaml#1944/#1945), and the
+  # plugin's CLI specs spawn subprocesses that cannot carry the
+  # native_kv_lane workaround.
+  kotoshu:
+    name: kotoshu plugin (Ruby ${{ matrix.ruby }})
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.3', '3.4', '4.0', '4.1']
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+
+      - name: Build native extension
+        run: bundle exec rake native:build
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+
+      - name: Install plugin bundle
+        working-directory: ceradoc-plugin-kotoshu
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/ceradoc-plugin-kotoshu/Gemfile
+        run: bundle install
+
+      - name: Run plugin specs
+        working-directory: ceradoc-plugin-kotoshu
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/ceradoc-plugin-kotoshu/Gemfile
+        run: bundle exec rspec --format progress

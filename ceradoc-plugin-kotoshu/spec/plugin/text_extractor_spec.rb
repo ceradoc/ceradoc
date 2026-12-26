@@ -135,10 +135,20 @@ RSpec.describe Ceradoc::Plugin::Kotoshu::TextExtractor do
       expect(span.line_hint).to eq(3)
     end
 
-    it 'returns nil line hint when source is not provided' do
-      doc = Ceradoc.parse(<<~ADOC, format: :asciidoc)
-        Body paragraph.
-      ADOC
+    it 'uses the parser-populated source_line when source is not provided' do
+      # The AsciiDoc lane attaches source_line to CoreModel nodes, so the
+      # extractor can report a line even when the caller passes only the
+      # parsed document.
+      doc = Ceradoc.parse("= Title\n\nBody paragraph.\n", format: :asciidoc)
+      spans = described_class.extract(doc)
+      span = spans.find { |s| s.text == 'Body paragraph.' }
+      expect(span.line_hint).to eq(3)
+    end
+
+    it 'returns nil line hint when no source_line and no source are available' do
+      doc = Ceradoc::CoreModel::DocumentElement.new(
+        children: [Ceradoc::CoreModel::ParagraphBlock.new(content: 'Body paragraph.')]
+      )
       spans = described_class.extract(doc)
       expect(spans.first.line_hint).to be_nil
     end
