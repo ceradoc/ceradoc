@@ -7926,10 +7926,10 @@ children:
           constraint: unconstrained
         - type: TextContent
           text: " - An internal target becomes the id of the block it anchors and
-            disappears as a block"
+            is written back before that block"
         marker: '8.'
         content: Internal targets - An internal target becomes the id of the block
-          it anchors and disappears as a block
+          it anchors and is written back before that block
       - type: ListItem
         source_line: 406
         children:
