@@ -124,3 +124,50 @@ RSpec.describe Ceradoc::Rst do
     end
   end
 end
+
+RSpec.describe Ceradoc::Rst::Transform::Correspondence do
+  it 'loads RST correspondence hooks for both dispatch directions' do
+    expect(described_class.to_core(Ceradoc::Rst::Model::Paragraph)).to eq(:convert_paragraph)
+    expect(described_class.to_core(Ceradoc::Rst::Model::CitationReference))
+      .to eq(:convert_citation_reference)
+    expect(described_class.from_core(Ceradoc::CoreModel::ParagraphBlock)).to eq(:convert_paragraph)
+    expect(described_class.from_core(Ceradoc::CoreModel::CitationElement))
+      .to eq(:convert_inline_element)
+  end
+
+  it 'walks class ancestors so an unlisted subclass inherits its parent hook' do
+    expect(described_class.to_core(Ceradoc::Rst::Model::GridTable)).to eq(:convert_table)
+    expect(described_class.to_core(Ceradoc::Rst::Model::SimpleTable)).to eq(:convert_table)
+    expect(described_class.from_core(Ceradoc::CoreModel::PreambleElement))
+      .to eq(:convert_structural_element)
+  end
+
+  it 'lets a subclass entry win over its parent hook' do
+    expect(described_class.from_core(Ceradoc::CoreModel::SectionElement)).to eq(:convert_section)
+    expect(described_class.from_core(Ceradoc::CoreModel::BoldElement)).to eq(:convert_bold)
+  end
+
+  it 'reports no hook for a class the table does not cover' do
+    expect(described_class.to_core(Ceradoc::Rst::Model::Base)).to be_nil
+    expect(described_class.from_core(Ceradoc::CoreModel::FrontmatterBlock)).to be_nil
+  end
+
+  it 'keeps the loaded table frozen' do
+    expect(described_class.table).to be_frozen
+  end
+
+  it 'names a public hook the transformer implements for every declared pair' do
+    {
+      'to_core_model' => Ceradoc::Rst::Transform::ToCoreModel,
+      'from_core_model' => Ceradoc::Rst::Transform::FromCoreModel
+    }.each do |direction, transformer|
+      pairs = described_class.table.fetch(direction)
+      expect(pairs).not_to be_empty
+      pairs.each_value do |entry|
+        hook = entry.fetch('hook').to_sym
+        expect(transformer.public_instance_methods).to include(hook),
+                                                       "#{direction} names a missing #{hook}"
+      end
+    end
+  end
+end
