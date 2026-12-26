@@ -115,6 +115,37 @@ module Ceradoc
            Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
           Fiddle::TYPE_VOIDP
         )
+        # The Selagraph and LaTeX lanes' engine surfaces
+        # (ceradoc/ceradoc-rs#31 milestone 2), same handle-in/string-out
+        # contract as the AsciiDoc ones above.
+        @engine_parse_selagraph_to_core = ffi(
+          library, 'ceradoc_engine_parse_selagraph_to_core',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP
+        )
+        @engine_to_selagraph = ffi(library, 'ceradoc_engine_to_selagraph',
+                                   [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+                                    Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+                                   Fiddle::TYPE_VOIDP)
+        @engine_serialize_core_to_selagraph = ffi(
+          library, 'ceradoc_engine_serialize_core_to_selagraph',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP
+        )
+        @engine_parse_latex_to_core = ffi(
+          library, 'ceradoc_engine_parse_latex_to_core',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP
+        )
+        @engine_to_latex = ffi(library, 'ceradoc_engine_to_latex',
+                               [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+                                Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP],
+                               Fiddle::TYPE_VOIDP)
+        @engine_serialize_core_to_latex = ffi(
+          library, 'ceradoc_engine_serialize_core_to_latex',
+          [Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP,
+           Fiddle::TYPE_SIZE_T, Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP
+        )
         @parse_markdown = ffi(library, 'ceradoc_parse_markdown',
                               [Fiddle::TYPE_VOIDP, Fiddle::TYPE_SIZE_T,
                                Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
@@ -220,6 +251,33 @@ module Ceradoc
       def engine_convert_asciidoc_to_markdown(handle, input)
         output(@engine_convert_asciidoc_to_markdown,
                [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_parse_selagraph_to_core(handle, input)
+        output(@engine_parse_selagraph_to_core,
+               [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_to_selagraph(handle, input)
+        output(@engine_to_selagraph, [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_serialize_core_to_selagraph(handle, core_json)
+        output(@engine_serialize_core_to_selagraph,
+               [handle, core_json, bytesize(core_json), out_len])
+      end
+
+      def engine_parse_latex_to_core(handle, input)
+        output(@engine_parse_latex_to_core, [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_to_latex(handle, input)
+        output(@engine_to_latex, [handle, input, bytesize(input), out_len])
+      end
+
+      def engine_serialize_core_to_latex(handle, core_json)
+        output(@engine_serialize_core_to_latex,
+               [handle, core_json, bytesize(core_json), out_len])
       end
 
       def parse_document(artifact_json, input)

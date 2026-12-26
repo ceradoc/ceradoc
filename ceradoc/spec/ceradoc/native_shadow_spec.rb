@@ -107,12 +107,10 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
       (actual.keys | expected.keys).each do |key|
         next if actual[key] == expected[key]
 
-        if actual.key?(key) && expected.key?(key)
-          nested = first_json_difference(actual[key], expected[key], "#{path}.#{key}")
-          return nested if nested
-        else
-          return "#{path}.#{key}: native=#{actual[key].inspect} ruby=#{expected[key].inspect}"
-        end
+        return "#{path}.#{key}: native=#{actual[key].inspect} ruby=#{expected[key].inspect}" unless actual.key?(key) && expected.key?(key)
+
+        nested = first_json_difference(actual[key], expected[key], "#{path}.#{key}")
+        return nested if nested
       end
       nil
     elsif actual.is_a?(Array) && expected.is_a?(Array)
@@ -502,8 +500,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
         with_engine(artifact) do |engine|
           failures = files.filter_map do |json_path|
             rel = vector_rel(json_path, hub_root)
-            next if lane_divergences.any? { |divergent| rel == divergent }
-
+  
             expected = JSON.parse(File.read(json_path))
             actual = JSON.parse(
               lane_parse_to_core.call(engine, File.read(json_path.sub(/\.json\z/, '.input')))
@@ -538,7 +535,7 @@ RSpec.describe 'Ceradoc::Native shadow lane' do
         files = vector_files(hub_root)
         compared = files.reject do |path|
           rel = vector_rel(path, hub_root)
-          lane_divergences.include?(rel) || hub_divergences.include?(rel)
+          hub_divergences.include?(rel)
         end
 
         with_engine(artifact) do |engine|
