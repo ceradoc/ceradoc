@@ -12,7 +12,8 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { cpus, platform, arch } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { performance } from 'node:perf_hooks';
 
 const FORMATS = ['asciidoc', 'markdown'];
@@ -110,7 +111,10 @@ function calibrate() {
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const wasm = await import(join(opts.wasm, 'ceradoc.js'));
+  // ESM resolves an import specifier as a bare package name unless it is
+  // absolute or './'-prefixed, so a relative --wasm path has to become a file
+  // URL before it can be imported.
+  const wasm = await import(pathToFileURL(resolve(opts.wasm, 'ceradoc.js')).href);
   await wasm.default({ module_or_path: await readFile(join(opts.wasm, 'ceradoc_bg.wasm')) });
   const artifact = wasm.defaultArtifact();
 

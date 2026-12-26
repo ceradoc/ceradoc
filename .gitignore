@@ -123,6 +123,10 @@ TODO.kotoshu/
 /ceradoc/ext/ceradoc_rs/pkg/
 /ceradoc/ext/ceradoc_rs/dist/
 
+# Rust lane of the performance ledger (#673) — its Cargo.lock is committed,
+# its build output is not.
+/bench/perf/rust/target/
+
 # Built Ruby native extension (built locally / in CI)
 /ceradoc/pkg/
 /ceradoc/tmp/

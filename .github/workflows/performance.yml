@@ -270,7 +270,16 @@ jobs:
           name: perf-corpus
           path: tmp/perf-corpus
       - name: Rust core lane
-        run: cargo run --release --manifest-path bench/perf/rust/Cargo.toml -- --corpus tmp/perf-corpus --out tmp/perf-results/rust.json
+        # --locked: bench/perf/rust/Cargo.lock is committed and pins the engine
+        # crates to the versions the Ruby native extension builds with
+        # (ceradoc/Cargo.lock — moxml 0.1.14, leptris 1.10.8, yeptris 0.6.113,
+        # parsanol 1.8.18), so the two lanes measure identical engine code.
+        # An unpinned resolve picks a newer moxml that links a native
+        # libteptris, which the ubuntu-latest runner does not provide
+        # ("rust-lld: error: unable to find library -lteptris"); no
+        # teptris-linked crate is in this graph, so no library has to be
+        # installed and no ceradoc-rs container image is needed.
+        run: cargo run --release --locked --manifest-path bench/perf/rust/Cargo.toml -- --corpus tmp/perf-corpus --out tmp/perf-results/rust.json
       - name: Upload the Rust fragment
         uses: actions/upload-artifact@v4
         if: always()
