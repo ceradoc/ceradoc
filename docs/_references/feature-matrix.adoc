@@ -486,31 +486,53 @@ examples).
 
 === Ruby 4.1 on macOS
 
-The darwin platform gems ship a working 4.1 binary. Earlier releases shipped
-one that loaded and then aborted the Ruby VM. rb-sys 0.9.130 has no Rust
-implementation of the Ruby 4.1 "stable API" (`src/stable_api/ruby_4_1.rs`), so
-its build compiles the C shim `src/stable_api/compiled.c` into a static archive
-defining `impl_rstring_len`, `impl_rstring_ptr` and the other `impl_*` helpers.
-rb-sys also passes `-Wl,-undefined,dynamic_lookup` on macOS, so the darwin
-cross linker left those two symbols undefined instead of pulling the archive
-member in; released Ruby 4.1.0 exports neither, and `dyld` aborted the whole VM
-at the first call that reads a Ruby String:
+The darwin platform gems ship a working 4.1 binary on the magnus lane
+(`::CeradocNative`). rb-sys 0.9.130 has no Rust implementation of the Ruby 4.1
+"stable API" (`src/stable_api/ruby_4_1.rs`), so its build compiles the C shim
+`src/stable_api/compiled.c` into a static archive defining `impl_rstring_len`,
+`impl_rstring_ptr` and the other `impl_*` helpers and links it into the rb-sys
+rlib. rb-sys also passes `-Wl,-undefined,dynamic_lookup` on macOS, so a shim
+symbol the link does not pull from that rlib stays undefined; released Ruby
+4.1.0 exports none of them, and `dyld` aborted the whole VM at the first call
+that reads a Ruby String:
 
 ----
 dyld[...]: missing symbol called
 <call site>: [BUG] Aborted at 0x...
 ----
 
-An abort is not a `LoadError`, so it cannot be rescued. The darwin 4.1 build now
-names every compiled-shim symbol with `-Wl,-u,_impl_*` (and
-`-Wl,-exported_symbol`) in `ceradoc/ext/ceradoc_native/build.rs`, so the macOS
-linker resolves the shim from the rb-sys archive. `nm -gU` shows all 53
-`impl_*` symbols defined in the built bundle, and a Ruby 4.1.0 parse runs
-without abort. Every platform now loads its own 4.1 binary, and
-`smoke-macos-ruby41` proves the arm64-darwin one on stable 4.1.0.
+An abort is not a `LoadError`, so it cannot be rescued. #677 named the shim
+symbols with `-Wl,-u,_impl_*` and `-Wl,-exported_symbol`, which fixes the local
+macOS build (the rlib member is a mach-o arm64 object and resolves) but not
+the rake-compiler-dock cross build: the dock image exposes its osxcross C
+compiler only as shebang-less driver scripts
+(`CC_aarch64_apple_darwin=aarch64-apple-darwin-cc`), rb-sys-build's compiler
+probe fell back to the host `cc`, and the rb-sys archive carried an x86_64
+ELF object that ld64 ignores. The cross-built bundle therefore shipped with
+`impl_*` still undefined and failed `dlopen` with
+
+----
+dlopen(.../lib/ceradoc/4.1/ceradoc_native.bundle, 0x0009): re-export ordinal -2
+in .../lib/ceradoc/4.1/ceradoc_native.bundle out of range for _impl_rstring_len
+----
+
+— ld64 records a malformed indirect export for a `-exported_symbol` symbol that
+stays undefined.
+
+#679 fixes this in `ceradoc/ext/ceradoc_native/build.rs`: on macOS for Ruby
+4.1 and later it compiles rb-sys's own `compiled.c` with the target Ruby's C
+compiler (through a `/bin/sh` wrapper script, so the dock's shebang-less
+driver script still runs) into `libceradoc_stable_api_shim.a` and links it
+beside the rb-sys rlib. Static-archive semantics keep the local build
+unchanged (the rlib member already defines the symbols, so the archive is
+never read) while the cross build pulls the member in. The
+`-u`/`-exported_symbol` flags are gone, `nm -u` lists no `impl_*` symbol, and
+a Ruby 4.1.0 parse runs without abort. Every platform now loads its own 4.1
+binary, and `smoke-macos-ruby41` — the leg that catches a broken cross-built
+bundle — gates `release.yml`'s publish job.
 `Ceradoc::Native::UNSAFE_VERSIONED_EXTENSIONS` stays as an empty map so a
-future (host, ABI) binary that loads and then aborts the VM can still be blocked
-by name.
+future (host, ABI) binary that loads and then aborts the VM can still be
+blocked by name.
 
 `lutaml` 0.12.49 ships the matching fixed darwin 4.1 binary; the gem floor
 (`~> 0.12.48`) resolves it. On an older lutaml, route its KV lane to the
