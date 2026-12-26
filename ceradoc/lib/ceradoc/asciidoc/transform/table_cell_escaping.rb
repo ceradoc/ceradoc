@@ -15,7 +15,7 @@ module Ceradoc
       # Until the pinned engine escapes the cell delimiter itself, this lane
       # escapes every unescaped pipe in the text attributes inside a
       # CoreModel table cell. The rewrite is copy-on-write, so the caller's
-      # tree is never mutated (same contract as {EngineDegradation}).
+      # tree is never mutated.
       #
       # DELETE this module, its two transform call sites
       # ({Ceradoc::AsciiDoc.serialize} and {FromCoreModel.transform}) and
@@ -24,7 +24,7 @@ module Ceradoc
       module TableCellEscaping
         # CoreModel attributes that carry cell text. Only these are read
         # outside the model-typed walk: reading any other attribute can
-        # have side effects (see {EngineDegradation.model_typed?}).
+        # have side effects (e.g. +edges+ derives and caches itself).
         TEXT_ATTRIBUTES = %i[content text title].freeze
         private_constant :TEXT_ATTRIBUTES
 

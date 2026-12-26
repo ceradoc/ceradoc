@@ -111,7 +111,7 @@ RSpec.describe Ceradoc::Html::Converters do
         expect(result).to be_nil
       end
 
-      it 'preserves text content within the highlight element via nested_elements' do
+      it 'carries the text in content as well as nested_elements' do
         html = '<mark>important</mark>'
         doc = html_fragment(html)
         node = doc.at('mark')
@@ -119,7 +119,9 @@ RSpec.describe Ceradoc::Html::Converters do
         result = converter.to_ceradoc(node, {})
 
         expect(result).to be_a(Ceradoc::CoreModel::HighlightElement)
-        # Markup converter places text into nested_elements, not content
+        # Canonical inline shape: content holds the flat run text, and
+        # nested_elements keeps the structured inline subtree.
+        expect(result.content).to include('important')
         expect(result.nested_elements).not_to be_empty
         text_elem = result.nested_elements.find { |e| e.is_a?(Ceradoc::CoreModel::TextElement) }
         expect(text_elem).not_to be_nil

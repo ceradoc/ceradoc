@@ -20,6 +20,7 @@ module Ceradoc
         'table' => "|===\n|a |b\n\n|1 |2\n|===\n",
         'inline-markup' => "Some *bold*, _italic_, `mono`, and ^sup^ ~sub~.\n",
         'link-and-xref' => "https://example.com[Example] and <<anchor,text>>.\n",
+        'citation' => "See cite:[key] and cite:[a,b,locator=p.~3,prefix=see,suffix=and the corrigendum].\n",
         'attribute-entry' => ":author: Someone\n\ntext {author}\n"
       }.freeze
 
@@ -36,6 +37,7 @@ module Ceradoc
         'blockquote' => "> quoted\n> more\n",
         'emphasis-markers' => "*a* _b_ **c** __d__ `e`\n",
         'link-and-image' => "[t](https://example.com \"title\") ![alt](x.png)\n",
+        'citation' => "See cite:[key] and cite:[a,b,locator=p.~3,prefix=see,suffix=and the corrigendum].\n",
         'table' => "| a | b |\n|---|---|\n| 1 | 2 |\n",
         'hard-break' => "line one  \nline two\n",
         'horizontal-rule' => "a\n\n---\n\nb\n",

@@ -39,11 +39,15 @@ module Ceradoc
                 (u_after && trailing_whitespace.nil?)
 
             # Separate text strings from InlineElements in content array
-            text_content, nested = extract_text_and_elements(content)
+            _text_content, nested = extract_text_and_elements(content)
 
-            # Create CoreModel::InlineElement with the appropriate format type
+            # The canonical inline shape carries the flat run text in
+            # +content+ (every lane's renderer reads it) and the structured
+            # inline subtree in +nested_elements+. Filling +content+ from the
+            # whole converted child list keeps a styled run from reaching
+            # Markdown/HTML as empty delimiters.
             inline_element = Ceradoc::CoreModel::InlineElement.format_type_class(ceradoc_format_type).new(
-              content: text_content,
+              content: extract_text_from_content(content),
               nested_elements: nested.empty? ? nil : nested,
               metadata: { unconstrained: u }
             )

@@ -55,12 +55,18 @@ module Ceradoc
         def text_of_one(item)
           case item
           when String then item
+          when CoreModel::TextContent then item.text.to_s
           when CoreModel::InlineElement
-            # A markup element's text may live in its nested_elements
-            # subtree (the HTML Markup converter parks child elements
-            # there, ceradoc/ceradoc#372) — flat content alone reads
-            # empty for markup-wrapped text.
-            item.content.to_s + text_of(Array(item.nested_elements))
+            # The canonical inline shape carries the flat text in +content+;
+            # +nested_elements+/+children+ hold the structured subtree. Fall
+            # back to the subtree only for a legacy/partial node whose
+            # +content+ is empty (ceradoc/ceradoc#372).
+            content = item.content.to_s
+            return content unless content.empty?
+
+            nested = Array(item.nested_elements)
+            nested = Array(item.children) if nested.empty?
+            text_of(nested)
           when CoreModel::StructuralElement then text_of(Array(item.children))
           when CoreModel::Block
             item.children.is_a?(Array) && !item.children.empty? ? text_of(item.children) : item.content.to_s

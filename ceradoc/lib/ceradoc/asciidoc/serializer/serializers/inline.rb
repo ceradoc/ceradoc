@@ -10,6 +10,7 @@ module Ceradoc
           autoload :AttributeReference, 'ceradoc/asciidoc/serializer/serializers/inline/attribute_reference'
           autoload :CrossReference, 'ceradoc/asciidoc/serializer/serializers/inline/cross_reference'
           autoload :CrossReferenceArg, 'ceradoc/asciidoc/serializer/serializers/inline/cross_reference_arg'
+          autoload :Citation, 'ceradoc/asciidoc/serializer/serializers/inline/citation'
           autoload :Footnote, 'ceradoc/asciidoc/serializer/serializers/inline/footnote'
           autoload :HardLineBreak, 'ceradoc/asciidoc/serializer/serializers/inline/hard_line_break'
           autoload :Wrap, 'ceradoc/asciidoc/serializer/serializers/inline/wrap'

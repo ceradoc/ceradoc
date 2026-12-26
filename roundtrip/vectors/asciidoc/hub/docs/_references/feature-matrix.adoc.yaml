@@ -5760,15 +5760,15 @@ children:
         source_line: 267
         children:
         - type: TextContent
-          text: Partial
-        content: Partial
+          text: "✓"
+        content: "✓"
         header: false
       - type: TableCell
         source_line: 267
         children:
         - type: TextContent
-          text: Partial
-        content: Partial
+          text: "✓"
+        content: "✓"
         header: false
       - type: TableCell
         source_line: 267
@@ -5816,20 +5816,32 @@ children:
           content: "\\cite"
           constraint: constrained
         - type: TextContent
-          text: " round-trips as "
+          text: " and the AsciiDoc/Markdown "
         - type: MonospaceElement
           source_line: 1
-          children: []
-          content: "\\cite"
+          children:
+          - type: CitationElement
+            source_line: 1
+            children: []
+            content: keys
+            edges:
+            - kind: citation
+              address:
+                scheme: anchor
+                target: keys
+              label: keys
+              options:
+                type: CitationOptions
+            keys:
+            - keys
+          content: cite:[keys]
           constraint: constrained
         - type: TextContent
-          text: "; RST and Selagraph carry a citation as a cross-reference with a
-            citation argument; AsciiDoc and Markdown cannot express a citation, so
-            a citation degrades to the cross-reference those lanes can write"
-        content: CoreModel has a typed inline citation node. LaTeX \cite round-trips
-          as \cite; RST and Selagraph carry a citation as a cross-reference with a
-          citation argument; AsciiDoc and Markdown cannot express a citation, so a
-          citation degrades to the cross-reference those lanes can write
+          text: " macro round-trip with keys, locator, prefix and suffix; RST and
+            Selagraph carry a citation as a cross-reference with a citation argument"
+        content: CoreModel has a typed inline citation node. LaTeX \cite and the AsciiDoc/Markdown
+          cite:[keys] macro round-trip with keys, locator, prefix and suffix; RST
+          and Selagraph carry a citation as a cross-reference with a citation argument
         header: false
       header: false
 - type: SectionElement

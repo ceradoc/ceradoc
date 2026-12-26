@@ -66,6 +66,7 @@ module Ceradoc
     autoload :Superscript, 'ceradoc/markdown/model/superscript'
     autoload :Underline, 'ceradoc/markdown/model/underline'
     autoload :CrossReference, 'ceradoc/markdown/model/cross_reference'
+    autoload :Citation, 'ceradoc/markdown/model/citation'
     autoload :NamedValue, 'ceradoc/markdown/model/named_value'
     autoload :Comment, 'ceradoc/markdown/model/comment'
     autoload :Admonition, 'ceradoc/markdown/model/admonition'
@@ -101,7 +102,6 @@ module Ceradoc
       autoload :TextExtraction, 'ceradoc/markdown/transform/text_extraction'
       autoload :ToCoreModel, 'ceradoc/markdown/transform/to_core_model'
       autoload :FromCoreModel, 'ceradoc/markdown/transform/from_core_model'
-      autoload :EngineDegradation, 'ceradoc/markdown/transform/engine_degradation'
     end
 
     class << self
@@ -148,11 +148,6 @@ module Ceradoc
       # @return [String] The Markdown output
       def serialize(document, options = {})
         guard_nested_table_cell_content!(document, options)
-
-        # Pinned-engine degradation — delete with
-        # Transform::EngineDegradation. The native fast path bypasses
-        # FromCoreModel, so the degradation has to happen here too.
-        document = Transform::EngineDegradation.apply(document) if document.is_a?(Ceradoc::CoreModel::Base)
 
         if options.empty?
           native = native_serialize_document(document)

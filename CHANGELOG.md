@@ -46,6 +46,16 @@
   text of a lane that declares no children, so `*x*` written to LaTeX comes back
   as `\textbf{x}` and not `\textbf{}`. Selagraph styled runs carry their text
   the same way (#626).
+- HTML `<strong>`/`<em>` carry their text in the canonical inline `content`
+  field as well as `nested_elements`, so HTML → Markdown yields `**text**`
+  instead of `****` and HTML → HTML keeps the text. The engine's
+  `md_from_core` reads `content` and falls back to the structured subtree.
+- Native Markdown parsing keeps nested lists nested (2-space and 4-space
+  indentation, arbitrary depth) through the format model and CoreModel.
+- AsciiDoc and Markdown parse and serialize the typed inline citation node via
+  the `cite:[keys,locator=?,prefix=?,suffix=?]` macro; the pinned-engine
+  `EngineDegradation` shims that degraded a citation to a cross-reference are
+  deleted from both lanes.
 
 ### Changed
 

@@ -32,6 +32,13 @@ classes:
       alt: { type: string }
       src: { type: string }
       title: { type: string }
+  Citation:
+    parent: Base
+    attributes:
+      keys: { type: string, collection: true }
+      locator: { type: string }
+      prefix: { type: string }
+      suffix: { type: string }
   Strikethrough:
     parent: Base
     attributes:

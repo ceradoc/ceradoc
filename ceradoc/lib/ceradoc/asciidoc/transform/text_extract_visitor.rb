@@ -107,6 +107,10 @@ module Ceradoc
           model.content.to_s
         end
 
+        def visit_citation(model)
+          Array(model.keys).join(',')
+        end
+
         # Collections
         def visit_array(models)
           # Fragments of one source line concatenate (an escape splits
@@ -141,6 +145,7 @@ module Ceradoc
           when Model::Inline::CrossReference then visit_cross_reference(model)
           when Model::Inline::Stem then visit_stem(model)
           when Model::Inline::Footnote then visit_footnote(model)
+          when Model::Inline::Citation then visit_citation(model)
           when Model::Inline::AttributeReference then visit_attribute_reference(model)
           when Model::Image::Core then visit_adoc_image(model)
           when CoreModel::ListBlock then visit_core_model_list(model)

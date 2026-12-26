@@ -39,9 +39,12 @@ RSpec.describe Ceradoc::CoreModel::InlineContent do
       expect(described_class.text_of([bold])).to eq('world')
     end
 
-    it 'joins flat content and the nested_elements subtree' do
+    it 'prefers the canonical flat content over the nested_elements subtree' do
+      # The canonical inline shape fills content with the flat run text and
+      # keeps nested_elements as the structured subtree, so reading both would
+      # duplicate the run.
       bold = Ceradoc::CoreModel::BoldElement.new(
-        content: 'kept',
+        content: 'kept plus',
         nested_elements: [Ceradoc::CoreModel::TextElement.new(content: ' plus')]
       )
       expect(described_class.text_of([bold])).to eq('kept plus')
